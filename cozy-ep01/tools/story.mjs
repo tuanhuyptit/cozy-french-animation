@@ -255,7 +255,7 @@ export function buildStories(list, ctx) {
   list.forEach((st, k) => {
     const where0 = `story ${k}`;
     if (!Array.isArray(st.c) || st.c.length !== 2 || !chunks[st.c[0]] || !chunks[st.c[1]] || st.c[1] < st.c[0]) throw new Error(`${where0}: "c" must be [first chunk, last chunk]`);
-    const IN = +(chunks[st.c[0]].s - 0.15).toFixed(3), OUT = +(chunks[st.c[1]].e + 0.2).toFixed(3);
+    const IN = +Math.max(0.01, chunks[st.c[0]].s - 0.15).toFixed(3), OUT = +(chunks[st.c[1]].e + 0.2).toFixed(3);
     wins.push({ s: IN, e: OUT, k });
     const cast = st.cast || [];
     cast.forEach((c, i) => { if (c.x === undefined) c.x = cast.length === 1 ? 760 : [620, 1240, 940][i] ?? 940; });
