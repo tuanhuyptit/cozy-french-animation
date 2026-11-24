@@ -1,0 +1,508 @@
+[
+ {
+  "who": "lea",
+  "fr": "Bonjour et bienvenue sur The Cozy French.",
+  "en": "Hello and welcome to The Cozy French."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, c'est Léa.",
+  "en": "I'm Léa."
+ },
+ {
+  "who": "mat",
+  "fr": "Et moi, c'est Mathieu.",
+  "en": "And I'm Mathieu."
+ },
+ {
+  "who": "mat",
+  "fr": "On est contents de vous retrouver.",
+  "en": "We're happy to be back with you."
+ },
+ {
+  "who": "mat",
+  "fr": "Où que vous soyez,",
+  "en": "Wherever you are,"
+ },
+ {
+  "who": "mat",
+  "fr": "prenez le temps de vous installer.",
+  "en": "take the time to settle in."
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, j'arrive avec une petite histoire.",
+  "en": "I'm coming in with a little story."
+ },
+ {
+  "who": "lea",
+  "fr": "Avant l'histoire, comment tu vas ?",
+  "en": "Before the story, how are you?"
+ },
+ {
+  "who": "mat",
+  "fr": "Maintenant, très bien.",
+  "en": "Now, very well."
+ },
+ {
+  "who": "mat",
+  "fr": "Mais ce matin, j'ai dit « allez,",
+  "en": "But this morning, I said \"come on,"
+ },
+ {
+  "who": "mat",
+  "fr": "s'il te plaît » à une porte de garage.",
+  "en": "please\" to a garage door.",
+  "react": "surpris"
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce qu'elle avait fait ?",
+  "en": "What had it done?"
+ },
+ {
+  "who": "mat",
+  "fr": "Rien. C'était justement le problème.",
+  "en": "Nothing. That was exactly the problem."
+ },
+ {
+  "who": "mat",
+  "fr": "J'appuyais sur le bouton et elle ne bougeait pas.",
+  "en": "I kept pressing the button and it didn't move."
+ },
+ {
+  "who": "mat",
+  "fr": "Au bout d'un moment, je lui ai dit :",
+  "en": "After a while, I told it:"
+ },
+ {
+  "who": "mat",
+  "fr": "« Je te préviens, je suis déjà en retard. »",
+  "en": "\"I'm warning you, I'm already late.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Et là, elle s'est [sentie concernée ?]",
+  "en": "And did it feel concerned then?"
+ },
+ {
+  "who": "mat",
+  "fr": "Toujours pas. Puis j'ai vu",
+  "en": "Still no. Then I saw"
+ },
+ {
+  "who": "mat",
+  "fr": "que je tenais la télécommande de ma lampe.",
+  "en": "I was holding the remote for my lamp.",
+  "emote": "gene"
+ },
+ {
+  "who": "lea",
+  "fr": "Ta lampe, elle,",
+  "en": "Your lamp, though,"
+ },
+ {
+  "who": "lea",
+  "fr": "a dû passer une matinée très animée.",
+  "en": "must have had a very lively morning."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Chez moi, elle s'allumait et s'éteignait.",
+  "en": "Yes. At home, it was turning on and off."
+ },
+ {
+  "who": "mat",
+  "fr": "Enfin, si j'étais encore assez près.",
+  "en": "Well, if I was still close enough."
+ },
+ {
+  "who": "mat",
+  "fr": "Je préfère ne pas vérifier.",
+  "en": "I'd rather not check."
+ },
+ {
+  "who": "lea",
+  "fr": "Et vous qui nous écoutez,",
+  "en": "And you, listening to us,"
+ },
+ {
+  "who": "lea",
+  "fr": "comment ça va aujourd'hui ?",
+  "en": "how are you today?"
+ },
+ {
+  "who": "lea",
+  "fr": "Vous pouvez répondre tout bas.",
+  "en": "You can answer quietly."
+ },
+ {
+  "who": "lea",
+  "fr": "« Ça va mieux. »",
+  "en": "\"I'm better.\""
+ },
+ {
+  "who": "lea",
+  "fr": "« Je suis encore un peu pressé. »",
+  "en": "\"I'm still in a bit of a rush.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Ou juste « j'arrive ».",
+  "en": "Or just \"I'm coming.\""
+ },
+ {
+  "who": "mat",
+  "fr": "« J'arrive », j'aime bien.",
+  "en": "\"I'm coming,\" I like that."
+ },
+ {
+  "who": "mat",
+  "fr": "Il y a des jours où je suis à la bonne adresse",
+  "en": "Some days I'm at the right address"
+ },
+ {
+  "who": "mat",
+  "fr": "et où il me faut encore deux minutes",
+  "en": "and I still need two more minutes"
+ },
+ {
+  "who": "mat",
+  "fr": "pour arriver dans ma tête.",
+  "en": "to arrive in my head."
+ },
+ {
+  "who": "lea",
+  "fr": "[Ça tombe bien.]",
+  "en": "That's good timing."
+ },
+ {
+  "who": "lea",
+  "fr": "Aujourd'hui, on parle de ces deux minutes.",
+  "en": "Today, we're talking about those two minutes."
+ },
+ {
+  "who": "lea",
+  "fr": "Du moment où quelque chose vous touche",
+  "en": "The moment when something affects you"
+ },
+ {
+  "who": "lea",
+  "fr": "et où vous pouvez encore choisir comment répondre.",
+  "en": "and you can still choose how to respond."
+ },
+ {
+  "who": "mat",
+  "fr": "Même si vous êtes en colère.",
+  "en": "Even if you're angry."
+ },
+ {
+  "who": "mat",
+  "fr": "Même si vous avez déjà tapé la moitié du message.",
+  "en": "Even if you've already typed half the message."
+ },
+ {
+  "who": "lea",
+  "fr": "La conversation est au niveau B1.",
+  "en": "The conversation is at level B1."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous pouvez la suivre à votre rythme.",
+  "en": "You can follow it at your own pace."
+ },
+ {
+  "who": "lea",
+  "fr": "À la fin, on reprendra cinq expressions",
+  "en": "At the end, we'll go over five expressions"
+ },
+ {
+  "who": "lea",
+  "fr": "déjà entendues dans nos histoires.",
+  "en": "you've already heard in our stories."
+ },
+ {
+  "who": "mat",
+  "fr": "Si ces conversations vous font du bien,",
+  "en": "If these conversations do you good,"
+ },
+ {
+  "who": "mat",
+  "fr": "vous pouvez vous abonner à The Cozy French.",
+  "en": "you can subscribe to The Cozy French."
+ },
+ {
+  "who": "mat",
+  "fr": "Et gardez une petite question en tête :",
+  "en": "And keep a little question in mind:"
+ },
+ {
+  "who": "mat",
+  "fr": "à quel moment auriez-vous aimé",
+  "en": "when would you have liked"
+ },
+ {
+  "who": "mat",
+  "fr": "avoir quelques secondes de plus ?",
+  "en": "to have a few more seconds?"
+ },
+ {
+  "who": "lea",
+  "fr": "Dans une discussion, en ouvrant un mail,",
+  "en": "In a discussion, opening an email,"
+ },
+ {
+  "who": "lea",
+  "fr": "en entendant une remarque.",
+  "en": "hearing a remark."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous pourrez nous répondre à la fin.",
+  "en": "You can answer us at the end."
+ },
+ {
+  "who": "mat",
+  "fr": "Ou devant une porte.",
+  "en": "Or in front of a door.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Je tiens à ce que mon expérience puisse servir.",
+  "en": "I want my experience to be useful."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu étais vraiment en retard, ce matin ?",
+  "en": "Were you really late this morning?"
+ },
+ {
+  "who": "mat",
+  "fr": "Un peu. Mais un mardi après le travail,",
+  "en": "A bit. But one Tuesday after work,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'ai failli laisser un petit problème",
+  "en": "I almost let a small problem"
+ },
+ {
+  "who": "mat",
+  "fr": "décider de toute ma soirée.",
+  "en": "decide my whole evening."
+ },
+ {
+  "who": "mat",
+  "fr": "J'avais réservé une place",
+  "en": "I'd booked a place"
+ },
+ {
+  "who": "mat",
+  "fr": "à un atelier de dessin à la médiathèque.",
+  "en": "in a drawing workshop at the media library."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu dessines, toi ?",
+  "en": "You draw?"
+ },
+ {
+  "who": "mat",
+  "fr": "J'essaie. J'aimais bien dessiner des bâtiments",
+  "en": "I try. I liked drawing buildings"
+ },
+ {
+  "who": "mat",
+  "fr": "quand j'étais plus jeune.",
+  "en": "when I was younger."
+ },
+ {
+  "who": "mat",
+  "fr": "Maintenant, j'aimerais apprendre à dessiner",
+  "en": "Now I'd like to learn how to draw"
+ },
+ {
+  "who": "mat",
+  "fr": "une fenêtre qui ait l'air de fermer.",
+  "en": "a window that looks like it closes."
+ },
+ {
+  "who": "lea",
+  "fr": "On a tous notre grande ambition.",
+  "en": "We all have our big ambitions.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Et j'avais même acheté un carnet pour ça.",
+  "en": "And I'd even bought a sketchbook for it."
+ },
+ {
+  "who": "mat",
+  "fr": "Pendant deux semaines,",
+  "en": "For two weeks,"
+ },
+ {
+  "who": "mat",
+  "fr": "je l'ai ouvert uniquement pour vérifier",
+  "en": "I only opened it to check"
+ },
+ {
+  "who": "mat",
+  "fr": "que les pages étaient toujours aussi belles.",
+  "en": "that the pages were still as beautiful."
+ },
+ {
+  "who": "mat",
+  "fr": "Je suis descendu du bus",
+  "en": "I got off the bus"
+ },
+ {
+  "who": "mat",
+  "fr": "avec mon cahier sous le bras.",
+  "en": "with my notebook under my arm."
+ },
+ {
+  "who": "mat",
+  "fr": "Et en marchant, j'ai bloqué ma chaussure",
+  "en": "And while walking, I caught my shoe"
+ },
+ {
+  "who": "mat",
+  "fr": "dans un morceau de trottoir cassé.",
+  "en": "in a piece of broken pavement."
+ },
+ {
+  "who": "mat",
+  "fr": "La semelle s'est décollée devant.",
+  "en": "The sole came unstuck at the front.",
+  "emote": "triste"
+ },
+ {
+  "who": "lea",
+  "fr": "Ah. La chaussure qui parle à chaque pas.",
+  "en": "Ah. The shoe that talks with every step."
+ },
+ {
+  "who": "mat",
+  "fr": "Clac. Clac. Clac. Impossible de l'ignorer.",
+  "en": "Clack. Clack. Clack. Impossible to ignore."
+ },
+ {
+  "who": "mat",
+  "fr": "Et je me suis entendu dire : « Bon, j'annule. »",
+  "en": "And I heard myself say: \"Right, I'm cancelling.\""
+ },
+ {
+  "who": "mat",
+  "fr": "J'avais déjà mon téléphone dans la main.",
+  "en": "I already had my phone in my hand."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu avais mal au pied ?",
+  "en": "Did your foot hurt?"
+ },
+ {
+  "who": "mat",
+  "fr": "Non. J'avais froid, j'étais agacé",
+  "en": "No. I was cold, I was annoyed"
+ },
+ {
+  "who": "mat",
+  "fr": "et je n'avais pas envie d'entrer",
+  "en": "and I didn't feel like walking"
+ },
+ {
+  "who": "mat",
+  "fr": "dans une salle silencieuse avec une chaussure",
+  "en": "into a silent room with a shoe"
+ },
+ {
+  "who": "mat",
+  "fr": "qui annonce mon arrivée.",
+  "en": "that announces my arrival."
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce que tu as fait ?",
+  "en": "What did you do?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je me suis [mis à l'abri] à l'arrêt de bus.",
+  "en": "I took shelter at the bus stop."
+ },
+ {
+  "who": "mat",
+  "fr": "Le prochain passait dans vingt minutes.",
+  "en": "The next one was in twenty minutes."
+ },
+ {
+  "who": "mat",
+  "fr": "L'atelier, lui, commençait dans cinq minutes,",
+  "en": "The workshop started in five minutes,"
+ },
+ {
+  "who": "mat",
+  "fr": "et j'étais juste à côté.",
+  "en": "and I was right next to it."
+ },
+ {
+  "who": "lea",
+  "fr": "Avec la chaussure ?",
+  "en": "With the shoe?"
+ },
+ {
+  "who": "mat",
+  "fr": "Avec la chaussure.",
+  "en": "With the shoe."
+ },
+ {
+  "who": "mat",
+  "fr": "Je me suis donné une tâche.",
+  "en": "I gave myself one task."
+ },
+ {
+  "who": "mat",
+  "fr": "Entrer, m'asseoir et faire un seul dessin.",
+  "en": "Go in, sit down and do a single drawing."
+ },
+ {
+  "who": "mat",
+  "fr": "Après, je verrais.",
+  "en": "After that, I'd see."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai marché comme un pingouin jusqu'à la salle.",
+  "en": "I walked like a penguin to the room."
+ },
+ {
+  "who": "lea",
+  "fr": "Avec beaucoup de dignité, j'espère.",
+  "en": "With great dignity, I hope.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Avec une dignité inégale.",
+  "en": "With uneven dignity."
+ },
+ {
+  "who": "mat",
+  "fr": "La personne à l'accueil m'a prêté",
+  "en": "The person at reception lent me"
+ },
+ {
+  "who": "mat",
+  "fr": "un bout de ruban adhésif.",
+  "en": "a bit of sticky tape."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai fait ma première fenêtre",
+  "en": "I did my first window"
+ }
+]
