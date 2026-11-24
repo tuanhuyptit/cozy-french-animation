@@ -1,0 +1,771 @@
+[
+ {
+  "c": [
+   0,
+   2
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 0,
+    "w": "Bonjour",
+    "do": "title",
+    "text": "The Cozy French",
+    "sub": "Action ou vérité ?",
+    "y": 300,
+    "mark": "Cozy"
+   },
+   {
+    "c": 1,
+    "w": "Léa.",
+    "do": "write",
+    "text": "Léa",
+    "x": 640,
+    "y": 600,
+    "size": 110,
+    "color": "#b8552a"
+   },
+   {
+    "c": 2,
+    "w": "Mathieu.",
+    "do": "write",
+    "text": "Mathieu",
+    "x": 1280,
+    "y": 600,
+    "size": 110,
+    "color": "#5b7398"
+   }
+  ]
+ },
+ {
+  "c": [
+   8,
+   13
+  ],
+  "place": "papier",
+  "tag": "Mathieu|ce matin",
+  "beats": [
+   {
+    "c": 8,
+    "w": "couru",
+    "do": "clock",
+    "x": 420,
+    "y": 300,
+    "d": 2
+   },
+   {
+    "c": 8,
+    "w": "clés",
+    "do": "draw",
+    "icon": "x:lock",
+    "x": 420,
+    "y": 590,
+    "size": 170,
+    "label": "les clés"
+   },
+   {
+    "c": 12,
+    "w": "ticket",
+    "do": "receipt",
+    "title": "BOULANGERIE",
+    "x": 1480,
+    "y": 430,
+    "lines": [
+     {
+      "text": "Baguette",
+      "v": "1,20"
+     },
+     {
+      "text": "Croissant",
+      "v": "1,10"
+     }
+    ],
+    "total": {
+     "text": "TOTAL",
+     "v": "2,30"
+    }
+   },
+   {
+    "c": 13,
+    "w": "complète.",
+    "do": "stamp",
+    "text": "Poche complète !",
+    "x": 960,
+    "y": 640,
+    "color": "#5b7398"
+   }
+  ]
+ },
+ {
+  "c": [
+   21,
+   28
+  ],
+  "place": "papier",
+  "tag": "Léa|aujourd'hui",
+  "beats": [
+   {
+    "c": 21,
+    "w": "tendue",
+    "do": "meter",
+    "title": "Ma tension",
+    "low": "calme",
+    "high": "à bout",
+    "x": 480,
+    "y": 400,
+    "steps": [
+     {
+      "v": 55,
+      "text": "un peu tendue"
+     },
+     {
+      "v": 70,
+      "c": 22,
+      "w": "attendais",
+      "text": "en attente…"
+     },
+     {
+      "v": 25,
+      "c": 27,
+      "w": "reçue",
+      "text": "ouf !"
+     }
+    ]
+   },
+   {
+    "c": 24,
+    "w": "téléphone",
+    "do": "notif",
+    "x": 1460,
+    "y": 430,
+    "buzz": 2,
+    "app": "Mail",
+    "title": "Autorisation photo",
+    "text": "C'est bon, vous pouvez utiliser la photo.",
+    "time": "15:00",
+    "ago": "15 h",
+    "flipAt": {
+     "c": 27,
+     "w": "quinze"
+    }
+   },
+   {
+    "c": 28,
+    "w": "main",
+    "do": "stamp",
+    "text": "Ma main ?!",
+    "x": 960,
+    "y": 650
+   }
+  ]
+ },
+ {
+  "c": [
+   31,
+   41
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 31,
+    "w": "cartes",
+    "do": "cards",
+    "y": 360,
+    "back": "?",
+    "items": [
+     {
+      "text": "Action",
+      "sub": "un petit défi",
+      "c": 34,
+      "w": "action"
+     },
+     {
+      "text": "Vérité",
+      "sub": "une question",
+      "c": 34,
+      "w": "vérité"
+     }
+    ]
+   },
+   {
+    "c": 33,
+    "w": "budget",
+    "do": "note",
+    "text": "Budget de production : 2 cartes",
+    "x": 1560,
+    "y": 230,
+    "rot": 4,
+    "until": {
+     "c": 37
+    }
+   },
+   {
+    "c": 37,
+    "w": "vérité,",
+    "do": "write",
+    "text": "vérité → une question",
+    "x": 960,
+    "y": 650,
+    "size": 62,
+    "color": "#5b7398",
+    "until": {
+     "c": 39
+    }
+   },
+   {
+    "c": 39,
+    "w": "action,",
+    "do": "write",
+    "text": "action → un petit défi en français",
+    "x": 960,
+    "y": 650,
+    "size": 62,
+    "color": "#b8552a"
+   }
+  ]
+ },
+ {
+  "c": [
+   51,
+   57
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 51,
+    "w": "trois",
+    "do": "title",
+    "text": "Trois moments de la journée",
+    "y": 200,
+    "mark": "journée"
+   },
+   {
+    "c": 52,
+    "do": "icons",
+    "y": 470,
+    "items": [
+     {
+      "icon": "soleil",
+      "label": "le matin",
+      "w": "matin,"
+     },
+     {
+      "icon": "repas",
+      "label": "le midi",
+      "w": "milieu"
+     },
+     {
+      "icon": "b:moon",
+      "label": "le soir",
+      "w": "soir."
+     }
+    ]
+   },
+   {
+    "c": 55,
+    "w": "B1.",
+    "do": "stamp",
+    "text": "Niveau B1",
+    "x": 1500,
+    "y": 680,
+    "color": "#5b7398"
+   }
+  ]
+ },
+ {
+  "c": [
+   82,
+   93
+  ],
+  "place": "papier",
+  "tag": "Souvenir|Mathieu au karaoké",
+  "cast": [
+   {
+    "id": "m",
+    "who": "mat",
+    "x": 520
+   }
+  ],
+  "beats": [
+   {
+    "c": 82,
+    "w": "karaoké",
+    "do": "flap",
+    "title": "KARAOKÉ",
+    "lines": [
+     "1 ...",
+     "2 MATHIEU"
+    ],
+    "x": 1350,
+    "y": 300
+   },
+   {
+    "c": 84,
+    "w": "eau",
+    "do": "hold",
+    "on": "m",
+    "prop": "cup"
+   },
+   {
+    "c": 86,
+    "w": "prénom",
+    "do": "face",
+    "on": "m",
+    "face": "wow"
+   },
+   {
+    "c": 86,
+    "w": "tableau",
+    "do": "circle",
+    "x": 1350,
+    "y": 352,
+    "rx": 260,
+    "ry": 60
+   },
+   {
+    "c": 88,
+    "w": "découvrir",
+    "do": "note",
+    "text": "chanson : « à découvrir »",
+    "x": 1350,
+    "y": 560,
+    "rot": -3
+   },
+   {
+    "c": 92,
+    "w": "refrain",
+    "do": "face",
+    "on": "m",
+    "face": "happy"
+   },
+   {
+    "c": 93,
+    "w": "monde",
+    "do": "burst",
+    "on": "m",
+    "icons": [
+     "♪",
+     "♫",
+     "♪",
+     "★",
+     "♫"
+    ]
+   },
+   {
+    "c": 93,
+    "w": "monde",
+    "do": "bob",
+    "on": "m",
+    "d": 2.4
+   }
+  ]
+ },
+ {
+  "c": [
+   142,
+   148
+  ],
+  "place": "cuisine",
+  "tag": "Léa|ce matin",
+  "cast": [
+   {
+    "id": "l",
+    "who": "lea",
+    "x": 560,
+    "face": "flat"
+   }
+  ],
+  "beats": [
+   {
+    "c": 142,
+    "w": "date",
+    "do": "flap",
+    "title": "DATE LIMITE",
+    "lines": [
+     "MIDI"
+    ],
+    "x": 1400,
+    "y": 230
+   },
+   {
+    "c": 143,
+    "w": "papier",
+    "do": "note",
+    "text": "midi",
+    "x": 1400,
+    "y": 470,
+    "rot": -4
+   },
+   {
+    "c": 143,
+    "w": "tasse",
+    "do": "hold",
+    "on": "l",
+    "prop": "cup"
+   },
+   {
+    "c": 146,
+    "w": "manger",
+    "do": "dream",
+    "icon": "repas",
+    "label": "les tartines !",
+    "x": 1050,
+    "y": 300
+   },
+   {
+    "c": 148,
+    "w": "tartines",
+    "do": "face",
+    "on": "l",
+    "face": "wow"
+   }
+  ]
+ },
+ {
+  "c": [
+   196,
+   203
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 196,
+    "w": "tartines",
+    "do": "announce",
+    "title": "Gare du petit-déjeuner",
+    "y": 330,
+    "lines": [
+     {
+      "text": "Les tartines de huit heures",
+      "c": 196,
+      "w": "tartines"
+     },
+     {
+      "text": "arrivent avec un léger retard.",
+      "c": 197,
+      "w": "avec"
+     },
+     {
+      "text": "Merci de votre patience.",
+      "c": 198,
+      "w": "Merci"
+     }
+    ]
+   },
+   {
+    "c": 197,
+    "w": "retard.",
+    "do": "stamp",
+    "text": "Léger retard",
+    "x": 1500,
+    "y": 640,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   218,
+   225
+  ],
+  "place": "papier",
+  "tag": "Léa|une période chargée",
+  "beats": [
+   {
+    "c": 218,
+    "w": "week-end",
+    "do": "calendar",
+    "labels": [
+     "SAM",
+     "DIM",
+     "LUN"
+    ],
+    "d": 1.6,
+    "x": 480,
+    "y": 330
+   },
+   {
+    "c": 219,
+    "w": "épuisée",
+    "do": "battery",
+    "from": 80,
+    "to": 8,
+    "d": 2.4,
+    "x": 480,
+    "y": 640,
+    "label": "mon énergie"
+   },
+   {
+    "c": 221,
+    "w": "chargé",
+    "do": "quote",
+    "text": "C'est chargé en ce moment.",
+    "x": 1260,
+    "y": 300,
+    "mark": "chargé"
+   },
+   {
+    "c": 222,
+    "w": "semaines",
+    "do": "count",
+    "labels": [
+     "sem. 1",
+     "sem. 2",
+     "sem. 3",
+     "sem. 4"
+    ],
+    "d": 1.8,
+    "x": 1260,
+    "y": 560
+   }
+  ]
+ },
+ {
+  "c": [
+   301,
+   315
+  ],
+  "place": "papier",
+  "tag": "Info trafic|Mathieu à Nantes",
+  "beats": [
+   {
+    "c": 301,
+    "w": "trafic",
+    "do": "map",
+    "x": 430,
+    "y": 410,
+    "s": 0.75,
+    "route": false,
+    "pins": [
+     {
+      "city": "Nantes",
+      "w": "Nantes."
+     }
+    ]
+   },
+   {
+    "c": 301,
+    "w": "samedi",
+    "do": "status",
+    "title": "Info trafic · samedi",
+    "x": 1250,
+    "y": 400,
+    "items": [
+     {
+      "line": "M",
+      "text": "la ligne du marché",
+      "state": "ok",
+      "c": 302,
+      "w": "roule"
+     },
+     {
+      "line": "A",
+      "text": "vers mes amis",
+      "state": "slow",
+      "label": "⚠ 3 heures",
+      "c": 307,
+      "w": "trois"
+     },
+     {
+      "line": "D",
+      "text": "le dîner de ce soir",
+      "state": "stop",
+      "label": "✗ annulé",
+      "c": 309,
+      "w": "annulé"
+     },
+     {
+      "line": "B",
+      "text": "cartons → bouilloire",
+      "state": "stop",
+      "c": 313,
+      "w": "coupée"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   331,
+   338
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 331,
+    "w": "photo",
+    "do": "chat",
+    "title": "Les amis",
+    "x": 390,
+    "y": 420,
+    "msgs": [
+     {
+      "text": "Notre dîner du samedi soir…",
+      "who": "Les amis",
+      "w": "photo"
+     },
+     {
+      "text": "Tu nous manques !",
+      "who": "Les amis",
+      "c": 332,
+      "w": "voir",
+      "hearts": 3
+     }
+    ]
+   },
+   {
+    "c": 334,
+    "w": "moment",
+    "do": "mixed",
+    "x": 1460,
+    "y": 380,
+    "splitAt": {
+     "c": 335,
+     "w": "partagé"
+    },
+    "left": {
+     "label": "heureux",
+     "c": 336,
+     "w": "heureux"
+    },
+    "right": {
+     "label": "un peu triste",
+     "icon": "x:e-sad",
+     "c": 338,
+     "w": "laissé"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   396,
+   406
+  ],
+  "place": "papier",
+  "tag": "Léa|un jeudi soir",
+  "beats": [
+   {
+    "c": 396,
+    "w": "vocal",
+    "do": "voice",
+    "me": true,
+    "who": "Léa",
+    "dur": "0:09",
+    "x": 1060,
+    "y": 250,
+    "d": 3.5,
+    "text": "Je me sens un peu seule ce soir.",
+    "textAt": {
+     "c": 397,
+     "w": "Je"
+    }
+   },
+   {
+    "c": 401,
+    "w": "message",
+    "do": "voice",
+    "who": "Mon amie",
+    "dur": "1:00",
+    "x": 860,
+    "y": 560,
+    "d": 5,
+    "text": "Pourquoi j'ai acheté trois citrons ?",
+    "textAt": {
+     "c": 404,
+     "w": "pourquoi"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   443,
+   459
+  ],
+  "place": "papier",
+  "tag": "Virelangue|à ton rythme",
+  "beats": [
+   {
+    "c": 443,
+    "w": "Ces",
+    "do": "karaoke",
+    "y": 380,
+    "lines": [
+     {
+      "text": "Ces six chaises.",
+      "c": 444,
+      "w": "Ces",
+      "sync": true
+     },
+     {
+      "text": "Sont chez Serge.",
+      "c": 446,
+      "w": "Sont",
+      "sync": true
+     },
+     {
+      "text": "Ces six chaises sont chez Serge.",
+      "c": 451,
+      "w": "Ces",
+      "sync": true
+     },
+     {
+      "text": "Ces six chaises sont chez Serge.",
+      "c": 457,
+      "w": "Ces",
+      "sync": true
+     }
+    ]
+   },
+   {
+    "c": 459,
+    "w": "serges",
+    "do": "stamp",
+    "text": "six serges chez Chaise ?!",
+    "x": 1450,
+    "y": 660,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   579,
+   582
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 579,
+    "w": "posées",
+    "do": "cards",
+    "y": 380,
+    "pick": 0,
+    "pickAt": {
+     "c": 580,
+     "w": "action"
+    },
+    "items": [
+     {
+      "text": "Action",
+      "sub": "+ les clés"
+     },
+     {
+      "text": "Vérité",
+      "sub": "une question"
+     }
+    ]
+   },
+   {
+    "c": 582,
+    "w": "poche",
+    "do": "stamp",
+    "text": "Dernière action !",
+    "x": 960,
+    "y": 680
+   }
+  ]
+ }
+]

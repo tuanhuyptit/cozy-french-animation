@@ -3,7 +3,7 @@
 //
 // Usage (repo root):
 //   node tools/story-preview.mjs [preset] [--snapshot] [--preview]
-//   presets: intro (ep17 first 2 min, the "hook" density) · guitar (ep17 Mathieu's guitar story)
+//   presets: intro (ep17 first 2 min, the "hook" density) · guitar (ep17 Mathieu's guitar story) · kit (feelings & games beats, ep26 kit) · day (a day of feelings beats, ep27 kit)
 // Chunk numbers in the presets are the episode's own (as in its episode.json); the tool shifts them.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -62,6 +62,43 @@ const PRESETS = {
       { c: 59, w: 'Absolument', do: 'stamp', text: 'Absolument pas !', x: 960, y: 690 },
     ] },
   ], drop: [12, 24] },   // chunks whose illustration bubble falls inside a story
+  // the feelings & games kit (ep26) on neutral ep17 audio — layout check only
+  kit: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 5], place: 'papier', beats: [
+      { c: 1, do: 'cards', y: 400, pick: 1, items: [{ text: 'Action', sub: 'un petit défi' }, { text: 'Vérité', sub: 'une question' }] } ] },
+    { c: [8, 13], place: 'papier', beats: [
+      { c: 8, do: 'meter', title: 'Mon stress', low: 'calme', high: 'à bout', x: 560, y: 400, steps: [{ v: 20, text: 'ça va' }, { v: 60, c: 10, text: 'un peu tendue' }, { v: 95, c: 12, text: 'à bout !' }] },
+      { c: 9, do: 'notif', x: 1430, y: 420, app: 'Mail', title: 'Autorisation photo', text: "C'est bon pour la photo !", time: '15:00', buzz: 2 } ] },
+    { c: [19, 22], place: 'papier', beats: [
+      { c: 19, do: 'announce', title: 'Gare du petit-déjeuner', y: 360, lines: ['Les tartines de huit heures', 'arrivent avec un léger retard.', 'Merci de votre patience.'] } ] },
+    { c: [25, 29], place: 'papier', beats: [
+      { c: 25, do: 'status', title: 'Info trafic · Nantes', y: 400, items: [{ line: 'M', text: 'la ligne du marché', state: 'ok' }, { line: 'A', text: 'vers mes amis', state: 'slow', label: '⚠ 3 heures' }, { line: 'B', text: 'cartons → bouilloire', state: 'stop' }] } ] },
+    { c: [37, 42], place: 'papier', beats: [
+      { c: 37, do: 'voice', who: 'Léa', dur: '0:12', x: 960, y: 300, d: 4, text: 'Je me sens un peu seule ce soir.' },
+      { c: 40, do: 'voice', me: true, who: 'Mon amie', dur: '1:02', x: 1000, y: 620, d: 4 } ] },
+    { c: [45, 50], place: 'papier', beats: [
+      { c: 45, do: 'mixed', title: 'Doux-amer', y: 360, left: { label: 'heureux' }, right: { label: 'un peu triste' } } ] },
+    { c: [53, 58], place: 'papier', beats: [
+      { c: 53, do: 'karaoke', y: 400, lines: [{ text: 'Ces six chaises', c: 53 }, { text: 'sont chez Serge.', c: 55 }, { text: 'Ces six chaises sont chez Serge.', c: 57 }] } ] },
+  ], drop: [12, 24] },
+  // the "a day of feelings" kit (ep27) on neutral ep17 audio — layout check only
+  day: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 5], place: 'papier', beats: [
+      { c: 1, do: 'pocket', x: 560, label: 'le petit mot', checks: [{}, { c: 3 }, { c: 4 }] },
+      { c: 2, do: 'letter', x: 1340, y: 400, width: 640, to: 'Chère amie,', lines: ['Je suis heureuse pour toi.', 'Tu vas me manquer.'], sign: 'Léa' } ] },
+    { c: [8, 13], place: 'papier', beats: [
+      { c: 8, do: 'moodline', title: 'Ma journée', y: 380, low: 'pas terrible', high: 'super', points: [{ label: '7h', v: 70, text: 'j\'ai hâte' }, { label: '11h', v: 35 }, { label: '12h', v: 15, text: 'dépassée', c: 10 }, { label: '14h', v: 60, c: 11 }, { label: '19h', v: 80, text: 'soulagée', c: 12 }] } ] },
+    { c: [19, 22], place: 'papier', beats: [
+      { c: 19, do: 'unveil', icon: 'k:bolpenche', cover: 'cloche', label: 'mon premier bol', revealAt: { c: 21 }, x: 620 },
+      { c: 19, do: 'vs', x: 1350, y: 380, left: { icon: 'k:chaussure', label: 'ville' }, right: { icon: 'k:basket', label: 'basket', c: 20 } } ] },
+    { c: [25, 29], place: 'papier', beats: [
+      { c: 25, do: 'swarm', center: { icon: 'x:laptop', label: 'moi' }, title: 'Dans l\'ordre :', orderAt: { c: 28 }, items: [{ icon: 'x:mail', text: 'un lien' }, { icon: 'k:dossier', text: 'des pièces jointes' }, { icon: 'k:cle', text: 'une clé « finale »' }, { icon: 'x:question', text: 'des questions' }, { icon: 'k:photo', text: 'les photos' }] } ] },
+    { c: [37, 42], place: 'papier', beats: [
+      { c: 37, do: 'window', lit: [1, 2], litAt: { c: 39 }, msg: { text: 'Je suis en bas !', c: 38 }, label: 'la cuisine', y: 420 } ] },
+    { c: [45, 50], place: 'papier', beats: [
+      { c: 45, do: 'call', who: 'Mamie', x: 330, acceptAt: { c: 47 }, color: '#8fae8b' },
+      { c: 46, do: 'tug', x: 1180, y: 380, width: 600, title: 'Partagé', left: { label: 'déçu', icon: 'x:e-sad' }, right: { label: 'fier', icon: 'x:e-star' }, steps: [{ v: -.7, c: 47 }, { v: .6, c: 49 }] } ] },
+  ], drop: [12, 24] },
   map: { ep: 'cozy-ep17', c: [26, 36], stories: [
     { c: [28, 31], place: 'carte', beats: [
       { c: 28, w: 'beaucoup', do: 'map', title: 'beaucoup de personnes…', x: 900, y: 400, route: false, pins: [

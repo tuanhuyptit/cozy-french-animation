@@ -57,10 +57,33 @@ function iconSVG(ILLUS, n, w = 150) {
   const traced = (vb, ww, hh, c) => `<svg viewBox="${vb}" width="${ww}" height="${hh}"><g filter="${P}"><g class="st-fl" opacity="0">${c}</g><g class="st-ol" fill="none" stroke="#3a2e28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${outlineOf(c)}</g></g></svg>`;
   if (ILLUS[n]) return traced('0 0 300 200', w, w * 2 / 3, ILLUS[n].svg);
   if (n.startsWith('b:') && BICON[n.slice(2)]) return traced('-40 -40 80 80', w * .6, w * .6, BICON[n.slice(2)]);
+  if (n.startsWith('k:')) { if (!KICON[n.slice(2)]) throw new Error(`unknown kit icon "${n}" (have: ${Object.keys(KICON).map(x => 'k:' + x).join(' ')})`); return traced('-40 -40 80 80', w * .6, w * .6, KICON[n.slice(2)]); }
   if (n.startsWith('x:')) { const it = exItem(n.slice(2)), s = Math.min(w / it.w, w * .75 / it.h);
     return `<svg viewBox="0 0 ${it.w} ${it.h}" width="${(it.w * s).toFixed(0)}" height="${(it.h * s).toFixed(0)}"><g class="st-xd">${dashify(it.svg)}</g></svg>`; }
   return `<span class="st-glyph" style="font-size:${w * .5}px">${esc(n)}</span>`;
 }
+// "k:<name>" — everyday objects drawn for the channel (2026-11-24, ep27), same -40..40 box and palette as the Books icons, traced on like them
+export const KICON = {
+  bol: `<path d="M-32 -6 H32 C30 18 16 28 0 28 C-16 28 -30 18 -32 -6Z" fill="#5b7398"/><ellipse cx="0" cy="-6" rx="32" ry="7" fill="#8fb3c9"/><path d="M-12 27 H12 V32 H-12Z" fill="#3f557a"/>`,
+  bolpenche: `<g transform="rotate(-11)"><path d="M-32 -6 H32 C30 18 16 28 0 28 C-16 28 -30 18 -32 -6Z" fill="#5b7398"/><ellipse cx="0" cy="-6" rx="32" ry="7" fill="#8fb3c9"/><path d="M-12 27 H12 V32 H-12Z" fill="#3f557a"/></g><path d="M-38 34 H38" stroke="#3a2e28" stroke-width="3"/>`,
+  manteau: `<path d="M-14 -30 L-30 -22 L-34 30 H-4 L0 -8 L4 30 H34 L30 -22 L14 -30 L0 -14Z" fill="#c9a77c"/><path d="M-27 6 H-11 V18 H-27Z" fill="#b08a5c"/><path d="M-24 6 L-22 -4 H-14 L-15 6Z" fill="#fffaf0"/><circle cx="-3" cy="2" r="2.5" fill="#6b4a36"/><circle cx="-3" cy="14" r="2.5" fill="#6b4a36"/>`,
+  chaussure: `<path d="M-34 14 C-34 4 -28 0 -20 0 C-8 0 4 -6 12 -2 C22 2 34 6 34 14 V20 H-34Z" fill="#6b4a36"/><path d="M-34 20 H34 V24 H-34Z" fill="#3a2e28"/>`,
+  basket: `<path d="M-34 16 V2 C-34 -8 -24 -10 -16 -6 L0 2 C10 6 34 4 34 16 V20 H-34Z" fill="#cfe2ea"/><path d="M-34 14 H34 V22 H-34Z" fill="#e8907e"/><path d="M-16 -4 L-10 2 M-8 0 L-2 6" stroke="#5b7398" stroke-width="3"/>`,
+  cle: `<rect x="-14" y="-20" width="28" height="44" rx="6" fill="#5b7398"/><rect x="-9" y="-34" width="18" height="15" fill="#c9c9cf"/><rect x="-5" y="-30" width="4" height="4" fill="#3a2e28"/><rect x="2" y="-30" width="4" height="4" fill="#3a2e28"/><rect x="-9" y="-2" width="18" height="10" fill="#fffaf0"/>`,
+  dossier: `<path d="M-34 -18 H-10 L-4 -12 H34 V26 H-34Z" fill="#e2a53f"/><path d="M-34 -6 H34 V26 H-34Z" fill="#f3c96b"/>`,
+  four: `<rect x="-30" y="-24" width="60" height="52" rx="6" fill="#a8a29a"/><rect x="-20" y="-12" width="40" height="28" rx="4" fill="#3a2e28"/><path d="M-14 12 C-10 0 -4 8 0 -4 C4 8 10 0 14 12Z" fill="#e2a53f"/><rect x="-6" y="-34" width="12" height="10" fill="#8a847c"/>`,
+  gateau: `<path d="M-32 0 H32 V20 C32 25 -32 25 -32 20Z" fill="#e2a53f"/><ellipse cx="0" cy="0" rx="32" ry="9" fill="#f3c96b"/><path d="M-22 -1 Q-16 -7 -10 -1 M-4 -3 Q2 -9 8 -3 M14 0 Q19 -5 24 0" stroke="#b8552a" stroke-width="3" fill="none"/>`,
+  jardin: `<path d="M-16 8 H16 L12 30 H-12Z" fill="#d9774b"/><path d="M0 8 V-12" stroke="#6f8e6b" stroke-width="4"/><path d="M0 -2 C8 -8 14 -4 14 0 C8 2 4 0 0 -2Z" fill="#8fae8b"/><circle cx="0" cy="-30" r="7" fill="#e8907e"/><circle cx="-8" cy="-22" r="7" fill="#e8907e"/><circle cx="8" cy="-22" r="7" fill="#e8907e"/><circle cx="0" cy="-14" r="7" fill="#e8907e"/><circle cx="0" cy="-22" r="6" fill="#f3c96b"/>`,
+  lunettes: `<circle cx="-16" cy="0" r="12" fill="#cfe2ea"/><circle cx="16" cy="0" r="12" fill="#cfe2ea"/><path d="M-4 0 Q0 -5 4 0 M-28 -2 L-36 -8 M28 -2 L36 -8" stroke="#3a2e28" stroke-width="3" fill="none"/>`,
+  cuillere: `<ellipse cx="-18" cy="-14" rx="10" ry="14" transform="rotate(-45 -18 -14)" fill="#c9c9cf"/><path d="M-12 -8 L26 30" stroke="#a8a8b0" stroke-width="7" stroke-linecap="round"/>`,
+  boite: `<path d="M14 -16 L30 -34" stroke="#a8a8b0" stroke-width="6" stroke-linecap="round"/><rect x="-32" y="-10" width="64" height="34" rx="8" fill="#8fae8b"/><rect x="-34" y="-18" width="68" height="12" rx="5" fill="#6f8e6b"/>`,
+  mot: `<path d="M-26 -18 H26 V22 H-26Z" fill="#f6e3a6"/><path d="M-26 2 H26" stroke="#c9b48e" stroke-width="2"/><path d="M-18 -10 H12 M-18 10 H6" stroke="#5b7398" stroke-width="3"/>`,
+  photo: `<rect x="-32" y="-16" width="64" height="40" rx="6" fill="#5a5a68"/><rect x="-14" y="-24" width="20" height="9" fill="#5a5a68"/><circle cx="0" cy="4" r="13" fill="#8fb3c9"/><circle cx="22" cy="-8" r="3" fill="#f3c96b"/>`,
+  carton: `<path d="M-30 -10 H30 V26 H-30Z" fill="#c9a77c"/><path d="M-30 -10 L-20 -24 H20 L30 -10Z" fill="#b08a5c"/><path d="M-8 -10 V4 H8 V-10" stroke="#e2c79a" stroke-width="3" fill="none"/>`,
+  train: `<rect x="-30" y="-26" width="60" height="46" rx="10" fill="#b8552a"/><rect x="-22" y="-18" width="44" height="16" rx="3" fill="#cfe2ea"/><circle cx="-16" cy="24" r="6" fill="#3a2e28"/><circle cx="16" cy="24" r="6" fill="#3a2e28"/>`,
+  tasses: `<path d="M-34 -6 H-6 V14 C-6 22 -34 22 -34 14Z" fill="#e8907e"/><path d="M-6 0 C2 0 2 10 -6 10" stroke="#e8907e" stroke-width="4" fill="none"/><path d="M6 -6 H34 V14 C34 22 6 22 6 14Z" fill="#8fb3c9"/><path d="M34 0 C42 0 42 10 34 10" stroke="#8fb3c9" stroke-width="4" fill="none"/>`,
+  lampe: `<path d="M-18 -10 L-10 -30 H10 L18 -10Z" fill="#f3c96b"/><path d="M0 -10 V24" stroke="#6b4a36" stroke-width="4"/><path d="M-14 24 H14 V30 H-14Z" fill="#6b4a36"/>`,
+};
 // tween code that draws every traced drawing inside sel (only the parts present, so GSAP never warns about empty targets)
 function drawCode(sel, t, html, dur = .8) {
   let c = '';
@@ -254,13 +277,34 @@ const CORSE = `M${MX(9.4).toFixed(0)} ${MY(43.0).toFixed(0)} L${MX(9.55).toFixed
 //         quote {text, by?, mark?, x?, y?, d?} big « quote », words fade in, marker on one word
 //         receipt {title?, lines: [{text, v?, hand?: true, strike?: true, c?, w?}], total?: {text, v}, x?, y?} till receipt prints, lines appear (hand = scribbled pen note)
 //         chat {title?, msgs: [{text, me?: true, who?, hearts?: n, heartsAt?: {c,w}, c?, w?}], x?, y?} phone with chat bubbles popping, ♥ reactions
+// feelings & games kit (2026-11-24, ep26):
+//         cards {items: [{text, sub?, icon?, color?, c?, w?}], pick?: i, pickAt?: {c,w}, back?: "?", flip?: false} 1–4 cards dealt face down, flip at their word, one picked
+//         meter {title?, low?, high?, steps: [{v: 0–100, text?, c?, w?}], s?} half-dial gauge, needle swings to each value (stress, energy, confidence…)
+//         announce {title?, lines: ["…" | {text, c?, w?}]} loudspeaker + info screen, ding-dong, words come up (station, radio, news, "info trafic")
+//         voice {who?, dur?: "0:42", text?, textAt?: {c,w}, me?: true, d?} voice message: ▶ plays, waveform fills, transcript
+//         karaoke {lines: ["…" | {text, c?, w?, d?, sync?: true}], size?, color?, mic?: false} lyric lines light up word by word (sync = real word times) — songs, tongue twisters, repeat-after-me
+//         mixed {title?, left: {icon?, label, color?}, right: {…}, splitAt?: {c,w}} heart cracks in two: two feelings at once (doux-amer, partagé)
+//         status {title?, items: [{text, line?, state: ok|slow|stop, label?, color?, c?, w?}], okText?, slowText?, stopText?} line-status screen, pills stamp on
+//         notif {text, title?, app?, appIcon?, time?, ago?, buzz?: 2, flipAt?: {c,w}} phone face down buzzes, flips, notification slides in
+// a day of feelings kit (2026-11-24, ep27):
+//         moodline {title?, low?, high?, points: [{label, v: 0–100, icon?, text?, c?, w?}], width?, height?, color?} the mood of a day as a line chart: point drops, line draws, face (auto by v) + label
+//         letter {to?, lines: ["…" | {text, c?, w?}], sign?, width?, rot?} folded note unfolds (two creases), each line handwritten at its word
+//         unveil {icon, size?, cover: cloche|drap|boite, revealAt?: {c,w}, label?, labelAt?, shake?: false} suspense: cover wobbles, lifts off, object drawn + sparkles
+//         swarm {items: [{icon?, text?, c?, w?}], center?: {icon, label?}, orderAt?: {c,w}, title?} 2–8 things fly in and buzz around (overwhelmed) → line up as a numbered list
+//         window {rows?, cols?, lit: [r, c], litAt?: {c,w}, others?: [[r,c]…], msg?: {text, c?, w?}, label?} building at night, one window lights up (someone home)
+//         call {who, initial? | icon?, color?, sub?, acceptAt?: {c,w}, endAt?: {c,w}} incoming call: rings + shake → picked up → timer counts
+//         tug {title?, left: {label, icon?, color?}, right: {…}, steps: [{v: −1…1, c?, w?}], knot?} tug of war between two feelings, rope leans to one side
+//         pocket {checks: [{c?, w?}], label?, color?, color2?} coat pocket: the note peeks out at each check, ✓ ×1, ×2… (still there?)
+//         Icons "k:<name>" (everyday objects, KICON): bol bolpenche manteau chaussure basket cle dossier four gateau jardin lunettes cuillere boite mot photo carton train tasses lampe
 // Icons everywhere: demo ILLUS names · "b:<books icon>" · "x:<drawing>" from data/excalidraw/names.json (emoji faces e-*, 
 //         objects: laptop smartphone clock calendar mail home basket alarm bell pencil letter parcel microphone headphones flag target…) · or a character.
 // Every drawing is traced (drawn on) when it appears; boxes have rough.js sketchy frames and "boil" (re-pose by ~1 px every 0.1 s).
 export const BEATS = ['face', 'hold', 'drop', 'bob', 'work', 'walk', 'droop', 'band', 'enter', 'exit', 'say', 'whisper', 'zzz', 'title', 'text', 'note', 'stamp',
   'icons', 'list', 'vs', 'map', 'calendar', 'count', 'clock', 'bars', 'battery', 'dream', 'heart', 'burst', 'pile', 'sky', 'hide',
   'arrow', 'circle', 'underline', 'write', 'draw', 'flap', 'wheel',
-  'photo', 'label', 'zoom', 'define', 'flow', 'quote', 'receipt', 'chat'];
+  'photo', 'label', 'zoom', 'define', 'flow', 'quote', 'receipt', 'chat',
+  'cards', 'meter', 'announce', 'voice', 'karaoke', 'mixed', 'status', 'notif',
+  'moodline', 'letter', 'unveil', 'swarm', 'window', 'call', 'tug', 'pocket'];
 
 
 // ctx: { chunks, ILLUS, OUT_LEA, OUT_MAT, lea, mat }
@@ -545,6 +589,240 @@ export function buildStories(list, ctx) {
             code += `tl.fromTo('#${id}m${i}',{opacity:0,y:24,scale:.85},{opacity:1,y:0,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'pop' });
             if (m.hearts) { const th = m.heartsAt ? +R2(wordT(k, m.heartsAt, where)) : ti + .9; code += `tl.fromTo('#${id}h${i}',{opacity:0,scale:0},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},${R2(th)});`; sfx.push({ t: th, k: 'tick' }); } });
           code += `tl.set('#${id} .st-msg, #${id} .st-hr',{opacity:0},0);`; out(); break; }
+        // ---- feelings & games kit (2026-11-24, ep26) ----
+        // cards: face-down cards are dealt, flip one by one (2D flip), one gets picked (lifts, the rest dim)
+        case 'cards': { const I = b.items, n = I.length; if (n < 1 || n > 4) throw new Error(`${where}: cards needs 1–4 items`);
+          box(`<div class="st-cards">${I.map((it, i) => `<div class="st-card" id="${id}k${i}" style="--r:${R2((i - (n - 1) / 2) * 5)}deg">
+            <div class="st-cb" id="${id}b${i}"><span>${esc(b.back ?? '?')}</span></div>
+            <div class="st-cf" id="${id}f${i}" style="--c:${it.color ?? ['#b8552a', '#5b7398', '#6f8e6b', '#e2a53f'][i % 4]}">${it.icon ? iconSVG(ILLUS, it.icon, 170) : ''}<b>${esc(it.text)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</div></div>`).join('')}</div>`, b.x ?? 960, b.y ?? 400);
+          code += `tl.set('#${id}',{opacity:1},${R2(t)});tl.set('#${id} .st-cf',{scaleX:0},0);`;
+          let lastF = t;
+          I.forEach((it, i) => { const td = t + i * .15, tf = tAt(it, t + .9 + i * .8); lastF = Math.max(lastF, tf);
+            code += `tl.fromTo('#${id}k${i}',{opacity:0,y:260,rotation:-25},{opacity:1,y:0,rotation:0,duration:.5,ease:'back.out(1.4)',immediateRender:false},${R2(td)});`;
+            if (b.flip !== false) { code += `tl.to('#${id}b${i}',{scaleX:0,duration:.16,ease:'power1.in',immediateRender:false},${R2(tf)});tl.to('#${id}f${i}',{scaleX:1,duration:.2,ease:'back.out(2)',immediateRender:false},${R2(tf + .16)});`;
+              if (it.icon) code += drawCode(`#${id}f${i}`, tf + .3, iconSVG(ILLUS, it.icon, 170)); sfx.push({ t: tf, k: 'flip' }); }
+            sfx.push({ t: td, k: 'card' }); });
+          if (b.pick !== undefined) { const tp = b.pickAt ? +R2(wordT(k, b.pickAt, where)) : lastF + .8;
+            code += `tl.to('#${id}k${b.pick}',{y:-46,scale:1.12,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tp)});tl.to('#${id}k${b.pick} .st-cf',{boxShadow:'0 0 0 10px #f3c96b, 0 24px 40px rgba(0,0,0,.3)',duration:.35,immediateRender:false},${R2(tp)});`;
+            I.forEach((_, i) => { if (i !== b.pick) code += `tl.to('#${id}k${i}',{opacity:.4,scale:.92,duration:.4,immediateRender:false},${R2(tp)});`; });
+            sfx.push({ t: tp, k: 'ding' }); }
+          out(); break; }
+        // meter: half-dial gauge (calm → overloaded); the needle swings to each step's value at its word, the step's text shows underneath
+        case 'meter': { const S = b.steps || [{ v: b.v ?? 50 }], s = b.s ?? 1, cols = b.colors || ['#8fae8b', '#c9c27a', '#f3c96b', '#e2a53f', '#d9572b'];
+          const arc = (a0, a1, r) => { const p = a => [Math.cos(Math.PI * (1 - a)) * r, -Math.sin(Math.PI * (1 - a)) * r]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${R2(x0)} ${R2(y0)} A${r} ${r} 0 0 1 ${R2(x1)} ${R2(y1)}`; };
+          box(`<div class="st-meter">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<svg viewBox="-260 -270 520 310" width="${520 * s}" height="${310 * s}"><g filter="${P}">
+            ${cols.map((c, i) => `<path d="${arc(i / cols.length + .004, (i + 1) / cols.length - .004, 200)}" stroke="${c}" stroke-width="54" fill="none"/>`).join('')}
+            ${Array.from({ length: 11 }, (_, i) => `<path d="M0 -150 V-130" stroke="#3a2e28" stroke-width="${i % 5 ? 3 : 6}" transform="rotate(${-90 + i * 18})"/>`).join('')}
+            <path d="${arc(0, 1, 236)}" stroke="#3a2e28" stroke-width="5" fill="none"/>
+            <g id="${id}n"><path d="M-12 0 L0 -178 L12 0Z" fill="#3a2e28"/></g><circle r="22" fill="#b8552a" stroke="#3a2e28" stroke-width="5"/></g>
+            <text x="-200" y="30" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="30" fill="#6f8e6b">${esc(b.low ?? '')}</text>
+            <text x="200" y="30" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="30" fill="#b8552a">${esc(b.high ?? '')}</text></svg>
+            <div class="st-mvals">${S.map((st2, i) => st2.text ? `<span id="${id}v${i}">${esc(st2.text)}</span>` : '').join('')}</div></div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}n',{svgOrigin:'0 0',rotation:-90},0);`;
+          let prevT = null;
+          S.forEach((st2, i) => { const ts = tAt(st2, t + .5 + i * 1.4), rot = -90 + Math.max(0, Math.min(100, st2.v)) * 1.8;
+            code += `tl.to('#${id}n',{rotation:${R2(rot)},duration:.9,ease:'elastic.out(1,.55)',immediateRender:false},${R2(ts)});`;
+            if (st2.text) { code += `tl.fromTo('#${id}v${i}',{opacity:0,y:16},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ts + .2)});`;
+              if (prevT !== null) code += `tl.to('#${id}v${prevT}',{opacity:0,y:-16,duration:.25,immediateRender:false},${R2(ts + .1)});`; prevT = i; }
+            sfx.push({ t: ts, k: st2.v >= 85 ? 'buzz' : 'rise' }); });
+          out(); break; }
+        // announce: loudspeaker with pulsing sound waves + an information screen whose lines come up word by word (station / radio / news)
+        case 'announce': { const L = b.lines.map(l => typeof l === 'string' ? { text: l } : l);
+          box(`<div class="st-ann"><svg class="st-horn" viewBox="-20 -120 300 240" width="260" height="208"><g filter="${P}">
+              <rect x="0" y="-36" width="54" height="72" rx="10" fill="#5b7398" stroke="#3a2e28" stroke-width="5"/><path d="M54 -36 L150 -96 V96 L54 36Z" fill="#8fb3c9" stroke="#3a2e28" stroke-width="5" stroke-linejoin="round"/>
+              ${[0, 1, 2].map(i => `<path class="st-aw" id="${id}w${i}" d="M${180 + i * 30} -${44 + i * 22} Q${210 + i * 36} 0 ${180 + i * 30} ${44 + i * 22}" stroke="#b8552a" stroke-width="9" fill="none" stroke-linecap="round" opacity="0"/>`).join('')}</g></svg>
+            <div class="st-ascr">${b.title ? `<h4><i></i>${esc(b.title)}</h4>` : ''}${L.map((l, i) => `<div class="st-al">${String(l.text).split(/\s+/).map((w, q) => `<span id="${id}l${i}_${q}">${esc(w)}</span>`).join(' ')}</div>`).join('')}</div></div>`, b.x ?? 960, b.y ?? 380);
+          popIn(); const waves = Math.max(2, Math.round(Math.min(stop, 8) / .6));
+          [0, 1, 2].forEach(i => code += `tl.fromTo('#${id}w${i}',{opacity:0},{opacity:1,duration:.3,yoyo:true,repeat:${waves * 2 - 1},ease:'sine.inOut',immediateRender:false},${R2(t + .3 + i * .15)});`);
+          if (b.title) code += `tl.fromTo('#${id} h4 i',{opacity:.2},{opacity:1,duration:.4,yoyo:true,repeat:${waves * 2 - 1},immediateRender:false},${R2(t + .2)});`;
+          L.forEach((l, i) => { const ws = String(l.text).split(/\s+/), tl0 = tAt(l, t + .9 + i * 1.6), step = Math.min(.18, 1.4 / ws.length);
+            ws.forEach((_, q) => code += `tl.fromTo('#${id}l${i}_${q}',{opacity:0},{opacity:1,duration:.12,immediateRender:false},${R2(tl0 + q * step)});`); });
+          out(); sfx.push({ t, k: 'dingdong' }); break; }
+        // voice: voice-message bubble; ▶ becomes ‖, the waveform fills left → right over "d" seconds, optional transcript under it
+        case 'voice': { const nb = 30, dd = b.d ?? 3.5, hs = Array.from({ length: nb }, (_, i) => Math.round(18 + 56 * Math.abs(Math.sin(i * 1.7 + 0.6) * Math.cos(i * .53))));
+          box(`<div class="st-voice${b.me ? ' me' : ''}">${b.who ? `<small>${esc(b.who)}</small>` : ''}<div class="st-vrow"><div class="st-vplay"><span id="${id}p">▶</span><span id="${id}q" style="opacity:0">❚❚</span></div>
+            <div class="st-vwave">${hs.map((h, i) => `<i id="${id}h${i}" style="height:${h}px"></i>`).join('')}</div><b>${esc(b.dur ?? '0:42')}</b></div>
+            ${b.text ? `<div class="st-vtx" id="${id}tx">« ${esc(b.text)} »</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}p',{opacity:0},${R2(t + .5)});tl.set('#${id}q',{opacity:1},${R2(t + .5)});tl.set('#${id}p',{opacity:1},${R2(t + .5 + dd)});tl.set('#${id}q',{opacity:0},${R2(t + .5 + dd)});`;
+          hs.forEach((_, i) => code += `tl.to('#${id}h${i}',{backgroundColor:'${b.me ? '#fffaf0' : '#b8552a'}',scaleY:1.25,duration:.12,immediateRender:false},${R2(t + .5 + i * dd / nb)});tl.to('#${id}h${i}',{scaleY:1,duration:.15,immediateRender:false},${R2(t + .62 + i * dd / nb)});`);
+          if (b.text) code += `tl.fromTo('#${id}tx',{opacity:0,y:12},{opacity:1,y:0,duration:.4,immediateRender:false},${R2(b.textAt ? wordT(k, b.textAt, where) : t + .9)});`;
+          out(); sfx.push({ t, k: 'pop' }, { t: t + .5, k: 'tap' }); break; }
+        // karaoke: lyric lines, each word lights up + hops when it is sung; "sync": true = follow the real word times of chunk c from word w
+        case 'karaoke': { const L = b.lines.map(l => typeof l === 'string' ? { text: l } : l), fs3 = b.size ?? 76;
+          box(`<div class="st-kara">${b.mic !== false ? `<div class="st-kmic">${iconSVG(ILLUS, 'x:microphone', 260)}</div>` : ''}<div class="st-klines">${L.map((l, i) => `<div class="st-kl" id="${id}r${i}" style="font-size:${fs3}px">${String(l.text).split(/\s+/).map((w, q) => `<span class="st-kw" id="${id}w${i}_${q}">${esc(w)}</span>`).join(' ')}</div>`).join('')}</div></div>`, b.x ?? 960, b.y ?? 400);
+          code += `tl.set('#${id}',{opacity:1},${R2(t)});`; if (b.mic !== false) code += drawCode(`#${id} .st-kmic`, t, iconSVG(ILLUS, 'x:microphone', 260));
+          L.forEach((l, i) => { const ws = String(l.text).split(/\s+/), t0 = tAt(l, t + .4 + i * 2.2);
+            let times;
+            if (l.sync) { const ch = chunks[l.c ?? b.c ?? list[k].c[0]], nw = s2 => s2.toLowerCase().replace(/[^a-zà-ÿœæç0-9']/g, ''); const i0 = Math.max(0, ch.toks.findIndex(x => nw(x.t).includes(nw(l.w ?? ws[0]))));
+              times = ws.map((_, q) => ch.toks[i0 + q] ? ch.toks[i0 + q].s : t0 + q * .3); }
+            else { const dl = l.d ?? ws.length * .32; times = ws.map((_, q) => t0 + q * dl / ws.length); }
+            code += `tl.fromTo('#${id}r${i}',{opacity:0,y:30},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(Math.max(t, t0 - .35))});`;
+            if (i) code += `tl.to('#${id}r${i - 1}',{opacity:.35,scale:.8,duration:.3,immediateRender:false},${R2(Math.max(t, t0 - .35))});`;
+            times.forEach((tw, q) => code += `tl.to('#${id}w${i}_${q}',{color:'${b.color ?? '#b8552a'}',y:-14,duration:.12,ease:'power2.out',immediateRender:false},${R2(tw)});tl.to('#${id}w${i}_${q}',{y:0,duration:.2,ease:'bounce.out',immediateRender:false},${R2(tw + .12)});`);
+            sfx.push({ t: times[0], k: 'tick' }); });
+          code += `tl.set('#${id} .st-kl',{opacity:0},0);`; out(); break; }
+        // mixed: a heart that cracks into two halves — two feelings at once (doux-amer, partagé), an icon + label on each half
+        case 'mixed': { const SEAM = 'L-6 30 L6 12 L-6 -6 L6 -20 Z', HL = 'M0 -32 C0 -40 -8 -56 -24 -56 C-62 -56 -70 0 0 50 ' + SEAM, HR = 'M0 -32 C0 -40 8 -56 24 -56 C62 -56 70 0 0 50 ' + SEAM, s = 3.2, ts = b.splitAt ? +R2(wordT(k, b.splitAt, where)) : t + 1.1;
+          const half = (o, side, def) => `<div class="st-mxh" id="${id}${side}"><svg viewBox="-80 -70 160 140" width="${160 * s}" height="${140 * s}"><g filter="${P}"><path d="${side === 'r' ? HR : HL}" fill="${o.color ?? def}" stroke="#3a2e28" stroke-width="3.5" stroke-linejoin="round"/></g></svg>
+            <div class="st-mxi ${side}">${iconSVG(ILLUS, o.icon ?? (side === 'l' ? 'x:e-happy' : 'x:e-sad'), 170)}</div><div class="st-mxl ${side}">${esc(o.label ?? '')}</div></div>`;
+          box(`<div class="st-mixed">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-mxw" style="width:${160 * s}px;height:${140 * s}px">${half(b.left || {}, 'l', '#e8907e')}${half(b.right || {}, 'r', '#8fb3c9')}</div></div>`, b.x ?? 960, b.y ?? 390);
+          popIn(); code += `tl.set('#${id} .st-mxi, #${id} .st-mxl',{opacity:0},0);`;
+          code += `tl.to('#${id}l',{x:-46,rotation:-8,duration:.5,ease:'back.out(2)',immediateRender:false},${R2(ts)});tl.to('#${id}r',{x:46,rotation:8,duration:.5,ease:'back.out(2)',immediateRender:false},${R2(ts)});`;
+          ['l', 'r'].forEach((sd, q) => { const ti = tAt((sd === 'l' ? b.left : b.right) || {}, ts + .4 + q * .7), ic = iconSVG(ILLUS, ((sd === 'l' ? b.left : b.right) || {}).icon ?? (sd === 'l' ? 'x:e-happy' : 'x:e-sad'), 170);
+            code += `tl.to('#${id}${sd} .st-mxi',{opacity:1,duration:.2,immediateRender:false},${R2(ti)});` + drawCode(`#${id}${sd} .st-mxi`, ti, ic);
+            code += `tl.fromTo('#${id}${sd} .st-mxl',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(ti + .3)});`; sfx.push({ t: ti, k: 'scribble' }); });
+          out(); sfx.push({ t, k: 'pop' }, { t: ts, k: 'stamp' }); break; }
+        // status: line-status screen (transport / "info trafic" style) — each row comes in, then its status pill stamps on (ok · slow · stop)
+        case 'status': { const ST = { ok: ['#6f8e6b', '✓ ' + (b.okText ?? 'normal')], slow: ['#e2a53f', '⚠ ' + (b.slowText ?? 'ralenti')], stop: ['#c8553d', '✗ ' + (b.stopText ?? 'coupé')] };
+          box(`<div class="st-status">${b.title ? `<h4>${esc(b.title)}</h4>` : ''}${b.items.map((it, i) => { const [col, lab] = ST[it.state] || ST.ok;
+            return `<div class="st-sr" id="${id}r${i}"><span class="st-sb" style="background:${it.color ?? ['#5b7398', '#b8552a', '#8fae8b', '#a27bb0', '#e2a53f'][i % 5]}">${esc(it.line ?? String(i + 1))}</span><span class="st-st">${esc(it.text)}</span><span class="st-sp" id="${id}p${i}" style="background:${col}">${esc(it.label ?? lab)}</span></div>`; }).join('')}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-sr, #${id} .st-sp',{opacity:0},0);`;
+          b.items.forEach((it, i) => { const ti = tAt(it, t + .6 + i * 1.3);
+            code += `tl.fromTo('#${id}r${i}',{opacity:0,x:-40},{opacity:1,x:0,duration:.35,immediateRender:false},${R2(ti)});tl.fromTo('#${id}p${i}',{opacity:0,scale:2.2,rotation:-12},{opacity:1,scale:1,rotation:-3,duration:.3,ease:'power3.in',immediateRender:false},${R2(ti + .6)});`;
+            sfx.push({ t: ti, k: 'tick' }, { t: ti + .85, k: it.state === 'stop' ? 'buzz' : 'stamp' }); });
+          out(); sfx.push({ t, k: 'dingdong' }); break; }
+        // notif: a phone lying face down buzzes (shakes), flips over, a notification slides onto its lock screen
+        case 'notif': { const nbz = b.buzz ?? 2, tf = b.flipAt ? +R2(wordT(k, b.flipAt, where)) : t + .4 + nbz * .8;
+          box(`<div class="st-nphone"><div class="st-nback" id="${id}b"><i></i><i></i><i></i></div><div class="st-nfront" id="${id}f"><div class="st-ntime">${esc(b.time ?? '15:00')}</div>
+            <div class="st-ncard" id="${id}c"><div class="st-nh"><span class="st-nic">${esc(b.appIcon ?? '✉')}</span>${esc(b.app ?? 'Mail')}<em>${esc(b.ago ?? 'maintenant')}</em></div>${b.title ? `<b>${esc(b.title)}</b>` : ''}<span>${esc(b.text)}</span></div></div>
+            <svg class="st-nbuzz" viewBox="-200 -60 400 120" width="400" height="120">${[-1, 1].map(sd => `<path id="${id}z${sd > 0 ? 'r' : 'l'}" d="M${sd * 150} -30 l${sd * 22} -12 M${sd * 158} 0 l${sd * 26} 0 M${sd * 150} 30 l${sd * 22} 12" stroke="#b8552a" stroke-width="7" stroke-linecap="round" opacity="0"/>`).join('')}</svg></div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); code += `tl.set('#${id}f',{scaleX:0},0);tl.set('#${id}c',{opacity:0,y:-60},0);`;
+          for (let q = 0; q < nbz; q++) { const tb = t + .4 + q * .8;
+            code += `tl.fromTo('#${id} .st-nback',{x:0,rotation:0},{x:6,rotation:1.5,duration:.04,yoyo:true,repeat:9,ease:'none',immediateRender:false},${R2(tb)});tl.set('#${id} .st-nback',{x:0,rotation:0},${R2(tb + .42)});`;
+            code += `tl.fromTo('#${id}zl, #${id}zr',{opacity:0},{opacity:1,duration:.2,yoyo:true,repeat:1,immediateRender:false},${R2(tb)});`; sfx.push({ t: tb, k: 'vibrate' }); }
+          code += `tl.to('#${id}b',{scaleX:0,duration:.18,ease:'power1.in',immediateRender:false},${R2(tf)});tl.to('#${id}f',{scaleX:1,duration:.22,ease:'back.out(1.8)',immediateRender:false},${R2(tf + .18)});`;
+          code += `tl.to('#${id}c',{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tf + .6)});`;
+          out(); sfx.push({ t: tf, k: 'flip' }, { t: tf + .6, k: 'pop' }); break; }
+        // ---- "a day of feelings" kit (2026-11-24, ep27) ----
+        // moodline: the mood of a day as a hand-drawn line chart — each point drops at its word, the line draws to it, a face + label pop
+        case 'moodline': { const Pn = b.points, W2 = b.width ?? 1300, H2 = b.height ?? 340, n = Pn.length; if (n < 2 || n > 7) throw new Error(`${where}: moodline needs 2–7 points`);
+          const px = i => 80 + i * (W2 - 160) / (n - 1), py = v => H2 - 30 - Math.max(0, Math.min(100, v)) / 100 * (H2 - 90);
+          const face = v => v >= 70 ? 'x:e-happy' : v >= 48 ? 'x:e-neutral' : v >= 28 ? 'x:e-worried' : 'x:e-sad';
+          box(`<div class="st-mood" style="width:${W2}px">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-mdw" style="width:${W2}px;height:${H2 + 70}px">
+            <svg viewBox="0 0 ${W2} ${H2 + 70}" width="${W2}" height="${H2 + 70}" style="position:absolute;inset:0;overflow:visible"><g filter="${P}">
+              <rect x="40" y="10" width="${W2 - 80}" height="${(H2 - 40) / 2}" fill="#f3e3c4" opacity=".55"/>${rpaths(RG.line(40, H2 - 30, W2 - 40, H2 - 30, ro({ strokeWidth: 4 })))}
+              ${b.high ? `<text x="28" y="40" text-anchor="end" font-family="Nunito" font-weight="800" font-size="26" fill="#b8552a">${esc(b.high)}</text>` : ''}${b.low ? `<text x="28" y="${H2 - 44}" text-anchor="end" font-family="Nunito" font-weight="800" font-size="26" fill="#5b7398">${esc(b.low)}</text>` : ''}
+              ${Pn.slice(1).map((p, i) => `<path id="${id}s${i + 1}" d="M${R2(px(i))} ${R2(py(Pn[i].v))} L${R2(px(i + 1))} ${R2(py(p.v))}" pathLength="1" stroke="${b.color ?? '#d9774b'}" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('')}
+              ${Pn.map((p, i) => `<g id="${id}d${i}" opacity="0"><circle cx="${R2(px(i))}" cy="${R2(py(p.v))}" r="13" fill="#fffaf0" stroke="#3a2e28" stroke-width="5"/></g><text id="${id}x${i}" x="${R2(px(i))}" y="${H2 + 18}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="30" fill="#3a2e28" opacity="0">${esc(p.label ?? '')}</text>`).join('')}</g></svg>
+            ${Pn.map((p, i) => `<div class="st-mdi" id="${id}i${i}" style="left:${R2(px(i))}px;top:${R2(py(p.v) - 78)}px">${iconSVG(ILLUS, p.icon ?? face(p.v), 130)}</div>${p.text ? `<div class="st-mdt" id="${id}t${i}" style="left:${R2(px(i))}px;top:${R2(py(p.v) + (p.v >= 50 ? 22 : -150))}px">${esc(p.text)}</div>` : ''}`).join('')}</div></div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-mdi, #${id} .st-mdt',{opacity:0},0);`;
+          let prev = t;
+          Pn.forEach((p, i) => { const ti = Math.max(prev, tAt(p, t + .4 + i * 1.2)); prev = ti + .3;
+            if (i) code += `tl.fromTo('#${id}s${i}',{strokeDashoffset:1},{strokeDashoffset:0,duration:.45,ease:'power1.inOut',immediateRender:false},${R2(ti - .2)});`;
+            code += `tl.fromTo('#${id}d${i}',{opacity:0},{opacity:1,duration:.2,immediateRender:false},${R2(ti + .2)});tl.fromTo('#${id}x${i}',{opacity:0},{opacity:1,duration:.3,immediateRender:false},${R2(ti)});`
+              + `tl.fromTo('#${id}i${i}',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.4,ease:'back.out(2.4)',immediateRender:false},${R2(ti + .25)});` + drawCode(`#${id}i${i}`, ti + .25, iconSVG(ILLUS, p.icon ?? face(p.v), 130), .6);
+            if (p.text) code += `tl.fromTo('#${id}t${i}',{opacity:0,y:14},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ti + .45)});`;
+            sfx.push({ t: ti + .2, k: p.v >= 50 ? 'rise' : 'tap' }); });
+          out(); sfx.push({ t, k: 'paper' }); break; }
+        // letter: a folded note opens (unfolds in two creases), then each handwritten line writes itself at its word; optional "to" header + signature
+        case 'letter': { const L = b.lines.map(l => typeof l === 'string' ? { text: l } : l), all = [...(b.to ? [{ text: b.to, cl: 'to' }] : []), ...L, ...(b.sign ? [{ text: b.sign, cl: 'sg' }] : [])];
+          box(`<div class="st-letter" style="width:${b.width ?? 720}px;transform:rotate(${b.rot ?? -2}deg)" id="${id}p"><i class="st-crease" style="top:33%"></i><i class="st-crease" style="top:66%"></i>
+            ${all.map((l, i) => `<div class="st-ll st-write ${l.cl ?? ''}" id="${id}l${i}">${[...String(l.text)].map(ch => `<span>${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`).join('')}</div>`).join('')}</div>`, b.x ?? 960, b.y ?? 400);
+          usesCaveat = true;
+          code += `tl.set('#${id}',{opacity:1},${R2(t)});tl.fromTo('#${id}p',{scaleY:.08,scaleX:.5,y:120},{scaleY:.36,scaleX:.5,y:60,duration:.35,ease:'power2.out',immediateRender:false},${R2(t)});tl.to('#${id}p',{scaleY:.68,scaleX:1,y:20,duration:.3,ease:'power2.inOut',immediateRender:false},${R2(t + .45)});tl.to('#${id}p',{scaleY:1,y:0,duration:.35,ease:'back.out(1.6)',immediateRender:false},${R2(t + .8)});`;
+          sfx.push({ t, k: 'paper' }, { t: t + .5, k: 'paper' });
+          let prevL = t + 1;
+          all.forEach((l, i) => { const ti = Math.max(prevL, tAt(l, t + 1.1 + i * 1.3)), nch = [...String(l.text)].length, step = Math.min(.06, 1.6 / nch); prevL = ti + nch * step;
+            code += `tl.fromTo('#${id}l${i} span',{opacity:0},{opacity:1,duration:.05,stagger:${R2(step)},immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'scribble' }); });
+          out(); break; }
+        // unveil: something hidden under a cover (cloche / cloth / box lid) — the cover wobbles (suspense), lifts off at revealAt, the object is drawn, sparkles, label
+        case 'unveil': { const tr = b.revealAt ? +R2(wordT(k, b.revealAt, where)) : t + 2, sz = b.size ?? 300, cv = b.cover ?? 'cloche', ic = iconSVG(ILLUS, b.icon, sz);
+          const COV = { cloche: `<ellipse cx="0" cy="-6" rx="150" ry="16" fill="#8a847c"/><path d="M-140 -10 C-140 -170 140 -170 140 -10Z" fill="#c9c9cf" stroke="#3a2e28" stroke-width="6"/><path d="M-90 -60 C-80 -110 -40 -130 -10 -134" stroke="#fffaf0" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/><circle cy="-150" r="16" fill="#8a847c" stroke="#3a2e28" stroke-width="5"/>`,
+            drap: `<path d="M-150 -6 C-160 -120 -90 -190 0 -190 C90 -190 160 -120 150 -6 C110 6 90 -10 50 4 C10 16 -20 -8 -60 6 C-100 18 -120 0 -150 -6Z" fill="#b8552a" stroke="#3a2e28" stroke-width="6"/><path d="M-60 -150 C-80 -100 -90 -60 -80 -10 M40 -170 C50 -110 60 -60 50 0" stroke="#8a3f2a" stroke-width="5" fill="none"/>`,
+            boite: `<rect x="-140" y="-170" width="280" height="166" rx="10" fill="#c9a77c" stroke="#3a2e28" stroke-width="6"/><path d="M-20 -170 V-4 M20 -170 V-4" stroke="#e8907e" stroke-width="16"/><path d="M-20 -176 C-60 -230 -90 -190 -20 -176 C50 -230 80 -190 20 -176" stroke="#e8907e" stroke-width="10" fill="none"/>` };
+          if (!COV[cv]) throw new Error(`${where}: cover ${cv} (have: ${Object.keys(COV).join(', ')})`);
+          box(`<div class="st-unv"><div class="st-uob" id="${id}o">${ic}</div><svg class="st-ucv" id="${id}c" viewBox="-170 -240 340 260" width="380" height="290"><g filter="${P}">${COV[cv]}</g></svg>
+            <svg class="st-usp" viewBox="-200 -200 400 400" width="400" height="400">${Array.from({ length: 8 }, (_, i) => `<text id="${id}k${i}" x="${R2(Math.cos(i * .785) * 170)}" y="${R2(Math.sin(i * .785) * 150 + 10)}" text-anchor="middle" font-size="${i % 2 ? 34 : 48}" fill="${i % 2 ? '#e2a53f' : '#d9774b'}" opacity="0">★</text>`).join('')}</svg>
+            <div class="st-ulb" id="${id}l">${esc(b.label ?? '')}</div></div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); code += `tl.set('#${id}o',{opacity:0},0);tl.set('#${id}l',{opacity:0},0);`;
+          const wob = Math.max(1, Math.floor((tr - t - .6) / .5));
+          if (b.shake !== false && tr - t > 1.2) { code += `tl.fromTo('#${id}c',{rotation:-3},{rotation:3,duration:.25,yoyo:true,repeat:${wob * 2 - 1},ease:'sine.inOut',transformOrigin:'50% 100%',immediateRender:false},${R2(t + .5)});`; for (let q = 0; q < wob; q++) sfx.push({ t: t + .5 + q * .5, k: 'tick' }); }
+          code += `tl.to('#${id}c',{y:-340,rotation:${cv === 'drap' ? 25 : -14},opacity:0,duration:.6,ease:'power2.in',immediateRender:false},${R2(tr)});tl.set('#${id}o',{opacity:1},${R2(tr + .1)});` + drawCode(`#${id}o`, tr + .1, ic);
+          Array.from({ length: 8 }, (_, i) => code += `tl.fromTo('#${id}k${i}',{opacity:0,scale:.2},{opacity:1,scale:1.2,duration:.35,ease:'back.out(3)',immediateRender:false},${R2(tr + .35 + i * .04)});tl.to('#${id}k${i}',{opacity:0,duration:.5,immediateRender:false},${R2(tr + 1.3 + i * .04)});`);
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : tr + .7)});`;
+          out(); sfx.push({ t: tr, k: 'whoosh' }, { t: tr + .35, k: 'chime' }); break; }
+        // swarm: things arrive from every side and buzz around a centre (too much at once — dépassé, chaos); at orderAt they line up into a numbered list
+        case 'swarm': { const I = b.items, n = I.length; if (n < 2 || n > 8) throw new Error(`${where}: swarm needs 2–8 items`);
+          const to = b.orderAt ? +R2(wordT(k, b.orderAt, where)) : null, cx = b.center ? 1 : 0;
+          const orb = i => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [Math.cos(a) * 430, Math.sin(a) * 230]; }, lst = i => [260, (i - (n - 1) / 2) * Math.min(110, 560 / n)];
+          box(`<div class="st-swarm">${b.center ? `<div class="st-swc" id="${id}c">${iconSVG(ILLUS, b.center.icon, 200)}${b.center.label ? `<b>${esc(b.center.label)}</b>` : ''}</div>` : ''}
+            ${b.title ? `<h3 id="${id}h">${esc(b.title)}</h3>` : ''}${I.map((it, i) => `<div class="st-swi" id="${id}i${i}"><em id="${id}n${i}">${i + 1}</em>${it.icon ? iconSVG(ILLUS, it.icon, 90) : ''}${it.text ? `<span>${esc(it.text)}</span>` : ''}</div>`).join('')}</div>`, b.x ?? 960, b.y ?? 400);
+          code += `tl.set('#${id}',{opacity:1},${R2(t)});tl.set('#${id} .st-swi em',{opacity:0,scale:0},0);` + (b.title ? `tl.set('#${id}h',{opacity:0},0);` : '');
+          if (cx) code += `tl.fromTo('#${id}c',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},${R2(t)});` + drawCode(`#${id}c`, t, iconSVG(ILLUS, b.center.icon, 200));
+          const tend = to ?? (end ? +end : OUT);
+          I.forEach((it, i) => { const ti = tAt(it, t + .3 + i * .35), [ox, oy] = orb(i), sx = (i % 2 ? 1 : -1) * 1200, sy = ((i * 37) % 5 - 2) * 220;
+            code += `tl.fromTo('#${id}i${i}',{x:${sx},y:${sy},rotation:${(i % 3 - 1) * 40},opacity:0},{x:${R2(ox)},y:${R2(oy)},rotation:${(i % 3 - 1) * 8},opacity:1,duration:.55,ease:'power3.out',immediateRender:false},${R2(ti)});`;
+            if (it.icon) code += drawCode(`#${id}i${i}`, ti + .2, iconSVG(ILLUS, it.icon, 90), .5);
+            const jt = ti + .6, rep = Math.max(1, Math.floor((tend - jt) / .32));
+            if (tend - jt > .4) code += `tl.to('#${id}i${i}',{x:${R2(ox + (i % 2 ? 22 : -18))},y:${R2(oy + (i % 3 ? -16 : 18))},rotation:${(i % 3 - 1) * -8},duration:.16,yoyo:true,repeat:${rep * 2 - 1},ease:'sine.inOut',immediateRender:false},${R2(jt)});`;
+            sfx.push({ t: ti, k: 'swish' }); });
+          if (cx && !to) code += `tl.to('#${id}c',{scale:1.08,duration:.3,yoyo:true,repeat:${Math.max(1, Math.round((tend - t) / .3)) | 1},ease:'sine.inOut',immediateRender:false},${R2(t + .6)});`;
+          if (to) { if (cx) code += `tl.to('#${id}c',{x:-330,scale:.8,duration:.6,ease:'power2.inOut',immediateRender:false},${R2(to)});`;
+            if (b.title) code += `tl.fromTo('#${id}h',{opacity:0,y:-20},{opacity:1,y:0,duration:.4,immediateRender:false},${R2(to + .3)});`;
+            I.forEach((_, i) => { const [lx, ly] = lst(i), ti = to + .15 + i * .18;
+              code += `tl.to('#${id}i${i}',{x:${lx},y:${R2(ly)},rotation:0,duration:.5,ease:'back.out(1.4)',immediateRender:false},${R2(ti)});tl.to('#${id}n${i}',{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},${R2(ti + .4)});`; sfx.push({ t: ti + .4, k: 'tick' }); });
+            sfx.push({ t: to, k: 'whoosh' }); }
+          out(); break; }
+        // window: a building at night; some windows already warm, one lights up at litAt (someone home / waiting for you), optional phone message + label
+        case 'window': { const R0 = b.rows ?? 3, C0 = b.cols ?? 4, [lr, lc] = b.lit ?? [1, 2], ww = 96, wh = 116, gx = 46, gy = 50, BW = C0 * ww + (C0 + 1) * gx, BH = R0 * wh + (R0 + 1) * gy + 90;
+          const on = new Set((b.others ?? [[0, 0], [2, 3]]).map(([r, c]) => r + ',' + c)), tl0 = b.litAt ? +R2(wordT(k, b.litAt, where)) : t + 1.5;
+          const wins2 = []; for (let r = 0; r < R0; r++) for (let c = 0; c < C0; c++) { const x = gx + c * (ww + gx) - BW / 2, y = 60 + gy + r * (wh + gy) - BH; const me = r === lr && c === lc;
+            wins2.push(`<g>${rpaths(RG.rectangle(x, y, ww, wh, ro({ fill: on.has(r + ',' + c) ? '#f3c96b' : '#2c3656', fillStyle: 'solid', strokeWidth: 4 })))}${me ? `<g id="${id}w" opacity="0"><rect x="${x - 30}" y="${y - 30}" width="${ww + 60}" height="${wh + 60}" rx="40" fill="#f3c96b" opacity=".35"/><rect x="${x + 3}" y="${y + 3}" width="${ww - 6}" height="${wh - 6}" fill="#ffd77a"/><path d="M${x + ww / 2} ${y} V${y + wh} M${x} ${y + wh / 2} H${x + ww}" stroke="#c99a3f" stroke-width="5"/></g>` : `<path d="M${x + ww / 2} ${y + 4} V${y + wh - 4}" stroke="#3a2e28" stroke-width="3" opacity=".5"/>`}</g>`); }
+          const wx = gx + lc * (ww + gx) - BW / 2 + ww / 2, wy = 60 + gy + lr * (wh + gy) - BH + wh / 2;
+          box(`<div class="st-win"><svg viewBox="${-BW / 2 - 300} ${-BH - 140} ${BW + 600} ${BH + 160}" width="${BW + 600}" height="${BH + 160}"><g filter="${P}">
+            <rect x="${-BW / 2 - 300}" y="${-BH - 140}" width="${BW + 600}" height="${BH + 140}" rx="30" fill="#26304e"/>${[[-380, -BH - 60], [300, -BH - 100], [420, -BH + 40], [-460, -BH + 120], [0, -BH - 110]].map(([x, y], i) => `<text class="st-wst" id="${id}s${i}" x="${x}" y="${y}" font-size="30" fill="#f6eddc" text-anchor="middle">✦</text>`).join('')}
+            <circle cx="${BW / 2 + 180}" cy="${-BH - 30}" r="44" fill="#f6eddc"/><circle cx="${BW / 2 + 200}" cy="${-BH - 44}" r="40" fill="#26304e"/>
+            ${rpaths(RG.rectangle(-BW / 2, -BH, BW, BH, ro({ fill: '#c98f6a', fillStyle: 'solid', strokeWidth: 5 })))}${rpaths(RG.polygon([[-BW / 2 - 30, -BH], [BW / 2 + 30, -BH], [BW / 2, -BH - 60], [-BW / 2, -BH - 60]], ro({ fill: '#6b4a36', fillStyle: 'solid' })))}
+            ${wins2.join('')}${rpaths(RG.rectangle(-50, -110, 100, 110, ro({ fill: '#6b4a36', fillStyle: 'solid', strokeWidth: 4 })))}<rect x="${-BW / 2 - 300}" y="0" width="${BW + 600}" height="20" fill="#8a847c"/></g></svg>
+            ${b.msg ? `<div class="st-wmsg" id="${id}m" style="left:${b.msgSide === 'right' ? BW + 330 : 0}px">${esc(b.msg.text ?? b.msg)}</div>` : ''}${b.label ? `<div class="st-wlb st-write" id="${id}l" style="left:${BW + 330}px;top:${wy + BH + 140}px">← ${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          if (b.label) usesCaveat = true;
+          popIn(); if (b.label) code += `tl.set('#${id}l',{opacity:0},0);`; if (b.msg) code += `tl.set('#${id}m',{opacity:0},0);`; [0, 1, 2, 3, 4].forEach(i => code += `tl.fromTo('#${id}s${i}',{opacity:.3},{opacity:1,duration:.6,yoyo:true,repeat:${Math.max(1, Math.round(stop / .6)) | 1},ease:'sine.inOut',immediateRender:false},${R2(t + i * .23)});`);
+          if (b.msg) { const tm = b.msg.c !== undefined || b.msg.w !== undefined ? tAt(b.msg, t + .6) : t + .6; code += `tl.fromTo('#${id}m',{opacity:0,y:30,scale:.7},{opacity:1,y:0,scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tm)});`; sfx.push({ t: tm, k: 'pop' }); }
+          code += `tl.fromTo('#${id}w',{opacity:0},{opacity:1,duration:.12,immediateRender:false},${R2(tl0)});tl.to('#${id}w',{opacity:.55,duration:.08,yoyo:true,repeat:1,immediateRender:false},${R2(tl0 + .14)});`;
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,scale:.6},{opacity:1,scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tl0 + .5)});`;
+          out(); sfx.push({ t: tl0, k: 'tap' }, { t: tl0 + .2, k: 'chime' }); break; }
+        // call: incoming call screen (avatar + name, rings pulsing, phone shaking) → picked up at acceptAt → call timer counts; optional "endAt"
+        case 'call': { const ta = b.acceptAt ? +R2(wordT(k, b.acceptAt, where)) : t + 1.6, te = b.endAt ? +R2(wordT(k, b.endAt, where)) : (end ? +end : OUT);
+          box(`<div class="st-call" id="${id}p"><small>${esc(b.sub ?? 'appel entrant…')}</small><small id="${id}tm" style="opacity:0">00:00</small>
+            <div class="st-cav"><i id="${id}r0"></i><i id="${id}r1"></i><span style="background:${b.color ?? '#e8907e'}">${b.icon ? iconSVG(ILLUS, b.icon, 150) : esc(b.initial ?? String(b.who ?? '?')[0])}</span></div><b>${esc(b.who ?? '')}</b>
+            <div class="st-cbt" id="${id}bt"><span class="no">✆</span><span class="ok" id="${id}ok">✆</span></div><div class="st-cbt" id="${id}hang" style="opacity:0"><span class="no">✆</span></div></div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); const rings = Math.max(1, Math.floor((ta - t - .3) / .7));
+          for (let q = 0; q < rings; q++) { const tq = t + .3 + q * .7; code += `tl.fromTo(['#${id}r0','#${id}r1'],{scale:1,opacity:.8},{scale:1.7,opacity:0,duration:.65,stagger:.18,immediateRender:false},${R2(tq)});tl.fromTo('#${id}p',{rotation:-2},{rotation:2,duration:.05,yoyo:true,repeat:5,ease:'none',immediateRender:false},${R2(tq)});tl.set('#${id}p',{rotation:0},${R2(tq + .32)});`; if (q % 2 === 0) sfx.push({ t: tq, k: 'ring' }); }
+          code += `tl.to('#${id}ok',{scale:1.3,duration:.15,yoyo:true,repeat:1,immediateRender:false},${R2(ta - .2)});tl.to('#${id}bt',{opacity:0,duration:.2,immediateRender:false},${R2(ta)});tl.to('#${id}hang',{opacity:1,duration:.2,immediateRender:false},${R2(ta + .15)});`
+            + `tl.set('#${id} small:first-child',{opacity:0},${R2(ta)});tl.set('#${id}tm',{opacity:1},${R2(ta)});`
+            + `(function(){const el=document.getElementById('${id}tm'),o={v:0};tl.fromTo(o,{v:0},{v:${R2(Math.max(1, te - ta))},duration:${R2(Math.max(1, te - ta))},ease:'none',immediateRender:false,onUpdate:()=>{const s=Math.floor(o.v);el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}},${R2(ta)});})();`;
+          if (b.endAt) code += `tl.to('#${id}p',{opacity:.45,scale:.94,duration:.4,immediateRender:false},${R2(te)});`;
+          out(); sfx.push({ t: ta, k: 'pop' }); break; }
+        // tug: tug of war between two feelings/opinions — the rope and its knot lean toward one side or the other at each step (v −1 … 1)
+        case 'tug': { const S2 = b.steps || [{ v: 0 }], side = (o, cl) => `<div class="st-tgs ${cl}" id="${id}${cl}" style="--c:${o.color ?? (cl === 'l' ? '#b8552a' : '#5b7398')}">${o.icon ? iconSVG(ILLUS, o.icon, 130) : ''}<b>${esc(o.label)}</b></div>`;
+          box(`<div class="st-tug">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-tgrow">${side(b.left, 'l')}<div class="st-tgmid"><svg viewBox="-500 -80 1000 160" width="${b.width ?? 780}" height="${R2((b.width ?? 780) * .16)}"><g filter="${P}"><path d="M0 40 V76" stroke="#3a2e28" stroke-width="5" stroke-dasharray="8 8"/><g id="${id}rope">
+              <path d="M-520 0 C-260 18 260 -18 520 0" stroke="#c9a77c" stroke-width="16" fill="none"/><path d="M-520 0 C-260 18 260 -18 520 0" stroke="#8a6a44" stroke-width="16" fill="none" stroke-dasharray="6 18"/>
+              <path d="M0 -8 C-34 -50 -40 -76 -18 -76 C-8 -76 0 -66 0 -60 C0 -66 8 -76 18 -76 C40 -76 34 -50 0 -8Z" fill="${b.knot ?? '#e8907e'}" stroke="#3a2e28" stroke-width="4"/><circle r="14" fill="#d9774b" stroke="#3a2e28" stroke-width="4"/></g></g></svg></div>${side(b.right, 'r')}</div></div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.fromTo('#${id}l',{x:-200,opacity:0},{x:0,opacity:1,duration:.45,ease:'back.out(1.6)',immediateRender:false},${R2(t + .2)});tl.fromTo('#${id}r',{x:200,opacity:0},{x:0,opacity:1,duration:.45,ease:'back.out(1.6)',immediateRender:false},${R2(t + .35)});`;
+          code += drawCode(`#${id}l`, t + .3, iconSVG(ILLUS, b.left.icon, 130)) + drawCode(`#${id}r`, t + .45, iconSVG(ILLUS, b.right.icon, 130));
+          S2.forEach((s, i) => { const ts = tAt(s, t + .9 + i * 1.6), v = Math.max(-1, Math.min(1, s.v)), dx = v * 170 * (b.width ?? 780) / 1000;
+            code += `tl.to('#${id}rope',{x:${R2(v * 170)},duration:.8,ease:'elastic.out(1,.45)',immediateRender:false},${R2(ts)});`
+              + `tl.to('#${id}l',{x:${R2(Math.min(0, dx) * .5)},scale:${v < -.2 ? 1.12 : 1},duration:.5,immediateRender:false},${R2(ts)});`
+              + `tl.to('#${id}r',{x:${R2(Math.max(0, dx) * .5)},scale:${v > .2 ? 1.12 : 1},duration:.5,immediateRender:false},${R2(ts)});`;
+            sfx.push({ t: ts, k: 'swish' }); });
+          if (b.wobble !== false) code += `tl.fromTo('#${id}rope path:first-child',{y:0},{y:4,duration:.22,yoyo:true,repeat:${Math.max(1, Math.round(stop / .22)) | 1},ease:'sine.inOut',immediateRender:false},${R2(t + .6)});`;
+          out(); break; }
+        // pocket: a coat pocket with a folded note in it; at each check the note peeks out, a ✓ and a counter (×1, ×2…) — "still there?"
+        case 'pocket': { const CK = b.checks || [{}], n = CK.length;
+          box(`<div class="st-pkt"><svg viewBox="-200 -230 400 420" width="400" height="420"><g filter="${P}">
+            <path d="M-200 -230 H200 V190 H-200Z" fill="${b.color ?? '#c9a77c'}"/><path d="M-200 -230 H200" stroke="#3a2e28" stroke-width="5"/>
+            <g id="${id}n"><path d="M-70 -60 H70 V60 H-70Z" fill="#fffaf0" stroke="#3a2e28" stroke-width="4" transform="rotate(-6)"/><path d="M-50 -30 H40 M-50 -6 H30" stroke="#5b7398" stroke-width="5" transform="rotate(-6)"/></g>
+            <path d="M-130 -20 H130 V120 C130 160 -130 160 -130 120Z" fill="${b.color2 ?? '#b08a5c'}" stroke="#3a2e28" stroke-width="5"/><path d="M-116 -6 H116 V116 C116 146 -116 146 -116 116Z" stroke="#f6eddc" stroke-width="3" stroke-dasharray="10 9" fill="none" opacity=".7"/>
+            <path d="M-140 -40 H140 V10 C70 30 -70 30 -140 10Z" fill="${b.color2 ?? '#b08a5c'}" stroke="#3a2e28" stroke-width="5"/><circle cy="0" r="12" fill="#6b4a36" stroke="#3a2e28" stroke-width="4"/></g></svg>
+            <div class="st-pkc">${CK.map((_, i) => `<span id="${id}c${i}">✓ ×${i + 1}</span>`).join('')}</div>${b.label ? `<div class="st-pkl" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); code += `tl.set('#${id} .st-pkc span',{opacity:0},0);tl.set('#${id}n',{y:70},0);`;
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0},{opacity:1,duration:.3,immediateRender:false},${R2(t + .4)});`;
+          let pv = t;
+          CK.forEach((ck, i) => { const ti = Math.max(pv, tAt(ck, t + .6 + i * 1)); pv = ti + .7;
+            code += `tl.to('#${id}n',{y:-30,duration:.25,ease:'back.out(2)',immediateRender:false},${R2(ti)});tl.to('#${id}n',{y:70,duration:.3,ease:'power2.in',immediateRender:false},${R2(ti + .45)});`
+              + `tl.fromTo('#${id}c${i}',{opacity:0,scale:2},{opacity:1,scale:1,duration:.25,ease:'back.out(2)',immediateRender:false},${R2(ti + .2)});` + (i < n - 1 ? `tl.set('#${id}c${i}',{opacity:0},${R2(Math.max(ti + .5, tAt(CK[i + 1], ti + 1)))});` : '');
+            sfx.push({ t: ti, k: 'paper' }, { t: ti + .2, k: 'tick' }); });
+          out(); break; }
         case 'hide': (b.ids || []).forEach(n => { const tgt = (st.beats || []).find(x => x.id === n); if (!tgt) throw new Error(`${where}: no beat with id "${n}"`); code += `tl.to('[id^="${tgt._el}"]',{opacity:0,duration:.35,immediateRender:false},${t});`; }); break;
       }
     });
@@ -670,7 +948,76 @@ export function buildStories(list, ctx) {
     .st-msg span{display:block;padding:14px 22px;background:#fffaf0;border:3px solid #c9b48e;border-radius:24px 24px 24px 6px;font:700 30px Nunito;color:#3a2e28;line-height:1.2}
     .st-msg.me{align-self:flex-end} .st-msg.me span{background:#d9774b;border-color:#b8552a;color:#fffaf0;border-radius:24px 24px 6px 24px}
     .st-hr{position:absolute;right:14px;bottom:-20px;padding:3px 14px;background:#fffaf0;border:3px solid #e8907e;border-radius:20px;font:900 24px Nunito;font-style:normal;color:#d9572b;opacity:0}
-    .st-lab{padding:8px 24px;background:#fffaf0;border:3px solid #c9b48e;border-radius:12px;font:800 30px Nunito;color:#3a2e28;white-space:nowrap}`;
+    .st-cards{display:flex;gap:40px;align-items:center}
+    .st-card{position:relative;width:300px;height:430px;transform:rotate(var(--r))}
+    .st-cb,.st-cf{position:absolute;inset:0;border-radius:22px;border:5px solid #3a2e28;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 14px 24px rgba(0,0,0,.2)}
+    .st-cb{background:repeating-linear-gradient(45deg,#b8552a 0 18px,#c96a3e 18px 36px)} .st-cb span{width:140px;height:140px;border-radius:50%;background:#fffaf0;border:5px solid #3a2e28;display:flex;align-items:center;justify-content:center;font:900 90px "Playfair Display";color:#b8552a}
+    .st-cf{background:#fffaf0;padding:20px;text-align:center} .st-cf::before{content:"";position:absolute;inset:12px;border:3px dashed var(--c);border-radius:14px;opacity:.6}
+    .st-cf b{font:700 54px "Playfair Display";color:var(--c);line-height:1.05} .st-cf small{font:800 28px Nunito;color:#6b5a4c}
+    .st-meter{display:flex;flex-direction:column;align-items:center} .st-meter h3{margin:0 0 8px;font:700 50px "Playfair Display";color:#3a2e28}
+    .st-mvals{position:relative;height:70px;width:900px;margin-top:6px} .st-mvals span{position:absolute;left:0;right:0;text-align:center;font:800 48px Nunito;color:#b8552a;opacity:0}
+    .st-ann{display:flex;align-items:center;gap:20px}
+    .st-ascr{min-width:640px;max-width:960px;padding:24px 34px 28px;background:#24314d;border:6px solid #3a2e28;border-radius:20px;box-shadow:0 16px 0 rgba(58,46,40,.2)}
+    .st-ascr h4{display:flex;align-items:center;gap:14px;margin:0 0 12px;font:800 30px Nunito;color:#f3c96b;letter-spacing:4px;text-transform:uppercase}
+    .st-ascr h4 i{width:18px;height:18px;border-radius:50%;background:#e2a53f}
+    .st-al{font:800 44px Nunito;color:#f6eddc;line-height:1.3;white-space:nowrap} .st-al span{opacity:0}
+    .st-voice{display:flex;flex-direction:column;gap:6px;padding:22px 30px;background:#fffaf0;border:4px solid #c9b48e;border-radius:40px 40px 40px 10px;box-shadow:0 12px 0 rgba(58,46,40,.15);max-width:900px}
+    .st-voice.me{background:#d9774b;border-color:#b8552a;border-radius:40px 40px 10px 40px} .st-voice small{font:800 26px Nunito;color:#8a7a68;margin-left:8px} .st-voice.me small{color:#fffaf0}
+    .st-vrow{display:flex;align-items:center;gap:22px} .st-vrow b{font:800 32px Nunito;color:#6b5a4c} .st-voice.me .st-vrow b{color:#fffaf0}
+    .st-vplay{position:relative;width:84px;height:84px;border-radius:50%;background:#b8552a;color:#fffaf0;font:900 36px Nunito} .st-voice.me .st-vplay{background:#fffaf0;color:#b8552a}
+    .st-vplay span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+    .st-vwave{display:flex;align-items:center;gap:6px;height:90px} .st-vwave i{display:block;width:9px;border-radius:5px;background:#c9b48e} .st-voice.me .st-vwave i{background:#f3b48f}
+    .st-vtx{font:italic 700 36px Nunito;color:#3a2e28;opacity:0;padding:4px 8px} .st-voice.me .st-vtx{color:#fffaf0}
+    .st-kara{display:flex;align-items:center;gap:30px} .st-klines{display:flex;flex-direction:column;align-items:center;gap:14px}
+    .st-kl{font-family:"Playfair Display";font-weight:700;color:#b9ab98;white-space:nowrap;transform-origin:50% 100%} .st-kw{display:inline-block}
+    .st-mixed{display:flex;flex-direction:column;align-items:center;gap:30px} .st-mixed h3{margin:0;font:700 56px "Playfair Display";color:#3a2e28}
+    .st-mxw{position:relative} .st-mxh{position:absolute;inset:0} .st-mxh svg{position:absolute;inset:0}
+    .st-mxi{position:absolute;top:24%} .st-mxi.l{left:16%} .st-mxi.r{right:16%}
+    .st-mxl{position:absolute;top:104%;padding:8px 22px;background:#fffaf0;border:3px solid #3a2e28;border-radius:14px;font:800 38px Nunito;color:#3a2e28;white-space:nowrap} .st-mxl.l{right:56%} .st-mxl.r{left:56%}
+    .st-status{min-width:820px;padding:26px 32px;background:#24314d;border:6px solid #3a2e28;border-radius:22px;display:flex;flex-direction:column;gap:16px;box-shadow:0 16px 0 rgba(58,46,40,.2)}
+    .st-status h4{margin:0 0 4px;font:800 32px Nunito;color:#f3c96b;letter-spacing:4px;text-transform:uppercase}
+    .st-sr{display:flex;align-items:center;gap:22px;padding:12px 16px;background:#30406a;border-radius:14px}
+    .st-sb{min-width:66px;height:66px;padding:0 12px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:900 34px Nunito;color:#fffaf0;border:3px solid #fffaf0}
+    .st-st{flex:1;font:800 40px Nunito;color:#f6eddc;white-space:nowrap} .st-sp{padding:8px 20px;border-radius:12px;font:900 30px Nunito;color:#fffaf0;white-space:nowrap;border:3px solid #fffaf0}
+    .st-nphone{position:relative;width:360px;height:640px} .st-nbuzz{position:absolute;left:-20px;top:260px}
+    .st-nback,.st-nfront{position:absolute;inset:0;border-radius:52px;border:6px solid #3a2e28;box-shadow:0 20px 34px rgba(0,0,0,.28)}
+    .st-nback{background:#4a5060} .st-nback i{position:absolute;left:34px;width:44px;height:44px;border-radius:50%;background:#2f3440;border:4px solid #6a7080} .st-nback i:nth-child(1){top:34px} .st-nback i:nth-child(2){top:88px} .st-nback i:nth-child(3){top:34px;left:88px;width:24px;height:24px}
+    .st-nfront{background:linear-gradient(#5b7398,#a7bfd6);padding:60px 18px;display:flex;flex-direction:column;align-items:center;gap:30px}
+    .st-ntime{font:300 96px Nunito;color:#fffaf0;letter-spacing:2px}
+    .st-ncard{width:100%;padding:16px 18px;background:rgba(255,250,240,.95);border-radius:22px;display:flex;flex-direction:column;gap:4px;font:700 26px Nunito;color:#3a2e28;line-height:1.2}
+    .st-ncard b{font:800 28px Nunito} .st-nh{display:flex;align-items:center;gap:10px;font:800 20px Nunito;color:#6b5a4c;text-transform:uppercase;letter-spacing:1px}
+    .st-nh em{margin-left:auto;font-style:normal;text-transform:none;letter-spacing:0} .st-nic{width:34px;height:34px;border-radius:9px;background:#b8552a;color:#fffaf0;display:flex;align-items:center;justify-content:center;font-size:20px}
+    .st-lab{padding:8px 24px;background:#fffaf0;border:3px solid #c9b48e;border-radius:12px;font:800 30px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-mood{display:flex;flex-direction:column;align-items:center} .st-mood h3{margin:0 0 6px;font:700 52px "Playfair Display";color:#3a2e28}
+    .st-mdw{position:relative} .st-mdi{position:absolute;transform:translate(-50%,-50%)} .st-mdt{position:absolute;transform:translateX(-50%);padding:6px 18px;background:#fffaf0;border:3px solid #3a2e28;border-radius:12px;font:800 30px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-letter{position:relative;padding:50px 60px 54px;background:#fffdf6;border-radius:6px;box-shadow:0 18px 30px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:10px;transform-origin:50% 0%;
+      background-image:repeating-linear-gradient(#fffdf6 0 58px,#dfe6ee 58px 61px)}
+    .st-crease{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(120,90,60,.25),transparent)}
+    .st-ll{font-size:56px;color:#2f4d7a;white-space:normal;line-height:1.05} .st-ll.to{color:#3a2e28} .st-ll.sg{align-self:flex-end;color:#b8552a}
+    .st-ll span{display:inline-block}
+    .st-unv{position:relative;width:420px;height:400px;display:flex;align-items:flex-end;justify-content:center}
+    .st-uob{position:absolute;left:50%;bottom:40px;transform:translateX(-50%)} .st-ucv{position:absolute;left:20px;bottom:0} .st-usp{position:absolute;left:10px;top:0}
+    .st-ulb{position:absolute;left:50%;top:104%;transform:translateX(-50%);padding:8px 26px;background:#fffaf0;border:3px solid #3a2e28;border-radius:14px;font:800 42px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-swarm{position:relative;width:1300px;height:640px} .st-swarm h3{position:absolute;left:760px;top:-10px;margin:0;font:700 50px "Playfair Display";color:#b8552a;white-space:nowrap}
+    .st-swc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center} .st-swc b{font:800 40px Nunito;color:#3a2e28}
+    .st-swi{position:absolute;left:50%;top:50%;margin:-40px 0 0 -40px;display:flex;align-items:center;gap:12px;padding:10px 22px 10px 12px;background:#fffaf0;border:4px solid #3a2e28;border-radius:16px;box-shadow:0 8px 0 rgba(58,46,40,.15);font:800 36px Nunito;color:#3a2e28;white-space:nowrap;opacity:0}
+    .st-swi em{width:46px;height:46px;border-radius:50%;background:#b8552a;color:#fffaf0;font:900 28px Nunito;font-style:normal;display:flex;align-items:center;justify-content:center}
+    .st-win{position:relative} .st-wmsg{position:absolute;bottom:60px;padding:16px 26px;background:#d9774b;border:4px solid #b8552a;border-radius:26px 26px 26px 6px;font:800 34px Nunito;color:#fffaf0;white-space:nowrap}
+    .st-wlb{position:absolute;transform:translateY(-50%);white-space:nowrap;font-size:64px;color:#f3c96b;text-shadow:0 3px 0 #26304e}
+    .st-call{position:relative;width:420px;height:720px;padding:70px 30px 50px;border-radius:60px;border:8px solid #3a2e28;background:linear-gradient(#3b4a6e,#6f86a8);box-shadow:0 22px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;gap:22px}
+    .st-call small{position:absolute;top:70px;font:700 34px Nunito;color:#dfe8f2}
+    .st-cav{position:relative;margin-top:90px;width:210px;height:210px} .st-cav span{position:absolute;inset:0;border-radius:50%;border:6px solid #fffaf0;display:flex;align-items:center;justify-content:center;font:700 110px "Playfair Display";color:#fffaf0;overflow:hidden}
+    .st-cav i{position:absolute;inset:0;border-radius:50%;border:6px solid #fffaf0;opacity:0}
+    .st-call b{font:800 48px Nunito;color:#fffaf0;white-space:nowrap}
+    .st-cbt{position:absolute;bottom:60px;left:0;right:0;display:flex;justify-content:center;gap:110px}
+    .st-cbt span{width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 54px Nunito;color:#fffaf0;border:4px solid #fffaf0} .st-cbt .no{background:#c8553d;transform:rotate(135deg)} .st-cbt .ok{background:#6f8e6b}
+    .st-tug{display:flex;flex-direction:column;align-items:center;gap:20px} .st-tug h3{margin:0;font:700 56px "Playfair Display";color:#3a2e28}
+    .st-tgrow{display:flex;align-items:center} .st-tgmid{margin:0 -40px}
+    .st-tgs{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 26px;background:#fffaf0;border:5px solid var(--c);border-radius:20px;box-shadow:0 10px 0 rgba(58,46,40,.15)}
+    .st-tgs b{font:800 42px Nunito;color:var(--c);white-space:nowrap}
+    .st-pkt{position:relative;display:flex;flex-direction:column;align-items:center} .st-pkt svg{border-radius:26px;border:6px solid #3a2e28;overflow:hidden}
+    .st-pkc{position:absolute;right:-170px;top:40px;width:200px;height:90px} .st-pkc span{position:absolute;left:0;font:900 64px Nunito;color:#6f8e6b;white-space:nowrap}
+    .st-pkl{margin-top:16px;padding:8px 24px;background:#fffaf0;border:3px solid #3a2e28;border-radius:12px;font:800 38px Nunito;color:#3a2e28;white-space:nowrap}`;
   return { html, css, js, sfx, wins };
 }
 function faceCode(C, face, t) {

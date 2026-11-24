@@ -2,7 +2,7 @@
 // mixed into one track at the times build.mjs collects (boards, vocab cards, bubbles, recap).
 // Output: assets/sfx.wav → assets/sfx.mp3 (ffmpeg), placed under the voice as one <audio>.
 //
-// Kinds: pop · rise · tap · swish · paper · whoosh · thud · stamp · scribble · ding · buzz · tick · chime · card
+// Kinds: pop · rise · tap · swish · paper · whoosh · thud · stamp · scribble · ding · buzz · tick · chime · card · dingdong · vibrate · flip · ring
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
@@ -41,6 +41,16 @@ const KINDS = {
   tick: () => norm(glide(0.03, 1600, 1400, 0.001, 0.015), 0.22),
   chime: () => norm([1046.5, 1318.5, 1568].reduce((x, f, k) => add(x, bell(1.0, f, 0.7), k * 0.12), buf(1.3)), 0.3),
   card: () => norm(add(KINDS.paper(), KINDS.tap(), 0.12, 0.8), 0.4),
+  // generic two-tone "ding-dong" (public-address announcement), not any operator's jingle
+  dingdong: () => norm(add(bell(1.6, 784, 0.9), bell(1.4, 622.3, 1.0), 0.42, 0.9), 0.3),
+  // phone vibrating on a table: three short low buzzes
+  vibrate: () => { const x = buf(0.62); for (let k = 0; k < 3; k++) { const b = buf(0.13);
+      for (let i = 0; i < b.length; i++) { const t = i / SR; b[i] = Math.sign(Math.sin(2 * Math.PI * 150 * t)) * Math.min(1, t / 0.01, (0.13 - t) / 0.02) * (0.7 + 0.3 * Math.sin(2 * Math.PI * 23 * t)); }
+      add(x, lp(b, 900), k * 0.2); } return norm(x, 0.28); },
+  // phone ring: a short two-tone electronic trill (generic, not any brand's ringtone)
+  ring: () => { const x = buf(0.62); for (let k = 0; k < 8; k++) add(x, glide(0.06, k % 2 ? 1180 : 940, k % 2 ? 1180 : 940, 0.004, 0.05), k * 0.07); return norm(lp(x, 5000), 0.2); },
+  // card flip: quick air swish + light tap
+  flip: () => norm(add(lp(hp(noiseBurst(0.12, 0.03, 0.05), 1500), 6000), glide(0.05, 700, 380, 0.001, 0.03), 0.07, 0.5), 0.3),
 };
 
 // events: [{ t, k }] (seconds, kind). Same-kind events closer than 70 ms are merged; at most 3 sounds start within 120 ms.

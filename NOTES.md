@@ -125,3 +125,19 @@ Tự động: skill `skills/cozy-french-episode` (người dùng chỉ gửi voi
 - Hình Excalidraw: `tools/excalidraw-import.mjs` chuyển thư viện libraries.excalidraw.com (MIT) sang `data/excalidraw/items.json` bằng rough.js; tên dùng được ở `data/excalidraw/names.json` (`x:<tên>`), nguồn ở `CREDITS.md`. Font viết tay Caveat (OFL) ở `brand/fonts/`, nhúng base64 chỉ khi cảnh có chữ viết tay.
 - **Chỉ Léa & Mathieu** — đã thử Open Peeps (người vẽ tay CC0) và bộ hình người Excalidraw, chủ kênh bỏ vì kênh chỉ có hai nhân vật. Không đưa người lạ vào cảnh.
 - Thư viện HyperFrames (`hyperframes catalog`, nhóm `handwritten`) là nguồn tham khảo cho chuyển động mới; đã làm lại theo kiểu của mình thay vì nhúng nguyên khối (để hợp chung một timeline).
+
+## Bộ beat "cảm xúc & trò chơi" (2026-11-24, ep26)
+- Chủ kênh muốn mỗi tập code thêm cảnh giải thích/animation mới cho vào bộ dùng chung. Ep26 (Action ou vérité) thêm 8 beat vào `cozy-ep01/tools/story.mjs`: `cards`, `meter`, `announce`, `voice`, `karaoke`, `mixed`, `status`, `notif` (tham số ở đầu khối BEATS). Lật thẻ/điện thoại bằng scaleX 2D (không 3D, không clip-path). `meter` đặt `svgOrigin` một lần ở t=0.
+- 3 âm tổng hợp mới trong `sfx.mjs`: `dingdong` (hai nốt chung chung, không phải nhạc hiệu của hãng nào), `vibrate`, `flip`.
+- `tools/story-preview.mjs kit` = 7 cảnh mẫu trên audio ep17 để soát bố cục.
+- Ep26 làm theo quy trình script → words của ep25 (`work/align.mjs`, `chunk.mjs`, `merge.mjs`, `fixchunks.mjs`, `extras.mjs`, `combine.mjs`): người nói lấy từ script nên không phải đoán theo cao độ.
+
+## Bộ beat "một ngày cảm xúc" (2026-11-24, ep27)
+- Chủ kênh muốn mỗi tập thêm animation mới dùng lại được. Ep27 (Talk about your feelings) thêm 8 beat vào `cozy-ep01/tools/story.mjs`: `moodline`, `letter`, `unveil`, `swarm`, `window`, `call`, `tug`, `pocket` (tham số ở đầu khối BEATS). `call` đếm giờ bằng tween trên object + onUpdate (seek được). Tất cả 2D, không clip-path/filter động.
+- Bộ hình đồ vật `k:<tên>` (`KICON` trong story.mjs, khung -40..40 như icon Books, tự vẽ dần ra): bol, bolpenche, manteau, chaussure, basket, cle (USB), dossier, four (lò nung), gateau, jardin, lunettes, cuillere, boite (hộp cơm), mot (mảnh giấy), photo (máy ảnh), carton, train, tasses, lampe. Hình nền trắng sẽ chìm vào giấy — tô màu nhạt (đã sửa `basket`, `mot`).
+- Âm mới `ring` (tiếng chuông điện thoại chung chung) trong `sfx.mjs`.
+- `tools/story-preview.mjs day` = 6 cảnh mẫu trên audio ep17. Lưu ý `arrow.bend` là tỉ lệ (−0,2…0,3), không phải pixel.
+- Ep27 làm theo quy trình script → words của ep26 (`work/align.mjs` …), thêm `work/rebuild.sh` (extras → combine → assemble → build một lệnh). `extras.mjs` tra chữ → số đoạn cho cả `checks`, `points`, `revealAt`, `orderAt`, `litAt`, `acceptAt`, `msg`.
+- Cảnh kể chuyện phải cách bảng giải thích ≥ 0,8 s và cách nhau ít nhất một đoạn (build báo lỗi) — nên để trống một câu ở bàn giữa hai cảnh liền nhau.
+- Ep27 dùng ảnh thật (thư viện `data/photos/`, thêm 12 ảnh mới, xem CREDITS.md): atelier-poterie, four-potier, bol-bleu, tour-potier, cle-usb, tgv, chocolat-chaud, paris-nuit (full). Ảnh CC BY cần ghi công trong mô tả YouTube: bol-bleu, tour-potier, atelier-poterie, four-potier, tgv. Còn để dành: boite-dejeuner, chalet-nuit, gateau-pommes, tisane.
+- Chữ trên ảnh `full` (ảnh tối/nhiều chi tiết): dùng `note` / `stamp` (có nền giấy), không dùng `write`/`quote` trơn — khó đọc.

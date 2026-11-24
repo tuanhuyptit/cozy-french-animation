@@ -1,0 +1,508 @@
+[
+ {
+  "who": "lea",
+  "fr": "Bonjour et bienvenue sur The Cozy French.",
+  "en": "Hello and welcome to The Cozy French."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, c'est Léa.",
+  "en": "I'm Léa."
+ },
+ {
+  "who": "mat",
+  "fr": "Et moi, c'est Mathieu.",
+  "en": "And I'm Mathieu."
+ },
+ {
+  "who": "mat",
+  "fr": "Que vous nous écoutiez dans le tram",
+  "en": "Whether you're listening on the tram"
+ },
+ {
+  "who": "mat",
+  "fr": "ou sous une couverture,",
+  "en": "or under a blanket,"
+ },
+ {
+  "who": "mat",
+  "fr": "on est contents de vous retrouver.",
+  "en": "we're happy to be back with you."
+ },
+ {
+  "who": "lea",
+  "fr": "Toi, comment tu arrives aujourd'hui ?",
+  "en": "How are you arriving today?"
+ },
+ {
+  "who": "mat",
+  "fr": "Un peu pressé, encore.",
+  "en": "A bit rushed, still."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai couru jusqu'ici et j'ai gardé les clés",
+  "en": "I ran here and kept my keys"
+ },
+ {
+  "who": "mat",
+  "fr": "dans la main pendant tout le trajet.",
+  "en": "in my hand the whole way."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu pouvais les mettre dans ta poche.",
+  "en": "You could have put them in your pocket."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, mais j'avais déjà mis",
+  "en": "Yes, but I'd already put"
+ },
+ {
+  "who": "mat",
+  "fr": "[un ticket de caisse] dans cette poche.",
+  "en": "a receipt in that pocket."
+ },
+ {
+  "who": "mat",
+  "fr": "Manifestement, dans ma tête, elle était complète.",
+  "en": "Apparently, in my head, it was full."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, c'est donc ça,",
+  "en": "Ah, so that's it,"
+ },
+ {
+  "who": "lea",
+  "fr": "le bruit que tu fais depuis que tu es entré.",
+  "en": "the noise you've been making since you came in."
+ },
+ {
+  "who": "mat",
+  "fr": "Je viens de poser les clés.",
+  "en": "I've just put the keys down."
+ },
+ {
+  "who": "mat",
+  "fr": "Et là, rien que d'être assis,",
+  "en": "And now, just from sitting down,"
+ },
+ {
+  "who": "mat",
+  "fr": "je me sens mieux.",
+  "en": "I feel better."
+ },
+ {
+  "who": "mat",
+  "fr": "Et toi ?",
+  "en": "And you?"
+ },
+ {
+  "who": "lea",
+  "fr": "Contente de te voir.",
+  "en": "Happy to see you."
+ },
+ {
+  "who": "lea",
+  "fr": "Un peu tendue aussi.",
+  "en": "A bit tense too."
+ },
+ {
+  "who": "lea",
+  "fr": "Vers midi, j'attendais encore une réponse",
+  "en": "Around noon, I was still waiting for an answer"
+ },
+ {
+  "who": "lea",
+  "fr": "pour un dossier à rendre.",
+  "en": "for a file I had to hand in."
+ },
+ {
+  "who": "lea",
+  "fr": "Mon téléphone est sur la table,",
+  "en": "My phone is on the table,"
+ },
+ {
+  "who": "lea",
+  "fr": "et je [me retiens] de le retourner.",
+  "en": "and I'm stopping myself from turning it over."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu attends toujours la réponse ?",
+  "en": "Are you still waiting for the answer?"
+ },
+ {
+  "who": "lea",
+  "fr": "Je l'ai reçue à quinze heures.",
+  "en": "I got it at three p.m."
+ },
+ {
+  "who": "lea",
+  "fr": "Ma main n'a pas été prévenue.",
+  "en": "My hand wasn't told."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah oui. Bon, on va lui trouver une occupation.",
+  "en": "Ah, right. Well, let's find it something to do.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Prends une de ces cartes.",
+  "en": "Take one of these cards."
+ },
+ {
+  "who": "lea",
+  "fr": "Attends, tu as préparé des cartes ?",
+  "en": "Wait, you've prepared cards?"
+ },
+ {
+  "who": "mat",
+  "fr": "Deux. J'en ai écrit une à l'envers.",
+  "en": "Two. I wrote one of them upside down."
+ },
+ {
+  "who": "mat",
+  "fr": "Il y a un vrai budget de production.",
+  "en": "There's a real production budget."
+ },
+ {
+  "who": "lea",
+  "fr": "Je lis « action » et « vérité ».",
+  "en": "I read \"dare\" and \"truth\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, d'accord.",
+  "en": "Ah, OK."
+ },
+ {
+  "who": "lea",
+  "fr": "On joue à Action ou vérité aujourd'hui ?",
+  "en": "We're playing Truth or Dare today?"
+ },
+ {
+  "who": "mat",
+  "fr": "Exactement. Si tu choisis vérité,",
+  "en": "Exactly. If you choose truth,"
+ },
+ {
+  "who": "mat",
+  "fr": "je te pose une question.",
+  "en": "I ask you a question."
+ },
+ {
+  "who": "mat",
+  "fr": "Si tu choisis action,",
+  "en": "If you choose dare,"
+ },
+ {
+  "who": "mat",
+  "fr": "je te donne un petit défi",
+  "en": "I give you a little challenge"
+ },
+ {
+  "who": "mat",
+  "fr": "à faire en parlant français.",
+  "en": "to do while speaking French."
+ },
+ {
+  "who": "lea",
+  "fr": "Et on peut [passer son tour.]",
+  "en": "And you can skip your turn."
+ },
+ {
+  "who": "lea",
+  "fr": "Même avec deux cartes",
+  "en": "Even with two cards"
+ },
+ {
+  "who": "lea",
+  "fr": "et un budget aussi impressionnant.",
+  "en": "and such an impressive budget."
+ },
+ {
+  "who": "mat",
+  "fr": "Tout à fait.",
+  "en": "Absolutely."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous pouvez jouer avec nous,",
+  "en": "You can play along with us,"
+ },
+ {
+  "who": "mat",
+  "fr": "répondre dans votre tête",
+  "en": "answer in your head"
+ },
+ {
+  "who": "mat",
+  "fr": "ou dire une phrase à voix basse.",
+  "en": "or say a sentence quietly."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous pouvez aussi écouter",
+  "en": "You can also just listen"
+ },
+ {
+  "who": "mat",
+  "fr": "et garder votre réponse pour plus tard.",
+  "en": "and keep your answer for later."
+ },
+ {
+  "who": "lea",
+  "fr": "On va traverser trois moments de la journée.",
+  "en": "We'll go through three moments of the day."
+ },
+ {
+  "who": "lea",
+  "fr": "Le matin, le milieu de la journée et le soir.",
+  "en": "Morning, the middle of the day and the evening."
+ },
+ {
+  "who": "lea",
+  "fr": "À chaque fois, une question ou un défi",
+  "en": "Each time, a question or a challenge"
+ },
+ {
+  "who": "lea",
+  "fr": "pour mettre des mots sur ce qu'on ressent.",
+  "en": "to put words to what we feel."
+ },
+ {
+  "who": "mat",
+  "fr": "Cet épisode est au niveau B1.",
+  "en": "This episode is at B1 level."
+ },
+ {
+  "who": "mat",
+  "fr": "Si vous perdez un mot en chemin,",
+  "en": "If you lose a word along the way,"
+ },
+ {
+  "who": "mat",
+  "fr": "restez avec l'histoire.",
+  "en": "stay with the story."
+ },
+ {
+  "who": "mat",
+  "fr": "On reviendra sur quelques expressions à la fin.",
+  "en": "We'll come back to a few expressions at the end."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui, un petit tour des mots,",
+  "en": "Yes, a little round-up of the words,"
+ },
+ {
+  "who": "lea",
+  "fr": "tout doucement, avec des exemples.",
+  "en": "very gently, with examples."
+ },
+ {
+  "who": "lea",
+  "fr": "Et si vous aimez apprendre comme ça,",
+  "en": "And if you like learning this way,"
+ },
+ {
+  "who": "lea",
+  "fr": "laissez un pouce et abonnez-vous",
+  "en": "leave a thumbs-up and subscribe"
+ },
+ {
+  "who": "lea",
+  "fr": "à The Cozy French.",
+  "en": "to The Cozy French."
+ },
+ {
+  "who": "mat",
+  "fr": "On lit vos commentaires.",
+  "en": "We read your comments.",
+  "illus": "telephone",
+  "label": "vos commentaires"
+ },
+ {
+  "who": "mat",
+  "fr": "La dernière fois, quelqu'un nous a dit",
+  "en": "Last time, someone told us"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'il écoutait en pliant du linge",
+  "en": "they were listening while folding laundry"
+ },
+ {
+  "who": "mat",
+  "fr": "et qu'il avait répété une phrase à une chaussette.",
+  "en": "and repeated a sentence to a sock."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle a répondu ?",
+  "en": "Did it answer?",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "On attend la suite.",
+  "en": "We're waiting for the sequel."
+ },
+ {
+  "who": "mat",
+  "fr": "Et vous, gardez votre choix pour la fin.",
+  "en": "And you, keep your choice for the end."
+ },
+ {
+  "who": "mat",
+  "fr": "Action ou vérité ?",
+  "en": "Truth or dare?"
+ },
+ {
+  "who": "lea",
+  "fr": "Bon. Toi d'abord.",
+  "en": "Right. You first."
+ },
+ {
+  "who": "mat",
+  "fr": "Vérité.",
+  "en": "Truth."
+ },
+ {
+  "who": "mat",
+  "fr": "Le matin, je prends rarement des risques",
+  "en": "In the morning, I rarely take risks"
+ },
+ {
+  "who": "mat",
+  "fr": "avant d'avoir mangé.",
+  "en": "before I've eaten."
+ },
+ {
+  "who": "lea",
+  "fr": "Quel petit truc te reste en tête",
+  "en": "What little thing is still on your mind"
+ },
+ {
+  "who": "lea",
+  "fr": "alors que tu as dit à la personne",
+  "en": "even though you told the person"
+ },
+ {
+  "who": "lea",
+  "fr": "que ce n'était rien ?",
+  "en": "it was nothing?"
+ },
+ {
+  "who": "mat",
+  "fr": "Ah. Tu veux que je [lâche le morceau]",
+  "en": "Ah. You want me to spill the beans",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "tout de suite.",
+  "en": "right away."
+ },
+ {
+  "who": "lea",
+  "fr": "Juste un petit morceau.",
+  "en": "Just a few beans."
+ },
+ {
+  "who": "mat",
+  "fr": "Ma sœur m'a inscrit à un karaoké",
+  "en": "My sister signed me up for karaoke"
+ },
+ {
+  "who": "mat",
+  "fr": "à la fête de son immeuble.",
+  "en": "at her building's party."
+ },
+ {
+  "who": "mat",
+  "fr": "J'étais allé chercher de l'eau.",
+  "en": "I'd gone to get some water."
+ },
+ {
+  "who": "mat",
+  "fr": "Quand je suis revenu,",
+  "en": "When I came back,"
+ },
+ {
+  "who": "mat",
+  "fr": "mon prénom était sur le tableau.",
+  "en": "my name was on the board."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle avait choisi la chanson aussi ?",
+  "en": "Had she chosen the song too?"
+ },
+ {
+  "who": "mat",
+  "fr": "Elle avait écrit « à découvrir ».",
+  "en": "She'd written \"to be discovered\"."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai cru que c'était une catégorie",
+  "en": "I thought it was a category"
+ },
+ {
+  "who": "mat",
+  "fr": "pour les gens qui n'avaient aucun talent connu.",
+  "en": "for people with no known talent."
+ },
+ {
+  "who": "lea",
+  "fr": "Et tu es monté sur scène ?",
+  "en": "And did you go up on stage?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Je connaissais le refrain.",
+  "en": "Yes. I knew the chorus."
+ },
+ {
+  "who": "mat",
+  "fr": "Tout le monde l'a chanté avec moi.",
+  "en": "Everyone sang it with me."
+ },
+ {
+  "who": "mat",
+  "fr": "Après, j'ai dit à ma sœur :",
+  "en": "Afterwards, I told my sister:"
+ },
+ {
+  "who": "mat",
+  "fr": "« Ça va, j'ai même passé un bon moment. »",
+  "en": "\"It's fine, I even had a good time.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Mais tu [lui en voulais] un peu ?",
+  "en": "But you were a bit mad at her?",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Je lui en voulais encore le matin suivant.",
+  "en": "Yes. I was still mad at her the next morning."
+ },
+ {
+  "who": "mat",
+  "fr": "J'avais surtout détesté",
+  "en": "What I'd really hated"
+ },
+ {
+  "who": "mat",
+  "fr": "revenir avec mes verres et découvrir",
+  "en": "was coming back with my glasses and finding"
+ }
+]
