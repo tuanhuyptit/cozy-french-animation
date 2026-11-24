@@ -1,0 +1,540 @@
+[
+ {
+  "who": "lea",
+  "fr": "Ça, j'aurais aimé voir sa tête.",
+  "en": "I'd have loved to see her face.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Revenons à tes vingt minutes gagnées.",
+  "en": "Back to your twenty minutes saved."
+ },
+ {
+  "who": "lea",
+  "fr": "Le premier soir, tu en as fait quoi ?",
+  "en": "The first evening, what did you do with them?"
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai répondu à des messages de travail.",
+  "en": "I answered work messages."
+ },
+ {
+  "who": "mat",
+  "fr": "Le deuxième aussi.",
+  "en": "The second one too."
+ },
+ {
+  "who": "mat",
+  "fr": "Je suis fort pour remplir",
+  "en": "I'm good at filling",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "du temps libre sans le voir.",
+  "en": "free time without noticing."
+ },
+ {
+  "who": "mat",
+  "fr": "Le troisième soir,",
+  "en": "The third evening,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'arrivais devant la médiathèque",
+  "en": "I was arriving at the library"
+ },
+ {
+  "who": "mat",
+  "fr": "et j'avais déjà le téléphone dans la main.",
+  "en": "and I already had my phone in my hand."
+ },
+ {
+  "who": "lea",
+  "fr": "Et là ?",
+  "en": "And then?"
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai vu la bibliothécaire commencer",
+  "en": "I saw the librarian starting"
+ },
+ {
+  "who": "mat",
+  "fr": "à rentrer son panneau.",
+  "en": "to bring in her sign."
+ },
+ {
+  "who": "mat",
+  "fr": "Je lui ai demandé si j'avais encore le temps.",
+  "en": "I asked her if I still had time."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle a dit : « Pour choisir, oui.",
+  "en": "She said: \"To choose, yes."
+ },
+ {
+  "who": "mat",
+  "fr": "Pour hésiter, ça dépend de vous. »",
+  "en": "To hesitate, that's up to you.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Tu as battu ton record ?",
+  "en": "Did you break your record?"
+ },
+ {
+  "who": "mat",
+  "fr": "Un livre en six minutes.",
+  "en": "One book in six minutes."
+ },
+ {
+  "who": "mat",
+  "fr": "Depuis, j'essaie de garder ce petit arrêt",
+  "en": "Since then, I try to keep that little stop"
+ },
+ {
+  "who": "mat",
+  "fr": "quand j'en ai envie.",
+  "en": "when I feel like it."
+ },
+ {
+  "who": "mat",
+  "fr": "Les messages peuvent attendre que je rentre.",
+  "en": "Messages can wait until I'm home.",
+  "illus": "telephone",
+  "label": "les messages"
+ },
+ {
+  "who": "lea",
+  "fr": "Ça t'arrive aussi d'utiliser de l'argent",
+  "en": "Do you also use money"
+ },
+ {
+  "who": "lea",
+  "fr": "pour te libérer du temps,",
+  "en": "to free up some time,"
+ },
+ {
+  "who": "lea",
+  "fr": "même sans acheter quelque chose ?",
+  "en": "even without buying something?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Un soir, ma sœur venait manger.",
+  "en": "Yes. One evening, my sister was coming to eat."
+ },
+ {
+  "who": "mat",
+  "fr": "J'avais prévu de faire une tarte.",
+  "en": "I'd planned to make a tart."
+ },
+ {
+  "who": "mat",
+  "fr": "À six heures,",
+  "en": "At six o'clock,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'avais fait la pâte et j'avais oublié",
+  "en": "I'd made the pastry and I'd forgotten"
+ },
+ {
+  "who": "mat",
+  "fr": "d'acheter la moitié des ingrédients.",
+  "en": "to buy half the ingredients."
+ },
+ {
+  "who": "lea",
+  "fr": "Et tu lui as annoncé quoi ?",
+  "en": "And what did you tell her?",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "Que la tarte était dans une phase",
+  "en": "That the tart was in a very",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "très intéressante de son développement.",
+  "en": "interesting phase of its development."
+ },
+ {
+  "who": "mat",
+  "fr": "Puis j'ai acheté deux parts",
+  "en": "Then I bought two slices"
+ },
+ {
+  "who": "mat",
+  "fr": "de quiche à la boulangerie.",
+  "en": "of quiche at the bakery."
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce que ça a changé ?",
+  "en": "What did that change?"
+ },
+ {
+  "who": "mat",
+  "fr": "On a eu le temps de marcher avant de manger.",
+  "en": "We had time to walk before eating."
+ },
+ {
+  "who": "mat",
+  "fr": "Au bout de la rue,",
+  "en": "At the end of the street,"
+ },
+ {
+  "who": "mat",
+  "fr": "elle m'a parlé d'un truc",
+  "en": "she told me about something"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'elle gardait pour elle depuis un moment.",
+  "en": "she'd been keeping to herself for a while."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle a oublié ton idée de tarte, alors ?",
+  "en": "So she forgot about your tart idea?"
+ },
+ {
+  "who": "mat",
+  "fr": "Elle m'a quand même demandé pourquoi il y avait",
+  "en": "She still asked me why there was"
+ },
+ {
+  "who": "mat",
+  "fr": "de la farine sur la poignée de la porte.",
+  "en": "flour on the door handle."
+ },
+ {
+  "who": "lea",
+  "fr": "Parfois, faire la tarte ensemble,",
+  "en": "Sometimes, making the tart together"
+ },
+ {
+  "who": "lea",
+  "fr": "ça aurait aussi été le bon choix.",
+  "en": "would also have been the right choice."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça dépend du soir.",
+  "en": "It depends on the evening."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Ce soir-là,",
+  "en": "Yes. That evening,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'avais surtout envie",
+  "en": "what I really wanted"
+ },
+ {
+  "who": "mat",
+  "fr": "de sortir prendre l'air avec elle.",
+  "en": "was to go out for some fresh air with her."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça m'a fait du bien.",
+  "en": "It did me good.",
+  "emote": "coeur"
+ },
+ {
+  "who": "lea",
+  "fr": "Si vous voyez une dépense",
+  "en": "If you see an expense"
+ },
+ {
+  "who": "lea",
+  "fr": "qui vous fait gagner du temps,",
+  "en": "that saves you time,"
+ },
+ {
+  "who": "lea",
+  "fr": "posez-vous la question avec des mots simples :",
+  "en": "ask yourself the question in simple words:"
+ },
+ {
+  "who": "lea",
+  "fr": "« Qu'est-ce que j'aimerais faire de ce temps ? »",
+  "en": "\"What would I like to do with this time?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Tu sais, je suis un peu en train de donner",
+  "en": "You know, I'm kind of giving"
+ },
+ {
+  "who": "mat",
+  "fr": "des conseils alors que j'ai toujours la photo",
+  "en": "advice while I still have the photo"
+ },
+ {
+  "who": "mat",
+  "fr": "de la chaise sous les yeux.",
+  "en": "of the chair in front of me."
+ },
+ {
+  "who": "lea",
+  "fr": "Justement. Regarde la photo maintenant.",
+  "en": "Exactly. Look at the photo now."
+ },
+ {
+  "who": "lea",
+  "fr": "Si le monsieur et le beau salon étaient coupés,",
+  "en": "If the man and the nice living room were cut out,"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'est-ce que tu aimerais encore",
+  "en": "what would you still like"
+ },
+ {
+  "who": "lea",
+  "fr": "dans cette chaise ?",
+  "en": "about this chair?"
+ },
+ {
+  "who": "mat",
+  "fr": "L'accoudoir. Ça manque sur la mienne",
+  "en": "The armrest. Mine doesn't have one"
+ },
+ {
+  "who": "mat",
+  "fr": "quand je lis longtemps.",
+  "en": "when I read for a long time."
+ },
+ {
+  "who": "mat",
+  "fr": "Et le tissu a l'air doux.",
+  "en": "And the fabric looks soft."
+ },
+ {
+  "who": "lea",
+  "fr": "Va l'essayer un jour, si elle te plaît encore.",
+  "en": "Go and try it one day, if you still like it."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu sauras si tu aimes la chaise",
+  "en": "You'll know if you like the chair"
+ },
+ {
+  "who": "lea",
+  "fr": "quand tu es assis dessus.",
+  "en": "when you're sitting on it."
+ },
+ {
+  "who": "mat",
+  "fr": "Et je peux aussi essayer de lire",
+  "en": "And I could also try reading"
+ },
+ {
+  "who": "mat",
+  "fr": "dans le fauteuil qui est déjà chez moi.",
+  "en": "in the armchair I already have at home."
+ },
+ {
+  "who": "mat",
+  "fr": "Il est caché sous un sac de linge depuis jeudi.",
+  "en": "It's been hidden under a laundry bag since Thursday."
+ },
+ {
+  "who": "lea",
+  "fr": "On peut appeler ça un essayage à domicile.",
+  "en": "We can call that a home fitting."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, avec une machine à laver à la fin.",
+  "en": "Yes, with a washing machine at the end.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Tu sais quel moment j'ai préféré le jour",
+  "en": "You know which moment I liked best"
+ },
+ {
+  "who": "lea",
+  "fr": "de la brocante ?",
+  "en": "the day of the flea market?"
+ },
+ {
+  "who": "lea",
+  "fr": "Quand on est arrivées chez moi",
+  "en": "When we got back to my place"
+ },
+ {
+  "who": "lea",
+  "fr": "et qu'on s'est rendu compte",
+  "en": "and realised"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'on avait marché deux heures",
+  "en": "we'd walked for two hours"
+ },
+ {
+  "who": "lea",
+  "fr": "pour revenir [les mains vides.]",
+  "en": "to come back empty-handed.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "J'aurais au moins demandé un reçu",
+  "en": "I'd at least have asked for a receipt"
+ },
+ {
+  "who": "mat",
+  "fr": "pour les deux heures.",
+  "en": "for the two hours."
+ },
+ {
+  "who": "lea",
+  "fr": "Mon amie a tiré une feuille de mon cahier",
+  "en": "My friend tore a page out of my notebook"
+ },
+ {
+  "who": "lea",
+  "fr": "et m'a dessiné le fameux pot en citron.",
+  "en": "and drew me the famous lemon pot."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle lui a ajouté quatre trous énormes",
+  "en": "She added four huge holes"
+ },
+ {
+  "who": "lea",
+  "fr": "et un cactus beaucoup trop grand.",
+  "en": "and a cactus that was way too big."
+ },
+ {
+  "who": "mat",
+  "fr": "Et tu l'as gardé ?",
+  "en": "And did you keep it?"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui, dans l'entrée.",
+  "en": "Yes, in the hallway."
+ },
+ {
+  "who": "lea",
+  "fr": "Certains matins,",
+  "en": "Some mornings,"
+ },
+ {
+  "who": "lea",
+  "fr": "je ris encore de la tête du cactus.",
+  "en": "I still laugh at the cactus's face."
+ },
+ {
+  "who": "lea",
+  "fr": "Et vous,",
+  "en": "And you,"
+ },
+ {
+  "who": "lea",
+  "fr": "quel détail vous revient quand vous pensez",
+  "en": "what detail comes back when you think"
+ },
+ {
+  "who": "lea",
+  "fr": "à un bon moment de votre semaine ?",
+  "en": "of a good moment from your week?"
+ },
+ {
+  "who": "mat",
+  "fr": "On peut commencer par",
+  "en": "You can start with",
+  "board": {
+   "mode": "formula",
+   "bg": "carnet",
+   "title": "Pour raconter un bon moment",
+   "parts": [
+    "Cette semaine,",
+    "j'ai aimé",
+    "+ infinitif"
+   ],
+   "ex": [
+    "Cette semaine,",
+    "j'ai aimé",
+    "marcher avec ma sœur"
+   ],
+   "en": "This week, I enjoyed walking with my sister.",
+   "note": "+ parce que… = le petit détail",
+   "exAt": 2
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "« Cette semaine, j'ai aimé… » Je dirais :",
+  "en": "\"This week, I enjoyed…\" I'd say:"
+ },
+ {
+  "who": "mat",
+  "fr": "« Cette semaine, j'ai aimé marcher avec ma sœur",
+  "en": "\"This week, I enjoyed walking with my sister"
+ },
+ {
+  "who": "mat",
+  "fr": "parce qu'on avait le temps de parler. »",
+  "en": "because we had time to talk.\"",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Et pour parler d'argent, vous pouvez essayer :",
+  "en": "And to talk about money, you can try:",
+  "board": {
+   "mode": "fill",
+   "bg": "liege",
+   "sentence": "Ça vaut le ___ de prendre le train.",
+   "answer": "coup",
+   "hint": "ça vaut le… ?",
+   "en": "It's worth taking the train.",
+   "reveal": 2
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "« Ça vaut le coup de dépenser un peu pour… »",
+  "en": "\"It's worth spending a little on…\""
+ },
+ {
+  "who": "lea",
+  "fr": "Pour moi, ça vaut le coup",
+  "en": "For me, it's worth it"
+ },
+ {
+  "who": "lea",
+  "fr": "de prendre un billet de train",
+  "en": "to buy a train ticket"
+ },
+ {
+  "who": "lea",
+  "fr": "pour passer deux jours avec une amie.",
+  "en": "to spend two days with a friend.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Vous pouvez aussi parler",
+  "en": "You can also talk"
+ }
+]

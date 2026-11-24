@@ -1,0 +1,530 @@
+[
+ {
+  "who": "lea",
+  "fr": "reprendre ma présentation calmement,",
+  "en": "pick up my presentation calmly,"
+ },
+ {
+  "who": "lea",
+  "fr": "ça m'avait fait du bien.",
+  "en": "that had done me good."
+ },
+ {
+  "who": "mat",
+  "fr": "Et toi, au départ,",
+  "en": "And at the start,"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'est-ce qui t'a bloquée",
+  "en": "what held you back"
+ },
+ {
+  "who": "mat",
+  "fr": "au moment de dire « quinze euros » ?",
+  "en": "when it came to saying \"fifteen euros\"?"
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais peur qu'on pense",
+  "en": "I was afraid people would think",
+  "emote": "gene"
+ },
+ {
+  "who": "lea",
+  "fr": "que je tenais moins à elle.",
+  "en": "I cared less about her."
+ },
+ {
+  "who": "lea",
+  "fr": "Cinquante euros, dans ma tête,",
+  "en": "Fifty euros, in my head,"
+ },
+ {
+  "who": "lea",
+  "fr": "c'était devenu une façon de dire :",
+  "en": "had become a way of saying:"
+ },
+ {
+  "who": "lea",
+  "fr": "« Regardez, moi aussi,",
+  "en": "\"Look, me too,"
+ },
+ {
+  "who": "lea",
+  "fr": "je suis une bonne collègue. »",
+  "en": "I'm a good colleague.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Tu croyais que les gens allaient lire le montant",
+  "en": "You thought people would read the amount",
+  "board": {
+   "mode": "fact",
+   "bg": "carnet",
+   "text": "À l'école, en France, on note les élèves sur 20.",
+   "number": "20",
+   "numberLabel": "une note sur vingt",
+   "icon": "etudes",
+   "en": "In French schools, marks are out of 20.",
+   "stamp": "FRANCE",
+   "textAt": 1
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "comme une note sur vingt.",
+  "en": "like a mark out of twenty."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est ça.",
+  "en": "That's it."
+ },
+ {
+  "who": "lea",
+  "fr": "Et je fais parfois la même chose",
+  "en": "And I sometimes do the same thing",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "avec mon travail.",
+  "en": "with my job."
+ },
+ {
+  "who": "lea",
+  "fr": "Quelqu'un parle de sa nouvelle augmentation",
+  "en": "Someone mentions their new pay rise"
+ },
+ {
+  "who": "lea",
+  "fr": "et je commence",
+  "en": "and I start"
+ },
+ {
+  "who": "lea",
+  "fr": "à revoir toute ma vie en trois arrêts de métro.",
+  "en": "rethinking my whole life in three metro stops."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah oui.",
+  "en": "Oh yes."
+ },
+ {
+  "who": "mat",
+  "fr": "Au premier arrêt, tu es contente pour la personne.",
+  "en": "At the first stop, you're happy for them."
+ },
+ {
+  "who": "mat",
+  "fr": "Au deuxième, tu te demandes",
+  "en": "At the second, you wonder"
+ },
+ {
+  "who": "mat",
+  "fr": "si tu as raté quelque chose.",
+  "en": "if you've missed something."
+ },
+ {
+  "who": "lea",
+  "fr": "Et au troisième, tu as oublié de descendre.",
+  "en": "And at the third, you forgot to get off."
+ },
+ {
+  "who": "mat",
+  "fr": "[Ça sent le vécu.]",
+  "en": "Sounds like experience talking.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Un peu. Bien sûr, si mon salaire est trop bas,",
+  "en": "A bit. Of course, if my salary is too low,"
+ },
+ {
+  "who": "lea",
+  "fr": "je peux en parler au travail.",
+  "en": "I can bring it up at work.",
+  "illus": "travail",
+  "label": "le travail"
+ },
+ {
+  "who": "mat",
+  "fr": "Ça aide de distinguer les deux.",
+  "en": "It helps to keep the two apart."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu peux demander",
+  "en": "You can ask"
+ },
+ {
+  "who": "mat",
+  "fr": "à être mieux payée et rester fière",
+  "en": "to be paid better and still be proud"
+ },
+ {
+  "who": "mat",
+  "fr": "du travail que tu as fait ce matin,",
+  "en": "of the work you did this morning,"
+ },
+ {
+  "who": "mat",
+  "fr": "même si la réponse tarde.",
+  "en": "even if the answer takes a while."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. Et dans le groupe,",
+  "en": "Yes. And in the group,"
+ },
+ {
+  "who": "lea",
+  "fr": "je n'avais pas besoin d'expliquer mes lunettes",
+  "en": "I didn't need to explain my glasses"
+ },
+ {
+  "who": "lea",
+  "fr": "ou de raconter la fin de mon mois.",
+  "en": "or describe the end of my month."
+ },
+ {
+  "who": "mat",
+  "fr": "Pour le cadeau, « ce mois-ci,",
+  "en": "For the present, \"this month,",
+  "board": {
+   "mode": "word",
+   "note": "= c'est plus cher que ce que j'ai prévu de dépenser",
+   "icon": "argent"
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "je peux mettre quinze euros », ça suffit.",
+  "en": "I can put in fifteen euros\" is enough."
+ },
+ {
+  "who": "mat",
+  "fr": "Ou encore : [« Ça dépasse mon budget. »]",
+  "en": "Or else: \"That's over my budget.\"",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Toi, est-ce qu'il y a une dépense",
+  "en": "What about you, is there a purchase"
+ },
+ {
+  "who": "lea",
+  "fr": "qui t'a vraiment changé la vie ?",
+  "en": "that really changed your life?"
+ },
+ {
+  "who": "mat",
+  "fr": "Mon vélo électrique,",
+  "en": "My electric bike,"
+ },
+ {
+  "who": "mat",
+  "fr": "malgré des débuts [peu glorieux.]",
+  "en": "despite a less-than-glorious start."
+ },
+ {
+  "who": "mat",
+  "fr": "La première semaine,",
+  "en": "The first week,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'ai roulé dix minutes avant",
+  "en": "I rode for ten minutes before"
+ },
+ {
+  "who": "mat",
+  "fr": "de comprendre pourquoi",
+  "en": "I understood why"
+ },
+ {
+  "who": "mat",
+  "fr": "l'assistance ne marchait pas.",
+  "en": "the motor assist wasn't working."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu avais oublié de l'allumer ?",
+  "en": "Had you forgotten to switch it on?"
+ },
+ {
+  "who": "mat",
+  "fr": "La batterie était encore",
+  "en": "The battery was still"
+ },
+ {
+  "who": "mat",
+  "fr": "sur la table de la cuisine.",
+  "en": "on the kitchen table."
+ },
+ {
+  "who": "lea",
+  "fr": "Dix minutes avec un vélo très lourd",
+  "en": "Ten minutes on a very heavy bike",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "et beaucoup de confiance.",
+  "en": "and lots of confidence."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Avec la batterie,",
+  "en": "Yes. With the battery,"
+ },
+ {
+  "who": "mat",
+  "fr": "je gagne vingt minutes sur mon trajet du soir.",
+  "en": "I save twenty minutes on my evening commute."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah oui, le bus",
+  "en": "Oh yes, the bus"
+ },
+ {
+  "who": "lea",
+  "fr": "que tu prenais sur le grand boulevard !",
+  "en": "you used to take on the big boulevard!"
+ },
+ {
+  "who": "lea",
+  "fr": "Tu m'envoyais parfois des messages",
+  "en": "You'd sometimes text me"
+ },
+ {
+  "who": "lea",
+  "fr": "depuis le même feu rouge.",
+  "en": "from the same red light."
+ },
+ {
+  "who": "mat",
+  "fr": "Maintenant, je passe derrière la médiathèque.",
+  "en": "Now I go behind the media library."
+ },
+ {
+  "who": "mat",
+  "fr": "J'arrive assez tôt pour prendre",
+  "en": "I arrive early enough to pick up"
+ },
+ {
+  "who": "mat",
+  "fr": "des livres avant la fermeture.",
+  "en": "some books before closing time."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu changes de trajet",
+  "en": "You change your route"
+ },
+ {
+  "who": "lea",
+  "fr": "et tu retrouves une petite partie de ta soirée.",
+  "en": "and you get back a little bit of your evening."
+ },
+ {
+  "who": "mat",
+  "fr": "Et des livres sur le pain",
+  "en": "And books about bread"
+ },
+ {
+  "who": "mat",
+  "fr": "que je n'ai pas encore rendus.",
+  "en": "that I haven't returned yet."
+ },
+ {
+  "who": "mat",
+  "fr": "Monsieur Bulle a toujours beaucoup de lecture.",
+  "en": "Monsieur Bulle always has lots to read."
+ },
+ {
+  "who": "lea",
+  "fr": "Monsieur Bulle, c'est son levain.",
+  "en": "Monsieur Bulle is his sourdough starter."
+ },
+ {
+  "who": "lea",
+  "fr": "Il vit dans son frigo",
+  "en": "He lives in his fridge"
+ },
+ {
+  "who": "lea",
+  "fr": "et il ne va jamais à la médiathèque en personne.",
+  "en": "and never goes to the library in person."
+ },
+ {
+  "who": "mat",
+  "fr": "Il est très pris le samedi.",
+  "en": "He's very busy on Saturdays.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Et quand le vélo était neuf,",
+  "en": "And when the bike was new,"
+ },
+ {
+  "who": "lea",
+  "fr": "c'est quoi qui te plaisait le plus ?",
+  "en": "what did you like the most?"
+ },
+ {
+  "who": "mat",
+  "fr": "Au début, j'adorais regarder",
+  "en": "At first, I loved looking at"
+ },
+ {
+  "who": "mat",
+  "fr": "le petit écran sur le guidon.",
+  "en": "the little screen on the handlebars."
+ },
+ {
+  "who": "mat",
+  "fr": "Maintenant, je le regarde surtout",
+  "en": "Now I mostly look at it"
+ },
+ {
+  "who": "mat",
+  "fr": "pour vérifier la batterie.",
+  "en": "to check the battery."
+ },
+ {
+  "who": "mat",
+  "fr": "Mais je suis toujours content",
+  "en": "But I'm still happy"
+ },
+ {
+  "who": "mat",
+  "fr": "de rentrer plus tôt.",
+  "en": "to get home earlier."
+ },
+ {
+  "who": "lea",
+  "fr": "Et l'achat qui t'a le moins servi ?",
+  "en": "And the purchase you used the least?"
+ },
+ {
+  "who": "mat",
+  "fr": "Il est derrière moi. Le projecteur.",
+  "en": "It's behind me. The projector."
+ },
+ {
+  "who": "lea",
+  "fr": "Oh, le cinéma du vendredi !",
+  "en": "Oh, Friday cinema night!",
+  "emote": "idee"
+ },
+ {
+  "who": "mat",
+  "fr": "J'avais dit ça à tout le monde.",
+  "en": "I'd told everyone about it."
+ },
+ {
+  "who": "mat",
+  "fr": "On allait choisir un film,",
+  "en": "We were going to pick a film,"
+ },
+ {
+  "who": "mat",
+  "fr": "faire du pop-corn, inviter ma sœur.",
+  "en": "make popcorn, invite my sister."
+ },
+ {
+  "who": "mat",
+  "fr": "Le premier soir,",
+  "en": "The first evening,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'ai passé quarante minutes",
+  "en": "I spent forty minutes"
+ },
+ {
+  "who": "mat",
+  "fr": "à chercher un mur blanc.",
+  "en": "looking for a white wall."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu habites là depuis quand, déjà ?",
+  "en": "How long have you lived there again?"
+ },
+ {
+  "who": "mat",
+  "fr": "Assez longtemps pour savoir",
+  "en": "Long enough to know"
+ },
+ {
+  "who": "mat",
+  "fr": "que j'ai surtout des étagères.",
+  "en": "that I mostly have shelves."
+ },
+ {
+  "who": "mat",
+  "fr": "On a fini par regarder le film chez ma sœur,",
+  "en": "We ended up watching the film at my sister's,"
+ },
+ {
+  "who": "mat",
+  "fr": "sur sa vieille télé.",
+  "en": "on her old TV."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle a fait des crêpes.",
+  "en": "She made crêpes.",
+  "illus": "repas",
+  "label": "des crêpes"
+ },
+ {
+  "who": "lea",
+  "fr": "Et le projecteur ?",
+  "en": "And the projector?"
+ },
+ {
+  "who": "mat",
+  "fr": "Il prend la poussière.",
+  "en": "It's gathering dust.",
+  "emote": "triste"
+ },
+ {
+  "who": "mat",
+  "fr": "J'aurais bien aimé que tu me demandes",
+  "en": "I wish you'd asked me"
+ },
+ {
+  "who": "mat",
+  "fr": "d'abord qui je voulais voir le vendredi soir.",
+  "en": "first who I wanted to see on Friday nights."
+ },
+ {
+  "who": "lea",
+  "fr": "Ta sœur ?",
+  "en": "Your sister?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. On s'envoyait des messages",
+  "en": "Yes. We kept texting each other"
+ },
+ {
+  "who": "mat",
+  "fr": "pour se dire qu'on devait se voir.",
+  "en": "to say we should see each other."
+ },
+ {
+  "who": "mat",
+  "fr": "Même après l'achat,",
+  "en": "Even after the purchase,"
+ }
+]

@@ -415,7 +415,7 @@ bubs.forEach(b => { const ss = sessions.find(ss => b.t < ss.e + 0.6 && b.t + BUB
 if (sessions.length && sessions[sessions.length - 1].e + 0.8 > RECAP_AT) throw new Error('board runs into the recap');
 
 /* ---------- story cutaways (episode.json "stories", see tools/story.mjs) ---------- */
-const STORY = buildStories(EP.stories, { chunks, ILLUS: sandbox.ILLUS, OUT_LEA: sandbox.OUT_LEA, OUT_MAT: sandbox.OUT_MAT, lea: EP.lea, mat: EP.mat
+const STORY = buildStories(EP.stories, { chunks, ILLUS: sandbox.ILLUS, OUT_LEA: sandbox.OUT_LEA, OUT_MAT: sandbox.OUT_MAT, lea: EP.lea, mat: EP.mat, root: ROOT
   });
 STORY.wins.forEach(w => {
   const ss = sessions.find(ss => w.s < ss.e + 0.8 && w.e > ss.s - 0.8); if (ss) throw new Error(`story ${w.k} overlaps the board at ${ss.s.toFixed(1)}–${ss.e.toFixed(1)}s`);

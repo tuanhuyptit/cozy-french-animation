@@ -17,6 +17,8 @@
 import { SCENES as BOOK_SCENES } from '../../books/scenes.mjs';
 import { PERSON, ICON as BICON } from '../../books/kit.mjs';
 import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import rough from './rough.esm.js';
 
 // shared drawing data at the repo root (see data/excalidraw/CREDITS.md): Excalidraw library drawings (MIT)
@@ -24,6 +26,17 @@ const DATA = new URL('../../data/', import.meta.url);
 const lazyJSON = f => { let v; return () => v ??= JSON.parse(fs.readFileSync(new URL(f, DATA), 'utf8')); };
 const EXI = lazyJSON('excalidraw/items.json'), EXN = lazyJSON('excalidraw/names.json');
 const RG = rough.generator();
+// real photos: "src" = a file in <episode>/assets/photos/ or in the shared library data/photos/ (copied into the episode on build).
+// Licences + credits: data/photos/CREDITS.md (CC BY lines go into the YouTube description).
+const PHOTO_LIB = new URL('photos/', DATA);
+const photoDims = {};
+function photoFile(root, src, where) {
+  if (!root) throw new Error(`${where}: photo beats need ctx.root (episode folder)`);
+  const dst = path.join(root, 'assets/photos', src), lib = new URL(src, PHOTO_LIB).pathname;
+  if (!fs.existsSync(dst)) { if (!fs.existsSync(lib)) throw new Error(`${where}: photo "${src}" not in assets/photos/ nor data/photos/`); fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.copyFileSync(lib, dst); }
+  const [iw, ih] = photoDims[dst] ??= execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', dst]).toString().trim().split(',').map(Number);
+  return { rel: `assets/photos/${src}`, iw, ih };
+}
 const CAVEAT = new URL('../../brand/fonts/Caveat-700-latin.woff2', import.meta.url);   // handwriting font (OFL), embedded only when a story writes by hand
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -230,12 +243,24 @@ const CORSE = `M${MX(9.4).toFixed(0)} ${MY(43.0).toFixed(0)} L${MX(9.55).toFixed
 //         underline {x, y, width} squiggle · write {text, x, y, size?} handwriting (Caveat) letter by letter · draw {icon, x, y, size?, label?} one drawing traced
 //         title/text {mark: "word"} = marker highlight swept behind that word
 // boards: flap {lines: ["PARIS 08:15", …], title?} split-flap departure board · wheel {value: "1 000", label?, size?, d?} rolling digits
+// explainer kit (2026-11-24: real photos + coded text animations, all reusable):
+//         photo {src, kind: print|polaroid|cut|full, x?, y?, width?, h?, rot?, cap?, sub?, kb?: [1, 1.08], fx?, fy?, raw?} real photo
+//               print = taped print · polaroid = white frame + handwritten cap · cut = transparent PNG sticker · full = full page (Ken Burns, behind everything)
+//               several polaroids on one page = a collage. Photos get a light warm grade unless raw: true.
+//         label {text, sub?, at: [x,y], x, y, color?} dot on the spot + hand-drawn leader line + paper label (name things in a photo)
+//         zoom {x, y, s?: 1.35, d?: 1.2} camera pushes in on (x,y) of the page; "until" eases back out. Several zooms chain.
+//         define {word, tag?, ipa?, def, en?, ex?, defAt?: {c,w}, x?, y?} dictionary card: word + marker, simple-French definition word by word
+//         flow {items: [{text, icon?, c?, w?}], x?, y?, hl?: false} boxes joined by drawn arrows, each at its word (cause → effect, chains)
+//         quote {text, by?, mark?, x?, y?, d?} big « quote », words fade in, marker on one word
+//         receipt {title?, lines: [{text, v?, hand?: true, strike?: true, c?, w?}], total?: {text, v}, x?, y?} till receipt prints, lines appear (hand = scribbled pen note)
+//         chat {title?, msgs: [{text, me?: true, who?, hearts?: n, heartsAt?: {c,w}, c?, w?}], x?, y?} phone with chat bubbles popping, ♥ reactions
 // Icons everywhere: demo ILLUS names · "b:<books icon>" · "x:<drawing>" from data/excalidraw/names.json (emoji faces e-*, 
 //         objects: laptop smartphone clock calendar mail home basket alarm bell pencil letter parcel microphone headphones flag target…) · or a character.
 // Every drawing is traced (drawn on) when it appears; boxes have rough.js sketchy frames and "boil" (re-pose by ~1 px every 0.1 s).
 export const BEATS = ['face', 'hold', 'drop', 'bob', 'work', 'walk', 'droop', 'band', 'enter', 'exit', 'say', 'whisper', 'zzz', 'title', 'text', 'note', 'stamp',
   'icons', 'list', 'vs', 'map', 'calendar', 'count', 'clock', 'bars', 'battery', 'dream', 'heart', 'burst', 'pile', 'sky', 'hide',
-  'arrow', 'circle', 'underline', 'write', 'draw', 'flap', 'wheel'];
+  'arrow', 'circle', 'underline', 'write', 'draw', 'flap', 'wheel',
+  'photo', 'label', 'zoom', 'define', 'flow', 'quote', 'receipt', 'chat'];
 
 
 // ctx: { chunks, ILLUS, OUT_LEA, OUT_MAT, lea, mat }
@@ -261,7 +286,7 @@ export function buildStories(list, ctx) {
     cast.forEach((c, i) => { if (c.x === undefined) c.x = cast.length === 1 ? 760 : [620, 1240, 940][i] ?? 940; });
     const castIds = new Set(cast.map(c => c.id));
     const R = `#st${k}`;
-    let fx = '', svgFx = '', code = '';
+    let fx = '', svgFx = '', bgFx = '', code = '';
     const at = b => R2(wordT(k, b, `${where0} beat ${b.do}`));
     const endOf = b => b.until ? R2(wordT(k, b.until, `${where0} beat ${b.do} until`)) : null;
     const cs = on => { if (!castIds.has(on)) throw new Error(`${where0}: beat needs "on" = a cast id (${[...castIds].join(', ') || 'no cast'})`); return `${R}c${on}`; };
@@ -279,6 +304,8 @@ export function buildStories(list, ctx) {
       const box = (inner, x, y, cls = '') => { fx += `<div class="st-box ${cls}" style="left:${x}px;top:${y}px"><div class="st-bo"><div id="${id}" class="st-in">${inner}</div></div></div>`; return inner; };
       const popIn = (sel = `#${id}`, dt = t) => { code += `tl.fromTo('${sel}',{opacity:0,scale:.3,y:24},{opacity:1,scale:1,y:0,duration:.45,ease:'back.out(2)',immediateRender:false},${R2(dt)});`; };
       const out = (sel = `#${id}`) => { if (end) code += `tl.to('${sel}',{opacity:0,duration:.35,immediateRender:false},${end});`; };
+      const tAt = (it, def) => it.c !== undefined || it.w !== undefined ? +R2(wordT(k, { c: it.c ?? b.c, w: it.w }, where)) : def;
+      const stop = (end ? +end : OUT) - t;
       switch (b.do) {
         case 'face': code += faceCode(cs(b.on), b.face, t); break;
         case 'hold': { armed(b.on, 'hold'); const C = cs(b.on); if (!PROPS[b.prop]) throw new Error(`${where}: prop ${b.prop} (have: ${Object.keys(PROPS).join(', ')})`);
@@ -443,17 +470,92 @@ export function buildStories(list, ctx) {
           popIn(); let n = 0;
           [...val].forEach(ch => { if (!/\d/.test(ch)) return; const k2 = n++; code += `tl.fromTo('#${id}d${k2}',{yPercent:0},{yPercent:${-(20 + +ch) / 30 * 100},duration:${R2(dd - k2 * .1)},ease:'power3.out',immediateRender:false},${R2(t + .2 + k2 * .1)});`; });
           sfx.push(...Array.from({ length: Math.floor(dd / .12) }, (_, q) => ({ t: t + .2 + q * .12, k: 'tick' })), { t: t + .2 + dd, k: 'ding' }); out(); break; }
+        // ---- explainer kit: real photos + coded text animations ----
+        case 'photo': { const ph = photoFile(ctx.root, b.src, where), kind = b.kind || (b.src.endsWith('.png') ? 'cut' : 'print');
+          const grade = b.raw ? '' : 'filter:sepia(.14) saturate(.9) contrast(1.04) brightness(1.02);', [k0, k1] = b.kb || (kind === 'full' ? [1.02, 1.12] : [1, 1.07]);
+          if (kind === 'full') {
+            bgFx += `<div class="st-full" id="${id}"><img src="${ph.rel}" style="${grade}transform-origin:${b.fx ?? 50}% ${b.fy ?? 50}%" alt=""></div>`;
+            code += `tl.fromTo('#${id}',{opacity:0},{opacity:1,duration:.35,immediateRender:false},${R2(t)});tl.fromTo('#${id} img',{scale:${k0}},{scale:${k1},duration:${R2(Math.max(.5, stop))},ease:'none',immediateRender:false},${R2(t)});`;
+            out(); sfx.push({ t, k: 'swish' }); break;
+          }
+          const rot = b.rot ?? [-4, 3, -2, 4, -3, 2][j % 6], cap = b.cap ? `<div class="st-phcap">${esc(b.cap)}${b.sub ? `<small>${esc(b.sub)}</small>` : ''}</div>` : '';
+          let inner;
+          if (kind === 'cut') { const w = b.width ?? 420, pad = Math.round(Math.max(ph.iw, ph.ih) * .02);
+            inner = `<div class="st-ph cut" style="transform:rotate(${rot}deg)"><svg viewBox="${-pad} ${-pad} ${ph.iw + 2 * pad} ${ph.ih + 2 * pad}" width="${w}" height="${Math.round(w * (ph.ih + 2 * pad) / (ph.iw + 2 * pad))}" overflow="visible"><defs><filter id="${id}k" x="-8%" y="-8%" width="116%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="${pad}" result="d"/><feFlood flood-color="#fffaf0"/><feComposite in2="d" operator="in" result="w"/><feDropShadow in="w" dx="0" dy="${pad}" stdDeviation="${pad}" flood-color="#3a2418" flood-opacity=".35" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><image href="${ph.rel}" width="${ph.iw}" height="${ph.ih}" filter="url(#${id}k)" style="${grade}"/></svg>${cap}</div>`;
+          } else { const w = b.width ?? (kind === 'polaroid' ? 400 : 560), h = b.h ?? Math.round(kind === 'polaroid' ? w : w * ph.ih / ph.iw);
+            if (kind === 'polaroid') usesCaveat = true;
+            inner = `<div class="st-ph ${kind}" style="transform:rotate(${rot}deg)"><div class="st-phf" style="width:${w}px;height:${h}px"><img src="${ph.rel}" style="width:${w}px;height:${h}px;${grade}" alt=""></div><i class="st-tape"></i>${cap}</div>`; }
+          box(inner, b.x ?? 960, b.y ?? 400);
+          code += `tl.fromTo('#${id}',{opacity:0,y:70,scale:.78,rotation:-7},{opacity:1,y:0,scale:1,rotation:0,duration:.55,ease:'back.out(1.6)',immediateRender:false},${R2(t)});`;
+          if (kind !== 'cut') code += `tl.fromTo('#${id} img',{scale:${k0}},{scale:${k1},duration:${R2(Math.max(.5, stop))},ease:'none',immediateRender:false},${R2(t)});`;
+          if (b.cap) code += `tl.fromTo('#${id} .st-phcap',{opacity:0,y:10},{opacity:1,y:0,duration:.35,immediateRender:false},${R2(t + .45)});`;
+          out(); sfx.push({ t, k: kind === 'cut' ? 'pop' : 'paper' }); break; }
+        case 'label': { const [ax, ay] = b.at, x = b.x ?? ax + 220, y = b.y ?? ay - 140, col = b.color ?? '#b8552a';
+          svgFx += `<g id="${id}l">${rdraw(RG.line(x, y, ax, ay, ro({ stroke: col, strokeWidth: 5, roughness: .8 })))}<circle id="${id}d" cx="${ax}" cy="${ay}" r="12" fill="${col}" stroke="#fffaf0" stroke-width="5" opacity="0"/></g>`;
+          box(`<div class="st-label" style="--c:${col}">${esc(b.text)}${b.sub ? `<small>${esc(b.sub)}</small>` : ''}</div>`, x, y);
+          code += `tl.fromTo('#${id}d',{opacity:0,scale:0,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},${R2(t)});` + drawCode(`#${id}l`, t + .1, 'stroke-dashoffset="1"', .4);
+          popIn(`#${id}`, t + .35); out(); out(`#${id}l`); sfx.push({ t, k: 'pop' }, { t: t + .1, k: 'scribble' }); break; }
+        case 'zoom': { const s2 = b.s ?? 1.35, C = `${R}cam`;
+          code += `tl.to('${C}',{scale:${s2},x:${R2(b.x * (1 - s2))},y:${R2(b.y * (1 - s2))},duration:${b.d ?? 1.2},ease:'power2.inOut',immediateRender:false},${R2(t)});`;
+          if (end) code += `tl.to('${C}',{scale:1,x:0,y:0,duration:${b.d ?? 1.2},ease:'power2.inOut',immediateRender:false},${end});`;
+          sfx.push({ t, k: 'swish' }); break; }
+        case 'define': { const dw = String(b.def).split(/\s+/), dt = b.defAt ? +R2(wordT(k, b.defAt, where)) : t + .8, step = Math.min(.14, 1.6 / dw.length);
+          box(`<div class="st-def">${rframe('#fffaf0')}<div class="st-dh"><span class="st-dw"><i class="st-mk" id="${id}mk"></i>${esc(b.word)}</span>${b.tag ? `<em>${esc(b.tag)}</em>` : ''}</div>${b.ipa ? `<div class="st-dipa">${esc(b.ipa)}</div>` : ''}
+            <div class="st-dd">${dw.map((w, i) => `<span class="st-w" id="${id}w${i}">${esc(w)}</span>`).join(' ')}</div>${b.en ? `<div class="st-den" id="${id}en">${esc(b.en)}</div>` : ''}${b.ex ? `<div class="st-dex" id="${id}ex">« ${esc(b.ex)} »</div>` : ''}</div>`, b.x ?? 960, b.y ?? 390);
+          popIn(); code += `tl.fromTo('#${id}mk',{scaleX:0},{scaleX:1,duration:.45,ease:'power2.out',immediateRender:false},${R2(t + .45)});`;
+          dw.forEach((_, i) => code += `tl.fromTo('#${id}w${i}',{opacity:0,y:16},{opacity:1,y:0,duration:.25,immediateRender:false},${R2(dt + i * step)});`);
+          const t2 = dt + dw.length * step + .3;
+          if (b.en) code += `tl.fromTo('#${id}en',{opacity:0},{opacity:1,duration:.4,immediateRender:false},${R2(t2)});`;
+          if (b.ex) code += `tl.fromTo('#${id}ex',{opacity:0,y:12},{opacity:1,y:0,duration:.4,immediateRender:false},${R2(t2 + .5)});`;
+          out(); sfx.push({ t, k: 'card' }, { t: t + .45, k: 'scribble' }); break; }
+        case 'flow': { const n = b.items.length, fs2 = n > 4 ? 34 : 40;
+          const arr = i => `<svg class="st-fa" viewBox="0 0 100 60" width="${n > 4 ? 70 : 100}" height="60">${rdraw(RG.line(6, 30, 90, 30, ro({ stroke: '#b8552a', strokeWidth: 6, roughness: .9 })))}${rdraw(RG.linearPath([[70, 12], [94, 30], [70, 48]], ro({ stroke: '#b8552a', strokeWidth: 6, roughness: .7 })))}</svg>`;
+          box(`<div class="st-flow">${b.items.map((it, i) => `${i ? `<span id="${id}a${i}">${arr(i)}</span>` : ''}<div class="st-fi" id="${id}i${i}" style="font-size:${fs2}px">${rframe(i === n - 1 && b.hl !== false ? '#fbe7d8' : '#fffaf0')}${it.icon ? iconSVG(ILLUS, it.icon, 120) : ''}<span>${esc(it.text)}</span></div>`).join('')}</div>`, b.x ?? 960, b.y ?? 400);
+          code += `tl.set('#${id}',{opacity:1},${R2(t)});`;
+          b.items.forEach((it, i) => { const ti = tAt(it, t + i * .9);
+            if (i) code += drawCode(`#${id}a${i}`, ti - .3, 'stroke-dashoffset="1"', .3);
+            code += `tl.fromTo('#${id}i${i}',{opacity:0,scale:.5,y:20},{opacity:1,scale:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(ti)});`;
+            if (it.icon) code += drawCode(`#${id}i${i}`, ti + .1, iconSVG(ILLUS, it.icon, 120));
+            sfx.push({ t: ti, k: 'pop' }, ...(i ? [{ t: ti - .3, k: 'scribble' }] : [])); });
+          code += `tl.set('#${id} .st-fi',{opacity:0},0);`; out(); break; }
+        case 'quote': { const words = String(b.text).split(/\s+/), mk = markIdx(words, b.mark), step = Math.min(.25, (b.d ?? words.length * .18) / words.length);
+          box(`<div class="st-quote"><span class="st-qm" id="${id}ql">«</span><span class="st-qt">${words.map((w, i) => `<span class="st-w" id="${id}w${i}">${i === mk ? `<i class="st-mk" id="${id}mk"></i>` : ''}${esc(w)}</span>`).join(' ')}</span><span class="st-qm" id="${id}qr">»</span>${b.by ? `<div class="st-qby" id="${id}by">— ${esc(b.by)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 380);
+          code += `tl.set('#${id}',{opacity:1},${R2(t)});tl.fromTo('#${id}ql',{opacity:0,scale:2.5},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(t)});`;
+          words.forEach((_, i) => code += `tl.fromTo('#${id}w${i}',{opacity:0,y:20},{opacity:1,y:0,duration:.35,immediateRender:false},${R2(t + .2 + i * step)});`);
+          const te = t + .2 + words.length * step;
+          code += `tl.fromTo('#${id}qr',{opacity:0,scale:2.5},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(te)});`;
+          if (mk >= 0) { code += `tl.fromTo('#${id}mk',{scaleX:0},{scaleX:1,duration:.45,ease:'power2.out',immediateRender:false},${R2(te + .2)});`; sfx.push({ t: te + .2, k: 'scribble' }); }
+          if (b.by) code += `tl.fromTo('#${id}by',{opacity:0,x:30},{opacity:1,x:0,duration:.4,immediateRender:false},${R2(te + .5)});`;
+          out(); sfx.push({ t, k: 'swish' }); break; }
+        case 'receipt': { const L = b.lines;
+          if (L.some(l => l.hand)) usesCaveat = true;
+          box(`<div class="st-rc">${b.title ? `<h4>${esc(b.title)}</h4><hr>` : ''}${L.map((l, i) => `<div class="st-rl${l.hand ? ' hand' : ''}" id="${id}l${i}"><span>${esc(l.text)}</span><b>${esc(l.v ?? '')}</b>${l.strike ? `<i class="st-rs" id="${id}s${i}"></i>` : ''}</div>`).join('')}${b.total ? `<hr><div class="st-rl tot" id="${id}tot"><span>${esc(b.total.text)}</span><b>${esc(b.total.v ?? '')}</b></div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          code += `tl.set('#${id}',{opacity:1},${R2(t)});tl.fromTo('#${id} .st-rc',{clipPath:'inset(0% 0% 100% 0%)',y:-30},{clipPath:'inset(0% 0% 0% 0%)',y:0,duration:.8,ease:'power1.out',immediateRender:false},${R2(t)});`;
+          let last = t + .5;
+          L.forEach((l, i) => { const ti = tAt(l, t + .7 + i * .6); last = Math.max(last, ti);
+            code += `tl.fromTo('#${id}l${i}',{opacity:0,x:${l.hand ? 0 : -20},scale:${l.hand ? 1.4 : 1}},{opacity:1,x:0,scale:1,duration:.3,immediateRender:false},${R2(ti)});`;
+            if (l.strike) code += `tl.fromTo('#${id}s${i}',{scaleX:0},{scaleX:1,duration:.3,immediateRender:false},${R2(ti + .5)});`;
+            sfx.push({ t: ti, k: l.hand ? 'scribble' : 'tick' }); });
+          if (b.total) { const tt = tAt(b.total, last + .7); code += `tl.fromTo('#${id}tot',{opacity:0,scale:1.3},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tt)});`; sfx.push({ t: tt, k: 'ding' }); }
+          code += `tl.set('#${id} .st-rl',{opacity:0},0);`; out(); sfx.push({ t, k: 'paper' }); break; }
+        case 'chat': {
+          box(`<div class="st-phone">${b.title ? `<div class="st-pt">${esc(b.title)}</div>` : ''}<div class="st-pm">${b.msgs.map((m, i) => `<div class="st-msg${m.me ? ' me' : ''}" id="${id}m${i}">${m.who && !m.me ? `<small>${esc(m.who)}</small>` : ''}<span>${esc(m.text)}</span>${m.hearts ? `<i class="st-hr" id="${id}h${i}">♥ ${m.hearts}</i>` : ''}</div>`).join('')}</div></div>`, b.x ?? 960, b.y ?? 400);
+          popIn();
+          b.msgs.forEach((m, i) => { const ti = tAt(m, t + .5 + i * 1.1);
+            code += `tl.fromTo('#${id}m${i}',{opacity:0,y:24,scale:.85},{opacity:1,y:0,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'pop' });
+            if (m.hearts) { const th = m.heartsAt ? +R2(wordT(k, m.heartsAt, where)) : ti + .9; code += `tl.fromTo('#${id}h${i}',{opacity:0,scale:0},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},${R2(th)});`; sfx.push({ t: th, k: 'tick' }); } });
+          code += `tl.set('#${id} .st-msg, #${id} .st-hr',{opacity:0},0);`; out(); break; }
         case 'hide': (b.ids || []).forEach(n => { const tgt = (st.beats || []).find(x => x.id === n); if (!tgt) throw new Error(`${where}: no beat with id "${n}"`); code += `tl.to('[id^="${tgt._el}"]',{opacity:0,duration:.35,immediateRender:false},${t});`; }); break;
       }
     });
     html += `<div class="st-page" id="st${k}">
-      ${placeHTML(st.place || 'papier', k)}
+      <div class="st-cam" id="st${k}cam">${placeHTML(st.place || 'papier', k)}${bgFx}
       <svg class="st-cast" viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0">${cast.map(c => castSVG(c, ctx, k)).join('')}${svgFx}</svg>
-      ${fx}
+      ${fx}</div>
       <div class="st-frame"></div>${st.tag ? `<div class="st-tag">${st.tag.includes('|') ? `<b>${esc(st.tag.split('|')[0])}</b> · ${esc(st.tag.split('|')[1])}` : esc(st.tag)}</div>` : ''}
     </div>`;
     boils.push([IN, OUT, k]);
-    js += `tl.set('${R}',{opacity:1},${R2(IN)});tl.set('${R}',{opacity:0},${R2(OUT)});`
+    js += `tl.set('${R}cam',{transformOrigin:'0px 0px',scale:1,x:0,y:0},0);tl.set('${R}',{opacity:1},${R2(IN)});tl.set('${R}',{opacity:0},${R2(OUT)});`
       + `Array.from(document.querySelectorAll('${R} .st-lay')).forEach(l=>{const kk=+l.dataset.k;if(kk)tl.fromTo(l,{x:0},{x:-60*kk,duration:${R2(OUT - IN)},ease:'none',immediateRender:false},${IN});});`
       + (st.tag ? `tl.fromTo('${R} .st-tag',{y:-120},{y:0,duration:.5,ease:'back.out(1.6)',immediateRender:false},${R2(IN + .2)});` : '') + code;
   });
@@ -530,6 +632,44 @@ export function buildStories(list, ctx) {
     .st-batt{display:flex;flex-direction:column;align-items:center;font:800 36px Nunito;color:#3a2e28}
     .st-dreamin{position:absolute;left:0;right:0;top:110px;display:flex;justify-content:center;gap:10px}
     .st-dreamlab{position:absolute;left:50%;top:-10px;transform:translateX(-50%);padding:8px 26px;background:#8fae8b;border-radius:12px;font:800 32px Nunito;color:#fffaf0;white-space:nowrap}
+    .st-cam{position:absolute;inset:0;transform-origin:0 0}
+    .st-full{position:absolute;inset:0;overflow:hidden;opacity:0} .st-full img{width:100%;height:100%;object-fit:cover;display:block}
+    .st-full::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(58,40,24,.35))}
+    .st-ph{position:relative;display:flex;flex-direction:column;align-items:center}
+    .st-ph.print,.st-ph.polaroid{background:#fffaf0;padding:16px 16px 18px;border-radius:4px;box-shadow:0 18px 34px rgba(0,0,0,.3)}
+    .st-ph.polaroid{padding-bottom:12px}
+    .st-phf{overflow:hidden;background:#d9c7a4} .st-phf img{display:block;object-fit:cover;transform-origin:50% 50%}
+    .st-tape{position:absolute;left:50%;top:-20px;width:140px;height:38px;margin-left:-70px;background:#f3c96bc8;transform:rotate(-3deg)}
+    .st-ph.cut .st-tape{display:none}
+    .st-phcap{margin-top:10px;font:800 34px Nunito;color:#3a2e28;text-align:center;opacity:0}
+    .st-ph.polaroid .st-phcap{font:700 50px Caveat,cursive;margin-top:4px}
+    .st-ph.cut .st-phcap{background:#fffaf0;padding:8px 20px 10px;border-radius:12px;box-shadow:0 6px 0 rgba(0,0,0,.1)}
+    .st-phcap small{display:block;font:700 26px Nunito;color:#5b7398}
+    .st-label{padding:10px 26px 12px;background:#fffaf0;border:4px solid var(--c);border-radius:14px;font:800 40px Nunito;color:#3a2e28;white-space:nowrap;box-shadow:0 8px 0 rgba(58,46,40,.18);text-align:center}
+    .st-label small{display:block;font:700 26px Nunito;color:#5b7398}
+    .st-def{position:relative;isolation:isolate;padding:34px 56px 36px;min-width:680px;max-width:1100px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+    .st-dh{display:flex;align-items:baseline;gap:22px} .st-dw{position:relative;isolation:isolate;font:700 86px "Playfair Display";color:#3a2e28;white-space:nowrap}
+    .st-dh em{font:italic 700 34px Nunito;color:#b8552a} .st-dipa{font:600 32px Nunito;color:#8a7a68}
+    .st-dd{font:800 46px Nunito;color:#3a2e28;line-height:1.25} .st-den{font:700 34px Nunito;color:#5b7398;opacity:0}
+    .st-dex{font:italic 700 36px Nunito;color:#6b4a36;opacity:0;border-left:6px solid #f3c96b;padding-left:18px}
+    .st-flow{display:flex;align-items:center;gap:6px}
+    .st-fi{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 26px;max-width:340px;font-family:Nunito;font-weight:800;color:#3a2e28;text-align:center;line-height:1.15;opacity:0}
+    .st-quote{position:relative;max-width:1400px;text-align:center;font:italic 700 72px "Playfair Display";color:#3a2e28;line-height:1.25}
+    .st-qt{isolation:isolate} .st-qm{display:inline-block;color:#b8552a;font-size:1.3em;opacity:0;margin:0 .15em}
+    .st-qby{font:800 38px Nunito;color:#5b7398;margin-top:14px;opacity:0}
+    .st-rc{width:560px;padding:30px 40px 46px;background:#fffdf6;box-shadow:0 18px 30px rgba(0,0,0,.22);font:700 36px "Courier New",monospace;color:#3a2e28;
+      -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 18px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/36px 18px repeat-x}
+    .st-rc h4{margin:0;text-align:center;font:800 38px "Courier New",monospace;letter-spacing:4px} .st-rc hr{border:0;border-top:4px dashed #b9ab98;margin:16px 0}
+    .st-rl{position:relative;display:flex;justify-content:space-between;gap:20px;padding:6px 0;opacity:0} .st-rl.tot{font-size:42px;font-weight:900}
+    .st-rl.hand{font:700 56px Caveat,cursive;color:#b8552a;justify-content:flex-start}
+    .st-rs{position:absolute;left:-8px;right:-8px;top:50%;height:6px;background:#b8552a;border-radius:4px;transform-origin:0 50%;transform:scaleX(0)}
+    .st-phone{width:560px;padding:26px 22px;background:#2f3440;border-radius:56px;box-shadow:0 20px 40px rgba(0,0,0,.3);display:flex;flex-direction:column}
+    .st-pt{margin:4px 10px 12px;padding-bottom:12px;border-bottom:3px solid #4a5060;font:800 32px Nunito;color:#f6eddc;text-align:center}
+    .st-pm{flex:1;min-height:300px;background:#f6eddc;border-radius:30px;padding:22px 20px;display:flex;flex-direction:column;gap:22px;overflow:hidden}
+    .st-msg{position:relative;align-self:flex-start;max-width:86%;opacity:0} .st-msg small{display:block;font:800 22px Nunito;color:#8a7a68;margin:0 0 4px 12px}
+    .st-msg span{display:block;padding:14px 22px;background:#fffaf0;border:3px solid #c9b48e;border-radius:24px 24px 24px 6px;font:700 30px Nunito;color:#3a2e28;line-height:1.2}
+    .st-msg.me{align-self:flex-end} .st-msg.me span{background:#d9774b;border-color:#b8552a;color:#fffaf0;border-radius:24px 24px 6px 24px}
+    .st-hr{position:absolute;right:14px;bottom:-20px;padding:3px 14px;background:#fffaf0;border:3px solid #e8907e;border-radius:20px;font:900 24px Nunito;font-style:normal;color:#d9572b;opacity:0}
     .st-lab{padding:8px 24px;background:#fffaf0;border:3px solid #c9b48e;border-radius:12px;font:800 30px Nunito;color:#3a2e28;white-space:nowrap}`;
   return { html, css, js, sfx, wins };
 }
