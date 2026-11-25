@@ -1,0 +1,562 @@
+[
+ {
+  "who": "mat",
+  "fr": "Oui. Et il y avait une table pliante.",
+  "en": "Yes. And there was a folding table."
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai besoin de savoir pourquoi.",
+  "en": "I need to know why.",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "On montait des tables pour un repas de quartier.",
+  "en": "We were setting up tables for a street party."
+ },
+ {
+  "who": "mat",
+  "fr": "La dernière ne tenait pas debout.",
+  "en": "The last one wouldn't stand up."
+ },
+ {
+  "who": "mat",
+  "fr": "Trois personnes parlaient en même temps",
+  "en": "Three people were talking at once"
+ },
+ {
+  "who": "mat",
+  "fr": "et Élise regardait les pieds.",
+  "en": "and Élise was looking at the legs."
+ },
+ {
+  "who": "lea",
+  "fr": "Sans rien dire ?",
+  "en": "Without saying anything?"
+ },
+ {
+  "who": "mat",
+  "fr": "Elle avait demandé une minute.",
+  "en": "She'd asked for a minute."
+ },
+ {
+  "who": "mat",
+  "fr": "Puis quelqu'un a dit :",
+  "en": "Then someone said:"
+ },
+ {
+  "who": "mat",
+  "fr": "« Laisse, tu n'as pas l'air",
+  "en": "\"Leave it, you don't look"
+ },
+ {
+  "who": "mat",
+  "fr": "très sûre de toi. »",
+  "en": "very sure of yourself.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Élise a tourné la table et elle nous a montré",
+  "en": "Élise turned the table over and showed us"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'on avait monté un pied à l'envers.",
+  "en": "we'd put one leg on upside down."
+ },
+ {
+  "who": "lea",
+  "fr": "Donc elle savait où regarder.",
+  "en": "So she knew where to look."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Elle est [restée posée]",
+  "en": "Yes. She stayed composed"
+ },
+ {
+  "who": "mat",
+  "fr": "pendant qu'on débattait très fort",
+  "en": "while we argued very loudly"
+ },
+ {
+  "who": "mat",
+  "fr": "de la qualité des vis.",
+  "en": "about the quality of the screws."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est souvent le bruit",
+  "en": "It's often the noise"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'on remarque avant la profondeur.",
+  "en": "we notice before the depth."
+ },
+ {
+  "who": "lea",
+  "fr": "On entend celui qui a un avis dans la seconde.",
+  "en": "We hear the one with an opinion in a second."
+ },
+ {
+  "who": "lea",
+  "fr": "La personne qui observe,",
+  "en": "The person who's observing,"
+ },
+ {
+  "who": "lea",
+  "fr": "on la remarque parfois",
+  "en": "we sometimes notice them"
+ },
+ {
+  "who": "lea",
+  "fr": "quand le problème est déjà réglé.",
+  "en": "when the problem is already solved."
+ },
+ {
+  "who": "mat",
+  "fr": "Le bruit d'abord.",
+  "en": "Noise first."
+ },
+ {
+  "who": "mat",
+  "fr": "Le temps de regarder, après.",
+  "en": "Time to look, afterwards."
+ },
+ {
+  "who": "mat",
+  "fr": "Si on lui en laisse.",
+  "en": "If we give it any."
+ },
+ {
+  "who": "lea",
+  "fr": "Et on peut mal interpréter ce qu'on voit.",
+  "en": "And we can misread what we see.",
+  "board": {
+   "mode": "compare",
+   "bg": "craie",
+   "title": "Ce qu'on croit voir…",
+   "left": {
+    "head": "ce qu'on croit",
+    "sub": "mal interprété",
+    "items": [
+     {
+      "text": "« Elle hésite. »",
+      "at": 1
+     },
+     {
+      "text": "« Elle s'en fiche. »",
+      "at": 1
+     },
+     {
+      "text": "« Elle n'osera rien dire. »",
+      "at": 2
+     }
+    ]
+   },
+   "right": {
+    "head": "en vrai",
+    "sub": "elle observe",
+    "items": [
+     {
+      "text": "elle choisit le bon moment",
+      "at": 4
+     }
+    ]
+   }
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "« Elle hésite », « elle s'en fiche »,",
+  "en": "\"She's hesitating\", \"she doesn't care\","
+ },
+ {
+  "who": "lea",
+  "fr": "« elle n'osera rien dire ».",
+  "en": "\"she won't dare say anything\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Alors qu'elle est peut-être en train",
+  "en": "When she may actually be"
+ },
+ {
+  "who": "lea",
+  "fr": "de choisir le bon moment.",
+  "en": "choosing the right moment.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Elle m'a dit après qu'elle avait eu envie",
+  "en": "She told me later she'd felt like"
+ },
+ {
+  "who": "mat",
+  "fr": "de nous demander de nous taire.",
+  "en": "asking us to be quiet."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle a préféré nous demander",
+  "en": "She chose to ask us instead"
+ },
+ {
+  "who": "mat",
+  "fr": "de tenir la table bien droite.",
+  "en": "to hold the table nice and straight."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça me fait penser",
+  "en": "It makes me think"
+ },
+ {
+  "who": "lea",
+  "fr": "à un arbre aux racines profondes.",
+  "en": "of a tree with deep roots."
+ },
+ {
+  "who": "lea",
+  "fr": "Par beau temps,",
+  "en": "In good weather,"
+ },
+ {
+  "who": "lea",
+  "fr": "on voit surtout le tronc et les feuilles.",
+  "en": "you mostly see the trunk and the leaves."
+ },
+ {
+  "who": "lea",
+  "fr": "Quand le vent se lève, on voit ce qui tient.",
+  "en": "When the wind picks up, you see what holds."
+ },
+ {
+  "who": "lea",
+  "fr": "Être posé, ça peut demander un effort",
+  "en": "Being composed can take an effort"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'on ne voit pas.",
+  "en": "that nobody sees."
+ },
+ {
+  "who": "lea",
+  "fr": "Il y a des jours où je suis très touchée",
+  "en": "There are days when I'm very moved"
+ },
+ {
+  "who": "lea",
+  "fr": "par ce que j'entends et où je prends",
+  "en": "by what I hear and I still"
+ },
+ {
+  "who": "lea",
+  "fr": "quand même le temps de choisir mes mots.",
+  "en": "take the time to choose my words."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça arrive quand on apprend le français.",
+  "en": "That happens when you're learning French."
+ },
+ {
+  "who": "mat",
+  "fr": "Un ami m'a dit qu'on avait fini sa phrase",
+  "en": "A friend told me people finished his sentence"
+ },
+ {
+  "who": "mat",
+  "fr": "à sa place trois fois pendant un dîner.",
+  "en": "for him three times during a dinner.",
+  "illus": "repas",
+  "label": "un dîner"
+ },
+ {
+  "who": "mat",
+  "fr": "Il parlait lentement et on pensait",
+  "en": "He spoke slowly and they thought"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'il voulait de l'aide.",
+  "en": "he wanted help."
+ },
+ {
+  "who": "lea",
+  "fr": "Alors qu'il cherchait probablement",
+  "en": "When he was probably looking"
+ },
+ {
+  "who": "lea",
+  "fr": "la formulation qui lui convenait.",
+  "en": "for the phrasing that suited him."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est ça. Il avait déjà l'idée.",
+  "en": "That's it. He already had the idea.",
+  "emote": "idee"
+ },
+ {
+  "who": "lea",
+  "fr": "Vous pouvez demander cette seconde.",
+  "en": "You can ask for that second."
+ },
+ {
+  "who": "lea",
+  "fr": "« Attendez, je cherche le mot. »",
+  "en": "\"Wait, I'm looking for the word.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Puis vous continuez.",
+  "en": "Then you carry on."
+ },
+ {
+  "who": "lea",
+  "fr": "Ce petit silence peut faire partie",
+  "en": "That little silence can be part"
+ },
+ {
+  "who": "lea",
+  "fr": "d'une phrase dite avec beaucoup d'assurance.",
+  "en": "of a sentence said with lots of confidence."
+ },
+ {
+  "who": "mat",
+  "fr": "Parfois, ce silence,",
+  "en": "Sometimes, that silence"
+ },
+ {
+  "who": "mat",
+  "fr": "c'est justement ce qui [déstabilise] l'autre.",
+  "en": "is exactly what unsettles the other person."
+ },
+ {
+  "who": "mat",
+  "fr": "Il attendait que tu répondes",
+  "en": "They expected you to answer"
+ },
+ {
+  "who": "mat",
+  "fr": "d'une certaine façon.",
+  "en": "in a certain way."
+ },
+ {
+  "who": "lea",
+  "fr": "On a tous des habitudes",
+  "en": "We all have habits"
+ },
+ {
+  "who": "lea",
+  "fr": "avec les gens qu'on connaît.",
+  "en": "with the people we know."
+ },
+ {
+  "who": "lea",
+  "fr": "Quelqu'un lance une remarque et il sait déjà",
+  "en": "Someone makes a remark and they already know"
+ },
+ {
+  "who": "lea",
+  "fr": "à peu près ce qui va lui revenir.",
+  "en": "roughly what will come back."
+ },
+ {
+  "who": "mat",
+  "fr": "Chez moi, pendant un repas,",
+  "en": "At my place, during a meal,"
+ },
+ {
+  "who": "mat",
+  "fr": "il suffit qu'on dise « toi, les horaires… »",
+  "en": "someone only has to say \"you and timing…\""
+ },
+ {
+  "who": "mat",
+  "fr": "et je sors les heures du train, les messages",
+  "en": "and I pull out the train times, the messages"
+ },
+ {
+  "who": "mat",
+  "fr": "et un témoin si j'en trouve un.",
+  "en": "and a witness if I can find one."
+ },
+ {
+  "who": "lea",
+  "fr": "Carrément. Tu apportes un dossier",
+  "en": "Totally. You bring a file",
+  "emote": "rire",
+  "react": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "avec des pièces jointes.",
+  "en": "with attachments."
+ },
+ {
+  "who": "mat",
+  "fr": "La dernière fois, j'ai dit :",
+  "en": "Last time, I said:"
+ },
+ {
+  "who": "mat",
+  "fr": "« Tu veux qu'on fixe une heure",
+  "en": "\"Do you want to set a time"
+ },
+ {
+  "who": "mat",
+  "fr": "pour dimanche ? »",
+  "en": "for Sunday?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Mon oncle a attendu la suite.",
+  "en": "My uncle waited for what came next."
+ },
+ {
+  "who": "mat",
+  "fr": "Puis il a vraiment regardé son agenda.",
+  "en": "Then he actually looked at his diary."
+ },
+ {
+  "who": "lea",
+  "fr": "Il avait peut-être envie de te [provoquer,]",
+  "en": "Maybe he wanted to provoke you,"
+ },
+ {
+  "who": "lea",
+  "fr": "ou juste de te taquiner comme d'habitude.",
+  "en": "or just to tease you as usual."
+ },
+ {
+  "who": "lea",
+  "fr": "Dans les deux cas,",
+  "en": "Either way,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu lui as répondu sur autre chose",
+  "en": "you answered him on something other"
+ },
+ {
+  "who": "lea",
+  "fr": "que le ton de sa remarque.",
+  "en": "than the tone of his remark."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. J'ai eu l'impression",
+  "en": "Yes. I felt"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'il avait lancé une balle",
+  "en": "like he'd thrown a ball"
+ },
+ {
+  "who": "mat",
+  "fr": "et qu'il cherchait où elle allait rebondir.",
+  "en": "and was looking for where it would bounce."
+ },
+ {
+  "who": "lea",
+  "fr": "Comme si quelqu'un lançait une balle",
+  "en": "As if someone threw a ball"
+ },
+ {
+  "who": "lea",
+  "fr": "contre un mur et découvrait",
+  "en": "against a wall and found"
+ },
+ {
+  "who": "lea",
+  "fr": "que le mur avait disparu.",
+  "en": "that the wall had disappeared."
+ },
+ {
+  "who": "mat",
+  "fr": "La balle continue sa route.",
+  "en": "The ball keeps going."
+ },
+ {
+  "who": "mat",
+  "fr": "Et pendant une seconde, la personne",
+  "en": "And for a second, the person"
+ },
+ {
+  "who": "mat",
+  "fr": "ne sait plus trop quoi faire de ses mains.",
+  "en": "doesn't quite know what to do with their hands."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça peut la déstabiliser.",
+  "en": "That can unsettle them.",
+  "emote": "idee"
+ },
+ {
+  "who": "lea",
+  "fr": "Elle comptait sur le retour de la balle.",
+  "en": "They were counting on the ball coming back."
+ },
+ {
+  "who": "lea",
+  "fr": "Tout à coup, il faut trouver une autre façon",
+  "en": "Suddenly, they have to find another way"
+ },
+ {
+  "who": "lea",
+  "fr": "de poursuivre la conversation.",
+  "en": "to carry on the conversation."
+ },
+ {
+  "who": "mat",
+  "fr": "Dans une dispute, je pourrais dire :",
+  "en": "In an argument, I could say:",
+  "board": {
+   "mode": "steps",
+   "bg": "carnet",
+   "title": "Poser sa limite",
+   "items": [
+    {
+     "text": "« On peut parler du rendez-vous. »",
+     "at": 1
+    },
+    {
+     "text": "« Les remarques sur moi, j'aimerais que ça s'arrête. »",
+     "at": 3
+    },
+    {
+     "text": "L'autre sait sur quoi tu es prêt à parler.",
+     "at": 5
+    }
+   ]
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "« On peut parler du rendez-vous.",
+  "en": "\"We can talk about the appointment."
+ },
+ {
+  "who": "mat",
+  "fr": "Les remarques sur moi,",
+  "en": "The remarks about me,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'aimerais que ça s'arrête. »",
+  "en": "I'd like them to stop.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Tu poses ta limite, et la personne sait encore",
+  "en": "You set your limit, and the person still knows"
+ }
+]
