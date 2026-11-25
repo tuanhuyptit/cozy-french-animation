@@ -1,0 +1,4339 @@
+{
+  "scene": "peniche",
+  "lea": "mariniere",
+  "mat": "canard",
+  "decor": [
+    "livres",
+    "macarons"
+  ],
+  "audio": "assets/voice.mp3",
+  "audioEnd": 1314.45,
+  "chunks": [
+    {
+      "who": "lea",
+      "fr": "Bonjour et bienvenue sur The Cozy French.",
+      "en": "Hello and welcome to The Cozy French."
+    },
+    {
+      "who": "lea",
+      "fr": "Moi, c'est Léa.",
+      "en": "I'm Léa."
+    },
+    {
+      "who": "mat",
+      "fr": "Et moi, c'est Mathieu.",
+      "en": "And I'm Mathieu."
+    },
+    {
+      "who": "mat",
+      "fr": "Merci d'être là.",
+      "en": "Thanks for being here."
+    },
+    {
+      "who": "mat",
+      "fr": "Que vous nous écoutiez en marchant",
+      "en": "Whether you're listening while walking"
+    },
+    {
+      "who": "mat",
+      "fr": "ou en cherchant le courage",
+      "en": "or while finding the courage"
+    },
+    {
+      "who": "mat",
+      "fr": "de sortir de sous la couette,",
+      "en": "to get out from under the duvet,"
+    },
+    {
+      "who": "mat",
+      "fr": "on vous tient compagnie.",
+      "en": "we're here to keep you company."
+    },
+    {
+      "who": "lea",
+      "fr": "Dis donc, tu n'as même pas touché à ton café.",
+      "en": "Hey, you haven't even touched your coffee.",
+      "emote": "surpris"
+    },
+    {
+      "who": "mat",
+      "fr": "Non. Je l'ai mis à chauffer deux fois.",
+      "en": "No. I've heated it up twice."
+    },
+    {
+      "who": "mat",
+      "fr": "À chaque fois, je suis parti faire autre chose",
+      "en": "Each time, I went off to do something else"
+    },
+    {
+      "who": "mat",
+      "fr": "avant de le boire.",
+      "en": "before drinking it."
+    },
+    {
+      "who": "lea",
+      "fr": "Ça te ressemble un peu, quand même.",
+      "en": "That's a bit like you, though.",
+      "react": "rire"
+    },
+    {
+      "who": "mat",
+      "fr": "Oui, mais aujourd'hui, j'ai l'impression",
+      "en": "Yes, but today I feel like"
+    },
+    {
+      "who": "mat",
+      "fr": "d'avoir fait ça toute la matinée.",
+      "en": "I've been doing that all morning."
+    },
+    {
+      "who": "mat",
+      "fr": "Je fais une chose, puis une autre.",
+      "en": "I do one thing, then another."
+    },
+    {
+      "who": "mat",
+      "fr": "Et dès que je m'arrête,",
+      "en": "And as soon as I stop,"
+    },
+    {
+      "who": "mat",
+      "fr": "je ne sais plus très bien ce que je cherche.",
+      "en": "I'm not really sure what I'm looking for."
+    },
+    {
+      "who": "lea",
+      "fr": "Tu te sens perdu ?",
+      "en": "Do you feel lost?"
+    },
+    {
+      "who": "mat",
+      "fr": "Un peu [paumé,] oui.",
+      "en": "A bit adrift, yes.",
+      "board": {
+        "mode": "register",
+        "bg": "craie",
+        "title": "Perdu… ou paumé ?",
+        "items": [
+          "paumé",
+          "perdu",
+          "désorienté"
+        ],
+        "en": "lost"
+      }
+    },
+    {
+      "who": "mat",
+      "fr": "Et ça me fait du bien",
+      "en": "And it feels good"
+    },
+    {
+      "who": "mat",
+      "fr": "de pouvoir le dire comme ça.",
+      "en": "to be able to say it like that."
+    },
+    {
+      "who": "mat",
+      "fr": "Toi, comment tu vas ?",
+      "en": "What about you, how are you?"
+    },
+    {
+      "who": "lea",
+      "fr": "Contente d'être ici.",
+      "en": "Happy to be here."
+    },
+    {
+      "who": "lea",
+      "fr": "Et un peu remuée.",
+      "en": "And a bit shaken up.",
+      "emote": "coeur",
+      "boardEnd": true
+    },
+    {
+      "who": "lea",
+      "fr": "J'ai retrouvé hier un vieux carnet",
+      "en": "Yesterday I found an old notebook"
+    },
+    {
+      "who": "lea",
+      "fr": "où j'avais écrit tout ce que",
+      "en": "where I'd written everything"
+    },
+    {
+      "who": "lea",
+      "fr": "je comptais faire à trente ans.",
+      "en": "I planned to do by thirty."
+    },
+    {
+      "who": "mat",
+      "fr": "Alors ?",
+      "en": "And?"
+    },
+    {
+      "who": "lea",
+      "fr": "Je devais jouer du piano",
+      "en": "I was supposed to play the piano"
+    },
+    {
+      "who": "lea",
+      "fr": "et savoir faire une tarte sans recette.",
+      "en": "and bake a tart without a recipe."
+    },
+    {
+      "who": "lea",
+      "fr": "Pour la tarte, j'ai encore besoin d'aide.",
+      "en": "For the tart, I still need help.",
+      "react": "rire"
+    },
+    {
+      "who": "mat",
+      "fr": "Et le piano ?",
+      "en": "And the piano?"
+    },
+    {
+      "who": "lea",
+      "fr": "Je n'ai plus envie d'apprendre le piano.",
+      "en": "I don't want to learn piano anymore."
+    },
+    {
+      "who": "lea",
+      "fr": "C'est ça qui m'a surprise.",
+      "en": "That's what surprised me."
+    },
+    {
+      "who": "lea",
+      "fr": "J'avais oublié qu'on pouvait changer d'envie",
+      "en": "I'd forgotten you could change what you want"
+    },
+    {
+      "who": "lea",
+      "fr": "[en cours de route.]",
+      "en": "along the way."
+    },
+    {
+      "who": "mat",
+      "fr": "On peut avoir un agenda plein",
+      "en": "You can have a full diary"
+    },
+    {
+      "who": "mat",
+      "fr": "et se demander où on va.",
+      "en": "and wonder where you're going."
+    },
+    {
+      "who": "mat",
+      "fr": "On peut faire les gestes qu'on connaît",
+      "en": "You can go through the motions you know"
+    },
+    {
+      "who": "mat",
+      "fr": "et sentir qu'on a besoin d'autre chose.",
+      "en": "and feel you need something else."
+    },
+    {
+      "who": "lea",
+      "fr": "C'est le sujet d'aujourd'hui.",
+      "en": "That's today's topic."
+    },
+    {
+      "who": "lea",
+      "fr": "Comment on vit ces moments où on se sent perdu ?",
+      "en": "How do we live through moments when we feel lost?"
+    },
+    {
+      "who": "lea",
+      "fr": "Et comment ils peuvent ouvrir un nouveau chapitre,",
+      "en": "And how can they open a new chapter,"
+    },
+    {
+      "who": "lea",
+      "fr": "même si on ne voit pas encore lequel ?",
+      "en": "even if we can't see which one yet?"
+    },
+    {
+      "who": "mat",
+      "fr": "Avant nos histoires, merci pour vos commentaires.",
+      "en": "Before our stories, thanks for your comments."
+    },
+    {
+      "who": "mat",
+      "fr": "On aime savoir où vous nous écoutez",
+      "en": "We love knowing where you listen to us"
+    },
+    {
+      "who": "mat",
+      "fr": "et quelles phrases vous avez emportées avec vous.",
+      "en": "and which sentences you took away with you."
+    },
+    {
+      "who": "lea",
+      "fr": "Et si vous avez un jour suivi un épisode entier",
+      "en": "And if you've ever followed a whole episode"
+    },
+    {
+      "who": "lea",
+      "fr": "dans le tram sans les sous-titres, racontez-nous.",
+      "en": "on the tram without subtitles, tell us."
+    },
+    {
+      "who": "lea",
+      "fr": "Vous connaissiez peut-être déjà le trajet.",
+      "en": "Maybe you already knew the journey."
+    },
+    {
+      "who": "lea",
+      "fr": "Maintenant, il y a un peu de français",
+      "en": "Now there's a bit of French"
+    },
+    {
+      "who": "lea",
+      "fr": "qui va avec.",
+      "en": "that goes with it."
+    },
+    {
+      "who": "mat",
+      "fr": "On lit vos messages.",
+      "en": "We read your messages."
+    },
+    {
+      "who": "mat",
+      "fr": "Si vous voulez nous écrire aujourd'hui,",
+      "en": "If you'd like to write to us today,"
+    },
+    {
+      "who": "mat",
+      "fr": "vous pouvez commencer par",
+      "en": "you can start with"
+    },
+    {
+      "who": "mat",
+      "fr": "« Une fois, je me suis senti perdu quand… »",
+      "en": "\"Once, I felt lost when…\""
+    },
+    {
+      "who": "mat",
+      "fr": "Ou « Je me suis sentie perdue quand… »",
+      "en": "Or \"I felt lost when…\" (feminine form)"
+    },
+    {
+      "who": "lea",
+      "fr": "Donnez le détail que vous avez envie de partager.",
+      "en": "Give the detail you'd like to share."
+    },
+    {
+      "who": "lea",
+      "fr": "Une phrase suffit.",
+      "en": "One sentence is enough."
+    },
+    {
+      "who": "lea",
+      "fr": "Et si vous aimez ces conversations,",
+      "en": "And if you like these conversations,"
+    },
+    {
+      "who": "lea",
+      "fr": "un pouce ou un abonnement aide",
+      "en": "a thumbs-up or a subscription helps"
+    },
+    {
+      "who": "lea",
+      "fr": "d'autres personnes à nous trouver.",
+      "en": "other people find us."
+    },
+    {
+      "who": "mat",
+      "fr": "Cet épisode est au niveau B1.",
+      "en": "This episode is at B1 level."
+    },
+    {
+      "who": "mat",
+      "fr": "On a gardé des phrases simples pour parler",
+      "en": "We kept the sentences simple to talk"
+    },
+    {
+      "who": "mat",
+      "fr": "de choses qui le sont un peu moins.",
+      "en": "about things that are a bit less simple."
+    },
+    {
+      "who": "mat",
+      "fr": "Si vous débutez, vous pouvez suivre",
+      "en": "If you're a beginner, you can follow"
+    },
+    {
+      "who": "mat",
+      "fr": "les histoires à votre rythme.",
+      "en": "the stories at your own pace."
+    },
+    {
+      "who": "lea",
+      "fr": "On va expliquer quelques expressions en chemin.",
+      "en": "We'll explain a few expressions along the way."
+    },
+    {
+      "who": "lea",
+      "fr": "Et vers la fin, on prendra le temps",
+      "en": "And near the end, we'll take the time"
+    },
+    {
+      "who": "lea",
+      "fr": "de les reprendre dans notre petit tour des mots,",
+      "en": "to go over them in our little word tour,"
+    },
+    {
+      "who": "lea",
+      "fr": "avec de nouveaux exemples.",
+      "en": "with new examples."
+    },
+    {
+      "who": "mat",
+      "fr": "Je pose mon café ici.",
+      "en": "I'll put my coffee down here.",
+      "illus": "cafe",
+      "label": "mon café"
+    },
+    {
+      "who": "mat",
+      "fr": "Raconte-moi, toi, la dernière fois",
+      "en": "Tell me, the last time"
+    },
+    {
+      "who": "mat",
+      "fr": "où tu t'es sentie un peu perdue.",
+      "en": "you felt a bit lost."
+    },
+    {
+      "who": "lea",
+      "fr": "C'était un mardi matin.",
+      "en": "It was a Tuesday morning."
+    },
+    {
+      "who": "lea",
+      "fr": "J'étais arrivée devant le bureau en voiture.",
+      "en": "I'd arrived at the office by car."
+    },
+    {
+      "who": "lea",
+      "fr": "Une collègue avait laissé",
+      "en": "A colleague had left"
+    },
+    {
+      "who": "lea",
+      "fr": "la place près de la haie.",
+      "en": "the spot by the hedge."
+    },
+    {
+      "who": "lea",
+      "fr": "J'étais contente de l'avoir,",
+      "en": "I was happy to get it,"
+    },
+    {
+      "who": "lea",
+      "fr": "parce que je me gare mieux de ce côté-là.",
+      "en": "because I park better on that side."
+    },
+    {
+      "who": "mat",
+      "fr": "Jusque-là, le mardi part plutôt bien.",
+      "en": "So far, Tuesday's off to a good start.",
+      "emote": "rire"
+    },
+    {
+      "who": "lea",
+      "fr": "Oui. Sur le papier, tout allait bien.",
+      "en": "Yes. On paper, everything was fine."
+    },
+    {
+      "who": "lea",
+      "fr": "J'avais des horaires réguliers.",
+      "en": "I had regular hours."
+    },
+    {
+      "who": "lea",
+      "fr": "J'aimais mes collègues.",
+      "en": "I liked my colleagues."
+    },
+    {
+      "who": "lea",
+      "fr": "Je savais à peu près ce qui m'attendait",
+      "en": "I knew roughly what was waiting for me"
+    },
+    {
+      "who": "lea",
+      "fr": "dans la journée.",
+      "en": "during the day."
+    },
+    {
+      "who": "mat",
+      "fr": "Et tu es restée dans la voiture ?",
+      "en": "And you stayed in the car?"
+    },
+    {
+      "who": "lea",
+      "fr": "J'avais coupé le moteur.",
+      "en": "I'd turned off the engine."
+    },
+    {
+      "who": "lea",
+      "fr": "J'avais encore la main sur la poignée.",
+      "en": "My hand was still on the handle."
+    },
+    {
+      "who": "lea",
+      "fr": "Et je n'avais aucune envie d'ouvrir.",
+      "en": "And I had no desire at all to open it."
+    },
+    {
+      "who": "lea",
+      "fr": "Je regardais la porte du bureau, juste en face.",
+      "en": "I was looking at the office door, right opposite."
+    },
+    {
+      "who": "mat",
+      "fr": "Ça faisait longtemps",
+      "en": "Had you had that feeling"
+    },
+    {
+      "who": "mat",
+      "fr": "que tu avais cette sensation ?",
+      "en": "for a long time?"
+    },
+    {
+      "who": "lea",
+      "fr": "Je crois que je la repoussais.",
+      "en": "I think I'd been pushing it away."
+    },
+    {
+      "who": "lea",
+      "fr": "Tous les matins, je prenais la même route.",
+      "en": "Every morning, I took the same road."
+    },
+    {
+      "who": "lea",
+      "fr": "À midi, je déjeunais avec les mêmes personnes.",
+      "en": "At noon, I had lunch with the same people."
+    },
+    {
+      "who": "lea",
+      "fr": "Le soir, je pensais à ce qu'il fallait",
+      "en": "In the evening, I thought about what"
+    },
+    {
+      "who": "lea",
+      "fr": "préparer pour le lendemain.",
+      "en": "I needed to get ready for the next day."
+    },
+    {
+      "who": "mat",
+      "fr": "Et ce matin-là, tu t'es entendue penser quoi ?",
+      "en": "And that morning, what did you hear yourself think?"
+    },
+    {
+      "who": "lea",
+      "fr": "« Est-ce que j'ai envie que mes mardis",
+      "en": "\"Do I want my Tuesdays"
+    },
+    {
+      "who": "lea",
+      "fr": "se ressemblent encore dans quelques années ? »",
+      "en": "to still look the same in a few years?\""
+    },
+    {
+      "who": "lea",
+      "fr": "Je n'avais jamais posé",
+      "en": "I'd never asked"
+    },
+    {
+      "who": "lea",
+      "fr": "la question aussi directement.",
+      "en": "the question so directly."
+    },
+    {
+      "who": "mat",
+      "fr": "Tu as trouvé une réponse devant le bureau ?",
+      "en": "Did you find an answer in front of the office?"
+    },
+    {
+      "who": "lea",
+      "fr": "J'ai surtout trouvé un mouchoir dans ma poche,",
+      "en": "Mostly I found a tissue in my pocket,"
+    },
+    {
+      "who": "lea",
+      "fr": "parce que j'avais commencé à pleurer",
+      "en": "because I'd started crying",
+      "emote": "triste"
+    },
+    {
+      "who": "lea",
+      "fr": "et que j'allais arriver en retard.",
+      "en": "and I was going to be late."
+    },
+    {
+      "who": "mat",
+      "fr": "Ah. Ça me touche, le mouchoir.",
+      "en": "Ah. The tissue touches me.",
+      "emote": "coeur"
+    },
+    {
+      "who": "mat",
+      "fr": "On peut avoir une grande question",
+      "en": "You can have a big question"
+    },
+    {
+      "who": "mat",
+      "fr": "et devoir quand même se sécher le nez.",
+      "en": "and still have to wipe your nose."
+    },
+    {
+      "who": "lea",
+      "fr": "C'est ça.",
+      "en": "That's it."
+    },
+    {
+      "who": "lea",
+      "fr": "Ensuite, je suis entrée et j'ai fait ma journée.",
+      "en": "Then I went in and did my day."
+    },
+    {
+      "who": "lea",
+      "fr": "Mais cette question est restée avec moi.",
+      "en": "But that question stayed with me."
+    },
+    {
+      "who": "mat",
+      "fr": "Chez moi, c'était moins net.",
+      "en": "For me, it was less clear-cut.",
+      "board": {
+        "mode": "idiom",
+        "bg": "carnet",
+        "expr": "tourner en rond",
+        "literal": "to turn in round",
+        "meaning": "to go round in circles, to get nowhere",
+        "ex": "Je tourne en rond depuis une heure avec ce problème.",
+        "exEn": "I've been going round in circles with this problem for an hour.",
+        "meaningAt": 2
+      }
+    },
+    {
+      "who": "mat",
+      "fr": "J'ai mis du temps à comprendre",
+      "en": "It took me a while to understand"
+    },
+    {
+      "who": "mat",
+      "fr": "que je [tournais en rond.]",
+      "en": "that I was going round in circles."
+    },
+    {
+      "who": "lea",
+      "fr": "C'était à quel moment ?",
+      "en": "When was that?"
+    },
+    {
+      "who": "mat",
+      "fr": "Après les études.",
+      "en": "After my studies.",
+      "boardEnd": true
+    },
+    {
+      "who": "mat",
+      "fr": "J'essayais un projet, puis un autre, en espérant",
+      "en": "I tried one project, then another, hoping"
+    },
+    {
+      "who": "mat",
+      "fr": "que le suivant m'indiquerait la direction.",
+      "en": "the next one would show me the way."
+    },
+    {
+      "who": "mat",
+      "fr": "Rien ne durait assez longtemps",
+      "en": "Nothing lasted long enough"
+    },
+    {
+      "who": "mat",
+      "fr": "pour que je sache ce qui me convenait.",
+      "en": "for me to know what suited me."
+    },
+    {
+      "who": "lea",
+      "fr": "Ça ressemble à un labyrinthe.",
+      "en": "That sounds like a maze."
+    },
+    {
+      "who": "mat",
+      "fr": "Oui, avec des haies si hautes",
+      "en": "Yes, with hedges so high"
+    },
+    {
+      "who": "mat",
+      "fr": "que tu ne vois que le prochain virage.",
+      "en": "you only see the next bend."
+    },
+    {
+      "who": "mat",
+      "fr": "Tu prends à gauche et tu retombes",
+      "en": "You turn left and you end up"
+    },
+    {
+      "who": "mat",
+      "fr": "devant le même bout de haie.",
+      "en": "in front of the same bit of hedge again."
+    },
+    {
+      "who": "mat",
+      "fr": "Tu commences à le connaître.",
+      "en": "You start to know it well."
+    },
+    {
+      "who": "lea",
+      "fr": "Et les autres, tu les voyais passer ?",
+      "en": "And the others, did you see them go by?"
+    },
+    {
+      "who": "mat",
+      "fr": "Dans ma tête, ils avaient tous",
+      "en": "In my head, they all had"
+    },
+    {
+      "who": "mat",
+      "fr": "une carte pliée dans leur poche.",
+      "en": "a folded map in their pocket."
+    },
+    {
+      "who": "mat",
+      "fr": "Ils annonçaient un premier poste, un déménagement,",
+      "en": "They announced a first job, a move,"
+    },
+    {
+      "who": "mat",
+      "fr": "un projet pour l'année suivante.",
+      "en": "a plan for the following year."
+    },
+    {
+      "who": "mat",
+      "fr": "Moi, j'avais les mains vides.",
+      "en": "Me, I had empty hands."
+    },
+    {
+      "who": "lea",
+      "fr": "Ou alors ils te montraient seulement",
+      "en": "Or maybe they only showed you"
+    },
+    {
+      "who": "lea",
+      "fr": "l'endroit où ils en étaient.",
+      "en": "the place where they'd got to."
+    },
+    {
+      "who": "lea",
+      "fr": "La partie claire de leur carte.",
+      "en": "The clear part of their map."
+    },
+    {
+      "who": "mat",
+      "fr": "Maintenant, je le vois.",
+      "en": "Now I can see that."
+    },
+    {
+      "who": "mat",
+      "fr": "À l'époque, je comparais leur prochaine étape",
+      "en": "Back then, I compared their next step"
+    },
+    {
+      "who": "mat",
+      "fr": "à toutes mes questions d'un coup.",
+      "en": "with all my questions at once."
+    },
+    {
+      "who": "lea",
+      "fr": "Ça faisait quoi dans les journées normales ?",
+      "en": "What did it feel like on ordinary days?"
+    },
+    {
+      "who": "mat",
+      "fr": "Comme des chaussures un peu trop petites.",
+      "en": "Like shoes that are a little too small."
+    },
+    {
+      "who": "mat",
+      "fr": "Avec, tu peux marcher jusqu'à la boulangerie.",
+      "en": "You can walk to the bakery in them."
+    },
+    {
+      "who": "mat",
+      "fr": "Au bout d'un mois, tu réalises",
+      "en": "After a month, you realise"
+    },
+    {
+      "who": "mat",
+      "fr": "que tu attends chaque soir de pouvoir les enlever.",
+      "en": "you're waiting every evening to take them off."
+    },
+    {
+      "who": "lea",
+      "fr": "Oui. Un inconfort qu'on finit par trouver normal.",
+      "en": "Yes. A discomfort you end up finding normal.",
+      "emote": "idee"
+    },
+    {
+      "who": "lea",
+      "fr": "Jusqu'au jour où on lui prête attention.",
+      "en": "Until the day you pay attention to it."
+    },
+    {
+      "who": "mat",
+      "fr": "Toi, c'était la porte de la voiture.",
+      "en": "For you, it was the car door."
+    },
+    {
+      "who": "mat",
+      "fr": "Moi, c'était ce moment où j'avais",
+      "en": "For me, it was that moment when I'd"
+    },
+    {
+      "who": "mat",
+      "fr": "à nouveau dit oui à un projet",
+      "en": "said yes to a project again"
+    },
+    {
+      "who": "mat",
+      "fr": "et où j'espérais en même temps",
+      "en": "and was hoping at the same time"
+    },
+    {
+      "who": "mat",
+      "fr": "qu'il serait annulé.",
+      "en": "that it would be cancelled."
+    },
+    {
+      "who": "lea",
+      "fr": "Vous avez peut-être un souvenir comme ça.",
+      "en": "Maybe you have a memory like that."
+    },
+    {
+      "who": "lea",
+      "fr": "Le détail qui vous a fait dire",
+      "en": "The detail that made you say",
+      "board": {
+        "mode": "word",
+        "bg": "liege",
+        "note": "= quelque chose est lourd pour moi, me dérange",
+        "icon": "stress"
+      }
+    },
+    {
+      "who": "lea",
+      "fr": "« attends, quelque chose [me pèse ».]",
+      "en": "\"wait, something is weighing on me\"."
+    },
+    {
+      "who": "lea",
+      "fr": "Vous pouvez juste retrouver le détail.",
+      "en": "You can just find that detail again."
+    },
+    {
+      "who": "lea",
+      "fr": "La réponse peut venir plus tard.",
+      "en": "The answer can come later.",
+      "boardEnd": true
+    },
+    {
+      "who": "mat",
+      "fr": "Avant mes études, j'avais demandé",
+      "en": "Before my studies, I'd asked"
+    },
+    {
+      "who": "mat",
+      "fr": "des avis à ma famille.",
+      "en": "my family for advice."
+    },
+    {
+      "who": "mat",
+      "fr": "Beaucoup d'avis.",
+      "en": "Lots of advice."
+    },
+    {
+      "who": "mat",
+      "fr": "Je pensais qu'à force de poser la question,",
+      "en": "I thought that by asking over and over,"
+    },
+    {
+      "who": "mat",
+      "fr": "j'allais entendre une réponse claire.",
+      "en": "I'd hear a clear answer."
+    },
+    {
+      "who": "lea",
+      "fr": "Ah. Et ils se sont mis d'accord ?",
+      "en": "Ah. And did they agree?",
+      "emote": "question"
+    },
+    {
+      "who": "mat",
+      "fr": "Pas du tout.",
+      "en": "Not at all.",
+      "emote": "rire"
+    },
+    {
+      "who": "mat",
+      "fr": "Un dimanche, mon oncle défendait le commerce.",
+      "en": "One Sunday, my uncle was arguing for business."
+    },
+    {
+      "who": "mat",
+      "fr": "Ma cousine me voyait dans un métier",
+      "en": "My cousin pictured me in a job"
+    },
+    {
+      "who": "mat",
+      "fr": "avec des horaires fixes.",
+      "en": "with fixed hours."
+    },
+    {
+      "who": "mat",
+      "fr": "Ma tante me demandait surtout",
+      "en": "My aunt mostly asked me"
+    },
+    {
+      "who": "mat",
+      "fr": "si ça me laisserait rentrer le dimanche.",
+      "en": "if it would let me come home on Sundays."
+    },
+    {
+      "who": "lea",
+      "fr": "Chacun répondait avec quelque chose",
+      "en": "Each of them answered with something"
+    },
+    {
+      "who": "lea",
+      "fr": "d'important pour lui.",
+      "en": "that mattered to them."
+    },
+    {
+      "who": "mat",
+      "fr": "Oui. Et chacun parlait un peu plus fort",
+      "en": "Yes. And each one spoke a bit louder"
+    },
+    {
+      "who": "mat",
+      "fr": "que le précédent.",
+      "en": "than the last."
+    },
+    {
+      "who": "mat",
+      "fr": "J'avais l'impression d'être au marché.",
+      "en": "I felt like I was at the market."
+    },
+    {
+      "who": "mat",
+      "fr": "Tu entends « par ici » derrière toi,",
+      "en": "You hear \"over here!\" behind you,"
+    },
+    {
+      "who": "mat",
+      "fr": "puis le stand d'en face t'appelle aussi.",
+      "en": "then the stall opposite calls you too."
+    },
+    {
+      "who": "lea",
+      "fr": "Au marché, tu peux revenir vers la personne",
+      "en": "At the market, you can go back to the person"
+    },
+    {
+      "who": "lea",
+      "fr": "qui vend les pommes.",
+      "en": "who sells the apples."
+    },
+    {
+      "who": "lea",
+      "fr": "Dans ta famille, tout le monde revient vers toi.",
+      "en": "In your family, everyone comes back to you."
+    },
+    {
+      "who": "mat",
+      "fr": "Et certains jours, je n'avais même plus envie",
+      "en": "And some days, I didn't even want"
+    },
+    {
+      "who": "mat",
+      "fr": "de savoir ce que j'aimais.",
+      "en": "to know what I liked anymore."
+    },
+    {
+      "who": "mat",
+      "fr": "J'avais envie que tout le monde se calme",
+      "en": "I wanted everyone to calm down"
+    },
+    {
+      "who": "mat",
+      "fr": "et que la décision soit prise.",
+      "en": "and for the decision to be made."
+    },
+    {
+      "who": "lea",
+      "fr": "Qu'est-ce que tu as choisi ?",
+      "en": "What did you choose?"
+    },
+    {
+      "who": "mat",
+      "fr": "[Une filière] qui rassurait pas mal de monde.",
+      "en": "A course that reassured quite a few people.",
+      "board": {
+        "mode": "mindmap",
+        "bg": "craie",
+        "word": "une filière",
+        "icon": "etudes",
+        "items": [
+          {
+            "text": "ouvrir des portes",
+            "at": 1
+          },
+          {
+            "text": "aller en cours",
+            "at": 2
+          },
+          {
+            "text": "prendre des notes",
+            "at": 2
+          },
+          {
+            "text": "rendre ses devoirs",
+            "at": 3
+          }
+        ]
+      }
+    },
+    {
+      "who": "mat",
+      "fr": "Sur le papier, elle ouvrait des portes.",
+      "en": "On paper, it opened doors."
+    },
+    {
+      "who": "mat",
+      "fr": "J'allais en cours, je prenais des notes,",
+      "en": "I went to class, I took notes,"
+    },
+    {
+      "who": "mat",
+      "fr": "je rendais mes devoirs.",
+      "en": "I handed in my homework."
+    },
+    {
+      "who": "mat",
+      "fr": "Et je cherchais encore l'étincelle.",
+      "en": "And I was still looking for the spark.",
+      "boardEnd": true
+    },
+    {
+      "who": "lea",
+      "fr": "Tu regrettes de l'avoir choisie ?",
+      "en": "Do you regret choosing it?",
+      "emote": "question"
+    },
+    {
+      "who": "mat",
+      "fr": "Je regrette surtout de ne pas avoir pris le temps",
+      "en": "Mostly I regret not taking the time"
+    },
+    {
+      "who": "mat",
+      "fr": "d'essayer autre chose à côté.",
+      "en": "to try something else on the side."
+    },
+    {
+      "who": "mat",
+      "fr": "J'avais envie de travailler",
+      "en": "I wanted to work"
+    },
+    {
+      "who": "mat",
+      "fr": "sur des projets concrets avec des gens,",
+      "en": "on concrete projects with people,"
+    },
+    {
+      "who": "mat",
+      "fr": "et je gardais ça pour les vacances.",
+      "en": "and I kept that for the holidays."
+    },
+    {
+      "who": "lea",
+      "fr": "[Le chemin tout tracé]",
+      "en": "The well-trodden path",
+      "board": {
+        "mode": "compare",
+        "bg": "liege",
+        "title": "Le chemin tout tracé",
+        "left": {
+          "head": "ce qui rassure",
+          "sub": "le cadre",
+          "items": [
+            {
+              "text": "un cadre",
+              "at": 2
+            },
+            {
+              "text": "des gens qui répondent",
+              "at": 3
+            }
+          ]
+        },
+        "right": {
+          "head": "ce qui manque",
+          "sub": "la question",
+          "items": [
+            {
+              "text": "une autre question…",
+              "at": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "lea",
+      "fr": "avait aussi des choses qui t'aidaient.",
+      "en": "also had things that helped you."
+    },
+    {
+      "who": "lea",
+      "fr": "Un cadre, des gens qui savaient",
+      "en": "A structure, people who knew how"
+    },
+    {
+      "who": "lea",
+      "fr": "répondre à tes questions.",
+      "en": "to answer your questions."
+    },
+    {
+      "who": "lea",
+      "fr": "C'est normal que ça t'ait rassuré.",
+      "en": "It's normal that it reassured you."
+    },
+    {
+      "who": "mat",
+      "fr": "Oui. Et j'aurais aimé",
+      "en": "Yes. And I would have liked"
+    },
+    {
+      "who": "mat",
+      "fr": "me poser une autre question avec eux.",
+      "en": "to ask myself another question with them.",
+      "boardEnd": true
+    },
+    {
+      "who": "mat",
+      "fr": "« Dans cette voie, à quel moment est-ce",
+      "en": "\"On this path, at what moment"
+    },
+    {
+      "who": "mat",
+      "fr": "que je me sens vraiment à ma place ? »",
+      "en": "do I really feel I belong?\""
+    },
+    {
+      "who": "lea",
+      "fr": "Tu aurais commencé",
+      "en": "You'd have started"
+    },
+    {
+      "who": "lea",
+      "fr": "à écouter ta boussole intérieure.",
+      "en": "listening to your inner compass."
+    },
+    {
+      "who": "mat",
+      "fr": "J'aime bien cette image, mais la mienne",
+      "en": "I like that image, but mine"
+    },
+    {
+      "who": "mat",
+      "fr": "a passé un moment au fond d'un tiroir.",
+      "en": "spent a while at the back of a drawer."
+    },
+    {
+      "who": "lea",
+      "fr": "Ça peut commencer par de petits indices.",
+      "en": "It can start with small clues."
+    },
+    {
+      "who": "lea",
+      "fr": "Une discussion dont tu ressors plein d'énergie.",
+      "en": "A conversation you come out of full of energy."
+    },
+    {
+      "who": "lea",
+      "fr": "Une activité que tu as envie de faire",
+      "en": "Something you want to do"
+    },
+    {
+      "who": "lea",
+      "fr": "même si personne ne t'y attend.",
+      "en": "even if nobody expects you to."
+    },
+    {
+      "who": "mat",
+      "fr": "Et si l'aiguille [dévie] de quelques degrés,",
+      "en": "And if the needle is off by a few degrees,"
+    },
+    {
+      "who": "mat",
+      "fr": "ça ne se voit pas sur les premiers mètres.",
+      "en": "you don't see it in the first few metres."
+    },
+    {
+      "who": "lea",
+      "fr": "Oui. Après des kilomètres,",
+      "en": "Yes. After several kilometres,"
+    },
+    {
+      "who": "lea",
+      "fr": "tu peux te retrouver dans un autre village",
+      "en": "you can end up in a different village"
+    },
+    {
+      "who": "lea",
+      "fr": "que celui où tu comptais aller.",
+      "en": "from the one you meant to go to."
+    },
+    {
+      "who": "lea",
+      "fr": "Et là, tu peux encore regarder autour de toi",
+      "en": "And then you can still look around you"
+    },
+    {
+      "who": "lea",
+      "fr": "et choisir le prochain bout de chemin.",
+      "en": "and choose the next stretch of the way."
+    },
+    {
+      "who": "mat",
+      "fr": "J'ai retrouvé ça dans une association.",
+      "en": "I found that again in a community group.",
+      "illus": "amis",
+      "label": "une association"
+    },
+    {
+      "who": "mat",
+      "fr": "Je montrais quelque chose à une personne,",
+      "en": "I'd show someone how to do something,"
+    },
+    {
+      "who": "mat",
+      "fr": "je la voyais essayer, et j'avais envie",
+      "en": "I'd watch them try, and I wanted"
+    },
+    {
+      "who": "mat",
+      "fr": "de revenir la semaine suivante.",
+      "en": "to come back the following week."
+    },
+    {
+      "who": "lea",
+      "fr": "Au milieu du marché, tu avais trouvé un endroit",
+      "en": "In the middle of the market, you'd found a place"
+    },
+    {
+      "who": "lea",
+      "fr": "où tu pouvais enfin t'entendre penser.",
+      "en": "where you could finally hear yourself think."
+    },
+    {
+      "who": "mat",
+      "fr": "Oui. Même si ce que j'entendais,",
+      "en": "Yes. Even if what I heard"
+    },
+    {
+      "who": "mat",
+      "fr": "parfois, c'était « je ne sais pas ».",
+      "en": "was sometimes \"I don't know\".",
+      "emote": "rire",
+      "react": "rire"
+    },
+    {
+      "who": "lea",
+      "fr": "Oui. Et ça laisse de la place à l'incertitude.",
+      "en": "Yes. And that leaves room for uncertainty."
+    },
+    {
+      "who": "lea",
+      "fr": "Je l'ai beaucoup ressentie",
+      "en": "I felt it a lot"
+    },
+    {
+      "who": "lea",
+      "fr": "après la fin d'une mission.",
+      "en": "after an assignment ended.",
+      "illus": "travail",
+      "label": "une mission"
+    },
+    {
+      "who": "lea",
+      "fr": "On me proposait de continuer au même rythme.",
+      "en": "I was offered to carry on at the same pace."
+    },
+    {
+      "who": "lea",
+      "fr": "J'ai préféré terminer ce que j'avais prévu.",
+      "en": "I preferred to finish what I'd planned."
+    },
+    {
+      "who": "mat",
+      "fr": "Tu savais ce que tu voulais faire après ?",
+      "en": "Did you know what you wanted to do next?"
+    },
+    {
+      "who": "lea",
+      "fr": "J'avais quelques pistes.",
+      "en": "I had a few leads."
+    },
+    {
+      "who": "lea",
+      "fr": "Mais pendant les premières semaines, j'ouvrais",
+      "en": "But in the first few weeks, I opened"
+    },
+    {
+      "who": "lea",
+      "fr": "mon agenda comme on regarde une vidéo qui charge.",
+      "en": "my diary the way you watch a video loading."
+    },
+    {
+      "who": "lea",
+      "fr": "Le petit cercle tourne.",
+      "en": "The little circle spins."
+    },
+    {
+      "who": "lea",
+      "fr": "Tu attends encore un peu.",
+      "en": "You wait a bit longer."
+    },
+    {
+      "who": "lea",
+      "fr": "Il tourne toujours.",
+      "en": "It's still spinning."
+    },
+    {
+      "who": "mat",
+      "fr": "Et au bout de combien de temps",
+      "en": "And after how long"
+    },
+    {
+      "who": "mat",
+      "fr": "tu rafraîchis la page ?",
+      "en": "do you refresh the page?"
+    },
+    {
+      "who": "lea",
+      "fr": "Chez moi, environ toutes les six minutes.",
+      "en": "For me, about every six minutes."
+    },
+    {
+      "who": "mat",
+      "fr": "Ton agenda a dû être très bien aéré.",
+      "en": "Your diary must have been nice and airy.",
+      "emote": "rire",
+      "react": "rire"
+    },
+    {
+      "who": "lea",
+      "fr": "J'avais gardé des choses stables,",
+      "en": "I'd kept some stable things,"
+    },
+    {
+      "who": "lea",
+      "fr": "mes projets en cours, des habitudes",
+      "en": "my ongoing projects, some habits"
+    },
+    {
+      "who": "lea",
+      "fr": "et des gens à voir.",
+      "en": "and people to see."
+    },
+    {
+      "who": "lea",
+      "fr": "Mais il y avait aussi de la place libre",
+      "en": "But there was also free space"
+    },
+    {
+      "who": "lea",
+      "fr": "et je ne savais pas quoi en faire.",
+      "en": "and I didn't know what to do with it."
+    },
+    {
+      "who": "mat",
+      "fr": "Comme une pièce vide.",
+      "en": "Like an empty room."
+    },
+    {
+      "who": "mat",
+      "fr": "Les premiers jours, ça résonne quand tu parles.",
+      "en": "The first days, it echoes when you talk."
+    },
+    {
+      "who": "lea",
+      "fr": "Oui. Et un jour, j'ai arrêté d'essayer",
+      "en": "Yes. And one day, I stopped trying"
+    },
+    {
+      "who": "lea",
+      "fr": "de meubler toute la pièce.",
+      "en": "to furnish the whole room."
+    },
+    {
+      "who": "lea",
+      "fr": "J'ai pris un livre et je suis allée lire",
+      "en": "I took a book and went to read"
+    },
+    {
+      "who": "lea",
+      "fr": "dehors une demi-heure.",
+      "en": "outside for half an hour."
+    },
+    {
+      "who": "lea",
+      "fr": "Le lendemain, j'ai proposé un café à une amie.",
+      "en": "The next day, I invited a friend for a coffee."
+    },
+    {
+      "who": "mat",
+      "fr": "Ça a changé quoi ?",
+      "en": "What did that change?"
+    },
+    {
+      "who": "lea",
+      "fr": "Je me suis entendue réfléchir.",
+      "en": "I heard myself think."
+    },
+    {
+      "who": "lea",
+      "fr": "Comme quand tu sors d'une fête",
+      "en": "Like when you leave a party"
+    },
+    {
+      "who": "lea",
+      "fr": "et que tu vas dans le jardin.",
+      "en": "and go out into the garden."
+    },
+    {
+      "who": "lea",
+      "fr": "D'abord, tu entends encore la musique",
+      "en": "First, you still hear the music"
+    },
+    {
+      "who": "lea",
+      "fr": "à travers la vitre.",
+      "en": "through the window."
+    },
+    {
+      "who": "lea",
+      "fr": "Ensuite, tu entends tes pas sur le gravier.",
+      "en": "Then you hear your steps on the gravel."
+    },
+    {
+      "who": "mat",
+      "fr": "Et qu'est-ce que tu t'es entendue dire,",
+      "en": "And what did you hear yourself say,"
+    },
+    {
+      "who": "mat",
+      "fr": "dans ton jardin ?",
+      "en": "in your garden?",
+      "illus": "nature",
+      "label": "le jardin"
+    },
+    {
+      "who": "lea",
+      "fr": "Que j'avais envie d'essayer des choses.",
+      "en": "That I wanted to try things."
+    },
+    {
+      "who": "lea",
+      "fr": "J'ai demandé à une collègue si je pouvais",
+      "en": "I asked a colleague if I could"
+    },
+    {
+      "who": "lea",
+      "fr": "l'aider sur un texte qui m'intéressait.",
+      "en": "help her on a text that interested me."
+    },
+    {
+      "who": "lea",
+      "fr": "Juste pour voir.",
+      "en": "Just to see."
+    },
+    {
+      "who": "mat",
+      "fr": "Est-ce que tu as eu un déclic ?",
+      "en": "Did you have a sudden click?",
+      "emote": "question"
+    },
+    {
+      "who": "lea",
+      "fr": "Plutôt comme quand le soleil se lève.",
+      "en": "More like when the sun rises."
+    },
+    {
+      "who": "lea",
+      "fr": "D'abord, la fenêtre devient plus claire.",
+      "en": "First, the window gets lighter."
+    },
+    {
+      "who": "lea",
+      "fr": "Ensuite tu vois les toits, puis leur couleur.",
+      "en": "Then you see the roofs, then their colour."
+    },
+    {
+      "who": "lea",
+      "fr": "Sur le moment, tu ne sais pas dire",
+      "en": "In the moment, you can't say"
+    },
+    {
+      "who": "lea",
+      "fr": "à quelle minute ça a changé.",
+      "en": "at what minute it changed."
+    },
+    {
+      "who": "mat",
+      "fr": "Et il restait encore des choses [dans le flou.]",
+      "en": "And some things were still blurry.",
+      "board": {
+        "mode": "word",
+        "bg": "carnet",
+        "note": "= ce n'est pas encore clair, pas net",
+        "icon": "pluie"
+      }
+    },
+    {
+      "who": "lea",
+      "fr": "Oui. Il y en a toujours.",
+      "en": "Yes. There always are."
+    },
+    {
+      "who": "lea",
+      "fr": "Mais je savais que j'avais envie",
+      "en": "But I knew I wanted"
+    },
+    {
+      "who": "lea",
+      "fr": "de faire plus de place aux récits des gens.",
+      "en": "to make more room for people's stories.",
+      "boardEnd": true
+    },
+    {
+      "who": "lea",
+      "fr": "J'avais de quoi essayer une petite chose de plus.",
+      "en": "I had enough to try one more small thing."
+    },
+    {
+      "who": "mat",
+      "fr": "J'aime penser à un pont.",
+      "en": "I like to think of a bridge."
+    },
+    {
+      "who": "mat",
+      "fr": "Tu peux avancer de quelques pas",
+      "en": "You can take a few steps forward"
+    },
+    {
+      "who": "mat",
+      "fr": "même si, de là où tu es, tu ne vois pas",
+      "en": "even if, from where you are, you can't"
+    },
+    {
+      "who": "mat",
+      "fr": "encore très bien l'autre rive.",
+      "en": "quite see the other bank yet."
+    },
+    {
+      "who": "lea",
+      "fr": "Et tu peux t'arrêter au milieu.",
+      "en": "And you can stop in the middle."
+    },
+    {
+      "who": "lea",
+      "fr": "Il y a des situations où attendre, vérifier",
+      "en": "There are situations where waiting, checking"
+    },
+    {
+      "who": "lea",
+      "fr": "et parler à quelqu'un fait partie du trajet.",
+      "en": "and talking to someone is part of the journey."
+    },
+    {
+      "who": "mat",
+      "fr": "En français aussi, on peut être",
+      "en": "In French too, you can be"
+    },
+    {
+      "who": "mat",
+      "fr": "à la croisée des chemins.",
+      "en": "at a crossroads."
+    },
+    {
+      "who": "mat",
+      "fr": "« Est-ce que je reprends un cours ?",
+      "en": "\"Do I take up a class again?"
+    },
+    {
+      "who": "mat",
+      "fr": "Est-ce que j'essaie",
+      "en": "Do I try"
+    },
+    {
+      "who": "mat",
+      "fr": "de parler avec quelqu'un ? »",
+      "en": "talking to someone?\""
+    },
+    {
+      "who": "lea",
+      "fr": "Vous pouvez essayer un échange",
+      "en": "You can try a ten-minute"
+    },
+    {
+      "who": "lea",
+      "fr": "de dix minutes, puis décider.",
+      "en": "exchange, then decide."
+    },
+    {
+      "who": "lea",
+      "fr": "Ça vous donnera une information",
+      "en": "It'll give you information"
+    },
+    {
+      "who": "lea",
+      "fr": "que vous n'aviez pas avant.",
+      "en": "you didn't have before."
+    },
+    {
+      "who": "mat",
+      "fr": "Tu disais que tu voulais faire plus de place",
+      "en": "You said you wanted to make more room"
+    },
+    {
+      "who": "mat",
+      "fr": "aux histoires des gens.",
+      "en": "for people's stories."
+    },
+    {
+      "who": "mat",
+      "fr": "Comment tu as su que c'était important ?",
+      "en": "How did you know it mattered?"
+    },
+    {
+      "who": "lea",
+      "fr": "J'ai remarqué que j'en parlais longtemps,",
+      "en": "I noticed I talked about it for a long time,"
+    },
+    {
+      "who": "lea",
+      "fr": "même après avoir fermé mon ordinateur.",
+      "en": "even after closing my computer."
+    },
+    {
+      "who": "lea",
+      "fr": "Et que j'aimais le moment où quelqu'un",
+      "en": "And that I loved the moment when someone"
+    },
+    {
+      "who": "lea",
+      "fr": "finit par dire ce qu'il essaie",
+      "en": "finally says what they've been trying"
+    },
+    {
+      "who": "lea",
+      "fr": "de raconter depuis le début.",
+      "en": "to tell from the start."
+    },
+    {
+      "who": "mat",
+      "fr": "Et quand on parle de valeurs, on parle de ça ?",
+      "en": "And when we talk about values, is that it?"
+    },
+    {
+      "who": "lea",
+      "fr": "De ce qui compte assez pour guider",
+      "en": "What matters enough to guide"
+    },
+    {
+      "who": "lea",
+      "fr": "certaines décisions.",
+      "en": "certain decisions."
+    },
+    {
+      "who": "lea",
+      "fr": "L'écoute, par exemple.",
+      "en": "Listening, for example."
+    },
+    {
+      "who": "lea",
+      "fr": "Pour quelqu'un d'autre, ça peut être la liberté,",
+      "en": "For someone else, it might be freedom,"
+    },
+    {
+      "who": "lea",
+      "fr": "l'entraide ou du temps avec sa famille.",
+      "en": "helping each other or time with family.",
+      "illus": "famille",
+      "label": "sa famille"
+    },
+    {
+      "who": "mat",
+      "fr": "Moi, l'entraide me manquait",
+      "en": "I missed helping out when I stopped"
+    },
+    {
+      "who": "mat",
+      "fr": "quand j'ai arrêté d'aller au local du quartier.",
+      "en": "going to the neighbourhood workshop."
+    },
+    {
+      "who": "mat",
+      "fr": "J'avais des choses à finir,",
+      "en": "I had things to finish,"
+    },
+    {
+      "who": "mat",
+      "fr": "alors j'ai laissé passer un samedi, puis deux.",
+      "en": "so I let one Saturday go by, then two."
+    },
+    {
+      "who": "lea",
+      "fr": "Ça te manquait ?",
+      "en": "Did you miss it?",
+      "emote": "question"
+    },
+    {
+      "who": "mat",
+      "fr": "Les premières semaines,",
+      "en": "In the first few weeks,",
+      "board": {
+        "mode": "steps",
+        "bg": "liege",
+        "title": "En pilote automatique",
+        "items": [
+          {
+            "text": "je réponds",
+            "at": 3
+          },
+          {
+            "text": "je range",
+            "at": 3
+          },
+          {
+            "text": "je prépare lundi",
+            "at": 3
+          },
+          {
+            "text": "… ce que j'aime s'éloigne",
+            "at": 5
+          }
+        ]
+      }
+    },
+    {
+      "who": "mat",
+      "fr": "je ne m'en rendais pas compte.",
+      "en": "I didn't realise it."
+    },
+    {
+      "who": "mat",
+      "fr": "Je vivais en pilote automatique.",
+      "en": "I was living on autopilot."
+    },
+    {
+      "who": "mat",
+      "fr": "Je répondais, je rangeais, je préparais lundi.",
+      "en": "I answered, tidied, prepared for Monday."
+    },
+    {
+      "who": "mat",
+      "fr": "Et quelque chose qui me plaisait",
+      "en": "And something I enjoyed"
+    },
+    {
+      "who": "mat",
+      "fr": "[s'éloignait peu à peu.]",
+      "en": "was slowly drifting away.",
+      "boardEnd": true
+    },
+    {
+      "who": "lea",
+      "fr": "Comment tu y es retourné ?",
+      "en": "How did you go back?"
+    },
+    {
+      "who": "mat",
+      "fr": "J'ai croisé quelqu'un du local.",
+      "en": "I bumped into someone from the workshop."
+    },
+    {
+      "who": "mat",
+      "fr": "Il m'a demandé si je pouvais revenir",
+      "en": "He asked if I could come back"
+    },
+    {
+      "who": "mat",
+      "fr": "juste pour ouvrir la porte un samedi.",
+      "en": "just to open the door one Saturday."
+    },
+    {
+      "who": "mat",
+      "fr": "J'y suis resté une heure et j'ai aidé",
+      "en": "I stayed an hour and helped"
+    },
+    {
+      "who": "mat",
+      "fr": "une dame à régler la hauteur de sa selle.",
+      "en": "a lady adjust the height of her saddle."
+    },
+    {
+      "who": "lea",
+      "fr": "Ça paraît petit, et tu t'en souviens très bien.",
+      "en": "It seems small, and you remember it so well.",
+      "emote": "coeur"
+    },
+    {
+      "who": "mat",
+      "fr": "Oui. Sur le chemin du retour,",
+      "en": "Yes. On the way home,"
+    },
+    {
+      "who": "mat",
+      "fr": "j'avais une demi-journée de tâches devant moi.",
+      "en": "I had half a day of tasks ahead of me."
+    },
+    {
+      "who": "mat",
+      "fr": "Mais je me sentais plus près de la vie",
+      "en": "But I felt closer to the life"
+    },
+    {
+      "who": "mat",
+      "fr": "que j'avais envie de mener.",
+      "en": "I wanted to lead."
+    },
+    {
+      "who": "lea",
+      "fr": "Vous pouvez vous poser une question simple.",
+      "en": "You can ask yourself a simple question."
+    },
+    {
+      "who": "lea",
+      "fr": "« À quel moment de la semaine",
+      "en": "\"At what moment this week"
+    },
+    {
+      "who": "lea",
+      "fr": "est-ce que je me suis senti à ma place ? »",
+      "en": "did I feel I belonged?\""
+    },
+    {
+      "who": "lea",
+      "fr": "Le lieu, les gens, ce que vous faisiez.",
+      "en": "The place, the people, what you were doing."
+    },
+    {
+      "who": "lea",
+      "fr": "Un détail suffit pour commencer.",
+      "en": "One detail is enough to start."
+    },
+    {
+      "who": "mat",
+      "fr": "Et si la réponse,",
+      "en": "And if the answer"
+    },
+    {
+      "who": "mat",
+      "fr": "c'est « en fermant la porte de chez moi »,",
+      "en": "is \"when I closed my front door\","
+    },
+    {
+      "who": "mat",
+      "fr": "ça peut aussi dire quelque chose.",
+      "en": "that can say something too."
+    },
+    {
+      "who": "mat",
+      "fr": "Peut-être que vous avez besoin de calme",
+      "en": "Maybe you need some calm"
+    },
+    {
+      "who": "mat",
+      "fr": "avant de pouvoir entendre le reste.",
+      "en": "before you can hear the rest."
+    },
+    {
+      "who": "lea",
+      "fr": "Quand on a repéré quelque chose qui compte,",
+      "en": "Once you've spotted something that matters,"
+    },
+    {
+      "who": "lea",
+      "fr": "on peut lui donner une toute petite place.",
+      "en": "you can give it a tiny bit of space."
+    },
+    {
+      "who": "lea",
+      "fr": "On appelle ça un petit objectif.",
+      "en": "We call that a small goal."
+    },
+    {
+      "who": "lea",
+      "fr": "Tu avais commencé comment, toi,",
+      "en": "How did you start,"
+    },
+    {
+      "who": "lea",
+      "fr": "avec ton carnet ?",
+      "en": "with your notebook?"
+    },
+    {
+      "who": "mat",
+      "fr": "J'avais décidé d'écrire une phrase.",
+      "en": "I'd decided to write one sentence."
+    },
+    {
+      "who": "mat",
+      "fr": "Puis j'ai passé vingt minutes",
+      "en": "Then I spent twenty minutes"
+    },
+    {
+      "who": "mat",
+      "fr": "à choisir le carnet.",
+      "en": "choosing the notebook.",
+      "illus": "lecture",
+      "label": "le carnet"
+    },
+    {
+      "who": "lea",
+      "fr": "C'est un autre objectif.",
+      "en": "That's another goal.",
+      "emote": "rire",
+      "react": "rire"
+    },
+    {
+      "who": "mat",
+      "fr": "Oui. Finalement, j'ai écrit",
+      "en": "Yes. In the end, I wrote"
+    },
+    {
+      "who": "mat",
+      "fr": "au dos d'une enveloppe.",
+      "en": "on the back of an envelope."
+    },
+    {
+      "who": "mat",
+      "fr": "« Aujourd'hui, j'ai parlé à quelqu'un",
+      "en": "\"Today, I spoke to someone"
+    },
+    {
+      "who": "mat",
+      "fr": "que je ne connaissais pas. »",
+      "en": "I didn't know.\""
+    },
+    {
+      "who": "mat",
+      "fr": "Le lendemain, je savais déjà par où commencer.",
+      "en": "The next day, I already knew where to start."
+    },
+    {
+      "who": "lea",
+      "fr": "C'est [l'élan.]",
+      "en": "That's momentum."
+    },
+    {
+      "who": "lea",
+      "fr": "Sur un vélo, le premier coup de pédale",
+      "en": "On a bike, the first push on the pedal"
+    },
+    {
+      "who": "lea",
+      "fr": "demande un effort.",
+      "en": "takes effort."
+    },
+    {
+      "who": "lea",
+      "fr": "Ensuite, la roue tourne encore",
+      "en": "Then the wheel keeps turning"
+    },
+    {
+      "who": "lea",
+      "fr": "quand ton pied remonte.",
+      "en": "when your foot comes back up."
+    },
+    {
+      "who": "mat",
+      "fr": "J'aime bien aussi l'escalier.",
+      "en": "I also like the stairs."
+    },
+    {
+      "who": "mat",
+      "fr": "Je voudrais toujours que l'ascenseur",
+      "en": "I always wish the lift"
+    },
+    {
+      "who": "mat",
+      "fr": "m'emmène directement à l'étage",
+      "en": "would take me straight to the floor"
+    },
+    {
+      "who": "mat",
+      "fr": "où je sais ce que je veux.",
+      "en": "where I know what I want."
+    },
+    {
+      "who": "lea",
+      "fr": "Il y a combien d'étages chez toi ?",
+      "en": "How many floors are there at yours?"
+    },
+    {
+      "who": "mat",
+      "fr": "Ça dépend du jour.",
+      "en": "It depends on the day."
+    },
+    {
+      "who": "mat",
+      "fr": "Mais avec l'escalier, je sais au moins",
+      "en": "But with the stairs, at least I know"
+    },
+    {
+      "who": "mat",
+      "fr": "sur quelle marche je suis.",
+      "en": "which step I'm on."
+    },
+    {
+      "who": "mat",
+      "fr": "Et j'ai le droit de souffler sur le palier.",
+      "en": "And I'm allowed to catch my breath on the landing."
+    },
+    {
+      "who": "lea",
+      "fr": "Pour le français, vous pouvez dire",
+      "en": "For French, you can say"
+    },
+    {
+      "who": "lea",
+      "fr": "une phrase à voix haute chaque matin.",
+      "en": "one sentence out loud every morning.",
+      "board": {
+        "mode": "formula",
+        "bg": "carnet",
+        "title": "Une phrase chaque matin",
+        "parts": [
+          "Aujourd'hui,",
+          "j'ai envie de",
+          "+ infinitif"
+        ],
+        "ex": [
+          "Aujourd'hui,",
+          "j'ai envie de",
+          "marcher un peu"
+        ],
+        "en": "Today, I feel like walking a bit.",
+        "note": "Une chose très simple suffit.",
+        "exAt": 3
+      }
+    },
+    {
+      "who": "lea",
+      "fr": "« Aujourd'hui, j'ai envie de… »",
+      "en": "\"Today, I feel like…\""
+    },
+    {
+      "who": "lea",
+      "fr": "Puis une chose très simple,",
+      "en": "Then something very simple,"
+    },
+    {
+      "who": "lea",
+      "fr": "comme « marcher un peu avant le travail ».",
+      "en": "like \"walking a bit before work\".",
+      "boardEnd": true
+    },
+    {
+      "who": "mat",
+      "fr": "Et écouter un podcast en français",
+      "en": "And listening to a French podcast"
+    },
+    {
+      "who": "mat",
+      "fr": "jusqu'au bout, pour la première fois,",
+      "en": "to the end, for the first time,",
+      "illus": "musique",
+      "label": "un podcast"
+    },
+    {
+      "who": "mat",
+      "fr": "c'est une étape importante.",
+      "en": "is a milestone."
+    },
+    {
+      "who": "mat",
+      "fr": "Surtout si, il y a un mois,",
+      "en": "Especially if, a month ago,"
+    },
+    {
+      "who": "mat",
+      "fr": "vous aviez besoin de faire quatre pauses.",
+      "en": "you needed to take four breaks."
+    },
+    {
+      "who": "lea",
+      "fr": "Vous remarquerez peut-être un déclic un jour.",
+      "en": "Maybe one day you'll notice a click."
+    },
+    {
+      "who": "lea",
+      "fr": "En attendant, ces petites choses comptent déjà.",
+      "en": "Meanwhile, these little things already count."
+    },
+    {
+      "who": "lea",
+      "fr": "Et certains jours, la phrase du matin",
+      "en": "And some days, the morning sentence"
+    },
+    {
+      "who": "lea",
+      "fr": "vous viendra seulement le soir.",
+      "en": "will only come to you in the evening."
+    },
+    {
+      "who": "lea",
+      "fr": "Elle compte aussi.",
+      "en": "That counts too."
+    },
+    {
+      "who": "mat",
+      "fr": "Quand tu traversais cette période de flou,",
+      "en": "When you were going through that blurry time,"
+    },
+    {
+      "who": "mat",
+      "fr": "tu en parlais à quelqu'un ?",
+      "en": "did you talk to anyone about it?"
+    },
+    {
+      "who": "lea",
+      "fr": "Une amie me demandait souvent",
+      "en": "A friend often asked me",
+      "board": {
+        "mode": "transform",
+        "bg": "craie",
+        "title": "Le message que j'ai envoyé",
+        "from": "« Ça *avance*. »",
+        "to": "« Je ne sais pas trop *où j'en suis*. »",
+        "fromTag": "message effacé",
+        "toTag": "message envoyé",
+        "label": "dire la vérité",
+        "en": "\"I don't really know where I am.\"",
+        "changeAt": 5
+      }
+    },
+    {
+      "who": "lea",
+      "fr": "« alors, tes projets ? »",
+      "en": "\"so, your plans?\""
+    },
+    {
+      "who": "lea",
+      "fr": "Un mercredi, j'ai écrit « ça avance ».",
+      "en": "One Wednesday, I wrote \"it's going well\"."
+    },
+    {
+      "who": "lea",
+      "fr": "J'ai regardé le message, puis je l'ai effacé.",
+      "en": "I looked at the message, then deleted it."
+    },
+    {
+      "who": "mat",
+      "fr": "Qu'est-ce que tu as envoyé à la place ?",
+      "en": "What did you send instead?"
+    },
+    {
+      "who": "lea",
+      "fr": "« En fait, je ne sais pas trop où j'en suis.",
+      "en": "\"Actually, I don't really know where I am."
+    },
+    {
+      "who": "lea",
+      "fr": "Est-ce que tu as dix minutes",
+      "en": "Do you have ten minutes"
+    },
+    {
+      "who": "lea",
+      "fr": "pour qu'on s'appelle ? »",
+      "en": "for a call?\"",
+      "boardEnd": true
+    },
+    {
+      "who": "lea",
+      "fr": "J'avais le doigt sur l'écran",
+      "en": "My finger had been on the screen"
+    },
+    {
+      "who": "lea",
+      "fr": "depuis un bon moment.",
+      "en": "for quite a while."
+    },
+    {
+      "who": "mat",
+      "fr": "Parce que tu avais peur que ce soit trop ?",
+      "en": "Because you were afraid it'd be too much?",
+      "emote": "question"
+    },
+    {
+      "who": "lea",
+      "fr": "Oui. Elle a appelé et m'a dit",
+      "en": "Yes. She called and told me"
+    },
+    {
+      "who": "lea",
+      "fr": "« commence où tu veux ».",
+      "en": "\"start wherever you like\"."
+    },
+    {
+      "who": "lea",
+      "fr": "On a eu une conversation [à cœur ouvert.]",
+      "en": "We had a heart-to-heart conversation."
+    },
+    {
+      "who": "lea",
+      "fr": "Elle m'a demandé ce qui me manquait,",
+      "en": "She asked me what I was missing"
+    },
+    {
+      "who": "lea",
+      "fr": "avant de me demander ce que j'allais faire.",
+      "en": "before asking what I was going to do."
+    },
+    {
+      "who": "lea",
+      "fr": "Une personne qui écoute peut déjà faire beaucoup.",
+      "en": "Someone who listens can already do a lot."
+    },
+    {
+      "who": "lea",
+      "fr": "Et parfois, on a besoin d'un mentor,",
+      "en": "And sometimes we need a mentor,"
+    },
+    {
+      "who": "lea",
+      "fr": "quelqu'un de plus expérimenté",
+      "en": "someone more experienced"
+    },
+    {
+      "who": "lea",
+      "fr": "qui nous montre des possibilités",
+      "en": "who shows us possibilities"
+    },
+    {
+      "who": "lea",
+      "fr": "qu'on ne connaissait pas.",
+      "en": "we didn't know about."
+    },
+    {
+      "who": "mat",
+      "fr": "Et on peut demander un soutien très concret.",
+      "en": "And you can ask for very practical support."
+    },
+    {
+      "who": "mat",
+      "fr": "À un ami qui apprend le français, j'ai dit :",
+      "en": "I told a friend who's learning French:"
+    },
+    {
+      "who": "mat",
+      "fr": "« Si tu veux, on s'envoie",
+      "en": "\"If you like, let's send each other"
+    },
+    {
+      "who": "mat",
+      "fr": "un message vocal le vendredi. »",
+      "en": "a voice message on Fridays.\""
+    },
+    {
+      "who": "mat",
+      "fr": "Trente secondes chacun.",
+      "en": "Thirty seconds each."
+    },
+    {
+      "who": "lea",
+      "fr": "Vous vous [y tenez ?]",
+      "en": "Do you stick to it?"
+    },
+    {
+      "who": "mat",
+      "fr": "La plupart du temps.",
+      "en": "Most of the time."
+    },
+    {
+      "who": "mat",
+      "fr": "Et si l'un oublie, l'autre lui envoie",
+      "en": "And if one forgets, the other sends them"
+    },
+    {
+      "who": "mat",
+      "fr": "un mot gentil.",
+      "en": "a kind word."
+    },
+    {
+      "who": "mat",
+      "fr": "Ça nous aide à tenir notre engagement.",
+      "en": "It helps us keep our commitment."
+    },
+    {
+      "who": "mat",
+      "fr": "C'est assez léger pour qu'on ait envie",
+      "en": "It's light enough that we want"
+    },
+    {
+      "who": "mat",
+      "fr": "de recommencer.",
+      "en": "to do it again."
+    },
+    {
+      "who": "lea",
+      "fr": "Si vous avez quelqu'un en tête,",
+      "en": "If you have someone in mind,"
+    },
+    {
+      "who": "lea",
+      "fr": "le message peut être court.",
+      "en": "the message can be short.",
+      "illus": "telephone",
+      "label": "le message"
+    },
+    {
+      "who": "lea",
+      "fr": "« Je traverse une période un peu floue.",
+      "en": "\"I'm going through a bit of a blurry time."
+    },
+    {
+      "who": "lea",
+      "fr": "Tu serais libre pour parler ? »",
+      "en": "Would you be free to talk?\""
+    },
+    {
+      "who": "lea",
+      "fr": "Tu te souviens du carnet",
+      "en": "Remember the notebook"
+    },
+    {
+      "who": "lea",
+      "fr": "que j'ai retrouvé hier ?",
+      "en": "I found yesterday?"
+    },
+    {
+      "who": "lea",
+      "fr": "Sur les dernières pages, j'avais tracé",
+      "en": "On the last pages, I'd drawn"
+    },
+    {
+      "who": "lea",
+      "fr": "un trait au milieu.",
+      "en": "a line down the middle."
+    },
+    {
+      "who": "mat",
+      "fr": "Qu'est-ce qu'il y avait de chaque côté ?",
+      "en": "What was on each side?"
+    },
+    {
+      "who": "lea",
+      "fr": "À gauche, « quand je me suis sentie perdue ».",
+      "en": "On the left, \"when I felt lost\"."
+    },
+    {
+      "who": "lea",
+      "fr": "À droite,",
+      "en": "On the right,"
+    },
+    {
+      "who": "lea",
+      "fr": "« ce que j'ai retrouvé ou découvert ».",
+      "en": "\"what I found again or discovered\"."
+    },
+    {
+      "who": "lea",
+      "fr": "Je l'appelais le carnet des objets trouvés.",
+      "en": "I called it my lost-and-found notebook."
+    },
+    {
+      "who": "mat",
+      "fr": "Comme au guichet de la gare, mais avec",
+      "en": "Like the lost property desk at the station, but with"
+    },
+    {
+      "who": "mat",
+      "fr": "des choses qu'on ne peut pas mettre dans un sac.",
+      "en": "things you can't put in a bag."
+    },
+    {
+      "who": "lea",
+      "fr": "Voilà. Sur la même ligne,",
+      "en": "That's it. On the same line,"
+    },
+    {
+      "who": "lea",
+      "fr": "j'avais écrit « le mardi dans la voiture »",
+      "en": "I'd written \"Tuesday in the car\""
+    },
+    {
+      "who": "lea",
+      "fr": "et « j'ai commencé à dire que j'avais",
+      "en": "and \"I started saying I needed"
+    },
+    {
+      "who": "lea",
+      "fr": "besoin d'un peu de changement ».",
+      "en": "a bit of change\"."
+    },
+    {
+      "who": "mat",
+      "fr": "Tu as rempli les deux côtés le même jour ?",
+      "en": "Did you fill in both sides on the same day?"
+    },
+    {
+      "who": "lea",
+      "fr": "Non. Parfois, je laissais la droite vide",
+      "en": "No. Sometimes I left the right side empty"
+    },
+    {
+      "who": "lea",
+      "fr": "pendant des semaines.",
+      "en": "for weeks."
+    },
+    {
+      "who": "lea",
+      "fr": "Une fois, j'ai ajouté un prénom.",
+      "en": "Once, I added a first name."
+    },
+    {
+      "who": "lea",
+      "fr": "Sans un détour dans mon travail,",
+      "en": "Without a detour in my work,"
+    },
+    {
+      "who": "lea",
+      "fr": "je n'aurais jamais rencontré cette personne.",
+      "en": "I'd never have met that person."
+    },
+    {
+      "who": "mat",
+      "fr": "Ça me donne un peu [la chair de poule.]",
+      "en": "That gives me goosebumps a bit.",
+      "emote": "coeur"
+    },
+    {
+      "who": "mat",
+      "fr": "La première colonne peut rester comme elle est.",
+      "en": "The first column can stay as it is."
+    },
+    {
+      "who": "mat",
+      "fr": "La seconde peut changer après.",
+      "en": "The second can change later."
+    },
+    {
+      "who": "lea",
+      "fr": "Oui. Ce que j'ai découvert ensuite",
+      "en": "Yes. What I discovered afterwards"
+    },
+    {
+      "who": "lea",
+      "fr": "ne rend pas le mardi plus facile.",
+      "en": "doesn't make that Tuesday easier."
+    },
+    {
+      "who": "lea",
+      "fr": "Ça me donne un autre point de vue",
+      "en": "It gives me another point of view"
+    },
+    {
+      "who": "lea",
+      "fr": "quand je le relis.",
+      "en": "when I reread it."
+    },
+    {
+      "who": "mat",
+      "fr": "Et vous pouvez essayer sur un coin de feuille.",
+      "en": "And you can try it on a scrap of paper."
+    },
+    {
+      "who": "mat",
+      "fr": "D'un côté, un moment de flou.",
+      "en": "On one side, a blurry moment."
+    },
+    {
+      "who": "mat",
+      "fr": "De l'autre, quelque chose que vous avez appris,",
+      "en": "On the other, something you learned,"
+    },
+    {
+      "who": "mat",
+      "fr": "ou une question à laquelle vous aimeriez revenir.",
+      "en": "or a question you'd like to come back to."
+    },
+    {
+      "who": "lea",
+      "fr": "Vous pouvez aussi laisser un côté vide.",
+      "en": "You can also leave one side empty."
+    },
+    {
+      "who": "lea",
+      "fr": "Vous saurez où noter la suite",
+      "en": "You'll know where to note what comes next"
+    },
+    {
+      "who": "lea",
+      "fr": "si quelque chose vous revient.",
+      "en": "if something comes back to you."
+    },
+    {
+      "who": "mat",
+      "fr": "On prend quelques minutes",
+      "en": "Shall we take a few minutes"
+    },
+    {
+      "who": "mat",
+      "fr": "pour notre petit tour des mots ?",
+      "en": "for our little word tour?"
+    },
+    {
+      "who": "mat",
+      "fr": "Écoutez d'abord, puis redites",
+      "en": "Listen first, then repeat"
+    },
+    {
+      "who": "mat",
+      "fr": "l'expression qui vous parle.",
+      "en": "the expression that speaks to you."
+    },
+    {
+      "who": "lea",
+      "fr": "« Une conversation à cœur ouvert ».",
+      "en": "\"A heart-to-heart conversation.\""
+    },
+    {
+      "who": "lea",
+      "fr": "On se parle franchement",
+      "en": "You talk frankly"
+    },
+    {
+      "who": "lea",
+      "fr": "de quelque chose qui nous touche.",
+      "en": "about something that matters to you."
+    },
+    {
+      "who": "lea",
+      "fr": "« J'ai eu une conversation à cœur ouvert",
+      "en": "\"I had a heart-to-heart conversation"
+    },
+    {
+      "who": "lea",
+      "fr": "avec mon frère. »",
+      "en": "with my brother.\""
+    },
+    {
+      "who": "mat",
+      "fr": "« Avoir un regret ».",
+      "en": "\"To have a regret.\""
+    },
+    {
+      "who": "mat",
+      "fr": "On aimerait avoir fait les choses autrement.",
+      "en": "You wish you'd done things differently."
+    },
+    {
+      "who": "mat",
+      "fr": "« Mon seul regret, c'est d'avoir attendu",
+      "en": "\"My only regret is having waited"
+    },
+    {
+      "who": "mat",
+      "fr": "si longtemps avant de lui en parler. »",
+      "en": "so long before talking to him.\""
+    },
+    {
+      "who": "lea",
+      "fr": "« L'incertitude ». C'est le fait",
+      "en": "\"Uncertainty.\" It's not"
+    },
+    {
+      "who": "lea",
+      "fr": "de ne pas savoir ce qui va se passer.",
+      "en": "knowing what's going to happen."
+    },
+    {
+      "who": "lea",
+      "fr": "« Il y a de l'incertitude",
+      "en": "\"There's some uncertainty"
+    },
+    {
+      "who": "lea",
+      "fr": "sur la suite du projet. »",
+      "en": "about what's next for the project.\""
+    },
+    {
+      "who": "lea",
+      "fr": "À vous : « L'incertitude. »",
+      "en": "Your turn: \"L'incertitude.\""
+    },
+    {
+      "who": "mat",
+      "fr": "« Être curieux ».",
+      "en": "\"To be curious.\""
+    },
+    {
+      "who": "mat",
+      "fr": "C'est avoir envie d'en savoir plus.",
+      "en": "It means wanting to know more."
+    },
+    {
+      "who": "mat",
+      "fr": "« Je suis curieux de voir comment",
+      "en": "\"I'm curious to see what"
+    },
+    {
+      "who": "mat",
+      "fr": "se passe un cours de poterie. »",
+      "en": "a pottery class is like.\""
+    },
+    {
+      "who": "lea",
+      "fr": "« S'éloigner peu à peu ».",
+      "en": "\"To drift away little by little.\""
+    },
+    {
+      "who": "lea",
+      "fr": "On prend de la distance petit à petit.",
+      "en": "You gradually put distance between you."
+    },
+    {
+      "who": "lea",
+      "fr": "« Je me suis éloignée peu à peu",
+      "en": "\"I slowly drifted away"
+    },
+    {
+      "who": "lea",
+      "fr": "d'une activité que j'aimais. »",
+      "en": "from an activity I loved.\""
+    },
+    {
+      "who": "mat",
+      "fr": "« Prendre de l'élan ».",
+      "en": "\"To gain momentum.\""
+    },
+    {
+      "who": "mat",
+      "fr": "On commence à avancer",
+      "en": "You start moving forward"
+    },
+    {
+      "who": "mat",
+      "fr": "et il devient plus facile de continuer.",
+      "en": "and it gets easier to keep going."
+    },
+    {
+      "who": "mat",
+      "fr": "« J'ai pris de l'élan en parlant français",
+      "en": "\"I gained momentum by speaking French"
+    },
+    {
+      "who": "mat",
+      "fr": "quelques minutes chaque jour. »",
+      "en": "a few minutes every day.\""
+    },
+    {
+      "who": "lea",
+      "fr": "« Avoir un déclic ».",
+      "en": "\"To have a click.\""
+    },
+    {
+      "who": "lea",
+      "fr": "On comprend soudain quelque chose",
+      "en": "You suddenly understand something"
+    },
+    {
+      "who": "lea",
+      "fr": "ou on se sent prêt à essayer.",
+      "en": "or feel ready to try."
+    },
+    {
+      "who": "lea",
+      "fr": "« J'ai eu un déclic en parlant avec elle",
+      "en": "\"It clicked when I talked to her"
+    },
+    {
+      "who": "lea",
+      "fr": "et j'ai repris les cours. »",
+      "en": "and I went back to classes.\""
+    },
+    {
+      "who": "mat",
+      "fr": "« Tenir un engagement ».",
+      "en": "\"To keep a commitment.\""
+    },
+    {
+      "who": "mat",
+      "fr": "C'est faire ce qu'on a dit qu'on ferait.",
+      "en": "It's doing what you said you'd do."
+    },
+    {
+      "who": "mat",
+      "fr": "« Notre appel du vendredi",
+      "en": "\"Our Friday call"
+    },
+    {
+      "who": "mat",
+      "fr": "m'aide à tenir mon engagement. »",
+      "en": "helps me keep my commitment.\""
+    },
+    {
+      "who": "lea",
+      "fr": "« Un mentor ».",
+      "en": "\"A mentor.\""
+    },
+    {
+      "who": "lea",
+      "fr": "C'est une personne qui vous guide",
+      "en": "It's someone who guides you"
+    },
+    {
+      "who": "lea",
+      "fr": "grâce à son expérience.",
+      "en": "thanks to their experience."
+    },
+    {
+      "who": "lea",
+      "fr": "« J'ai trouvé un mentor",
+      "en": "\"I found a mentor"
+    },
+    {
+      "who": "lea",
+      "fr": "qui m'aide à choisir mes premiers projets. »",
+      "en": "who helps me choose my first projects.\""
+    },
+    {
+      "who": "mat",
+      "fr": "« Une étape importante ».",
+      "en": "\"A milestone.\""
+    },
+    {
+      "who": "mat",
+      "fr": "C'est un moment qui compte dans votre parcours.",
+      "en": "It's a moment that matters on your path."
+    },
+    {
+      "who": "mat",
+      "fr": "« Mon premier appel en français",
+      "en": "\"My first phone call in French"
+    },
+    {
+      "who": "mat",
+      "fr": "a été une étape importante. »",
+      "en": "was a milestone.\""
+    },
+    {
+      "who": "lea",
+      "fr": "« Faire un détour ».",
+      "en": "\"To make a detour.\""
+    },
+    {
+      "who": "lea",
+      "fr": "On passe par un autre chemin.",
+      "en": "You take another route."
+    },
+    {
+      "who": "lea",
+      "fr": "« J'ai fait un détour par un autre métier",
+      "en": "\"I made a detour through another job"
+    },
+    {
+      "who": "lea",
+      "fr": "avant de reprendre mes études. »",
+      "en": "before going back to my studies.\""
+    },
+    {
+      "who": "mat",
+      "fr": "« Avoir la chair de poule ».",
+      "en": "\"To get goosebumps.\""
+    },
+    {
+      "who": "mat",
+      "fr": "On le dit quand le froid, la peur",
+      "en": "We say it when cold, fear"
+    },
+    {
+      "who": "mat",
+      "fr": "ou une émotion fait réagir la peau.",
+      "en": "or an emotion makes your skin react."
+    },
+    {
+      "who": "mat",
+      "fr": "« J'ai eu la chair de poule",
+      "en": "\"I got goosebumps"
+    },
+    {
+      "who": "mat",
+      "fr": "en entendant cette chanson. »",
+      "en": "when I heard that song.\""
+    },
+    {
+      "who": "lea",
+      "fr": "« Un autre point de vue ».",
+      "en": "\"Another point of view.\""
+    },
+    {
+      "who": "lea",
+      "fr": "C'est une autre manière de voir",
+      "en": "It's another way of seeing"
+    },
+    {
+      "who": "lea",
+      "fr": "la même situation.",
+      "en": "the same situation."
+    },
+    {
+      "who": "lea",
+      "fr": "« Après lui avoir parlé, j'ai vu mon départ",
+      "en": "\"After talking to her, I saw my leaving"
+    },
+    {
+      "who": "lea",
+      "fr": "d'un autre point de vue. »",
+      "en": "from another point of view.\""
+    },
+    {
+      "who": "mat",
+      "fr": "« En pilote automatique ».",
+      "en": "\"On autopilot.\""
+    },
+    {
+      "who": "mat",
+      "fr": "On fait les choses par habitude,",
+      "en": "You do things out of habit,"
+    },
+    {
+      "who": "mat",
+      "fr": "presque sans y penser.",
+      "en": "almost without thinking."
+    },
+    {
+      "who": "mat",
+      "fr": "« Cette semaine, j'ai fait mes trajets",
+      "en": "\"This week, I did my journeys"
+    },
+    {
+      "who": "mat",
+      "fr": "en pilote automatique. »",
+      "en": "on autopilot.\""
+    },
+    {
+      "who": "lea",
+      "fr": "Et « être à la croisée des chemins ».",
+      "en": "And \"to be at a crossroads\"."
+    },
+    {
+      "who": "lea",
+      "fr": "C'est arriver à un moment",
+      "en": "It's reaching a moment"
+    },
+    {
+      "who": "lea",
+      "fr": "où plusieurs choix s'ouvrent.",
+      "en": "when several choices open up."
+    },
+    {
+      "who": "lea",
+      "fr": "« Je suis [à la croisée des chemins]",
+      "en": "\"I'm at a crossroads"
+    },
+    {
+      "who": "lea",
+      "fr": "dans mon apprentissage du français. »",
+      "en": "in my French learning.\""
+    },
+    {
+      "who": "mat",
+      "fr": "Vous pouvez répéter cette dernière expression",
+      "en": "You can repeat this last expression"
+    },
+    {
+      "who": "mat",
+      "fr": "avec nous : « À la croisée des chemins. »",
+      "en": "with us: \"À la croisée des chemins.\""
+    },
+    {
+      "who": "mat",
+      "fr": "Prenez votre temps.",
+      "en": "Take your time."
+    },
+    {
+      "who": "mat",
+      "fr": "Et si une autre vous reste en tête,",
+      "en": "And if another one sticks in your mind,"
+    },
+    {
+      "who": "mat",
+      "fr": "vous pouvez en faire une phrase à vous.",
+      "en": "you can make a sentence of your own."
+    },
+    {
+      "who": "lea",
+      "fr": "On arrive à la fin.",
+      "en": "We're coming to the end.",
+      "board": {
+        "mode": "match",
+        "bg": "liege",
+        "title": "On récapitule !",
+        "pairs": [
+          [
+            "être paumé",
+            "to feel lost"
+          ],
+          [
+            "tourner en rond",
+            "to go round in circles"
+          ],
+          [
+            "être dans le flou",
+            "to be unclear"
+          ],
+          [
+            "l'élan",
+            "momentum"
+          ],
+          [
+            "à cœur ouvert",
+            "heart-to-heart"
+          ]
+        ],
+        "reveal": 6
+      }
+    },
+    {
+      "who": "lea",
+      "fr": "Remarquez ce que vous avez pu suivre.",
+      "en": "Notice what you were able to follow."
+    },
+    {
+      "who": "lea",
+      "fr": "Peut-être une histoire entière",
+      "en": "Maybe a whole story or a sentence"
+    },
+    {
+      "who": "lea",
+      "fr": "ou une phrase que vous n'auriez pas comprise",
+      "en": "you wouldn't have understood"
+    },
+    {
+      "who": "lea",
+      "fr": "il y a quelques semaines.",
+      "en": "a few weeks ago."
+    },
+    {
+      "who": "mat",
+      "fr": "Si vous vous sentez encore un peu perdu,",
+      "en": "If you still feel a bit lost,",
+      "emote": "coeur"
+    },
+    {
+      "who": "mat",
+      "fr": "parlez-vous avec douceur.",
+      "en": "speak to yourself gently."
+    },
+    {
+      "who": "mat",
+      "fr": "Vous pouvez avoir des questions et continuer",
+      "en": "You can have questions and still"
+    },
+    {
+      "who": "mat",
+      "fr": "à vivre des choses simples aujourd'hui.",
+      "en": "live simple things today.",
+      "boardEnd": true
+    },
+    {
+      "who": "lea",
+      "fr": "En commentaire, on aimerait lire",
+      "en": "In the comments, we'd love to read"
+    },
+    {
+      "who": "lea",
+      "fr": "votre petite phrase.",
+      "en": "your little sentence."
+    },
+    {
+      "who": "lea",
+      "fr": "« Une fois, je me suis senti perdu quand… »",
+      "en": "\"Once, I felt lost when…\""
+    },
+    {
+      "who": "lea",
+      "fr": "Vous pouvez aussi écrire",
+      "en": "You can also write"
+    },
+    {
+      "who": "lea",
+      "fr": "« En ce moment, je suis curieuse de… »",
+      "en": "\"Right now, I'm curious about…\""
+    },
+    {
+      "who": "lea",
+      "fr": "si c'est plus facile.",
+      "en": "if that's easier."
+    },
+    {
+      "who": "mat",
+      "fr": "On les lit, et vos phrases aident souvent",
+      "en": "We read them, and your sentences often help"
+    },
+    {
+      "who": "mat",
+      "fr": "d'autres personnes à trouver leurs propres mots.",
+      "en": "other people find their own words."
+    },
+    {
+      "who": "mat",
+      "fr": "Si cet épisode vous a accompagné,",
+      "en": "If this episode kept you company,"
+    },
+    {
+      "who": "mat",
+      "fr": "pensez au pouce, à l'abonnement et au partage.",
+      "en": "think of the thumbs-up, subscribing and sharing."
+    },
+    {
+      "who": "lea",
+      "fr": "Merci d'avoir pris le temps",
+      "en": "Thank you for taking the time"
+    },
+    {
+      "who": "lea",
+      "fr": "d'écouter et d'apprendre le français ici.",
+      "en": "to listen and learn French here."
+    },
+    {
+      "who": "lea",
+      "fr": "On se retrouve très bientôt sur The Cozy French.",
+      "en": "See you very soon on The Cozy French."
+    },
+    {
+      "who": "mat",
+      "fr": "J'ai retrouvé mon café, au fait.",
+      "en": "I found my coffee, by the way."
+    },
+    {
+      "who": "lea",
+      "fr": "Tu vas le réchauffer ?",
+      "en": "Are you going to heat it up?"
+    },
+    {
+      "who": "mat",
+      "fr": "Non, je vais le boire froid.",
+      "en": "No, I'll drink it cold."
+    },
+    {
+      "who": "mat",
+      "fr": "C'est un détour que je suis prêt à faire.",
+      "en": "It's a detour I'm ready to take."
+    },
+    {
+      "who": "mat",
+      "fr": "À bientôt !",
+      "en": "See you soon!"
+    }
+  ],
+  "vocab": [
+    {
+      "tag": "adjectif",
+      "word": "paumé(e)",
+      "ipa": "/po.me/",
+      "mean": "(informal) lost, adrift, confused",
+      "ex": "Le premier jour dans cette ville, j'étais complètement paumé.",
+      "exEn": "On my first day in this city, I was completely lost."
+    },
+    {
+      "tag": "expression",
+      "word": "en cours de route",
+      "ipa": "/ɑ̃ kuʁ də ʁut/",
+      "mean": "along the way, midway",
+      "ex": "On a changé de plan en cours de route.",
+      "exEn": "We changed plans along the way."
+    },
+    {
+      "tag": "expression",
+      "word": "tourner en rond",
+      "ipa": "/tuʁ.ne ɑ̃ ʁɔ̃/",
+      "mean": "to go round in circles, to get nowhere",
+      "ex": "Sans plan, on tourne vite en rond.",
+      "exEn": "Without a plan, you soon go round in circles."
+    },
+    {
+      "tag": "expression",
+      "word": "quelque chose me pèse",
+      "ipa": "/kɛl.kə ʃoz mə pɛz/",
+      "mean": "something weighs on me",
+      "ex": "Ce secret me pèse depuis des mois.",
+      "exEn": "This secret has been weighing on me for months."
+    },
+    {
+      "tag": "nom féminin",
+      "word": "une filière",
+      "ipa": "/yn fi.ljɛʁ/",
+      "mean": "a course of study, a (career) track",
+      "ex": "Elle a choisi une filière scientifique au lycée.",
+      "exEn": "She chose a science track in high school."
+    },
+    {
+      "tag": "expression",
+      "word": "un chemin tout tracé",
+      "ipa": "/œ̃ ʃə.mɛ̃ tu tʁa.se/",
+      "mean": "a path all mapped out (in advance)",
+      "ex": "Pour lui, la vie semblait un chemin tout tracé.",
+      "exEn": "For him, life seemed like a path all mapped out."
+    },
+    {
+      "tag": "verbe",
+      "word": "dévier (de)",
+      "ipa": "/de.vje/",
+      "mean": "to deviate, to veer (off course)",
+      "ex": "Le bateau a dévié de sa route à cause du vent.",
+      "exEn": "The boat veered off course because of the wind."
+    },
+    {
+      "tag": "expression",
+      "word": "être dans le flou",
+      "ipa": "/ɛtʁ dɑ̃ lə flu/",
+      "mean": "to be unclear, to be in the dark (about)",
+      "ex": "Pour les vacances, on est encore dans le flou.",
+      "exEn": "For the holidays, things are still unclear."
+    },
+    {
+      "tag": "verbe",
+      "word": "s'éloigner peu à peu",
+      "ipa": "/se.lwa.ɲe pø a pø/",
+      "mean": "to drift away little by little",
+      "ex": "Avec le temps, on s'est éloignés peu à peu.",
+      "exEn": "Over time, we slowly drifted apart."
+    },
+    {
+      "tag": "nom masculin",
+      "word": "l'élan",
+      "ipa": "/le.lɑ̃/",
+      "mean": "momentum, drive",
+      "ex": "Après une bonne semaine, j'ai gardé mon élan.",
+      "exEn": "After a good week, I kept my momentum."
+    },
+    {
+      "tag": "expression",
+      "word": "à cœur ouvert",
+      "ipa": "/a kœʁ u.vɛʁ/",
+      "mean": "heart-to-heart, openly",
+      "ex": "Ils ont parlé à cœur ouvert toute la soirée.",
+      "exEn": "They talked heart-to-heart all evening."
+    },
+    {
+      "tag": "expression",
+      "word": "s'y tenir",
+      "ipa": "/si tə.niʁ/",
+      "mean": "to stick to it",
+      "ex": "J'ai fait un planning et je m'y tiens.",
+      "exEn": "I made a schedule and I'm sticking to it."
+    },
+    {
+      "tag": "expression",
+      "word": "avoir la chair de poule",
+      "ipa": "/a.vwaʁ la ʃɛʁ də pul/",
+      "mean": "to get goosebumps",
+      "ex": "Ce film m'a donné la chair de poule.",
+      "exEn": "That film gave me goosebumps."
+    },
+    {
+      "tag": "expression",
+      "word": "être à la croisée des chemins",
+      "ipa": "/ɛtʁ a la kʁwa.ze de ʃə.mɛ̃/",
+      "mean": "to be at a crossroads",
+      "ex": "Après mon diplôme, j'étais à la croisée des chemins.",
+      "exEn": "After my degree, I was at a crossroads."
+    }
+  ],
+  "stories": [
+    {
+      "c": [
+        0,
+        2
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 0,
+          "w": "Bonjour",
+          "do": "title",
+          "text": "The Cozy French",
+          "sub": "Se sentir perdu… et retrouver son chemin",
+          "y": 300,
+          "mark": "Cozy"
+        },
+        {
+          "c": 1,
+          "w": "Léa.",
+          "do": "write",
+          "text": "Léa",
+          "x": 640,
+          "y": 600,
+          "size": 110,
+          "color": "#b8552a"
+        },
+        {
+          "c": 2,
+          "w": "Mathieu.",
+          "do": "write",
+          "text": "Mathieu",
+          "x": 1280,
+          "y": 600,
+          "size": 110,
+          "color": "#5b7398"
+        }
+      ]
+    },
+    {
+      "c": [
+        4,
+        7
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 4,
+          "w": "Que",
+          "do": "text",
+          "text": "Que vous nous écoutiez…",
+          "y": 190,
+          "size": 70
+        },
+        {
+          "c": 4,
+          "do": "icons",
+          "y": 470,
+          "items": [
+            {
+              "icon": "sport",
+              "label": "en marchant",
+              "w": "marchant"
+            },
+            {
+              "icon": "sommeil",
+              "label": "sous la couette",
+              "c": 6,
+              "w": "couette"
+            },
+            {
+              "icon": "x:headphones",
+              "label": "on vous tient compagnie",
+              "c": 7,
+              "w": "compagnie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "c": [
+        9,
+        14
+      ],
+      "place": "papier",
+      "tag": "Mathieu|son café",
+      "beats": [
+        {
+          "c": 9,
+          "w": "Non.",
+          "do": "draw",
+          "icon": "cafe",
+          "x": 520,
+          "y": 380,
+          "size": 320,
+          "label": "mon café"
+        },
+        {
+          "c": 9,
+          "w": "deux",
+          "do": "wheel",
+          "value": "×2",
+          "label": "chauffé deux fois",
+          "size": 140,
+          "x": 1350,
+          "y": 300,
+          "d": 1.2
+        },
+        {
+          "c": 10,
+          "w": "autre",
+          "do": "note",
+          "text": "parti faire autre chose…",
+          "x": 1350,
+          "y": 560,
+          "rot": 4
+        },
+        {
+          "c": 14,
+          "w": "matinée",
+          "do": "stamp",
+          "text": "toute la matinée",
+          "x": 760,
+          "y": 660,
+          "color": "#5b7398"
+        }
+      ]
+    },
+    {
+      "c": [
+        27,
+        34
+      ],
+      "place": "papier",
+      "tag": "Léa|son vieux carnet",
+      "beats": [
+        {
+          "c": 27,
+          "w": "je",
+          "do": "photo",
+          "src": "carnet-stylo.jpg",
+          "kind": "print",
+          "x": 400,
+          "y": 380,
+          "width": 420,
+          "rot": -3,
+          "cap": "à trente ans…"
+        },
+        {
+          "c": 29,
+          "w": "piano",
+          "do": "photo",
+          "src": "piano.jpg",
+          "kind": "polaroid",
+          "x": 980,
+          "y": 340,
+          "width": 300,
+          "rot": 3,
+          "cap": "jouer du piano"
+        },
+        {
+          "c": 30,
+          "w": "tarte",
+          "do": "photo",
+          "src": "tarte-pommes.jpg",
+          "kind": "polaroid",
+          "x": 1470,
+          "y": 420,
+          "width": 300,
+          "rot": -4,
+          "cap": "une tarte sans recette"
+        },
+        {
+          "c": 31,
+          "w": "aide",
+          "do": "note",
+          "text": "besoin d'aide !",
+          "x": 1560,
+          "y": 690,
+          "rot": 5
+        },
+        {
+          "c": 33,
+          "w": "plus",
+          "do": "stamp",
+          "text": "Plus envie !",
+          "x": 980,
+          "y": 560,
+          "color": "#c8553d"
+        }
+      ]
+    },
+    {
+      "c": [
+        41,
+        44
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 41,
+          "w": "C'est",
+          "do": "title",
+          "text": "Se sentir perdu",
+          "y": 250,
+          "mark": "perdu"
+        },
+        {
+          "c": 42,
+          "w": "perdu",
+          "do": "draw",
+          "icon": "x:question",
+          "x": 560,
+          "y": 590,
+          "size": 230,
+          "label": "ces moments-là"
+        },
+        {
+          "c": 43,
+          "w": "chapitre",
+          "do": "draw",
+          "icon": "b:book",
+          "x": 1360,
+          "y": 590,
+          "size": 230,
+          "label": "un nouveau chapitre"
+        },
+        {
+          "c": 43,
+          "w": "ouvrir",
+          "do": "arrow",
+          "from": [
+            740,
+            600
+          ],
+          "to": [
+            1170,
+            600
+          ],
+          "bend": -0.2
+        },
+        {
+          "c": 44,
+          "w": "lequel",
+          "do": "circle",
+          "x": 1360,
+          "y": 560,
+          "rx": 190,
+          "ry": 170,
+          "label": "lequel ?"
+        }
+      ]
+    },
+    {
+      "c": [
+        48,
+        52
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 48,
+          "w": "épisode",
+          "do": "draw",
+          "icon": "x:headphones",
+          "x": 1420,
+          "y": 280,
+          "size": 200,
+          "label": "un épisode entier"
+        },
+        {
+          "c": 49,
+          "w": "tram",
+          "do": "photo",
+          "src": "tram.jpg",
+          "kind": "print",
+          "x": 600,
+          "y": 400,
+          "width": 640,
+          "rot": -3,
+          "cap": "dans le tram",
+          "fx": 0.8
+        },
+        {
+          "c": 49,
+          "w": "sous-titres",
+          "do": "stamp",
+          "text": "sans sous-titres",
+          "x": 1420,
+          "y": 520
+        },
+        {
+          "c": 51,
+          "w": "français",
+          "do": "write",
+          "text": "+ un peu de français",
+          "x": 1420,
+          "y": 690,
+          "size": 70,
+          "color": "#b8552a"
+        }
+      ]
+    },
+    {
+      "c": [
+        54,
+        57
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 54,
+          "do": "chat",
+          "title": "Vos commentaires",
+          "x": 960,
+          "y": 400,
+          "msgs": [
+            {
+              "text": "Une fois, je me suis senti perdu quand…",
+              "who": "vous",
+              "c": 56,
+              "w": "Une"
+            },
+            {
+              "text": "Je me suis sentie perdue quand…",
+              "who": "vous",
+              "hearts": 2,
+              "c": 57,
+              "w": "sentie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "c": [
+        75,
+        91
+      ],
+      "place": "papier",
+      "tag": "Léa|un mardi matin",
+      "beats": [
+        {
+          "c": 75,
+          "w": "C'était",
+          "do": "title",
+          "text": "Un mardi matin",
+          "y": 160
+        },
+        {
+          "c": 76,
+          "w": "voiture",
+          "do": "draw",
+          "icon": "voiture",
+          "x": 540,
+          "y": 450,
+          "size": 360,
+          "label": "devant le bureau"
+        },
+        {
+          "c": 82,
+          "w": "papier",
+          "do": "list",
+          "title": "Sur le papier",
+          "x": 1350,
+          "y": 460,
+          "until": {
+            "c": 88,
+            "w": "moteur"
+          },
+          "items": [
+            {
+              "text": "des horaires réguliers",
+              "c": 83,
+              "w": "horaires"
+            },
+            {
+              "text": "des collègues sympas",
+              "c": 84,
+              "w": "collègues"
+            },
+            {
+              "text": "une journée prévue",
+              "c": 85,
+              "w": "savais"
+            }
+          ]
+        },
+        {
+          "c": 89,
+          "w": "poignée",
+          "do": "circle",
+          "x": 640,
+          "y": 430,
+          "rx": 110,
+          "ry": 80,
+          "label": "la poignée"
+        },
+        {
+          "c": 90,
+          "w": "aucune",
+          "do": "stamp",
+          "text": "Aucune envie d'ouvrir",
+          "x": 1350,
+          "y": 460,
+          "color": "#c8553d"
+        }
+      ]
+    },
+    {
+      "c": [
+        94,
+        101
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 94,
+          "w": "Je",
+          "do": "write",
+          "text": "je la repoussais…",
+          "x": 960,
+          "y": 160,
+          "size": 80,
+          "color": "#5b7398"
+        },
+        {
+          "c": 95,
+          "do": "icons",
+          "y": 380,
+          "items": [
+            {
+              "icon": "voiture",
+              "label": "la même route",
+              "w": "route"
+            },
+            {
+              "icon": "repas",
+              "label": "les mêmes personnes",
+              "c": 96,
+              "w": "personnes"
+            },
+            {
+              "icon": "temps",
+              "label": "préparer le lendemain",
+              "c": 98,
+              "w": "lendemain"
+            }
+          ]
+        },
+        {
+          "c": 100,
+          "w": "envie",
+          "do": "quote",
+          "text": "Est-ce que j'ai envie que mes mardis se ressemblent encore ?",
+          "mark": "mardis",
+          "y": 640,
+          "d": 2.5
+        }
+      ]
+    },
+    {
+      "c": [
+        123,
+        128
+      ],
+      "place": "papier",
+      "tag": "Mathieu|après les études",
+      "beats": [
+        {
+          "c": 123,
+          "w": "Ça",
+          "do": "maze",
+          "title": "Tourner en rond",
+          "x": 760,
+          "y": 410,
+          "loops": 3,
+          "label": "le même bout de haie"
+        },
+        {
+          "c": 123,
+          "w": "labyrinthe",
+          "do": "photo",
+          "src": "labyrinthe.jpg",
+          "kind": "polaroid",
+          "x": 1560,
+          "y": 380,
+          "width": 320,
+          "rot": 4,
+          "cap": "un labyrinthe"
+        }
+      ]
+    },
+    {
+      "c": [
+        130,
+        137
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 130,
+          "w": "Dans",
+          "do": "vs",
+          "x": 960,
+          "y": 360,
+          "left": {
+            "icon": "k:mot",
+            "label": "eux : une carte pliée"
+          },
+          "mid": "≠",
+          "right": {
+            "icon": "x:e-meh",
+            "label": "moi : les mains vides",
+            "c": 134,
+            "w": "vides"
+          }
+        },
+        {
+          "c": 132,
+          "w": "poste",
+          "do": "note",
+          "text": "un poste, un déménagement…",
+          "x": 600,
+          "y": 680,
+          "rot": -3,
+          "until": {
+            "c": 135,
+            "w": "Ou"
+          }
+        },
+        {
+          "c": 137,
+          "w": "claire",
+          "do": "stamp",
+          "text": "seulement la partie claire",
+          "x": 640,
+          "y": 660,
+          "color": "#6f8e6b"
+        }
+      ]
+    },
+    {
+      "c": [
+        142,
+        145
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 142,
+          "w": "Comme",
+          "do": "draw",
+          "icon": "k:chaussure",
+          "x": 520,
+          "y": 400,
+          "size": 340,
+          "label": "un peu trop petites"
+        },
+        {
+          "c": 144,
+          "w": "mois",
+          "do": "calendar",
+          "labels": [
+            "1",
+            "8",
+            "15",
+            "22",
+            "30"
+          ],
+          "x": 1350,
+          "y": 340,
+          "d": 1.8
+        },
+        {
+          "c": 145,
+          "w": "enlever",
+          "do": "write",
+          "text": "… les enlever !",
+          "x": 1350,
+          "y": 650,
+          "size": 84,
+          "color": "#b8552a"
+        }
+      ]
+    },
+    {
+      "c": [
+        165,
+        183
+      ],
+      "place": "papier",
+      "tag": "Mathieu|un dimanche en famille",
+      "beats": [
+        {
+          "c": 165,
+          "do": "chorus",
+          "center": {
+            "icon": "x:e-shock",
+            "label": "Mathieu"
+          },
+          "y": 400,
+          "quietAt": {
+            "c": 182,
+            "w": "calme"
+          },
+          "quiet": "« que tout le monde se calme »",
+          "items": [
+            {
+              "text": "le commerce !",
+              "w": "commerce"
+            },
+            {
+              "text": "des horaires fixes !",
+              "c": 167,
+              "w": "horaires"
+            },
+            {
+              "text": "et le dimanche ?",
+              "c": 169,
+              "w": "dimanche"
+            },
+            {
+              "text": "« par ici » !",
+              "c": 175,
+              "w": "ici"
+            },
+            {
+              "text": "le stand d'en face !",
+              "c": 176,
+              "w": "stand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "c": [
+        205,
+        211
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 205,
+          "do": "compass",
+          "title": "La boussole intérieure",
+          "x": 640,
+          "y": 400,
+          "steps": [
+            {
+              "deg": 205,
+              "text": "au fond d'un tiroir",
+              "c": 208,
+              "w": "tiroir"
+            },
+            {
+              "deg": 35,
+              "text": "de petits indices",
+              "c": 209,
+              "w": "indices"
+            },
+            {
+              "deg": 0,
+              "text": "plein d'énergie !",
+              "c": 210,
+              "w": "énergie"
+            }
+          ]
+        },
+        {
+          "c": 206,
+          "w": "boussole",
+          "do": "photo",
+          "src": "boussole.jpg",
+          "kind": "polaroid",
+          "x": 1420,
+          "y": 400,
+          "width": 360,
+          "rot": 4,
+          "cap": "ta boussole"
+        }
+      ]
+    },
+    {
+      "c": [
+        214,
+        217
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 214,
+          "do": "drift",
+          "deg": 8,
+          "y": 520,
+          "plan": "le village prévu",
+          "real": "un autre village",
+          "text": "quelques degrés… après des kilomètres",
+          "endAt": {
+            "c": 216,
+            "w": "village"
+          }
+        }
+      ]
+    },
+    {
+      "c": [
+        235,
+        242
+      ],
+      "place": "papier",
+      "tag": "Léa|après la mission",
+      "beats": [
+        {
+          "c": 235,
+          "do": "loading",
+          "title": "Mon agenda",
+          "text": "chargement…",
+          "label": "toutes les six minutes",
+          "refresh": [
+            {
+              "c": 241,
+              "w": "rafraîchis"
+            },
+            {
+              "c": 242,
+              "w": "six"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "c": [
+        253,
+        262
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 253,
+          "do": "icons",
+          "y": 380,
+          "items": [
+            {
+              "icon": "lecture",
+              "label": "lire dehors",
+              "w": "livre"
+            },
+            {
+              "icon": "cafe",
+              "label": "un café",
+              "c": 255,
+              "w": "café"
+            },
+            {
+              "icon": "musique",
+              "label": "la musique",
+              "c": 260,
+              "w": "musique"
+            },
+            {
+              "icon": "nature",
+              "label": "le gravier",
+              "c": 262,
+              "w": "gravier"
+            }
+          ]
+        },
+        {
+          "c": 257,
+          "w": "réfléchir",
+          "do": "write",
+          "text": "« Je me suis entendue réfléchir. »",
+          "x": 960,
+          "y": 680,
+          "size": 66,
+          "color": "#5b7398"
+        }
+      ]
+    },
+    {
+      "c": [
+        270,
+        273
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 270,
+          "do": "sunrise",
+          "y": 400,
+          "s": 0.9,
+          "steps": [
+            {
+              "text": "la fenêtre devient plus claire",
+              "c": 271,
+              "w": "claire"
+            },
+            {
+              "text": "les toits…",
+              "c": 272,
+              "w": "toits"
+            },
+            {
+              "text": "… puis leur couleur",
+              "c": 272,
+              "w": "couleur"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "c": [
+        280,
+        285
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 280,
+          "do": "bridge",
+          "y": 420,
+          "near": "ici",
+          "far": "l'autre rive",
+          "pause": "on peut s'arrêter",
+          "pauseAt": {
+            "c": 284,
+            "w": "arrêter"
+          },
+          "steps": [
+            {
+              "c": 281,
+              "w": "avancer"
+            },
+            {
+              "c": 281,
+              "w": "pas"
+            },
+            {
+              "c": 282,
+              "w": "vois"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "c": [
+        287,
+        291
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 287,
+          "do": "signpost",
+          "title": "À la croisée des chemins",
+          "y": 420,
+          "width": 470,
+          "items": [
+            {
+              "text": "reprendre un cours ?",
+              "c": 289,
+              "w": "reprends"
+            },
+            {
+              "text": "parler avec quelqu'un ?",
+              "c": 291,
+              "w": "parler"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "c": [
+        325,
+        331
+      ],
+      "place": "papier",
+      "tag": "Mathieu|au local du quartier",
+      "beats": [
+        {
+          "c": 325,
+          "w": "J'y",
+          "do": "clock",
+          "x": 1380,
+          "y": 300,
+          "d": 1.5,
+          "turns": 1
+        },
+        {
+          "c": 326,
+          "w": "selle",
+          "do": "photo",
+          "src": "roue-velo.jpg",
+          "kind": "polaroid",
+          "x": 560,
+          "y": 380,
+          "width": 380,
+          "rot": -3,
+          "cap": "régler la selle"
+        },
+        {
+          "c": 329,
+          "w": "tâches",
+          "do": "note",
+          "text": "une demi-journée de tâches",
+          "x": 1380,
+          "y": 560,
+          "rot": 4,
+          "until": {
+            "c": 330,
+            "w": "vie"
+          }
+        },
+        {
+          "c": 330,
+          "w": "vie",
+          "do": "write",
+          "text": "plus près de la vie que j'ai envie de mener",
+          "x": 1260,
+          "y": 600,
+          "size": 54,
+          "color": "#b8552a"
+        }
+      ]
+    },
+    {
+      "c": [
+        357,
+        360
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 357,
+          "w": "vélo",
+          "do": "write",
+          "text": "le premier coup de pédale…",
+          "x": 520,
+          "y": 400,
+          "size": 64,
+          "color": "#5b7398"
+        },
+        {
+          "c": 357,
+          "do": "momentum",
+          "x": 1340,
+          "y": 520,
+          "label": "l'élan",
+          "pushAt": {
+            "c": 357,
+            "w": "pédale"
+          },
+          "goAt": {
+            "c": 359,
+            "w": "roue"
+          }
+        },
+        {
+          "c": 359,
+          "w": "roue",
+          "do": "write",
+          "text": "… la roue tourne encore",
+          "x": 520,
+          "y": 560,
+          "size": 64,
+          "color": "#b8552a"
+        }
+      ]
+    },
+    {
+      "c": [
+        362,
+        369
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 362,
+          "do": "stairs",
+          "title": "L'escalier",
+          "x": 960,
+          "y": 430,
+          "lift": "l'ascenseur",
+          "liftAt": {
+            "c": 367,
+            "w": "escalier"
+          },
+          "steps": [
+            {
+              "text": "une marche",
+              "c": 368,
+              "w": "marche"
+            },
+            {
+              "text": "une autre",
+              "c": 369,
+              "w": "droit"
+            },
+            {
+              "text": "le palier",
+              "landing": true,
+              "c": 369,
+              "w": "palier"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "c": [
+        398,
+        402
+      ],
+      "place": "papier",
+      "tag": "Léa|un mercredi",
+      "beats": [
+        {
+          "c": 398,
+          "do": "call",
+          "who": "Une amie",
+          "initial": "A",
+          "color": "#8fae8b",
+          "x": 430,
+          "y": 420,
+          "acceptAt": {
+            "c": 398,
+            "w": "appelé"
+          }
+        },
+        {
+          "c": 399,
+          "w": "commence",
+          "do": "write",
+          "text": "« Commence où tu veux. »",
+          "x": 1360,
+          "y": 430,
+          "size": 76,
+          "color": "#b8552a"
+        },
+        {
+          "c": 401,
+          "w": "manquait",
+          "do": "note",
+          "text": "Qu'est-ce qui te manque ?",
+          "x": 1360,
+          "y": 630,
+          "rot": -3
+        }
+      ]
+    },
+    {
+      "c": [
+        409,
+        412
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 409,
+          "do": "voice",
+          "who": "Mathieu",
+          "dur": "0:30",
+          "me": true,
+          "x": 960,
+          "y": 300
+        },
+        {
+          "c": 411,
+          "w": "vocal",
+          "do": "voice",
+          "who": "son ami",
+          "dur": "0:30",
+          "x": 960,
+          "y": 560
+        },
+        {
+          "c": 412,
+          "w": "Trente",
+          "do": "stamp",
+          "text": "le vendredi",
+          "x": 1560,
+          "y": 680,
+          "color": "#5b7398"
+        }
+      ]
+    },
+    {
+      "c": [
+        426,
+        444
+      ],
+      "place": "papier",
+      "tag": "Léa|son carnet",
+      "beats": [
+        {
+          "c": 426,
+          "do": "ledger",
+          "title": "Le carnet des objets trouvés",
+          "y": 420,
+          "left": "quand je me suis sentie perdue",
+          "right": "ce que j'ai retrouvé",
+          "rows": [
+            {
+              "l": "le mardi dans la voiture",
+              "c": 436,
+              "w": "mardi",
+              "r": "« j'ai besoin d'un peu de changement »",
+              "rc": 437,
+              "rw": "commencé"
+            },
+            {
+              "l": "une période floue",
+              "c": 440,
+              "w": "vide",
+              "r": "",
+              "rc": 441,
+              "rw": "semaines"
+            },
+            {
+              "l": "un détour au travail",
+              "c": 443,
+              "w": "détour",
+              "r": "un prénom ♥",
+              "rc": 444,
+              "rw": "rencontré"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "c": [
+        559,
+        561
+      ],
+      "place": "papier",
+      "beats": [
+        {
+          "c": 559,
+          "w": "J'ai",
+          "do": "draw",
+          "icon": "cafe",
+          "x": 600,
+          "y": 400,
+          "size": 320,
+          "label": "mon café"
+        },
+        {
+          "c": 560,
+          "w": "réchauffer",
+          "do": "write",
+          "text": "le réchauffer ?",
+          "x": 1350,
+          "y": 320,
+          "size": 84,
+          "color": "#b8552a"
+        },
+        {
+          "c": 561,
+          "w": "froid",
+          "do": "stamp",
+          "text": "Froid !",
+          "x": 1350,
+          "y": 540,
+          "color": "#5b7398"
+        }
+      ]
+    }
+  ]
+}
