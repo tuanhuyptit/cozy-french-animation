@@ -3,7 +3,7 @@
 //
 // Usage (repo root):
 //   node tools/story-preview.mjs [preset] [--snapshot] [--preview]
-//   presets: intro (ep17 first 2 min, the "hook" density) · guitar (ep17 Mathieu's guitar story) · kit (feelings & games beats, ep26 kit) · day (a day of feelings beats, ep27 kit)
+//   presets: intro (ep17 first 2 min, the "hook" density) · guitar (ep17 Mathieu's guitar story) · kit (feelings & games beats, ep26 kit) · day (a day of feelings beats, ep27 kit) · calm (calm kit beats, ep29) · gaze (regard des autres kit, ep30)
 // Chunk numbers in the presets are the episode's own (as in its episode.json); the tool shifts them.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -98,6 +98,56 @@ const PRESETS = {
     { c: [45, 50], place: 'papier', beats: [
       { c: 45, do: 'call', who: 'Mamie', x: 330, acceptAt: { c: 47 }, color: '#8fae8b' },
       { c: 46, do: 'tug', x: 1180, y: 380, width: 600, title: 'Partagé', left: { label: 'déçu', icon: 'x:e-sad' }, right: { label: 'fier', icon: 'x:e-star' }, steps: [{ v: -.7, c: 47 }, { v: .6, c: 49 }] } ] },
+  ], drop: [12, 24] },
+  calm: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 5], place: 'papier', beats: [
+      { c: 1, do: 'wall', ballLabel: 'une remarque', wallLabel: 'la réaction', label: 'Le mur a disparu !', bounces: 2, vanishAt: { c: 4 } } ] },
+    { c: [8, 13], place: 'papier', beats: [
+      { c: 8, do: 'glass', x: 560, label: 'L\'eau bouge… et reste dans le verre.', pushes: [{ c: 9 }, { c: 11, s: 1.4 }] },
+      { c: 8, do: 'breathe', x: 1380, y: 400, title: 'Une respiration', size: 320, label: 'avant de répondre' } ] },
+    { c: [19, 22], place: 'papier', beats: [
+      { c: 19, do: 'roots', x: 620, label: 'par beau temps', rootLabel: 'ce qui tient', windAt: { c: 20 } },
+      { c: 19, do: 'pause', x: 1360, y: 380, width: 640, text: 'une seconde…', after: 'Je vais le dire autrement.', pauseAt: { c: 20 }, playAt: { c: 22 } } ] },
+    { c: [25, 29], place: 'papier', beats: [
+      { c: 25, do: 'noise', title: 'Tout le monde parle en même temps', items: ['C\'est les vis !', 'Laisse, je fais !', 'Non, tourne-la !', 'Elle hésite…'], calm: { text: 'Le pied est monté à l\'envers.', c: 28 } } ] },
+    { c: [37, 42], place: 'papier', beats: [
+      { c: 37, do: 'lid', title: 'Garder tout pour soi', steps: [{ text: '« Oui, ça va. »' }, { text: 'une tâche de plus', c: 39 }, { text: 'encore une…', c: 40 }], popAt: { c: 41 }, popText: 'le placard !' } ] },
+    { c: [45, 50], place: 'papier', beats: [
+      { c: 45, do: 'draw', icon: 'k:table', x: 300, y: 300, size: 220, label: 'table' }, { c: 45, do: 'draw', icon: 'k:vis', x: 560, y: 300, size: 220, label: 'vis' },
+      { c: 46, do: 'draw', icon: 'k:placard', x: 820, y: 300, size: 220, label: 'placard' }, { c: 46, do: 'draw', icon: 'k:soupe', x: 1080, y: 300, size: 220, label: 'soupe' },
+      { c: 47, do: 'draw', icon: 'k:bus', x: 1340, y: 300, size: 220, label: 'bus' }, { c: 47, do: 'draw', icon: 'k:verre', x: 1600, y: 300, size: 220, label: 'verre' },
+      { c: 48, do: 'draw', icon: 'k:agenda', x: 430, y: 600, size: 220, label: 'agenda' }, { c: 48, do: 'draw', icon: 'k:fromage', x: 760, y: 600, size: 220, label: 'fromage' },
+      { c: 49, do: 'draw', icon: 'k:balle', x: 1090, y: 600, size: 220, label: 'balle' }, { c: 49, do: 'draw', icon: 'k:recu', x: 1420, y: 600, size: 220, label: 'reçu' } ] },
+  ], drop: [12, 24] },
+  routine: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 4], place: 'papier', beats: [
+      { c: 1, do: 'alarm', x: 560, time: '6:45', rings: [{ c: 1 }, { c: 2 }], offAt: { c: 3 }, label: 'je coupe le réveil' },
+      { c: 2, do: 'toaster', x: 1400, popAt: { c: 4 }, label: 'le pain saute !' } ] },
+    { c: [8, 12], place: 'papier', beats: [
+      { c: 8, do: 'pomodoro', x: 560, title: 'La technique Pomodoro', breakAt: { c: 11 } },
+      { c: 8, do: 'fridge', x: 1400, items: [{ icon: 'k:omelette', label: 'des œufs' }, { icon: 'k:poireau', label: 'un poireau', c: 9 }, { icon: 'k:bocal', label: 'Monsieur Bulle', c: 10 }], openAt: { c: 8 } } ] },
+    { c: [19, 23], place: 'papier', beats: [
+      { c: 19, do: 'daycycle', title: 'Notre journée', steps: [{ h: 6.75, label: '6 h 45', text: 'le réveil', c: 19 }, { h: 12, label: 'midi', text: 'le déjeuner', c: 20 }, { h: 15, label: '15 h', text: 'le coup de barre', c: 21 }, { h: 18.5, label: '18 h 30', text: 'je rentre à pied', c: 22 }, { h: 21.5, label: '21 h 30', text: 'la petite lampe', c: 23 }] } ] },
+    { c: [25, 29], place: 'papier', beats: [
+      { c: 25, do: 'lamp', x: 620, offAt: { c: 26 }, onAt: { c: 27 }, label: 'la petite lampe' },
+      { c: 25, do: 'draw', icon: 'k:reveil', x: 1300, y: 260, size: 200 }, { c: 25, do: 'draw', icon: 'k:tartine', x: 1560, y: 260, size: 200 },
+      { c: 26, do: 'draw', icon: 'k:oreiller', x: 1300, y: 470, size: 200 }, { c: 26, do: 'draw', icon: 'k:pyjama', x: 1560, y: 470, size: 200 },
+      { c: 27, do: 'draw', icon: 'k:chaussette', x: 1300, y: 680, size: 180 }, { c: 27, do: 'draw', icon: 'k:gourde', x: 1560, y: 680, size: 180 } ] },
+    { c: [37, 42], place: 'papier', beats: [
+      { c: 37, do: 'seek', title: 'Où est mon pyjama ?', items: [{ icon: 'k:chaussons', label: 'les chaussons' }, { icon: 'k:carnet', label: 'le carnet' }, { icon: 'k:oreiller', label: 'le bon oreiller' }, { icon: 'k:plante', label: 'la plante' }], target: 2, steps: [{ c: 38 }, { c: 39 }, { c: 40 }], foundAt: { c: 41 }, label: 'sous le bon oreiller !' } ] },
+  ], drop: [12, 24] },
+  gaze: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 5], place: 'papier', beats: [
+      { c: 1, do: 'spotlight', label: 'J\'arrive en retard…', eyes: 5, dimAt: { c: 4 }, others: ['Mon téléphone ?', 'Ce mail…', 'Les bougies !', 'J\'ai faim.', 'Il pleut ?'] } ] },
+    { c: [8, 13], place: 'papier', beats: [
+      { c: 8, do: 'zoomout', icon: 'x:e-worried', label: 'Toute la soirée… depuis mon coude', tag: 'mon coude', center: { icon: 'b:heart', label: 'les bougies' }, items: [{ icon: 'amis', label: 'des amis' }, { icon: 'musique' }], outAt: { c: 10 } } ] },
+    { c: [19, 22], place: 'papier', beats: [
+      { c: 19, do: 'eggs', title: 'Marcher sur des œufs', steps: [{ c: 19 }, { c: 20 }, { c: 21 }, { c: 22 }], label: 'chaque mot… avec précaution' } ] },
+    { c: [25, 29], place: 'papier', beats: [
+      { c: 25, do: 'brush', x: 640, items: [{ text: '« trop de blagues »', off: 9 }, { text: '« on perd ton idée »', off: 0 }, { text: 'la poussière', off: 1 }], strokes: [{ c: 26 }, { c: 27 }, { c: 28 }], label: 'laisser glisser' },
+      { c: 25, do: 'tally', x: 1400, y: 380, title: 'Mes essais', marks: [{ c: 25, text: 'une question' }, { c: 26, text: 'un bonjour' }, { c: 27 }, { c: 28, text: 'un commentaire' }, { c: 29 }, { c: 29, w: 2 }], label: 'j\'ai essayé !' } ] },
+    { c: [37, 42], place: 'papier', beats: [
+      { c: 37, do: 'scroll', title: 'La version longue', lines: ['Alors, depuis le mois de mars…', { text: 'les horaires ont changé…', c: 38 }, { text: 'et puis en avril…', c: 39 }, { text: 'sans parler du bus…', c: 40 }], cutAt: { c: 41 }, keep: '« On pourrait commencer plus tôt ? »' } ] },
   ], drop: [12, 24] },
   map: { ep: 'cozy-ep17', c: [26, 36], stories: [
     { c: [28, 31], place: 'carte', beats: [

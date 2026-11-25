@@ -141,3 +141,26 @@ Tự động: skill `skills/cozy-french-episode` (người dùng chỉ gửi voi
 - Cảnh kể chuyện phải cách bảng giải thích ≥ 0,8 s và cách nhau ít nhất một đoạn (build báo lỗi) — nên để trống một câu ở bàn giữa hai cảnh liền nhau.
 - Ep27 dùng ảnh thật (thư viện `data/photos/`, thêm 12 ảnh mới, xem CREDITS.md): atelier-poterie, four-potier, bol-bleu, tour-potier, cle-usb, tgv, chocolat-chaud, paris-nuit (full). Ảnh CC BY cần ghi công trong mô tả YouTube: bol-bleu, tour-potier, atelier-poterie, four-potier, tgv. Còn để dành: boite-dejeuner, chalet-nuit, gateau-pommes, tisane.
 - Chữ trên ảnh `full` (ảnh tối/nhiều chi tiết): dùng `note` / `stamp` (có nền giấy), không dùng `write`/`quote` trơn — khó đọc.
+
+## Bộ beat "lạc lối & tìm đường" (2026-11-25, ep28)
+- Ep28 (Feeling lost in life) thêm 11 beat vào `cozy-ep01/tools/story.mjs` (tham số ở đầu khối BEATS): `maze` (mê cung hàng rào sinh theo seed, chấm đi vào cùng một ngõ cụt nhiều lần + "?", `exitAt` tìm lối ra) · `compass` (kim la bàn quay loạn rồi chỉ từng hướng `steps: [{deg, text}]`) · `loading` (video không tải nổi: vòng xoay, thanh dừng, mỗi lần `refresh` màn hình nháy + ↻ ×n) · `sunrise` (cửa sổ đêm → trời sáng · thấy mái nhà · có màu, 3 pha) · `bridge` (cây cầu vào sương, đèn lồng bước từng bước, sương tan, `pause`) · `signpost` (cột biển chỉ đường 2–4 tấm, `pick`) · `stairs` (ghim nhảy từng bậc, `landing` = nghỉ, `lift` = thang máy bị gạch) · `ledger` (trang sổ chia đôi, chữ viết tay hai cột, ô trống "…") · `momentum` (bánh xe đạp: đạp nặng rồi quay đà) · `drift` (đường dự định vs đường lệch vài độ → làng khác) · `chorus` (ai cũng góp ý: bong bóng to dần + rung, `quietAt` im lặng).
+- `extras.mjs` của tập tra chữ → số đoạn cho thêm `quietAt exitAt pushAt goAt liftAt pauseAt`, mảng `refresh`, `rows` (cả `rc`). Nội dung tập để riêng ở `work/data.mjs`.
+- Ảnh mới (CC0/PD, không cần ghi công): labyrinthe, boussole, piano, tarte-pommes, tram.
+
+## Bộ beat "bình tĩnh" (2026-11-25, ep29)
+- Ep29 (Be so calm it makes people nervous) thêm 7 beat vào `cozy-ep01/tools/story.mjs`: `wall`, `glass`, `roots`, `breathe`, `noise`, `lid`, `pause` (tham số ở đầu khối BEATS, mục "calm kit"). Tất cả 2D; `glass` tween `attr:{d}` của mặt nước (cùng số điểm); `roots` đặt `svgOrigin` tán cây một lần ở t=0; `wall` dùng góc xoay tuyệt đối (giá trị tương đối `+=` bị `check` báo lỗi khi có hai tween cùng thuộc tính).
+- 10 hình `k:` mới: table, vis, placard, soupe, bus, verre, agenda, fromage, balle, recu.
+- `tools/story-preview.mjs calm` = 6 cảnh mẫu trên audio ep17.
+- Ảnh mới trong `data/photos/` (CREDITS.md): table-pliante, bus-interieur, soupe-casserole, racines-arbre, assiette-fromage. CC BY cần ghi công: table-pliante, soupe-casserole, racines-arbre, assiette-fromage.
+- Ep29 làm theo quy trình script → words của ep27 (`work/align.mjs` … `rebuild.sh`); `extras.mjs` tra chữ → số đoạn thêm `windAt rootAt vanishAt pauseAt playAt popAt calm pushes`.
+
+## Bộ beat "regard des autres" (2026-11-25, ep30)
+- Ep30 (Why you care so much what others think) thêm 6 beat vào `cozy-ep01/tools/story.mjs` (mục "regard des autres kit"): `spotlight`, `zoomout`, `eggs`, `brush`, `tally`, `scroll`. Tất cả 2D; `zoomout` đặt `transformOrigin` + scale một lần ở t=0 rồi tween về scale 1; `eggs` lắc trứng bằng `svgOrigin` trong chính tween (mỗi quả một lần).
+- 3 hình `k:` mới: bouilloire, coude, bougies. `tools/story-preview.mjs gaze` = 5 cảnh mẫu trên audio ep17.
+- Ep30 làm theo quy trình script → words của ep29 (`work/align.mjs` … `rebuild.sh`); `extras.mjs` tra chữ → số đoạn thêm `dimAt outAt cutAt`, mảng `marks strokes others`. Ảnh dùng lại: corbeille-pain, cinema-salle.
+
+## Bộ beat "routine" (2026-11-25, ep31)
+- Ep31 (My daily routine) thêm 7 beat vào `cozy-ep01/tools/story.mjs` (mục "routine kit"): `alarm` (đồng hồ báo thức kim chỉ đúng `time`, rung + sóng âm mỗi `rings`, `offAt` tắt) · `toaster` (cần gạt xuống, khe đỏ rực, bánh bật lên ở `popAt`) · `pomodoro` (vòng tròn cạn dần, số đếm ngược bằng `textContent`, `breakAt` = ding + vòng xanh + pause) · `daycycle` (vòng cung 6 h → 22 h, mặt trời/trăng đi theo giờ từng `steps`, màu trời đổi, nhãn giờ tự né mặt đất) · `lamp` (phòng khách tối: `offAt` tắt đèn trần, `onAt` đèn nhỏ toả quầng ấm) · `fridge` (cửa tủ lạnh mở — `svgOrigin` một lần ở t=0 — đồ ăn hiện lên kệ) · `seek` (kính lúp nhảy qua từng đồ vật, `foundAt` khoanh + ✓ đồ cần tìm).
+- 15 hình `k:` mới: reveil tartine oreiller pyjama chaussette chaussons gourde carnet pomme plante bocal casserole grillepain poireau omelette. `tools/story-preview.mjs routine` = 5 cảnh mẫu trên audio ep17.
+- Ep31: voice thiếu một đoạn của script (sau « Moi, je regarde » mất câu omelette + lượt của Léa về pâtes aux poireaux) → whisper/align dồn 50 chữ vào 1 s. Đã sửa `work/script.txt` cho khớp audio. Mẹo kiểm: tìm chuỗi ≥ 3 chữ có `s` cách nhau < 0,05 s trong `assets/words.json` sau `align.mjs`.
+- Lưu ý `extras.mjs`: mảng con dạng `[[r,c]]` (vd. `others` của `window`) bị hàm `sub` biến thành object — để mặc định hoặc thêm ngoại lệ.

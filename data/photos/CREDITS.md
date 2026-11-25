@@ -50,3 +50,53 @@ Chỉ dùng: public domain / CC0 / CC BY (không dùng CC BY-SA, không lấy Go
 
 - panneau-gare.jpg: "Gare Centrale 2026-01-15 tableau exo" by One of Many Tims (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
 - plaque-rue.jpg: "Street sign avenue de Tourville Paris" by Jastrow (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/
+
+## Thêm ở cozy-ep27 (cảm xúc trong ngày: gốm, văn phòng, buổi tối)
+
+| File | Nguồn (Wikimedia Commons) | Tác giả | Giấy phép |
+|---|---|---|---|
+| bol-bleu.jpg | [Simple-ceramic-bowl (cropped).jpg](https://commons.wikimedia.org/wiki/File:Simple-ceramic-bowl_(cropped).jpg) | Yonkeltron at English Wikipedia | CC BY 3.0 |
+| tour-potier.jpg | [Spining potter's wheel in Oslo.jpg](https://commons.wikimedia.org/wiki/File:Spining_potter%27s_wheel_in_Oslo.jpg) | gcardinal from Norway | CC BY 2.0 |
+| atelier-poterie.jpg | [Okopod - Pottery Studio.jpg](https://commons.wikimedia.org/wiki/File:Okopod_-_Pottery_Studio.jpg) | Lorna Satchell | CC BY 4.0 |
+| four-potier.jpg | [Exterior lower pottery kiln Bompard factory Lezoux.jpg](https://commons.wikimedia.org/wiki/File:Exterior_lower_pottery_kiln_Bompard_factory_Lezoux.jpg) | Marie-Lan Taÿ Pamart | CC BY 4.0 |
+| cle-usb.jpg | [SanDisk-Cruzer-USB-4GB-ThumbDrive.jpg](https://commons.wikimedia.org/wiki/File:SanDisk-Cruzer-USB-4GB-ThumbDrive.jpg) | Evan-Amos | Public domain |
+| boite-dejeuner.jpg | [Box-veggies-and-two-apples.jpg](https://commons.wikimedia.org/wiki/File:Box-veggies-and-two-apples.jpg) | Hay Kranen | CC0 |
+| chalet-nuit.jpg | [Cozy cabin at night (51080375076).jpg](https://commons.wikimedia.org/wiki/File:Cozy_cabin_at_night_(51080375076).jpg) | USFWSAlaska | Public domain |
+| gateau-pommes.jpg | [Apple Cake.jpg](https://commons.wikimedia.org/wiki/File:Apple_Cake.jpg) | Scarlet Skye | CC0 |
+| chocolat-chaud.jpg | [Hot chocolate (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Hot_chocolate_(Unsplash).jpg) | Alisa Anton | CC0 |
+| tisane.jpg | [Herbal Tea 01.jpg](https://commons.wikimedia.org/wiki/File:Herbal_Tea_01.jpg) | PagesAndPathsPH | CC0 |
+| tgv.jpg | [TGV Réseau Duplex 612 at Gare d'Avignon TGV (19014482968).jpg](https://commons.wikimedia.org/wiki/File:TGV_R%C3%A9seau_Duplex_612_at_Gare_d%27Avignon_TGV_(19014482968).jpg) | Andy Walton | CC BY 2.0 |
+| paris-nuit.jpg | [Pont de Bir-Hakeim at night, Paris 3 February 2019.jpg](https://commons.wikimedia.org/wiki/File:Pont_de_Bir-Hakeim_at_night,_Paris_3_February_2019.jpg) | Pierre Blaché from Paris, France | CC0 |
+
+- bol-bleu.jpg: "Simple-ceramic-bowl (cropped)" by Yonkeltron at English Wikipedia (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/
+- tour-potier.jpg: "Spining potter's wheel in Oslo" by gcardinal from Norway (CC BY 2.0) — https://creativecommons.org/licenses/by/2.0/
+- atelier-poterie.jpg: "Okopod - Pottery Studio" by Lorna Satchell (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- four-potier.jpg: "Exterior lower pottery kiln Bompard factory Lezoux" by Marie-Lan Taÿ Pamart (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- tgv.jpg: "TGV Réseau Duplex 612 at Gare d'Avignon TGV" by Andy Walton (CC BY 2.0) — https://creativecommons.org/licenses/by/2.0/
+
+## Thêm ở cozy-ep29 (sự bình tĩnh: bàn gấp, xe buýt, súp, rễ cây, phô mai)
+
+| File | Nguồn (Wikimedia Commons) | Tác giả | Giấy phép |
+|---|---|---|---|
+| table-pliante.jpg | [Folding Picnic Table 2.jpg](https://commons.wikimedia.org/wiki/File:Folding_Picnic_Table_2.jpg) | Steven Groves | CC BY 2.0 |
+| bus-interieur.jpg | [HK YLD TMD Bus B2 interior seats January 2025 R12S 02.jpg](https://commons.wikimedia.org/wiki/File:HK_YLD_TMD_Bus_B2_interior_seats_January_2025_R12S_02.jpg) | YauoKami Hogerw 332 | CC0 |
+| soupe-casserole.jpg | [Cooking soup in a kitchen with fresh salad and bread on the table.jpg](https://commons.wikimedia.org/wiki/File:Cooking_soup_in_a_kitchen_with_fresh_salad_and_bread_on_the_table.jpg) | Shixart1985 | CC BY 2.0 |
+| racines-arbre.jpg | [Exposed tree roots along Clearwater River.jpg](https://commons.wikimedia.org/wiki/File:Exposed_tree_roots_along_Clearwater_River.jpg) | PinchyCC | CC BY 4.0 |
+| assiette-fromage.jpg | [Cheese plate - Thanksgiving - Sarah Stierch 2019.jpg](https://commons.wikimedia.org/wiki/File:Cheese_plate_-_Thanksgiving_-_Sarah_Stierch_2019.jpg) | Missvain (Sarah Stierch) | CC BY 4.0 |
+
+- table-pliante.jpg: "Folding Picnic Table 2" by Steven Groves (CC BY 2.0) — https://creativecommons.org/licenses/by/2.0/
+- soupe-casserole.jpg: "Cooking soup in a kitchen with fresh salad and bread on the table" by Shixart1985 (CC BY 2.0) — https://creativecommons.org/licenses/by/2.0/
+- racines-arbre.jpg: "Exposed tree roots along Clearwater River" by PinchyCC (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+- assiette-fromage.jpg: "Cheese plate - Thanksgiving - Sarah Stierch 2019" by Sarah Stierch (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+
+## Thêm ở cozy-ep28 (cảm thấy lạc lối: mê cung, la bàn, cuốn sổ)
+
+| File | Nguồn (Wikimedia Commons) | Tác giả | Giấy phép |
+|---|---|---|---|
+| labyrinthe.jpg | [Hedge maze in Parque São Roque da Lameira 4.jpg](https://commons.wikimedia.org/wiki/File:Hedge_maze_in_Parque_S%C3%A3o_Roque_da_Lameira_4.jpg) | Joseolgon | CC0 |
+| boussole.jpg | [Antique gold compass (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Antique_gold_compass_(Unsplash).jpg) | Barby Dalbosco | CC0 |
+| piano.jpg | [Brødrene Hals upright piano … (2016-12-30 @pxhere 129465).jpg](https://commons.wikimedia.org/wiki/File:Br%C3%B8drene_Hals_upright_piano,_Kristiania,_Kongelig_Hof_Piano_Fabrik_(2016-12-30_@pxhere_129465).jpg) | Unknown author | CC0 |
+| tarte-pommes.jpg | [Tarte aux Pommes - Julien Plumart 2025-07-30.jpg](https://commons.wikimedia.org/wiki/File:Tarte_aux_Pommes_-_Julien_Plumart_2025-07-30.jpg) | Andy Li | CC0 |
+| tram.jpg | [Eurotram Strasbourg devant Bibliothèque nationale et universitaire.jpg](https://commons.wikimedia.org/wiki/File:Eurotram_Strasbourg_devant_Biblioth%C3%A8que_nationale_et_universitaire.jpg) | Willem_90 | Public domain |
+
+(Tất cả CC0 / public domain — không cần ghi công trong mô tả YouTube.)
