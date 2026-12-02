@@ -99,6 +99,13 @@ export const KICON = {
   grillepain: `<path d="M-20 -30 V-12 H-4 V-30Z M4 -30 V-12 H20 V-30Z" fill="#e2a53f"/><rect x="-32" y="-14" width="64" height="40" rx="12" fill="#c9c9cf"/><path d="M-20 -14 H-4 M4 -14 H20" stroke="#3a2e28" stroke-width="5"/><rect x="32" y="-2" width="7" height="10" rx="2" fill="#b8552a"/>`,
   poireau: `<path d="M-30 26 L12 -16" stroke="#f6eddc" stroke-width="16" stroke-linecap="round"/><path d="M8 -12 L30 -36 M10 -10 L36 -24 M6 -14 L18 -38" stroke="#6f8e6b" stroke-width="9" stroke-linecap="round"/><path d="M-34 30 l-4 4 m8 -2 l-2 6" stroke="#c9b48e" stroke-width="2"/>`,
   omelette: `<circle r="28" fill="#5a5a68"/><path d="M28 0 H42" stroke="#3a2e28" stroke-width="7" stroke-linecap="round"/><path d="M-20 -6 C-16 -20 14 -22 20 -8 C24 8 10 20 -6 18 C-18 16 -24 6 -20 -6Z" fill="#f3c96b"/><path d="M-6 -4 l4 4 M6 4 l4 -2" stroke="#8fae8b" stroke-width="3"/>`,
+  // 2026-12-02, ep32 (maison kit)
+  couverture: `<path d="M-38 -26 C-20 -32 20 -32 38 -26 L34 28 C14 34 -14 34 -34 28Z" fill="#d9774b"/><path d="M-36 -10 C-14 -16 14 -16 36 -10 M-35 8 C-14 2 14 2 35 8" stroke="#f3c96b" stroke-width="5" fill="none"/><path d="M-34 28 l-4 8 M-22 31 l-2 8 M-8 32 v8 M8 32 v8 M22 31 l2 8 M34 28 l4 8" stroke="#b8552a" stroke-width="3"/>`,
+  sac: `<path d="M-14 -26 C-14 -40 14 -40 14 -26" stroke="#6b4a36" stroke-width="6" fill="none"/><rect x="-30" y="-26" width="60" height="60" rx="14" fill="#5b7398"/><rect x="-20" y="2" width="40" height="22" rx="6" fill="#8fb3c9"/><path d="M-20 -10 H20" stroke="#3a2e28" stroke-width="3"/>`,
+  clef: `<circle cx="-18" cy="0" r="16" fill="#e2a53f"/><circle cx="-18" cy="0" r="6" fill="#fffaf0"/><path d="M-2 0 H36 M24 0 V12 M32 0 V9" stroke="#e2a53f" stroke-width="8" stroke-linecap="round"/>`,
+  panier: `<path d="M-36 -8 H36 L28 32 H-28Z" fill="#c9a77c"/><path d="M-30 4 H30 M-28 18 H28 M-16 -8 L-12 32 M0 -8 V32 M16 -8 L12 32" stroke="#a8875f" stroke-width="3"/><path d="M-22 -8 C-24 -20 -8 -24 0 -16 C8 -26 26 -22 22 -8Z" fill="#cfe2ea"/><path d="M-6 -12 C0 -20 14 -18 12 -8" fill="#e8907e"/>`,
+  serviette: `<rect x="-30" y="-30" width="60" height="60" rx="6" fill="#8fb3c9"/><path d="M-30 -14 H30 M-30 18 H30" stroke="#fffaf0" stroke-width="4"/><path d="M-30 -30 H30 V-22 H-30Z" fill="#5b7398"/>`,
+  assiette: `<circle r="36" fill="#5b7398"/><circle r="26" fill="#cfe2ea"/><circle r="20" fill="none" stroke="#5b7398" stroke-width="2" stroke-dasharray="4 4"/>`,
   // 2026-11-25, ep30 (regard des autres kit)
   bouilloire: `<path d="M-26 -16 C-30 10 -30 24 -24 30 H24 C30 24 30 10 26 -16Z" fill="#8fb3c9"/><path d="M-26 -16 H26 C22 -26 -22 -26 -26 -16Z" fill="#5b7398"/><path d="M-8 -30 H8 V-24 H-8Z" fill="#3a2e28"/><path d="M26 -8 L40 -22 L38 -12 L28 6" fill="#8fb3c9"/><path d="M-26 -10 C-40 -10 -42 16 -28 18" stroke="#3a2e28" stroke-width="5" fill="none"/><path d="M-14 6 H14" stroke="#cfe2ea" stroke-width="4"/>`,
   coude: `<path d="M-36 -30 C-20 -26 -4 -14 6 4 L32 -14 L38 -4 L10 22 C2 28 -8 26 -12 18 L-30 -14Z" fill="#f2d3b8"/><path d="M-38 -34 C-20 -30 -8 -22 0 -8 L-14 2 C-20 -10 -30 -18 -40 -20Z" fill="#b8552a"/>`,
@@ -363,6 +370,31 @@ const CORSE = `M${MX(9.4).toFixed(0)} ${MY(43.0).toFixed(0)} L${MX(9.55).toFixed
 //         fridge {items: [{icon, label?, c?, w?}] (1–4), openAt?: {c,w}, title?, label?} fridge door swings open, light on, leftovers pop onto the shelves
 //         seek {items: [{icon, label?}] (2–5), target: index, steps?: [{c?, w?}], foundAt?: {c,w}, title?, label?} magnifier hops from object to object; foundAt = circle + ✓ on the target
 //         Icons "k:" new: reveil tartine oreiller pyjama chaussette chaussons gourde carnet pomme plante bocal casserole grillepain poireau omelette
+// maison kit (2026-12-02, ep32 — a day at home):
+//         snooze {steps: [{time: "7:00", text?, c?, w?}] (1–5), lateAt?: {c,w}, lateText?, button?, title?} bedside clock: each step = SNOOZE pressed, digits flip to the next time, z… ; lateAt = screen flashes red + stamp
+//         poll {q?, items: [{key: "A", text, c?, w?}] (2–4), pick?: i, pickAt?: {c,w}, comment?: {text, c?, w?}} audience question: answer cards pop in; one lifts; a comment bubble types in (« écris en commentaire »)
+//         clutter {items: [icon…] (3–7), goal?: {icon, label?}, clearAt?: {c,w}, label?, title?} cluttered floor: a dot hops over every object to reach the goal; clearAt = things slide aside, a clear path is drawn (encombré → dégager)
+//         curtains {openAt?: {c,w}, items?: ["…" | {text, c?, w?}], rain?: true, title?, label?} window with closed curtains (dim room); openAt = they draw back, light pours in, roofs outside; handwritten captions
+//         feed {posts: [{icon, text, likes?, c?, w?}] (2–5), me?: {icon?, text, c?, w?}, downAt?: {c,w}, title?} phone feed of perfect lives scrolls up, ♥ counts climb; me = a small real card; downAt = phone put down, my card grows
+//         wash {items: ["…" | {text, c?, w?}] (1–5), doneAt?: {c,w}, doneText?, title?} washing machine: worries drop into the drum, it spins; doneAt = stops, ding, a neat folded note pops out ✓ (lessive mentale)
+//         drain {items: ["…" | {text, c?, w?}] (1–5), title?, label?, labelAt?} shower: water falls, each worry drops to the tiles and swirls down the drain
+//         converge {items: [{icon, label?, c?, w?}] (2–5), center: {icon, label?}, title?} separate roads of the day: each one travels along its own dotted line and sits around the table
+//         hanger {text?: "Ne pas déranger", sub?, flipAt?: {c,w}, back?, title?} door-knob sign swings in and settles (flipAt = turns to its back side)
+//         Icons "k:" new: couverture sac clef panier serviette assiette
+// discipline kit (2026-12-02, ep33):
+//         habitloop {cue: {text, icon?, c?, w?}, routine: {…}, reward: {…}, swap?: {text, icon?, c?, w?}, tags?: [3], swapTag?, title?, label?} habit loop: three cards round an ellipse (déclencheur → routine → récompense), arrows drawn, a dot keeps circling; swap = routine crossed out, a new one drops in
+//         streak {days?: n | ["L","M",…], marks: [{v: ok|x|rest, text?, c?, w?}], counter?, restText?, title?, label?} habit tracker: day boxes stamped ✓ / ✗ (shakes) / pause; green chain between ✓ in a row; "série : n"
+//         growth {steps: [{text?, c?, w?}] (2–8), flat?, stepText?: "+1 %", end?, title?, label?} 1 % better: dashed flat line vs. a curve climbing a little at each step (+1 % pops), end badge
+//         sprout {steps: [{text?, c?, w?}] (1–4), flower?, title?, label?} watering can tips at each step, drops fall, the plant grows one stage; the last step flowers
+//         focus {items: [{text, icon?, keep?: true, c?, w?}] (2–7, 1–3 keep), sortAt?: {c,w}, keepTitle?, laterTitle?, title?, label?} scattered jittering to-dos; sortAt = kept ones slide into "Cette semaine", the rest drop into "Pas maintenant"
+//         handoff {item: {icon, label?}, from?: {label}, to?: {label}, handAt?: {c,w}, thanksAt?: {c,w}, thanks?, title?, label?} evening panel → morning panel: the object travels across on a dotted arc, a heart + "merci !"
+// habitudes saines kit (2026-12-02, ep34):
+//         route {stops: [{label, icon?, c?, w?}] (2–4), home?, crossAt?: {c,w}, crossText?, short?: {label, icon?, at?: [x,y], c?, w?}, title?, label?} little neighbourhood map: the big loop drawn stop by stop; crossAt = it greys out (+ stamp); short = a tiny green route a dot keeps walking
+//         lids {boxes?: n | [{sticker?, color?, fill?: false}] (1–8), tries: [{box?, fit: true|"big"|"small", text?, c?, w?}], title?, label?} containers + lids: fit = clicks shut ✓ ding; otherwise lands askew, wobbles, falls off ✗ buzz
+//         thread {days: [{v: "ok"|"gap", day?, text?, c?, w?}] (2–8), color?, title?, label?} "reprendre le fil": a needle sews one stitch per day on linen; gap = the thread hangs loose; the day after, a knot and the stitching goes on
+//         fallback {long: {text, icon?, sub?}, short: {text, icon?, sub?}, tiredAt?: {c,w}, doneAt?: {c,w}, energy?, longTag?, shortTag?, stamp?, title?, label?} ideal plan vs. short version: energy drains, long card greys, short comes forward, "ça compte !"
+//         unplug {pings: [text | {text, icon?, c?, w?}] (0–5), pullAt?: {c,w}, relapseAt?: {c,w}, after?: {icon?, text?, c?, w?}, title?, label?} "décrocher": laptop pings; plug pulled (spark), screen dark, pings fall; relapse = screen flickers back on; after = a cosy thing glows in
+//         buffer {blocks: [text | {text, size?, color?, c?, w?}] (1–5), margin?, marginAt?, delay: {text, size?, after?, c?, w?}, deadline?, tight?: true, tightText?, marginText?, title?, label?} "une marge de manœuvre": time bar to a flag; delay drops in, later blocks slide into the hatched margin ✓ (tight = a bar without margin overflows ✗)
 // Icons everywhere: demo ILLUS names · "b:<books icon>" · "x:<drawing>" from data/excalidraw/names.json (emoji faces e-*,
 //         objects: laptop smartphone clock calendar mail home basket alarm bell pencil letter parcel microphone headphones flag target…) · or a character.
 // Every drawing is traced (drawn on) when it appears; boxes have rough.js sketchy frames and "boil" (re-pose by ~1 px every 0.1 s).
@@ -375,7 +407,10 @@ export const BEATS = ['face', 'hold', 'drop', 'bob', 'work', 'walk', 'droop', 'b
   'wall', 'glass', 'roots', 'breathe', 'noise', 'lid', 'pause',
   'maze', 'compass', 'loading', 'sunrise', 'bridge', 'signpost', 'stairs', 'ledger', 'momentum', 'drift', 'chorus',
   'spotlight', 'zoomout', 'eggs', 'brush', 'tally', 'scroll',
-  'alarm', 'toaster', 'pomodoro', 'daycycle', 'lamp', 'fridge', 'seek'];
+  'alarm', 'toaster', 'pomodoro', 'daycycle', 'lamp', 'fridge', 'seek',
+  'snooze', 'poll', 'clutter', 'curtains', 'feed', 'wash', 'drain', 'converge', 'hanger',
+  'habitloop', 'streak', 'growth', 'sprout', 'focus', 'handoff',
+  'route', 'lids', 'thread', 'fallback', 'unplug', 'buffer'];
 
 
 // ctx: { chunks, ILLUS, OUT_LEA, OUT_MAT, lea, mat }
@@ -1491,6 +1526,519 @@ export function buildStories(list, ctx) {
           sfx.push({ t: tF, k: 'swish' }, { t: tF + .45, k: 'scribble' }, { t: tF + .8, k: 'ding' });
           if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : tF + 1.1)});`;
           out(); break; }
+        // ---------- discipline kit (2026-12-02, ep33) ----------
+        // habitloop: the habit loop — cue (top) → routine (right) → reward (left), arrows drawn round an ellipse, a dot keeps circling; swap = the routine is crossed out and a new one drops in
+        case 'habitloop': { const NODES = [b.cue, b.routine, b.reward]; if (NODES.some(n => !n || !n.text)) throw new Error(`${where}: habitloop needs cue, routine, reward ({text, icon?, c?, w?})`);
+          const W2 = 1300, H2 = 640, CX = 650, CY = 350, RX = 440, RY = 240, AN = [-90, 30, 150], TG = b.tags ?? ['le déclencheur', 'la routine', 'la récompense'], COL = ['#5b7398', '#b8552a', '#4f7a4b'];
+          const pt = a => [CX + RX * Math.cos(a * Math.PI / 180), CY + RY * Math.sin(a * Math.PI / 180)];
+          const arc = (a1, a2) => { const [x1, y1] = pt(a1 + 26), [x2, y2] = pt(a2 - 26), th = (a2 - 26) * Math.PI / 180, ang = Math.atan2(RY * Math.cos(th), -RX * Math.sin(th)) * 180 / Math.PI;
+            return { d: `M${R2(x1)} ${R2(y1)} A${RX} ${RY} 0 0 1 ${R2(x2)} ${R2(y2)}`, head: `<path d="M0 0 L-26 -14 L-26 14Z" fill="#3a2e28" transform="translate(${R2(x2)} ${R2(y2)}) rotate(${R2(ang)})"/>` }; };
+          const AR = [arc(AN[0], AN[1]), arc(AN[1], AN[2]), arc(AN[2], AN[0] + 360)];
+          const card = (n, i, sfx2 = '') => { const [x, y] = pt(AN[i]); return `<div class="st-hlc${sfx2}" id="${id}n${i}${sfx2 ? 'b' : ''}" style="left:${R2(x)}px;top:${R2(y)}px;border-color:${sfx2 ? '#4f7a4b' : COL[i]}"><i style="background:${sfx2 ? '#4f7a4b' : COL[i]}">${esc(sfx2 ? (b.swapTag ?? 'nouvelle routine') : TG[i])}</i>${n.icon ? iconSVG(ILLUS, n.icon, 120) : ''}<b>${esc(n.text)}</b>${!sfx2 && i === 1 ? `<s id="${id}st"></s>` : ''}</div>`; };
+          box(`<div class="st-hl">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-hlw"><svg viewBox="0 0 ${W2} ${H2}" width="${W2}" height="${H2}" style="position:absolute;left:0;top:0"><g filter="${P}">
+            ${AR.map((a, i) => `<path id="${id}a${i}" d="${a.d}" stroke="#3a2e28" stroke-width="7" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><g id="${id}h${i}" opacity="0">${a.head}</g>`).join('')}
+            <circle id="${id}o" r="16" fill="#f3c96b" stroke="#3a2e28" stroke-width="5" opacity="0"/></g></svg>
+            ${NODES.map((n, i) => card(n, i)).join('')}${b.swap ? card(b.swap, 1, ' st-hln') : ''}</div>${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); code += `tl.set('#${id} .st-hlc',{xPercent:-50,yPercent:-50,opacity:0},0);tl.set('#${id}st',{scaleX:0,transformOrigin:'0% 50%'},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .15; const TN = NODES.map((n, i) => { const ti = Math.max(pv, tAt(n, t + .15 + i * 1.2)); pv = ti + .6; return ti; });
+          TN.forEach((ti, i) => { code += `tl.fromTo('#${id}n${i}',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(ti)});`; if (NODES[i].icon) code += drawCode(`#${id}n${i}`, ti + .1, iconSVG(ILLUS, NODES[i].icon, 120)); sfx.push({ t: ti, k: 'pop' });
+            const ta = i < 2 ? Math.max(ti + .3, TN[i + 1] - .55) : ti + .5; code += `tl.to('#${id}a${i}',{strokeDashoffset:0,duration:.5,ease:'power1.inOut',immediateRender:false},${R2(ta)});tl.to('#${id}h${i}',{opacity:1,duration:.12,immediateRender:false},${R2(ta + .45)});`; sfx.push({ t: ta, k: 'scribble' }); });
+          const ts = b.swap ? Math.max(TN[2] + 1, tAt(b.swap, TN[2] + 2)) : null, o0 = TN[2] + 1.1, oe = (end ? +end : OUT) - .2, LP = 2.6, nl = Math.floor((oe - o0) / LP);
+          if (nl >= 1) { const kf = []; for (let q = 0; q <= 36; q++) { const [x, y] = pt(-90 + q * 10); kf.push(`{x:${R2(x)},y:${R2(y)},duration:${R2(LP / 36)}}`); }
+            const [x0, y0] = pt(-90); code += `tl.set('#${id}o',{x:${R2(x0)},y:${R2(y0)}},0);tl.to('#${id}o',{opacity:1,duration:.2,immediateRender:false},${R2(o0)});tl.to('#${id}o',{keyframes:[${kf.join(',')}],ease:'none',repeat:${nl - 1},immediateRender:false},${R2(o0)});`; }
+          if (ts) { code += `tl.to('#${id}st',{scaleX:1,duration:.3,ease:'power2.out',immediateRender:false},${R2(ts)});tl.to('#${id}n1',{opacity:0,scale:.7,y:60,duration:.4,immediateRender:false},${R2(ts + .45)});`
+              + `tl.fromTo('#${id}n1b',{opacity:0,scale:.4,y:-120},{opacity:1,scale:1,y:0,duration:.5,ease:'back.out(2)',immediateRender:false},${R2(ts + .7)});`;
+            if (b.swap.icon) code += drawCode(`#${id}n1b`, ts + .8, iconSVG(ILLUS, b.swap.icon, 120));
+            sfx.push({ t: ts, k: 'scribble' }, { t: ts + .7, k: 'pop' }, { t: ts + 1, k: 'ding' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (ts ?? TN[2]) + 1.4)});`;
+          out(); break; }
+        // streak: habit tracker — a row of day boxes; each mark stamps ✓ (ok), ✗ (x, the box shakes) or a blue pause (rest); a green chain links the ✓ in a row; "série" counter; optional caption per mark
+        case 'streak': { const M = b.marks || []; if (!M.length) throw new Error(`${where}: streak needs marks`);
+          const DAYS = Array.isArray(b.days) ? b.days : Array.from({ length: b.days ?? Math.max(7, M.length) }, (_, i) => ['L', 'M', 'M', 'J', 'V', 'S', 'D'][i % 7]);
+          if (M.length > DAYS.length) throw new Error(`${where}: streak has ${M.length} marks for ${DAYS.length} days`);
+          const BW = 130, GAP = 22, W2 = DAYS.length * BW + (DAYS.length - 1) * GAP, bx = i => i * (BW + GAP);
+          const sym = v => v === 'ok' ? `<path d="M28 68 L54 94 L104 34" stroke="#4f7a4b" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+            : v === 'x' ? `<path d="M34 34 L96 96 M96 34 L34 96" stroke="#c8553d" stroke-width="14" fill="none" stroke-linecap="round"/>`
+            : `<path d="M36 72 C50 52 64 92 78 72 C88 58 96 66 98 72" stroke="#5b7398" stroke-width="10" fill="none" stroke-linecap="round"/><text x="65" y="118" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="20" fill="#5b7398">${esc(b.restText ?? 'pause')}</text>`;
+          box(`<div class="st-stk">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<svg viewBox="-10 -60 ${W2 + 20} 220" width="${W2 + 20}" height="220"><g filter="${P}">
+            ${M.map((m, i) => i && m.v === 'ok' && M[i - 1].v === 'ok' ? `<path id="${id}k${i}" d="M${bx(i - 1) + BW - 6} 65 H${bx(i) + 6}" stroke="#8fae8b" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>` : '').join('')}
+            ${DAYS.map((d, i) => `<text x="${bx(i) + BW / 2}" y="-18" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="36" fill="#3a2e28">${esc(d)}</text><g id="${id}b${i}"><rect x="${bx(i)}" y="0" width="${BW}" height="${BW}" rx="16" fill="#fffaf0" stroke="#3a2e28" stroke-width="5"/></g>`).join('')}
+            ${M.map((m, i) => `<g id="${id}m${i}" transform="translate(${bx(i)} 0)">${sym(m.v)}</g>`).join('')}</g></svg>
+            <div class="st-stkc"><b>${esc(b.counter ?? 'série')} :</b> <span id="${id}n">0</span></div>
+            ${M.some(m => m.text) ? `<div class="st-tall">${M.map((m, i) => m.text ? `<span id="${id}x${i}">${esc(m.text)}</span>` : '').join('')}</div>` : ''}${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          if (M.some(m => m.text)) usesCaveat = true;
+          popIn(); code += `tl.set('#${id} [id^="${id}m"]',{opacity:0},0);tl.set('#${id} .st-tall span',{opacity:0},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .3, run = 0, last = t;
+          M.forEach((m, i) => { const ti = Math.max(pv, tAt(m, t + .4 + i * .9)); pv = ti + .35; last = ti;
+            code += `tl.fromTo('#${id}m${i}',{opacity:0,scale:1.8,svgOrigin:'${bx(i) + BW / 2} ${BW / 2}'},{opacity:1,scale:1,duration:.25,ease:'back.out(2)',immediateRender:false},${R2(ti)});`;
+            if (m.v === 'x') { code += `tl.fromTo('#${id}b${i}',{x:-8},{x:8,duration:.05,yoyo:true,repeat:5,ease:'none',immediateRender:false},${R2(ti + .2)});tl.to('#${id}b${i}',{x:0,duration:.05,immediateRender:false},${R2(ti + .5)});`; run = 0; sfx.push({ t: ti, k: 'buzz' }); }
+            else if (m.v === 'ok') { run++; sfx.push({ t: ti, k: 'stamp' }); if (i && M[i - 1].v === 'ok') code += `tl.to('#${id}k${i}',{strokeDashoffset:0,duration:.25,immediateRender:false},${R2(ti + .1)});`; }
+            else { sfx.push({ t: ti, k: 'tap' }); }
+            code += `tl.set('#${id}n',{textContent:'${run}'},${R2(ti + .1)});`;
+            if (m.text) { code += `tl.fromTo('#${id}x${i}',{opacity:0,y:14},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ti + .1)});`; const nx = M.findIndex((q, j) => j > i && q.text); if (nx >= 0) code += `tl.to('#${id}x${i}',{opacity:0,duration:.2,immediateRender:false},${R2(Math.max(ti + .6, tAt(M[nx], t + .4 + nx * .9) - .05))});`; } });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : last + .7)});`;
+          out(); break; }
+        // growth: "1 %" — a flat dashed line (nothing changes) vs. a curve that climbs a little at each step (+1 % pops), caption per step, end badge
+        case 'growth': { const S = b.steps || []; if (S.length < 2 || S.length > 8) throw new Error(`${where}: growth needs 2–8 steps`);
+          const W2 = 1200, H2 = 520, X0 = 90, X1 = 1130, Y0 = 440, A = 340, n = S.length, E = 2.3;
+          const P2 = Array.from({ length: n + 1 }, (_, i) => [X0 + (X1 - X0) * i / n, Y0 - A * (Math.exp(E * i / n) - 1) / (Math.exp(E) - 1)]);
+          box(`<div class="st-gro">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-grow"><svg viewBox="0 0 ${W2} ${H2}" width="${W2}" height="${H2}"><g filter="${P}">
+            <path d="M${X0} 40 V${Y0 + 20} H${X1 + 40}" stroke="#3a2e28" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${X1 + 40} ${Y0 + 20} l-20 -12 v24Z M${X0} 40 l-12 20 h24Z" fill="#3a2e28"/>
+            <path id="${id}f" d="M${X0} ${Y0} H${X1}" stroke="#8a847c" stroke-width="7" stroke-dasharray="18 14" fill="none" opacity="0"/>
+            ${P2.slice(1).map((p, i) => `<path id="${id}s${i}" d="M${R2(P2[i][0])} ${R2(P2[i][1])} L${R2(p[0])} ${R2(p[1])}" stroke="#b8552a" stroke-width="10" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('')}
+            ${P2.map((p, i) => `<circle id="${id}d${i}" cx="${R2(p[0])}" cy="${R2(p[1])}" r="${i ? 12 : 10}" fill="${i ? '#f3c96b' : '#3a2e28'}" stroke="#3a2e28" stroke-width="4" opacity="${i ? 0 : 1}"/>`).join('')}
+            ${P2.slice(1).map((p, i) => `<text id="${id}p${i}" x="${R2(p[0] - 10)}" y="${R2(p[1] - 26)}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="30" fill="#4f7a4b" opacity="0">${esc(b.stepText ?? '+1 %')}</text>`).join('')}</g></svg>
+            ${b.flat ? `<div class="st-grf" id="${id}fl">${esc(b.flat)}</div>` : ''}${b.end ? `<div class="st-gre" id="${id}e" style="left:${R2(P2[n][0])}px;top:${R2(P2[n][1] - 70)}px">${esc(b.end)}</div>` : ''}</div>
+            ${S.some(s => s.text) ? `<div class="st-dayc">${S.map((s, i) => s.text ? `<span id="${id}x${i}">${esc(s.text)}</span>` : '').join('')}</div>` : ''}${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          if (S.some(s => s.text)) usesCaveat = true;
+          popIn(); code += `tl.set('#${id} .st-dayc span',{opacity:0},0);` + (b.flat ? `tl.set('#${id}fl',{opacity:0},0);` : '') + (b.end ? `tl.set('#${id}e',{opacity:0,xPercent:-50},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += `tl.to('#${id}f',{opacity:1,duration:.4,immediateRender:false},${R2(t + .3)});` + (b.flat ? `tl.fromTo('#${id}fl',{opacity:0},{opacity:1,duration:.3,immediateRender:false},${R2(t + .4)});` : '');
+          let pv = t + .6, last = t;
+          S.forEach((s, i) => { const ti = Math.max(pv, tAt(s, t + .7 + i * .9)); pv = ti + .45; last = ti;
+            code += `tl.to('#${id}s${i}',{strokeDashoffset:0,duration:.35,ease:'power1.out',immediateRender:false},${R2(ti)});tl.fromTo('#${id}d${i + 1}',{opacity:0,scale:.2,svgOrigin:'${R2(P2[i + 1][0])} ${R2(P2[i + 1][1])}'},{opacity:1,scale:1,duration:.25,ease:'back.out(3)',immediateRender:false},${R2(ti + .3)});`
+              + `tl.fromTo('#${id}p${i}',{opacity:0,y:10},{opacity:1,y:-12,duration:.35,immediateRender:false},${R2(ti + .3)});tl.to('#${id}p${i}',{opacity:0,duration:.3,immediateRender:false},${R2(ti + 1.2)});`;
+            sfx.push({ t: ti + .3, k: 'pop' });
+            if (s.text) { code += `tl.fromTo('#${id}x${i}',{opacity:0,y:14},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ti + .2)});`; const nx = S.findIndex((q, j) => j > i && q.text); if (nx >= 0) code += `tl.to('#${id}x${i}',{opacity:0,duration:.2,immediateRender:false},${R2(Math.max(ti + .6, tAt(S[nx], t + .7 + nx * .9) + .15))});`; } });
+          if (b.end) { code += `tl.fromTo('#${id}e',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(last + .7)});`; sfx.push({ t: last + .7, k: 'ding' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : last + 1)});`;
+          out(); break; }
+        // sprout: a pot; at each step the watering can tips, drops fall, the plant grows one stage (shoot → leaves → bud → flower); caption per step
+        case 'sprout': { const S = b.steps || []; if (S.length < 1 || S.length > 4) throw new Error(`${where}: sprout needs 1–4 steps`);
+          const FL = b.flower ?? '#e8907e', G = [
+            `<path d="M0 0 C-4 -30 4 -50 0 -80" stroke="#6f8e6b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M0 -70 C-24 -92 -44 -80 -46 -68 C-28 -60 -12 -62 0 -70Z M0 -74 C20 -100 42 -92 46 -80 C28 -70 12 -70 0 -74Z" fill="#8fae8b" stroke="#3a2e28" stroke-width="4"/>`,
+            `<path d="M0 -78 C-6 -110 6 -140 0 -170" stroke="#6f8e6b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M0 -120 C-34 -140 -64 -128 -70 -110 C-44 -100 -20 -104 0 -120Z M0 -140 C34 -164 62 -150 68 -134 C42 -124 20 -126 0 -140Z" fill="#8fae8b" stroke="#3a2e28" stroke-width="4"/>`,
+            `<path d="M0 -168 C-4 -190 4 -206 0 -222" stroke="#6f8e6b" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M0 -220 C-18 -232 -16 -262 0 -272 C16 -262 18 -232 0 -220Z" fill="${FL}" stroke="#3a2e28" stroke-width="4"/>`,
+            `${Array.from({ length: 6 }, (_, i) => `<ellipse cx="0" cy="-262" rx="20" ry="34" fill="${FL}" stroke="#3a2e28" stroke-width="4" transform="rotate(${i * 60} 0 -232)"/>`).join('')}<circle cy="-232" r="20" fill="#f3c96b" stroke="#3a2e28" stroke-width="4"/>`];
+          const st0 = 4 - S.length;   // fewer steps → start further along so the last step always flowers
+          box(`<div class="st-spr">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<svg viewBox="-330 -330 660 480" width="660" height="480"><g filter="${P}">
+            ${G.map((g, i) => `<g id="${id}g${i}"${i < st0 ? '' : ' opacity="0"'}>${g}</g>`).join('')}
+            <path d="M-34 0 C-24 -14 24 -14 34 0Z" fill="#6b4a36"/><path d="M-110 0 H110 L86 130 H-86Z" fill="#d9774b" stroke="#3a2e28" stroke-width="6" stroke-linejoin="round"/><rect x="-124" y="-14" width="248" height="34" rx="8" fill="#c8603a" stroke="#3a2e28" stroke-width="6"/>
+            <g id="${id}c"><path d="M-300 -230 h120 v80 c0 16 -120 16 -120 0Z" fill="#8fb3c9" stroke="#3a2e28" stroke-width="5"/><path d="M-180 -210 L-110 -250 L-104 -240 L-176 -190" fill="#8fb3c9" stroke="#3a2e28" stroke-width="5" stroke-linejoin="round"/><path d="M-300 -210 C-340 -210 -340 -160 -300 -160" stroke="#3a2e28" stroke-width="7" fill="none"/></g>
+            ${Array.from({ length: 4 }, (_, i) => `<circle class="st-sprd" id="${id}w${i}" cx="${-100 + i * 14}" cy="-238" r="7" fill="#5b7398" opacity="0"/>`).join('')}</g></svg>
+            ${S.some(s => s.text) ? `<div class="st-dayc">${S.map((s, i) => s.text ? `<span id="${id}x${i}">${esc(s.text)}</span>` : '').join('')}</div>` : ''}${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          if (S.some(s => s.text)) usesCaveat = true;
+          popIn(); code += `tl.set('#${id}c',{svgOrigin:'-180 -190'},0);tl.set('#${id} .st-dayc span',{opacity:0},0);` + G.map((_, i) => `tl.set('#${id}g${i}',{svgOrigin:'0 ${[0, -78, -168, -232][i]}'},0);`).join('') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .3, last = t;
+          S.forEach((s, i) => { const ti = Math.max(pv, tAt(s, t + .4 + i * 1.4)), g = st0 + i; pv = ti + 1.2; last = ti;
+            code += `tl.to('#${id}c',{rotation:28,duration:.25,ease:'power2.out',immediateRender:false},${R2(ti)});tl.to('#${id}c',{rotation:0,duration:.3,ease:'power2.in',immediateRender:false},${R2(ti + .75)});`;
+            for (let q = 0; q < 4; q++) code += `tl.fromTo('#${id}w${q}',{opacity:1,x:0,y:0},{opacity:0,x:${40 + q * 10},y:${180 + q * 14},duration:.45,ease:'power1.in',immediateRender:false},${R2(ti + .2 + q * .08)});`;
+            code += `tl.fromTo('#${id}g${g}',{opacity:1,scale:0},{opacity:1,scale:1,duration:.5,ease:'back.out(1.8)',immediateRender:false},${R2(ti + .7)});`;
+            sfx.push({ t: ti + .2, k: 'swish' }, { t: ti + .7, k: g === 3 ? 'ding' : 'pop' });
+            if (s.text) { code += `tl.fromTo('#${id}x${i}',{opacity:0,y:14},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ti + .2)});`; const nx = S.findIndex((q, j) => j > i && q.text); if (nx >= 0) code += `tl.to('#${id}x${i}',{opacity:0,duration:.2,immediateRender:false},${R2(Math.max(ti + 1, tAt(S[nx], t + .4 + nx * 1.4) + .1))});`; } });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : last + 1.4)});`;
+          out(); break; }
+        // focus: things to do pop in scattered and jitter (dispersed); at sortAt the kept ones slide into "Cette semaine", the rest drop into "Pas maintenant"
+        case 'focus': { const I = b.items || []; if (I.length < 2 || I.length > 7) throw new Error(`${where}: focus needs 2–7 items`);
+          const KP = I.map((it, i) => it.keep ? i : -1).filter(i => i >= 0); if (!KP.length || KP.length > 3) throw new Error(`${where}: focus needs 1–3 items with keep: true`);
+          const SC = [[250, 90], [640, 50], [1060, 100], [1300, 210], [420, 230], [860, 220], [180, 250]], ts = b.sortAt ? +R2(wordT(k, b.sortAt, where)) : null;
+          box(`<div class="st-foc">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-focw"><svg viewBox="0 0 1500 640" width="1500" height="640" style="position:absolute;left:0;top:0"><g filter="${P}">
+            <path d="M120 360 H680 V620 H120Z" fill="#e7f0e2" stroke="#4f7a4b" stroke-width="7" stroke-linejoin="round"/><path d="M820 360 H1380 V620 H820Z" fill="#efe9de" stroke="#8a847c" stroke-width="7" stroke-dasharray="22 14" stroke-linejoin="round"/></g></svg>
+            <i class="st-foct" style="left:400px;color:#4f7a4b">${esc(b.keepTitle ?? 'Cette semaine')}</i><i class="st-foct" style="left:1100px;color:#6b665f">${esc(b.laterTitle ?? 'Pas maintenant')}</i>
+            ${I.map((it, i) => `<div class="st-foci${it.keep ? ' st-fock' : ''}" id="${id}i${i}" style="left:${SC[i][0]}px;top:${SC[i][1]}px">${it.icon ? iconSVG(ILLUS, it.icon, 80) : ''}<b>${esc(it.text)}</b></div>`).join('')}</div>${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); code += `tl.set('#${id} .st-foci',{xPercent:-50,yPercent:-50,opacity:0},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .2; const TI = I.map((it, i) => { const ti = Math.max(pv, tAt(it, t + .2 + i * .45)); pv = ti + .25; return ti; });
+          const tS = Math.max(pv + .4, ts ?? pv + 1.2);
+          TI.forEach((ti, i) => { code += `tl.fromTo('#${id}i${i}',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(ti)});`; if (I[i].icon) code += drawCode(`#${id}i${i}`, ti + .1, iconSVG(ILLUS, I[i].icon, 80)); sfx.push({ t: ti, k: 'pop' });
+            const jd = tS - ti - .4; if (jd > .3) { const n = Math.max(1, Math.floor(jd / .18)) | 1; code += `tl.fromTo('#${id}i${i}',{rotation:-3},{rotation:3,duration:.18,yoyo:true,repeat:${n},ease:'sine.inOut',immediateRender:false},${R2(ti + .35)});`; } });
+          let ki = 0, li = 0;
+          I.forEach((it, i) => { const [x0, y0] = SC[i];
+            if (it.keep) { const ty = 420 + ki * (KP.length > 2 ? 64 : 84) + (KP.length === 1 ? 40 : 0); ki++;
+              code += `tl.to('#${id}i${i}',{x:${400 - x0},y:${ty - y0},rotation:0,scale:1.05,duration:.6,ease:'power2.inOut',immediateRender:false},${R2(tS + i * .06)});`; }
+            else { const tx = 960 + (li % 2) * 280, ty = 420 + Math.floor(li / 2) * 66; li++;
+              code += `tl.to('#${id}i${i}',{x:${tx - x0},y:${ty - y0},rotation:${li % 2 ? -4 : 3},scale:.82,opacity:.6,duration:.6,ease:'power2.in',immediateRender:false},${R2(tS + i * .06)});`; } });
+          sfx.push({ t: tS, k: 'whoosh' }, { t: tS + .6, k: 'thud' });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : tS + 1)});`;
+          out(); break; }
+        // handoff: two panels, evening (moon) and morning (sun); the object is drawn in the evening, travels across at handAt (dotted arc), morning thanks with a heart at thanksAt
+        case 'handoff': { if (!b.item || !b.item.icon) throw new Error(`${where}: handoff needs item {icon, label?}`);
+          const th = Math.max(t + 1, b.handAt ? +R2(wordT(k, b.handAt, where)) : t + 1.6), tk = Math.max(th + .9, b.thanksAt ? +R2(wordT(k, b.thanksAt, where)) : th + 1.2);
+          const F = b.from ?? {}, T2 = b.to ?? {};
+          box(`<div class="st-hof">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-hofw"><svg viewBox="0 0 1400 520" width="1400" height="520" style="position:absolute;left:0;top:0"><g filter="${P}">
+            <rect x="10" y="40" width="560" height="440" rx="26" fill="#2f3a5e" stroke="#3a2e28" stroke-width="6"/>${[[80, 110], [170, 80], [460, 100], [520, 180], [110, 210], [380, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff6d6"/>`).join('')}
+            <path d="M470 120 A50 50 0 1 0 520 190 A38 38 0 1 1 470 120Z" fill="#f6e3a6" stroke="#3a2e28" stroke-width="4"/><path d="M10 400 H570 V454 C570 468 560 480 546 480 H34 C20 480 10 468 10 454Z" fill="#5a4a6e"/>
+            <rect x="830" y="40" width="560" height="440" rx="26" fill="#fbe7c2" stroke="#3a2e28" stroke-width="6"/><g transform="translate(1290 140)">${Array.from({ length: 8 }, (_, i) => `<path d="M0 -50 V-68" stroke="#e2a53f" stroke-width="7" stroke-linecap="round" transform="rotate(${i * 45})"/>`).join('')}<circle r="38" fill="#f3c96b" stroke="#3a2e28" stroke-width="4"/></g>
+            <path d="M830 400 H1390 V454 C1390 468 1380 480 1366 480 H854 C840 480 830 468 830 454Z" fill="#c9a77c"/>
+            <path id="${id}tr" d="M300 300 Q700 -40 1100 300" stroke="#b8552a" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round" fill="none" opacity="0"/>
+            <g id="${id}hr" opacity="0"><path d="M1180 250 C1180 220 1220 214 1232 240 C1244 214 1284 220 1284 250 C1284 280 1232 310 1232 310 C1232 310 1180 280 1180 250Z" fill="#e8574b" stroke="#3a2e28" stroke-width="5"/></g></g></svg>
+            <b class="st-hoft" style="left:290px;color:#f6e3a6">${esc(F.label ?? 'le soir')}</b><b class="st-hoft" style="left:1110px;color:#b8552a">${esc(T2.label ?? 'le matin')}</b>
+            <div class="st-hoi" id="${id}i" style="left:300px;top:300px">${iconSVG(ILLUS, b.item.icon, 170)}${b.item.label ? `<b>${esc(b.item.label)}</b>` : ''}</div>
+            <div class="st-hok" id="${id}k">${esc(b.thanks ?? 'merci !')}</div></div>${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
+          usesCaveat = true;
+          popIn(); code += `tl.set('#${id}i',{xPercent:-50,yPercent:-50},0);tl.set('#${id}k',{opacity:0},0);tl.set('#${id}hr',{svgOrigin:'1232 260'},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += drawCode(`#${id}i`, t + .2, iconSVG(ILLUS, b.item.icon, 170));
+          const kf = []; for (let q = 1; q <= 10; q++) { const u = q / 10, x = (1 - u) * (1 - u) * 300 + 2 * u * (1 - u) * 700 + u * u * 1100, y = (1 - u) * (1 - u) * 300 + 2 * u * (1 - u) * -40 + u * u * 300; kf.push(`{x:${R2(x - 300)},y:${R2(y - 300)},duration:.08}`); }
+          code += `tl.to('#${id}tr',{opacity:1,duration:.3,immediateRender:false},${R2(th)});tl.to('#${id}i',{keyframes:[${kf.join(',')}],ease:'none',immediateRender:false},${R2(th + .1)});`
+            + `tl.fromTo('#${id}hr',{opacity:0,scale:.2},{opacity:1,scale:1,duration:.4,ease:'back.out(3)',immediateRender:false},${R2(tk)});tl.fromTo('#${id}k',{opacity:0,y:14},{opacity:1,y:0,duration:.35,immediateRender:false},${R2(tk + .15)});`;
+          sfx.push({ t: t + .2, k: 'scribble' }, { t: th + .1, k: 'whoosh' }, { t: th + .95, k: 'tap' }, { t: tk, k: 'chime' });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : tk + .8)});`;
+          out(); break; }
+        // ---------- habitudes saines kit (2026-12-02, ep34) ----------
+        // route: a little neighbourhood map — the ambitious loop (home → 2–4 stops → home) is drawn stop by stop; crossAt = it greys out;
+        // short = a tiny green route to one close stop, a dot keeps walking it (the walk you actually do)
+        case 'route': { const S = b.stops || []; if (S.length < 2 || S.length > 4) throw new Error(`${where}: route needs 2–4 stops`);
+          const W2 = 1300, H2 = 600, HM = [170, 500], PT = { 2: [[560, 130], [1110, 380]], 3: [[420, 150], [900, 110], [1130, 430]], 4: [[360, 160], [760, 100], [1140, 220], [1080, 480]] }[S.length];
+          const SP = b.short ? (b.short.at ?? [470, 470]) : null, all = [HM, ...PT, HM];
+          const seg = (a, c) => `M${a[0]} ${a[1]} Q${R2((a[0] + c[0]) / 2 + (c[1] - a[1]) * .18)} ${R2((a[1] + c[1]) / 2 - (c[0] - a[0]) * .18)} ${c[0]} ${c[1]}`;
+          const blocks = []; for (let gx = 0; gx < 6; gx++) for (let gy = 0; gy < 3; gy++) blocks.push(`<rect x="${30 + gx * 215}" y="${30 + gy * 195}" width="175" height="150" rx="18" fill="${(gx + gy) % 3 ? '#efe4cc' : '#dfe8d2'}" stroke="#d6c7a6" stroke-width="4"/>`);
+          const pin = (p, c2, i) => `<g id="${id}p${i}" opacity="0"><path d="M${p[0]} ${p[1]} c-22 -30 -30 -40 -30 -56 a30 30 0 0 1 60 0 c0 16 -8 26 -30 56Z" fill="${c2}" stroke="#3a2e28" stroke-width="5"/><circle cx="${p[0]}" cy="${p[1] - 56}" r="11" fill="#fffaf0"/></g>`;
+          const lab = (p, it, i, dy = 0) => `<div class="st-rtl" id="${id}t${i}" style="left:${p[0]}px;top:${p[1] + 14 + dy}px">${it.icon ? iconSVG(ILLUS, it.icon, 90) : ''}<b>${esc(it.label)}</b></div>`;
+          box(`<div class="st-rt">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-rtw"><svg viewBox="0 0 ${W2} ${H2}" width="${W2}" height="${H2}" style="position:absolute;left:0;top:0"><g filter="${P}">
+            <rect x="4" y="4" width="${W2 - 8}" height="${H2 - 8}" rx="26" fill="#f7f0de" stroke="#3a2e28" stroke-width="6"/>${blocks.join('')}
+            <g id="${id}big">${all.slice(1).map((p, i) => `<path id="${id}s${i}" d="${seg(all[i], p)}" stroke="#b8552a" stroke-width="11" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('')}
+            ${PT.map((p, i) => pin(p, '#d9774b', i)).join('')}</g>
+            ${SP ? `<path id="${id}sh" d="${seg(HM, SP)}" stroke="#4f7a4b" stroke-width="14" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>${pin(SP, '#8fae8b', 'x')}<circle id="${id}o" r="15" fill="#f3c96b" stroke="#3a2e28" stroke-width="5" opacity="0"/>` : ''}
+            <g transform="translate(${HM[0]} ${HM[1]})"><path d="M-46 0 V-50 L0 -86 L46 -50 V0Z" fill="#fffaf0" stroke="#3a2e28" stroke-width="6" stroke-linejoin="round"/><rect x="-12" y="-34" width="24" height="34" fill="#b8552a"/></g></g></svg>
+            <div class="st-rth" style="left:${HM[0]}px;top:${HM[1] + 10}px">${esc(b.home ?? 'chez moi')}</div>
+            ${S.map((s, i) => lab(PT[i], s, i)).join('')}${SP ? lab(SP, b.short, 'x', 0) : ''}
+            ${b.crossText ? `<div class="st-rtx" id="${id}x">${esc(b.crossText)}</div>` : ''}</div>${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          popIn(); code += `tl.set('#${id} .st-rtl',{xPercent:-50,opacity:0},0);` + (b.crossText ? `tl.set('#${id}x',{xPercent:-50,yPercent:-50,opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .3; const TS = S.map((s, i) => { const ti = Math.max(pv, tAt(s, t + .4 + i * 1)); pv = ti + .5; return ti; });
+          TS.forEach((ti, i) => { code += `tl.to('#${id}s${i}',{strokeDashoffset:0,duration:.45,ease:'power1.inOut',immediateRender:false},${R2(ti - .2)});tl.fromTo('#${id}p${i}',{opacity:0,y:-40},{opacity:1,y:0,duration:.35,ease:'back.out(2.5)',immediateRender:false},${R2(ti + .2)});`
+            + `tl.to('#${id}t${i}',{opacity:1,duration:.3,immediateRender:false},${R2(ti + .3)});`; if (S[i].icon) code += drawCode(`#${id}t${i}`, ti + .3, iconSVG(ILLUS, S[i].icon, 90)); sfx.push({ t: ti - .2, k: 'scribble' }, { t: ti + .2, k: 'pop' }); });
+          const tb = pv; code += `tl.to('#${id}s${S.length}',{strokeDashoffset:0,duration:.45,ease:'power1.inOut',immediateRender:false},${R2(tb)});`;
+          const tx = b.crossAt ? Math.max(tb + .6, +R2(wordT(k, b.crossAt, where))) : null;
+          if (tx) { code += `tl.to('#${id}big',{opacity:.22,duration:.5,immediateRender:false},${R2(tx)});tl.to('#${id} [id^="${id}t"]:not(#${id}tx)',{opacity:.25,duration:.5,immediateRender:false},${R2(tx)});`;
+            if (b.crossText) code += `tl.fromTo('#${id}x',{opacity:0,scale:2,rotation:-8},{opacity:1,scale:1,rotation:-8,duration:.3,ease:'power3.in',immediateRender:false},${R2(tx + .1)});`; sfx.push({ t: tx + .1, k: 'stamp' }); }
+          if (SP) { const ts = Math.max((tx ?? tb) + .6, tAt(b.short, (tx ?? tb) + 1));
+            code += `tl.to('#${id}sh',{strokeDashoffset:0,duration:.5,ease:'power1.inOut',immediateRender:false},${R2(ts)});tl.fromTo('#${id}px',{opacity:0,y:-40},{opacity:1,y:0,duration:.35,ease:'back.out(2.5)',immediateRender:false},${R2(ts + .4)});tl.to('#${id}tx',{opacity:1,duration:.3,immediateRender:false},${R2(ts + .5)});`;
+            if (b.short.icon) code += drawCode(`#${id}tx`, ts + .5, iconSVG(ILLUS, b.short.icon, 90));
+            if (b.crossText && !tx) code += `tl.set('#${id}x',{opacity:0},0);`;
+            sfx.push({ t: ts, k: 'scribble' }, { t: ts + .4, k: 'pop' }, { t: ts + .6, k: 'ding' });
+            const o0 = ts + 1, oe = (end ? +end : OUT) - .2, LP = 2.4, nl = Math.floor((oe - o0) / LP);
+            if (nl >= 1) { const kf = []; for (let q = 0; q <= 24; q++) { const u = q <= 12 ? q / 12 : (24 - q) / 12, mx = (HM[0] + SP[0]) / 2 + (SP[1] - HM[1]) * .18, my = (HM[1] + SP[1]) / 2 - (SP[0] - HM[0]) * .18;
+                kf.push(`{x:${R2((1 - u) * (1 - u) * HM[0] + 2 * u * (1 - u) * mx + u * u * SP[0])},y:${R2((1 - u) * (1 - u) * HM[1] + 2 * u * (1 - u) * my + u * u * SP[1])},duration:${R2(LP / 24)}}`); }
+              code += `tl.set('#${id}o',{x:${HM[0]},y:${HM[1]}},0);tl.to('#${id}o',{opacity:1,duration:.2,immediateRender:false},${R2(o0)});tl.to('#${id}o',{keyframes:[${kf.join(',')}],ease:'none',repeat:${nl - 1},immediateRender:false},${R2(o0)});`; }
+            if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : ts + 1.2)});`; }
+          else if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : tb + 1)});`;
+          usesCaveat = true; out(); break; }
+        // lids: a row of containers (2–8, stickers allowed); at each try a lid drops on a box — fit: it clicks shut, ✓ ding; big / small / no: it lands askew, wobbles, falls off, ✗ buzz
+        case 'lids': { const BX = typeof b.boxes === 'number' || b.boxes === undefined ? Array.from({ length: b.boxes ?? 8 }, () => ({})) : b.boxes, n = BX.length, TR = b.tries || [];
+          if (n < 1 || n > 8 || !TR.length) throw new Error(`${where}: lids needs 1–8 boxes and tries`);
+          const BW = Math.min(185, 1250 / n - 24), GAP = Math.min(40, (1300 - n * BW) / Math.max(1, n - 1)), W2 = n * BW + (n - 1) * GAP, BY = 300, BH = BW * .62, bx = i => i * (BW + GAP);
+          const FILL = ['#f3c96b', '#e8907e', '#8fae8b', '#d9774b', '#c9a77c'];
+          const lid = (w, c2) => `<rect x="${R2(-w / 2)}" y="-14" width="${R2(w)}" height="22" rx="10" fill="${c2}" stroke="#3a2e28" stroke-width="5"/><rect x="-16" y="-24" width="32" height="12" rx="5" fill="${c2}" stroke="#3a2e28" stroke-width="4"/>`;
+          box(`<div class="st-lid">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<svg viewBox="-20 0 ${W2 + 40} 470" width="${W2 + 40}" height="470"><g filter="${P}">
+            ${BX.map((x, i) => `<g id="${id}b${i}"><rect x="${bx(i)}" y="${BY}" width="${BW}" height="${R2(BH)}" rx="14" fill="#eef3f2" stroke="#3a2e28" stroke-width="5"/>${x.fill !== false ? `<path d="M${bx(i) + 10} ${R2(BY + BH * .45)} Q${bx(i) + BW / 2} ${R2(BY + BH * .35)} ${bx(i) + BW - 10} ${R2(BY + BH * .45)} V${R2(BY + BH - 10)} H${bx(i) + 10}Z" fill="${x.color ?? FILL[i % FILL.length]}" opacity=".75"/>` : ''}
+              ${x.sticker ? `<rect x="${bx(i) + BW * .14}" y="${R2(BY + BH * .52)}" width="${R2(BW * .72)}" height="30" rx="4" fill="#fffaf0" stroke="#3a2e28" stroke-width="3" transform="rotate(-4 ${bx(i) + BW / 2} ${R2(BY + BH * .6)})"/><text x="${bx(i) + BW / 2}" y="${R2(BY + BH * .52 + 22)}" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="${Math.min(28, BW / 5)}" fill="#3a2e28" transform="rotate(-4 ${bx(i) + BW / 2} ${R2(BY + BH * .6)})">${esc(x.sticker)}</text>` : ''}</g>`).join('')}
+            ${TR.map((tr, j) => { const i = tr.box ?? Math.min(j, n - 1), w = tr.fit === true ? BW + 8 : tr.fit === 'small' ? BW * .66 : BW * 1.45, c2 = tr.color ?? ['#5b7398', '#c8553d', '#8fae8b', '#f3c96b', '#9a86c0'][j % 5];
+              return `<g id="${id}l${j}"><g id="${id}m${j}">${lid(w, c2)}</g></g>`; }).join('')}
+            ${TR.map((tr, j) => { const i = tr.box ?? Math.min(j, n - 1), cx = bx(i) + BW / 2; return tr.fit === true ? `<path id="${id}k${j}" d="M${cx - 26} 200 L${cx - 6} 222 L${cx + 30} 176" stroke="#4f7a4b" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>`
+              : `<path id="${id}k${j}" d="M${cx - 24} 176 L${cx + 24} 224 M${cx + 24} 176 L${cx - 24} 224" stroke="#c8553d" stroke-width="12" fill="none" stroke-linecap="round" opacity="0"/>`; }).join('')}</g></svg>
+            ${TR.some(r => r.text) ? `<div class="st-tall">${TR.map((r, j) => r.text ? `<span id="${id}x${j}">${esc(r.text)}</span>` : '').join('')}</div>` : ''}${b.label ? `<div class="st-talb" id="${id}lb">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
+          usesCaveat = true; popIn(); code += `tl.set('#${id} [id^="${id}l"]:not(#${id}lb)',{opacity:0},0);tl.set('#${id} .st-tall span',{opacity:0},0);` + (b.label ? `tl.set('#${id}lb',{opacity:0},0);` : '');
+          code += `tl.fromTo('#${id} [id^="${id}b"]',{opacity:0,y:30},{opacity:1,y:0,duration:.3,stagger:.06,ease:'back.out(2)',immediateRender:false},${R2(t + .1)});`; sfx.push({ t: t + .1, k: 'tap' }, { t: t + .1 + n * .03, k: 'tap' });
+          let pv = t + .5 + n * .06, last = t;
+          TR.forEach((tr, j) => { const ti = Math.max(pv, tAt(tr, pv + .2)); pv = ti + 1.1; last = ti; const fit = tr.fit === true, dir = j % 2 ? 1 : -1;
+            const i = tr.box ?? Math.min(j, n - 1); code += `tl.set('#${id}m${j}',{svgOrigin:'0 0'},0);tl.set('#${id}l${j}',{x:${R2(bx(i) + BW / 2)}},0);tl.fromTo('#${id}l${j}',{opacity:0,y:${BY - 222}},{opacity:1,y:${BY - 2},duration:.35,ease:'power2.in',immediateRender:false},${R2(ti)});`;
+            if (fit) { code += `tl.fromTo('#${id}m${j}',{scaleY:1},{scaleY:.8,duration:.08,yoyo:true,repeat:1,immediateRender:false},${R2(ti + .35)});tl.to('#${id}k${j}',{opacity:1,duration:.2,immediateRender:false},${R2(ti + .45)});`; sfx.push({ t: ti + .35, k: 'tap' }, { t: ti + .45, k: 'ding' }); }
+            else { code += `tl.to('#${id}m${j}',{rotation:${dir * 9},duration:.12,immediateRender:false},${R2(ti + .35)});tl.to('#${id}m${j}',{rotation:${-dir * 7},duration:.12,yoyo:true,repeat:2,immediateRender:false},${R2(ti + .47)});`
+                + `tl.to('#${id}l${j}',{x:${R2(bx(i) + BW / 2 + dir * 90)},y:${BY + 148},rotation:${dir * 40},opacity:0,duration:.45,ease:'power2.in',immediateRender:false},${R2(ti + .9)});tl.to('#${id}k${j}',{opacity:1,duration:.2,immediateRender:false},${R2(ti + .5)});tl.to('#${id}k${j}',{opacity:0,duration:.25,immediateRender:false},${R2(ti + 1.3)});`;
+              sfx.push({ t: ti + .35, k: 'tap' }, { t: ti + .5, k: 'buzz' }, { t: ti + 1.1, k: 'thud' }); }
+            if (tr.text) { code += `tl.fromTo('#${id}x${j}',{opacity:0,y:14},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ti + .3)});`; const nx = TR.findIndex((q, m) => m > j && q.text); if (nx >= 0) code += `tl.to('#${id}x${j}',{opacity:0,duration:.2,immediateRender:false},${R2(Math.max(ti + .9, tAt(TR[nx], ti + 1.1) + .1))});`; } });
+          if (b.label) code += `tl.fromTo('#${id}lb',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : last + 1.2)});`;
+          out(); break; }
+        // thread: "reprendre le fil" — a needle sews one stitch per day along a strip of linen; a gap day leaves the thread hanging loose ("jour sans"); the next day the needle picks it up again (knot + "on reprend le fil")
+        case 'thread': { const D = b.days || []; if (D.length < 2 || D.length > 8) throw new Error(`${where}: thread needs 2–8 days`);
+          const n = D.length, SW = Math.min(230, 1240 / n), W2 = n * SW + 120, Y = 150, X0 = 60, xs = i => X0 + i * SW;
+          const stitch = (i, d) => d.v === 'gap' ? `<path id="${id}s${i}" d="M${xs(i) + 14} ${Y} C${xs(i) + 40} ${Y + 120} ${xs(i) + SW - 40} ${Y + 120} ${xs(i) + SW - 14} ${Y}" stroke="${b.color ?? '#c8553d'}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1"/>`
+            : `<path id="${id}s${i}" d="M${xs(i) + 14} ${Y} H${xs(i) + SW - 14}" stroke="${b.color ?? '#c8553d'}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1"/>`;
+          box(`<div class="st-thr">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<svg viewBox="0 0 ${W2} 330" width="${W2}" height="330"><g filter="${P}">
+            <rect x="20" y="70" width="${W2 - 40}" height="160" rx="18" fill="#efe3c8" stroke="#3a2e28" stroke-width="5"/>${Array.from({ length: Math.floor((W2 - 60) / 26) }, (_, q) => `<path d="M${40 + q * 26} 78 V222" stroke="#e2d3b2" stroke-width="3"/>`).join('')}
+            <path d="M32 ${Y} H${W2 - 32}" stroke="#cdb994" stroke-width="3" stroke-dasharray="6 10"/>
+            ${D.map((d, i) => stitch(i, d)).join('')}
+            ${D.map((d, i) => i && d.v !== 'gap' && D[i - 1].v === 'gap' ? `<circle id="${id}n${i}" cx="${xs(i) + 14}" cy="${Y}" r="13" fill="${b.color ?? '#c8553d'}" stroke="#3a2e28" stroke-width="4" opacity="0"/>` : '').join('')}
+            ${D.map((d, i) => `<text x="${xs(i) + SW / 2}" y="300" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="32" fill="${d.v === 'gap' ? '#8a847c' : '#3a2e28'}">${esc(d.day ?? ['L', 'M', 'M', 'J', 'V', 'S', 'D'][i % 7])}</text>`).join('')}
+            <g id="${id}nd"><path d="M0 0 L-150 -16 Q-160 -12 -150 -8 Z" fill="#b9bec4" stroke="#3a2e28" stroke-width="4" stroke-linejoin="round"/><ellipse cx="-138" cy="-12" rx="7" ry="2.5" fill="#efe3c8"/></g></g></svg>
+            ${D.some(d => d.text) ? `<div class="st-tall">${D.map((d, i) => d.text ? `<span id="${id}x${i}" ${d.v === 'gap' ? 'style="color:#8a847c"' : ''}>${esc(d.text)}</span>` : '').join('')}</div>` : ''}${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          usesCaveat = true; popIn(); code += `tl.set('#${id} .st-tall span',{opacity:0},0);tl.set('#${id}nd',{x:${X0},y:${Y - 30},rotation:-14,svgOrigin:'0 0'},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .3, last = t;
+          D.forEach((d, i) => { const ti = Math.max(pv, tAt(d, t + .4 + i * .9)); pv = ti + .55; last = ti; const ex = xs(i) + SW - 10;
+            if (d.v === 'gap') { code += `tl.to('#${id}s${i}',{strokeDashoffset:0,duration:.6,ease:'power1.inOut',immediateRender:false},${R2(ti)});tl.to('#${id}nd',{x:${ex},y:${Y + 60},rotation:30,duration:.6,ease:'power1.inOut',immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'swish' }); }
+            else { const back = i && D[i - 1].v === 'gap';
+              code += `tl.to('#${id}nd',{x:${xs(i) + 14},y:${Y - 30},rotation:-14,duration:.2,immediateRender:false},${R2(ti)});tl.to('#${id}s${i}',{strokeDashoffset:0,duration:.35,ease:'power1.out',immediateRender:false},${R2(ti + .2)});tl.to('#${id}nd',{x:${ex},y:${Y - 30},duration:.35,ease:'power1.out',immediateRender:false},${R2(ti + .2)});`
+                + `tl.to('#${id}nd',{y:${Y + 10},duration:.1,yoyo:true,repeat:1,immediateRender:false},${R2(ti + .55)});`;
+              if (back) { code += `tl.fromTo('#${id}n${i}',{opacity:0,scale:.2,svgOrigin:'${xs(i) + 14} ${Y}'},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},${R2(ti + .1)});`; sfx.push({ t: ti + .1, k: 'ding' }); }
+              sfx.push({ t: ti + .2, k: 'scribble' }); }
+            if (d.text) { code += `tl.fromTo('#${id}x${i}',{opacity:0,y:14},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ti + .15)});`; const nx = D.findIndex((q, j) => j > i && q.text); if (nx >= 0) code += `tl.to('#${id}x${i}',{opacity:0,duration:.2,immediateRender:false},${R2(Math.max(ti + .6, tAt(D[nx], t + .4 + nx * .9) + .05))});`; } });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : last + .9)});`;
+          out(); break; }
+        // fallback: the ideal plan vs. the short version decided in advance; tiredAt = the energy bar drains, the long card greys and steps back, the short one comes forward; doneAt = "ça compte !" stamp
+        case 'fallback': { const L = b.long, S = b.short; if (!L || !S || !L.text || !S.text) throw new Error(`${where}: fallback needs long {text, icon?, sub?} and short {text, icon?, sub?}`);
+          const card = (c, cls, tag, tc) => `<div class="st-fbc ${cls}" id="${id}${cls}"><i style="background:${tc}">${esc(tag)}</i>${c.icon ? iconSVG(ILLUS, c.icon, 150) : ''}<b>${esc(c.text)}</b>${c.sub ? `<em>${esc(c.sub)}</em>` : ''}</div>`;
+          box(`<div class="st-fb">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-fbe"><span>${esc(b.energy ?? 'énergie')}</span><div class="st-fbg"><div id="${id}e"></div></div></div>
+            <div class="st-fbw">${card(L, 'lg', b.longTag ?? 'version longue', '#5b7398')}${card(S, 'sh', b.shortTag ?? 'version courte', '#4f7a4b')}<div class="st-fbs" id="${id}s">${esc(b.stamp ?? 'ça compte !')}</div></div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          if (L.sub || S.sub) usesCaveat = true; popIn(); code += `tl.set('#${id}e',{scaleX:1,transformOrigin:'0% 50%'},0);tl.set('#${id}s',{opacity:0,xPercent:-50,yPercent:-50},0);tl.set('#${id}sh',{opacity:0},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          const tl1 = t + .2, ts = Math.max(tl1 + .6, tAt(S, tl1 + 1.2)), tt = Math.max(ts + .6, b.tiredAt ? +R2(wordT(k, b.tiredAt, where)) : ts + 1.4), td = Math.max(tt + .9, b.doneAt ? +R2(wordT(k, b.doneAt, where)) : tt + 1.4);
+          code += `tl.fromTo('#${id}lg',{opacity:0,x:-60},{opacity:1,x:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tl1)});tl.fromTo('#${id}sh',{opacity:0,x:60},{opacity:1,x:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(ts)});`;
+          if (L.icon) code += drawCode(`#${id}lg`, tl1 + .1, iconSVG(ILLUS, L.icon, 150)); if (S.icon) code += drawCode(`#${id}sh`, ts + .1, iconSVG(ILLUS, S.icon, 150));
+          code += `tl.to('#${id}e',{scaleX:.18,backgroundColor:'#c8553d',duration:1.1,ease:'power1.in',immediateRender:false},${R2(tt)});tl.to('#${id}lg',{opacity:.35,scale:.88,rotation:-3,duration:.5,immediateRender:false},${R2(tt + .8)});tl.to('#${id}sh',{scale:1.1,boxShadow:'0 0 0 10px #8fae8b',duration:.45,ease:'back.out(2)',immediateRender:false},${R2(tt + .9)});`
+            + `tl.fromTo('#${id}s',{opacity:0,scale:2.2,rotation:-10},{opacity:1,scale:1,rotation:-10,duration:.3,ease:'power3.in',immediateRender:false},${R2(td)});`;
+          sfx.push({ t: tl1, k: 'pop' }, { t: ts, k: 'pop' }, { t: tt, k: 'rise' }, { t: tt + .9, k: 'swish' }, { t: td, k: 'stamp' });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : td + .8)});`;
+          out(); break; }
+        // unplug: "décrocher" — a laptop keeps pinging (pings: notification chips that pop round it); pullAt = the plug comes out of the wall socket with a spark, the screen goes dark, the pings drop away;
+        // after = something cosy drawn in its place (icon + text, warm glow); relapseAt = the screen flickers back on for a second ("juste vérifier un truc"), then off again
+        case 'unplug': { const PG = (b.pings || []).map(p => typeof p === 'string' ? { text: p } : p); if (PG.length > 5) throw new Error(`${where}: unplug takes up to 5 pings`);
+          const PP = [[150, 120], [930, 100], [110, 330], [960, 320], [530, 40]];
+          box(`<div class="st-unp">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-unw"><svg viewBox="0 0 1300 560" width="1300" height="560" style="position:absolute;left:0;top:0"><g filter="${P}">
+            <circle id="${id}g" cx="1030" cy="330" r="200" fill="#f6d68a" opacity="0"/>
+            <rect x="1180" y="250" width="90" height="130" rx="16" fill="#fffaf0" stroke="#3a2e28" stroke-width="6"/><rect x="1204" y="290" width="10" height="26" rx="3" fill="#3a2e28"/><rect x="1236" y="290" width="10" height="26" rx="3" fill="#3a2e28"/>
+            <path id="${id}w" d="M760 470 C900 520 1000 420 1110 340" stroke="#3a2e28" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <g id="${id}pl"><path d="M1110 340 h40" stroke="#3a2e28" stroke-width="9"/><rect x="1120" y="315" width="64" height="52" rx="10" fill="#d9d4cb" stroke="#3a2e28" stroke-width="6"/><path d="M1184 330 h22 M1184 352 h22" stroke="#8a8f94" stroke-width="8" stroke-linecap="round"/></g>
+            <g id="${id}sp" opacity="0">${Array.from({ length: 7 }, (_, i) => { const a = (-70 + i * 22) * Math.PI / 180; return `<path d="M${R2(1196 + Math.cos(a) * 24)} ${R2(341 + Math.sin(a) * 24)} L${R2(1196 + Math.cos(a) * 60)} ${R2(341 + Math.sin(a) * 60)}" stroke="#f3a53a" stroke-width="7" stroke-linecap="round"/>`; }).join('')}</g>
+            <path d="M300 470 H860 L900 510 H260Z" fill="#c9ccd1" stroke="#3a2e28" stroke-width="6" stroke-linejoin="round"/>
+            <rect x="330" y="140" width="500" height="330" rx="18" fill="#3a2e28"/><rect id="${id}sc" x="350" y="160" width="460" height="290" rx="8" fill="#e8f1f6"/>
+            <g id="${id}ui">${[0, 1, 2, 3, 4].map(i => `<rect x="380" y="${190 + i * 50}" width="${[300, 380, 250, 340, 200][i]}" height="22" rx="8" fill="${i === 0 ? '#5b7398' : '#b9c6d2'}"/><circle cx="790" cy="${201 + i * 50}" r="9" fill="${i < 2 ? '#c8553d' : '#d6dde3'}"/>`).join('')}</g></g></svg>
+            ${PG.map((p, i) => `<div class="st-unc" id="${id}p${i}" style="left:${PP[i][0]}px;top:${PP[i][1]}px"><span>${iconSVG(ILLUS, p.icon ?? 'x:bell', 56)}</span><b>${esc(p.text)}</b></div>`).join('')}
+            ${b.after ? `<div class="st-una" id="${id}a">${b.after.icon ? iconSVG(ILLUS, b.after.icon, 170) : ''}<b>${esc(b.after.text ?? '')}</b></div>` : ''}</div>${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); code += `tl.set('#${id}pl',{svgOrigin:'1150 341'},0);tl.set('#${id}sp',{svgOrigin:'1196 341'},0);tl.set('#${id} .st-unc',{opacity:0,xPercent:-50,yPercent:-50},0);` + (b.after ? `tl.set('#${id}a',{opacity:0,xPercent:-50,yPercent:-50},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .3; const TP = PG.map((p, i) => { const ti = Math.max(pv, tAt(p, t + .4 + i * .6)); pv = ti + .3; return ti; });
+          const tp = Math.max(pv + .5, b.pullAt ? +R2(wordT(k, b.pullAt, where)) : pv + 1.2);
+          TP.forEach((ti, i) => { code += `tl.fromTo('#${id}p${i}',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},${R2(ti)});`;
+            const jd = tp - ti - .3; if (jd > .3) code += `tl.fromTo('#${id}p${i}',{rotation:-4},{rotation:4,duration:.15,yoyo:true,repeat:${Math.max(1, Math.floor(jd / .15)) | 1},ease:'sine.inOut',immediateRender:false},${R2(ti + .3)});`;
+            sfx.push({ t: ti, k: i % 2 ? 'pop' : 'tick' }); });
+          code += `tl.to('#${id}pl',{x:70,y:-6,rotation:6,duration:.25,ease:'power3.out',immediateRender:false},${R2(tp)});tl.fromTo('#${id}sp',{opacity:0,scale:.5},{opacity:1,scale:1.15,duration:.12,immediateRender:false},${R2(tp + .05)});tl.to('#${id}sp',{opacity:0,duration:.2,immediateRender:false},${R2(tp + .25)});`
+            + `tl.to('#${id}sc',{fill:'#2b2f3a',duration:.35,immediateRender:false},${R2(tp + .2)});tl.to('#${id}ui',{opacity:0,duration:.3,immediateRender:false},${R2(tp + .2)});`
+            + `tl.to('#${id} .st-unc',{y:140,opacity:0,rotation:12,duration:.5,stagger:.05,ease:'power2.in',immediateRender:false},${R2(tp + .25)});`;
+          sfx.push({ t: tp, k: 'thud' }, { t: tp + .05, k: 'buzz' });
+          let ta = tp + 1;
+          if (b.relapseAt) { const tr = Math.max(tp + .9, +R2(wordT(k, b.relapseAt, where)));
+            code += `tl.to('#${id}sc',{fill:'#e8f1f6',duration:.15,immediateRender:false},${R2(tr)});tl.to('#${id}ui',{opacity:1,duration:.15,immediateRender:false},${R2(tr)});tl.to('#${id}sc',{fill:'#2b2f3a',duration:.3,immediateRender:false},${R2(tr + 1.2)});tl.to('#${id}ui',{opacity:0,duration:.3,immediateRender:false},${R2(tr + 1.2)});`;
+            sfx.push({ t: tr, k: 'tick' }, { t: tr + 1.2, k: 'tap' }); ta = tr + 1.6; }
+          if (b.after) { ta = Math.max(ta, tAt(b.after, ta)); code += `tl.to('#${id}g',{opacity:.55,duration:.6,immediateRender:false},${R2(ta)});tl.fromTo('#${id}a',{opacity:0,y:20},{opacity:1,y:0,duration:.45,ease:'back.out(2)',immediateRender:false},${R2(ta)});`;
+            if (b.after.icon) code += drawCode(`#${id}a`, ta + .1, iconSVG(ILLUS, b.after.icon, 170)); sfx.push({ t: ta, k: 'chime' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : ta + .9)});`;
+          out(); break; }
+        // buffer: "une marge de manœuvre" — a time bar from the start to a flag (deadline); the plan's blocks fill it, the rest is a hatched margin; delayAt = a red "retard" block drops in after block `after`,
+        // the following blocks slide right into the margin and still end before the flag ✓; tight: true = a second bar without margin above, where the same delay overflows past the flag ✗
+        case 'buffer': { const BL = (b.blocks || []).map(x => typeof x === 'string' ? { text: x } : x), DL = b.delay; if (BL.length < 1 || BL.length > 5 || !DL || !DL.text) throw new Error(`${where}: buffer needs 1–5 blocks and delay {text, size?, c?, w?}`);
+          const BW0 = 1240, sz = BL.map(x => x.size ?? 1), mg = b.marginSize ?? 1.4, dz = DL.size ?? 1, U = BW0 / (sz.reduce((a, x) => a + x, 0) + mg), after = Math.min(BL.length - 1, DL.after ?? 0);
+          const COL = ['#5b7398', '#d9774b', '#8fae8b', '#9a86c0', '#e2a53f'];
+          const row = (pre, y, withM) => { let x = 30; const u = withM ? U : BW0 / sz.reduce((a, s) => a + s, 0); let s = '';
+            BL.forEach((bl, i) => { const w = sz[i] * u; s += `<div class="st-bfb" id="${id}${pre}${i}" style="left:${R2(x)}px;top:${y}px;width:${R2(w - 6)}px;background:${bl.color ?? COL[i % 5]}"><b>${esc(bl.text)}</b></div>`; x += w; });
+            if (withM) s += `<div class="st-bfm" id="${id}${pre}m" style="left:${R2(x)}px;top:${y}px;width:${R2(BW0 + 30 - x)}px"><b>${esc(b.margin ?? 'marge')}</b></div>`;
+            return s; };
+          const flagX = BW0 + 30, dW = dz * U;
+          box(`<div class="st-bf">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-bfw" style="height:${b.tight ? 420 : 260}px">
+            <svg viewBox="0 0 1340 ${b.tight ? 420 : 260}" width="1340" height="${b.tight ? 420 : 260}" style="position:absolute;left:0;top:0"><g filter="${P}">
+            <path d="M${flagX} 20 V${b.tight ? 400 : 240}" stroke="#3a2e28" stroke-width="6" stroke-dasharray="14 10"/><path d="M${flagX} 20 h70 l-16 22 l16 22 h-70Z" fill="#c8553d" stroke="#3a2e28" stroke-width="4"/>
+            ${b.tight ? `<path id="${id}tx" d="M${flagX + 40} 120 l44 44 m0 -44 l-44 44" stroke="#c8553d" stroke-width="11" stroke-linecap="round" opacity="0"/>` : ''}
+            <path id="${id}ok" d="M${flagX + 34} ${b.tight ? 300 : 140} l18 20 l34 -42" stroke="#4f7a4b" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></g></svg>
+            <div class="st-bff" style="left:${flagX - 6}px">${esc(b.deadline ?? 'l\'heure')}</div>
+            ${b.tight ? `<div class="st-bfr" style="top:96px">${esc(b.tightText ?? 'sans marge')}</div>${row('t', 120, false)}<div class="st-bfd" id="${id}dt" style="top:120px;width:${R2(dW - 6)}px"><b>${esc(DL.text)}</b></div>` : ''}
+            <div class="st-bfr" style="top:${b.tight ? 256 : 96}px">${esc(b.marginText ?? 'avec une marge')}</div>${row('a', b.tight ? 280 : 120, true)}<div class="st-bfd" id="${id}da" style="top:${b.tight ? 280 : 120}px;width:${R2(dW - 6)}px"><b>${esc(DL.text)}</b></div>
+            </div>${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
+          usesCaveat = true; popIn(); code += `tl.set('#${id} .st-bfb,#${id} .st-bfm,#${id} .st-bfd',{opacity:0},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .3; const TB = BL.map((bl, i) => { const ti = Math.max(pv, tAt(bl, t + .3 + i * .5)); pv = ti + .3; return ti; });
+          TB.forEach((ti, i) => { code += `tl.fromTo('#${id} #${id}a${i}${b.tight ? `,#${id} #${id}t${i}` : ''}',{opacity:0,scaleX:.2,transformOrigin:'0% 50%'},{opacity:1,scaleX:1,duration:.3,ease:'power2.out',immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'tap' }); });
+          const tm = Math.max(pv + .2, b.marginAt ? +R2(wordT(k, b.marginAt, where)) : pv + .4); code += `tl.fromTo('#${id}am',{opacity:0},{opacity:1,duration:.4,immediateRender:false},${R2(tm)});`; sfx.push({ t: tm, k: 'pop' });
+          const td = Math.max(tm + .6, tAt(DL, tm + 1.2));
+          const placeD = (pre, withM) => { const u = withM ? U : BW0 / sz.reduce((a, s) => a + s, 0); let x = 30; for (let i = 0; i <= after; i++) x += sz[i] * u;
+            code += `tl.set('#${id}d${pre}',{left:${R2(x)}},0);tl.fromTo('#${id}d${pre}',{opacity:0,y:-160},{opacity:1,y:0,duration:.35,ease:'power2.in',immediateRender:false},${R2(td)});`;
+            for (let i = after + 1; i < BL.length; i++) code += `tl.to('#${id}${pre}${i}',{x:${R2(dW)},duration:.4,ease:'power2.out',immediateRender:false},${R2(td + .3)});`;
+            if (withM) code += `tl.to('#${id}am',{x:${R2(dW)},width:'-=${R2(dW)}',duration:.4,ease:'power2.out',immediateRender:false},${R2(td + .3)});`; };
+          if (b.tight) placeD('t', false); placeD('a', true);
+          sfx.push({ t: td + .35, k: 'thud' });
+          if (b.tight) { code += `tl.to('#${id}tx',{opacity:1,duration:.2,immediateRender:false},${R2(td + .8)});`; sfx.push({ t: td + .8, k: 'buzz' }); }
+          code += `tl.to('#${id}ok',{opacity:1,duration:.2,immediateRender:false},${R2(td + (b.tight ? 1.4 : .9))});`; sfx.push({ t: td + (b.tight ? 1.4 : .9), k: 'ding' });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : td + 1.8)});`;
+          out(); break; }
+        // ---------- maison kit (2026-12-02, ep32) ----------
+        // snooze: bedside clock; each step = SNOOZE pressed, digits flip to the next time, a z floats up; lateAt = red flash + stamp
+        case 'snooze': { const ST = b.steps || []; if (!ST.length || ST.length > 5) throw new Error(`${where}: snooze needs 1–5 steps`); usesCaveat = true;
+          box(`<div class="st-snz">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<svg viewBox="-330 -210 660 400" width="660" height="400"><g filter="${P}">
+            <g id="${id}bt"><rect x="-120" y="-196" width="240" height="44" rx="16" fill="#d9774b" stroke="#3a2e28" stroke-width="6"/><text y="-165" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="26" fill="#fffaf0" letter-spacing="3">${esc(b.button ?? 'SNOOZE')}</text></g>
+            <g id="${id}c"><path d="M-210 150 L-230 180 M210 150 L230 180" stroke="#3a2e28" stroke-width="12" stroke-linecap="round"/>
+            <rect x="-300" y="-150" width="600" height="300" rx="70" fill="#5b7398" stroke="#3a2e28" stroke-width="7"/><path d="M-250 -120 C-150 -140 150 -140 250 -120" stroke="#8fb3c9" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <rect id="${id}scr" x="-240" y="-100" width="480" height="190" rx="26" fill="#1d2238" stroke="#3a2e28" stroke-width="5"/>
+            ${ST.map((s, i) => `<text id="${id}d${i}" y="36" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="130" fill="#f3c96b" letter-spacing="4">${esc(s.time ?? '7:00')}</text>`).join('')}
+            <text id="${id}z" x="250" y="-150" font-family="Nunito" font-weight="900" font-size="60" fill="#8fb3c9" stroke="#3a2e28" stroke-width="3" paint-order="stroke" opacity="0">z</text></g></g></svg>
+            <div class="st-dayc st-snzc">${ST.map((s, i) => s.text ? `<span id="${id}x${i}">${esc(s.text)}</span>` : '').join('')}</div>
+            ${b.lateAt ? `<div class="st-snzlw"><div class="st-snzl" id="${id}l">${esc(b.lateText ?? 'En retard !')}</div></div>` : ''}</div>`, b.x ?? 960, b.y ?? 390);
+          popIn(); code += `tl.set('#${id} [id^="${id}d"]',{opacity:0},0);tl.set('#${id}d0',{opacity:1},0);tl.set('#${id} .st-snzc span',{opacity:0},0);` + (b.lateAt ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .2;
+          ST.forEach((s, i) => { const ti = Math.max(pv, tAt(s, t + .3 + i * 1.5)); pv = ti + .7;
+            if (i) { code += `tl.to('#${id}bt',{y:12,duration:.1,yoyo:true,repeat:1,immediateRender:false},${R2(ti)});tl.to('#${id}d${i - 1}',{opacity:0,y:-30,duration:.18,immediateRender:false},${R2(ti + .1)});tl.fromTo('#${id}d${i}',{opacity:0,y:30},{opacity:1,y:0,duration:.25,ease:'back.out(2)',immediateRender:false},${R2(ti + .2)});`
+                + `tl.fromTo('#${id}z',{opacity:0,x:0,y:0},{opacity:1,x:30,y:-50,duration:.6,immediateRender:false},${R2(ti + .2)});tl.to('#${id}z',{opacity:0,duration:.3,immediateRender:false},${R2(ti + .8)});`;
+              sfx.push({ t: ti, k: 'tap' }, { t: ti + .15, k: 'flip' }); }
+            if (s.text) { code += `tl.fromTo('#${id}x${i}',{opacity:0,y:16},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ti + .2)});`; const nx = ST.slice(i + 1).findIndex(q => q.text); if (nx >= 0) code += `tl.to('#${id}x${i}',{opacity:0,duration:.2,immediateRender:false},${R2(Math.max(ti + .7, tAt(ST[i + 1 + nx], ti + 1.5)))});`; }
+          });
+          if (b.lateAt) { const tz = Math.max(pv, +R2(wordT(k, b.lateAt, where)));
+            code += `tl.to('#${id}scr',{fill:'#c8443a',duration:.12,yoyo:true,repeat:4,ease:'none',immediateRender:false},${R2(tz)});tl.fromTo('#${id}c',{x:-8},{x:8,duration:.05,yoyo:true,repeat:9,ease:'none',immediateRender:false},${R2(tz)});tl.to('#${id}c',{x:0,duration:.05,immediateRender:false},${R2(tz + .5)});`
+              + `tl.fromTo('#${id}l',{opacity:0,scale:2.4,rotation:-16},{opacity:1,scale:1,rotation:-8,duration:.28,ease:'power3.in',immediateRender:false},${R2(tz + .3)});`;
+            sfx.push({ t: tz, k: 'buzz' }, { t: tz + .55, k: 'stamp' }); }
+          out(); break; }
+        // poll: question to the audience; answer cards pop in at their words, one lifts (pick), a comment bubble types in
+        case 'poll': { const I = b.items || []; if (I.length < 2 || I.length > 4) throw new Error(`${where}: poll needs 2–4 items`);
+          const COL = ['#d9774b', '#5b7398', '#8fae8b', '#e2a53f'], cm = b.comment; if (cm) usesCaveat = true;
+          const cw = cm ? String(cm.text).split(/\s+/) : [];
+          box(`<div class="st-pol">${b.q ? `<h3>${esc(b.q)}</h3>` : ''}<div class="st-polr">${I.map((it, i) => `<div class="st-polc" id="${id}i${i}">${rframe('#fffaf0')}<b style="background:${COL[i]}">${esc(it.key ?? 'ABCD'[i])}</b><span>${esc(it.text)}</span></div>`).join('')}</div>
+            ${cm ? `<div class="st-polm" id="${id}m">${rframe('#fffaf0', { strokeWidth: 2.5 })}<i>${esc(String(cm.who ?? 'Toi')[0])}</i><div>${cw.map((w, j) => `<span class="st-w" id="${id}m${j}">${esc(w)}</span>`).join(' ')}</div></div>` : ''}</div>`, b.x ?? 960, b.y ?? 380);
+          code += `tl.set('#${id}',{opacity:1},${t});`;
+          let pv = t;
+          I.forEach((it, i) => { const ti = Math.max(pv, tAt(it, t + .2 + i * .6)); pv = ti + .25; popIn(`#${id}i${i}`, ti); sfx.push({ t: ti, k: 'pop' }); });
+          if (b.pick !== undefined) { const tp = Math.max(pv + .3, b.pickAt ? +R2(wordT(k, b.pickAt, where)) : pv + 1);
+            I.forEach((_, i) => code += i === b.pick ? `tl.to('#${id}i${i}',{y:-24,scale:1.08,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tp)});` : `tl.to('#${id}i${i}',{opacity:.4,duration:.3,immediateRender:false},${R2(tp)});`);
+            sfx.push({ t: tp, k: 'ding' }); pv = tp + .4; }
+          if (cm) { const tc = Math.max(pv, tAt(cm, pv + .4)), step = Math.min(.22, 1.6 / cw.length);
+            code += `tl.fromTo('#${id}m',{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:'back.out(1.6)',immediateRender:false},${R2(tc)});`;
+            cw.forEach((_, j) => code += `tl.fromTo('#${id}m${j}',{opacity:0},{opacity:1,duration:.08,immediateRender:false},${R2(tc + .3 + j * step)});`);
+            sfx.push({ t: tc, k: 'card' }, ...cw.map((_, j) => ({ t: tc + .3 + j * step, k: 'tap' }))); }
+          out(); break; }
+        // clutter: cluttered floor; a dot hops over every object to reach the goal; clearAt = things slide aside, a clear path draws, the dot glides
+        case 'clutter': { const I = b.items || []; if (I.length < 3 || I.length > 7) throw new Error(`${where}: clutter needs 3–7 items`);
+          const g = b.goal || { icon: 'soleil' }, PY = 300, X0 = 150, GX = 1290, xs = I.map((_, i) => 320 + i * 820 / (I.length - 1)), ys = I.map((_, i) => PY + (i % 2 ? -26 : 26));
+          const icon = it => typeof it === 'string' ? it : it.icon;
+          box(`<div class="st-clt">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-cltw"><svg viewBox="0 0 1400 520" width="1400" height="520" style="position:absolute;left:0;top:0"><g filter="${P}">
+            <path d="M20 ${PY + 80} C400 ${PY + 70} 1000 ${PY + 90} 1380 ${PY + 76}" stroke="#c9a77c" stroke-width="6" fill="none"/>
+            <rect x="30" y="120" width="110" height="250" rx="8" fill="#c98a6a" stroke="#3a2e28" stroke-width="6"/><circle cx="118" cy="250" r="9" fill="#f3c96b" stroke="#3a2e28" stroke-width="3"/>
+            <path id="${id}ln" d="M${X0} ${PY} H${GX - 90}" pathLength="1" stroke="#8fae8b" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="1" stroke-dashoffset="1"/>
+            <circle id="${id}p" cx="${X0}" cy="${PY}" r="22" fill="#b8552a" stroke="#3a2e28" stroke-width="5"/></g></svg>
+            ${I.map((it, i) => `<div class="st-clti" id="${id}i${i}" style="left:${R2(xs[i])}px;top:${R2(ys[i])}px">${iconSVG(ILLUS, icon(it), 170)}</div>`).join('')}
+            <div class="st-clti st-cltg" id="${id}g" style="left:${GX}px;top:${PY - 30}px">${iconSVG(ILLUS, g.icon, 170)}${g.label ? `<b>${esc(g.label)}</b>` : ''}</div></div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); if (b.label) code += `tl.set('#${id}l',{opacity:0},0);`;
+          code += `tl.fromTo('#${id}g',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(t + .1)});` + drawCode(`#${id}g`, t + .15, iconSVG(ILLUS, g.icon, 170));
+          I.forEach((it, i) => { const ti = t + .2 + i * .14, r = (i % 3 - 1) * 12;
+            code += `tl.fromTo('#${id}i${i}',{opacity:0,y:-160,rotation:${r * 2}},{opacity:1,y:0,rotation:${r},duration:.45,ease:'bounce.out',immediateRender:false},${R2(ti)});` + drawCode(`#${id}i${i}`, ti + .1, iconSVG(ILLUS, icon(it), 170)); sfx.push({ t: ti + .3, k: 'thud' }); });
+          const tc = b.clearAt ? +R2(wordT(k, b.clearAt, where)) : null, th = t + .4 + I.length * .14, hopD = Math.min(.5, Math.max(.28, ((tc ?? th + I.length * .5 + .6) - th - .5) / I.length));
+          const kf = []; xs.forEach((x, i) => { kf.push(`{x:${R2(x - X0 - 40)},y:0,duration:${R2(hopD * .3)}}`, `{x:${R2(x - X0 + 20)},y:-150,duration:${R2(hopD * .35)}}`, `{x:${R2(x - X0 + 80)},y:0,duration:${R2(hopD * .35)}}`); sfx.push({ t: th + (i + 1) * hopD, k: 'tap' }); });
+          kf.push(`{x:${GX - 100 - X0},y:0,duration:.4}`);
+          code += `tl.to('#${id}p',{keyframes:[${kf.join(',')}],ease:'none',immediateRender:false},${R2(th)});`;
+          const tE = th + I.length * hopD + .4;
+          if (tc) { const t2 = Math.max(tE + .1, tc);
+            I.forEach((_, i) => code += `tl.to('#${id}i${i}',{y:${i % 2 ? -170 : 150},x:${(i - (I.length - 1) / 2) * 12},rotation:${i % 2 ? -14 : 14},scale:.82,duration:.5,ease:'power2.out',immediateRender:false},${R2(t2 + i * .06)});`);
+            code += `tl.to('#${id}p',{opacity:0,duration:.15,immediateRender:false},${R2(t2)});tl.set('#${id}p',{x:0,y:0},${R2(t2 + .2)});tl.to('#${id}p',{opacity:1,duration:.15,immediateRender:false},${R2(t2 + .5)});`
+              + `tl.to('#${id}ln',{strokeDashoffset:0,duration:.9,ease:'power1.inOut',immediateRender:false},${R2(t2 + .5)});tl.to('#${id}p',{x:${GX - 100 - X0},duration:1,ease:'power1.inOut',immediateRender:false},${R2(t2 + .6)});`;
+            sfx.push({ t: t2, k: 'swish' }, { t: t2 + .5, k: 'scribble' }, { t: t2 + 1.6, k: 'ding' });
+            if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : t2 + 1.7)});`;
+          } else if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : tE + .2)});`;
+          out(); break; }
+        // curtains: closed curtains, dim room; openAt = they draw back, light pours in, roofs outside; handwritten captions at their words
+        case 'curtains': { const IT = (b.items || []).map(x => typeof x === 'string' ? { text: x } : x); usesCaveat = true;
+          const to = b.openAt ? +R2(wordT(k, b.openAt, where)) : t + .9;
+          const fold = (x0, x1) => [1, 2, 3].map(q => `<path d="M${R2(x0 + (x1 - x0) * q / 4)} 70 C${R2(x0 + (x1 - x0) * q / 4 - 10)} 250 ${R2(x0 + (x1 - x0) * q / 4 + 10)} 380 ${R2(x0 + (x1 - x0) * q / 4)} 540" stroke="#a8432a" stroke-width="5" fill="none" opacity=".7"/>`).join('');
+          box(`<div class="st-cur">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<svg viewBox="0 0 900 600" width="900" height="600"><g filter="${P}">
+            <rect x="10" y="10" width="880" height="580" rx="22" fill="#efe2c8" stroke="#3a2e28" stroke-width="5"/>
+            <rect x="170" y="70" width="560" height="440" fill="#b9cde0" stroke="#3a2e28" stroke-width="7"/>
+            <path d="M170 330 L250 270 H420 L470 300 H560 L600 250 H730 V510 H170Z" fill="#8f9bb0"/><path d="M170 370 H730 V510 H170Z" fill="#e9dcc3"/>${[220, 330, 440, 560, 660].map(x => `<rect x="${x}" y="400" width="44" height="70" fill="#5b7398" stroke="#3a2e28" stroke-width="3"/>`).join('')}
+            <rect x="282" y="226" width="34" height="48" fill="#c98a6a"/><rect x="616" y="206" width="30" height="48" fill="#c98a6a"/>
+            <path d="M170 468 H730" stroke="#3a2e28" stroke-width="4"/>${Array.from({ length: 19 }, (_, i) => `<path d="M${180 + i * 30} 468 V500" stroke="#3a2e28" stroke-width="3"/>`).join('')}
+            ${b.rain ? `<g id="${id}dr"><path d="M520 500 C514 512 514 522 520 526 C526 522 526 512 520 500Z" fill="#8fb3c9" stroke="#3a2e28" stroke-width="2"/></g>` : ''}
+            <path d="M450 70 V510 M170 290 H730" stroke="#efe2c8" stroke-width="10"/><rect x="150" y="506" width="600" height="22" rx="6" fill="#d9caad" stroke="#3a2e28" stroke-width="5"/>
+            <path id="${id}lt" d="M170 528 L730 528 L860 590 L40 590Z" fill="#fff3c4" opacity="0"/>
+            <rect id="${id}dm" x="10" y="10" width="880" height="580" rx="22" fill="#1d2238" opacity=".5"/>
+            <g id="${id}cl"><path d="M140 66 H452 V540 C380 552 220 552 140 540Z" fill="#c8553d" stroke="#3a2e28" stroke-width="5"/>${fold(140, 452)}</g>
+            <g id="${id}cr"><path d="M448 66 H760 V540 C680 552 520 552 448 540Z" fill="#c8553d" stroke="#3a2e28" stroke-width="5"/>${fold(448, 760)}</g>
+            <path d="M110 62 H790" stroke="#6b4a36" stroke-width="12" stroke-linecap="round"/><circle cx="110" cy="62" r="12" fill="#6b4a36"/><circle cx="790" cy="62" r="12" fill="#6b4a36"/></g></svg>
+            ${IT.length ? `<div class="st-dayc st-curc">${IT.map((s, i) => `<span id="${id}x${i}">${esc(s.text)}</span>`).join('')}</div>` : ''}${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}cl',{svgOrigin:'140 66'},0);tl.set('#${id}cr',{svgOrigin:'760 66'},0);tl.set('#${id} .st-curc span',{opacity:0},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += `tl.to('#${id}cl',{scaleX:.2,duration:.9,ease:'power2.inOut',immediateRender:false},${R2(to)});tl.to('#${id}cr',{scaleX:.2,duration:.9,ease:'power2.inOut',immediateRender:false},${R2(to)});`
+            + `tl.to('#${id}dm',{opacity:0,duration:.9,immediateRender:false},${R2(to + .2)});tl.to('#${id}lt',{opacity:.55,duration:.8,immediateRender:false},${R2(to + .4)});`;
+          if (b.rain) code += `tl.fromTo('#${id}dr',{y:0},{y:6,duration:.6,yoyo:true,repeat:${Math.max(1, Math.round(stop / .6)) | 1},ease:'sine.inOut',immediateRender:false},${R2(t)});`;
+          sfx.push({ t: to, k: 'swish' }, { t: to + .5, k: 'rise' });
+          let pv = to + .9;
+          IT.forEach((s, i) => { const ti = Math.max(pv, tAt(s, to + 1 + i * 1.5)); pv = ti + .8;
+            code += `tl.fromTo('#${id}x${i}',{opacity:0,y:16},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ti)});`; if (i < IT.length - 1) code += `tl.to('#${id}x${i}',{opacity:0,duration:.2,immediateRender:false},${R2(Math.max(ti + .8, tAt(IT[i + 1], ti + 1.5)) - .05)});`; sfx.push({ t: ti, k: 'scribble' }); });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv)});`;
+          out(); break; }
+        // feed: phone feed of perfect lives scrolls, ♥ counts climb; me = my small real card; downAt = phone put down, my card grows
+        case 'feed': { const PO = b.posts || []; if (PO.length < 2 || PO.length > 5) throw new Error(`${where}: feed needs 2–5 posts`); const me = b.me; if (me) usesCaveat = true;
+          box(`<div class="st-fdo">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-fd"><div class="st-fdp" id="${id}ph"><div class="st-fdc" id="${id}col">${PO.map((p, i) => `<div class="st-fdpo">${iconSVG(ILLUS, p.icon, 140)}<span>${esc(p.text)}</span><em id="${id}h${i}">♥</em></div>`).join('')}</div></div>
+            ${me ? `<div class="st-fdm" id="${id}m">${rframe('#fffaf0')}<h4>${esc(me.title ?? 'Moi')}</h4>${me.icon ? iconSVG(ILLUS, me.icon, 140) : ''}<span>${esc(me.text)}</span><div class="st-fdk" id="${id}k">♥</div></div>` : ''}</div></div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); if (me) code += `tl.set('#${id}k',{opacity:0},0);`;
+          let pv = t + .3;
+          PO.forEach((p, i) => { const ti = Math.max(pv, tAt(p, t + .4 + i * 1.3)); pv = ti + .6; const L = p.likes ?? [1240, 3870, 958, 12400, 2310][i];
+            if (i) code += `tl.to('#${id}col',{y:${-i * 294},duration:.5,ease:'power2.inOut',immediateRender:false},${R2(ti)});`;
+            code += drawCode(`#${id}col > div:nth-child(${i + 1})`, ti + .1, iconSVG(ILLUS, p.icon, 140));
+            [.25, .5, .75, 1].forEach((f, q) => code += `tl.set('#${id}h${i}',{textContent:'♥ ${Math.round(L * f).toLocaleString('fr-FR').replace(/\s/g, ' ')}'},${R2(ti + .3 + q * .15)});`);
+            sfx.push({ t: ti, k: i ? 'swish' : 'pop' }, { t: ti + .4, k: 'tick' }); });
+          if (me) { const tm = Math.max(pv, tAt(me, pv + .3)); pv = tm + .6;
+            code += `tl.fromTo('#${id}m',{opacity:0,x:80,rotation:6},{opacity:1,x:0,rotation:-2,duration:.45,ease:'back.out(1.6)',immediateRender:false},${R2(tm)});` + (me.icon ? drawCode(`#${id}m`, tm + .1, iconSVG(ILLUS, me.icon, 140)) : '');
+            sfx.push({ t: tm, k: 'card' }); }
+          if (b.downAt) { const td = Math.max(pv, +R2(wordT(k, b.downAt, where)));
+            code += `tl.to('#${id}ph',{y:60,rotation:-8,opacity:.25,duration:.5,ease:'power2.in',immediateRender:false},${R2(td)});`;
+            if (me) code += `tl.to('#${id}m',{scale:1.2,x:-120,rotation:0,duration:.5,ease:'back.out(1.6)',immediateRender:false},${R2(td + .3)});tl.fromTo('#${id}k',{opacity:0,scale:2},{opacity:1,scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},${R2(td + .7)});`;
+            sfx.push({ t: td, k: 'thud' }, { t: td + .7, k: 'ding' }); }
+          out(); break; }
+        // wash: worries drop into the drum, it spins; doneAt = stops, ding, a neat folded note pops out with ✓
+        case 'wash': { const IT = (b.items || []).map(x => typeof x === 'string' ? { text: x } : x); if (!IT.length || IT.length > 5) throw new Error(`${where}: wash needs 1–5 items`); usesCaveat = true;
+          const td = b.doneAt ? +R2(wordT(k, b.doneAt, where)) : null;
+          box(`<div class="st-wsh">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-wshr"><svg viewBox="-240 -300 480 560" width="440" height="513"><g filter="${P}">
+            <rect x="-210" y="-290" width="420" height="530" rx="34" fill="#fffaf0" stroke="#3a2e28" stroke-width="7"/><path d="M-210 -190 H210" stroke="#3a2e28" stroke-width="5"/>
+            <rect x="-180" y="-262" width="120" height="44" rx="8" fill="#cfe2ea" stroke="#3a2e28" stroke-width="4"/><circle cx="130" cy="-240" r="30" fill="#d9774b" stroke="#3a2e28" stroke-width="5"/><path d="M130 -240 V-262" stroke="#3a2e28" stroke-width="5" stroke-linecap="round"/>${[30, 60].map(x => `<circle cx="${x}" cy="-240" r="8" fill="#8fae8b" stroke="#3a2e28" stroke-width="3"/>`).join('')}
+            <circle cy="20" r="160" fill="#c9c9cf" stroke="#3a2e28" stroke-width="7"/><circle cy="20" r="124" fill="#cfe2ea" stroke="#3a2e28" stroke-width="5"/>
+            <g id="${id}dr">${[0, 1, 2, 3, 4, 5].map(q => `<circle cx="${R2(Math.cos(q) * 95)}" cy="${R2(20 + Math.sin(q) * 95)}" r="${6 + q % 3 * 3}" fill="#fffaf0" stroke="#8fb3c9" stroke-width="2"/>`).join('')}
+              ${IT.map((s, i) => { const sp = Math.min(46, 170 / Math.max(1, IT.length - 1)), yy = 30 + (i - (IT.length - 1) / 2) * sp; return `<text id="${id}w${i}" x="0" y="${R2(yy)}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="${IT.length > 3 ? 26 : 30}" fill="#3a2e28" stroke="#fffaf0" stroke-width="6" paint-order="stroke" opacity="0">${esc(s.text)}</text>`; }).join('')}</g>
+            <path d="M-80 -60 C-40 -90 20 -90 60 -70" stroke="#fffaf0" stroke-width="10" fill="none" opacity=".7" stroke-linecap="round"/></g></svg>
+            <div class="st-wsd" id="${id}k">${rframe('#f6e3a6')}<b>✓</b><span>${esc(b.doneText ?? 'propre et plié')}</span></div></div></div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}dr',{svgOrigin:'0 20'},0);tl.set('#${id}k',{opacity:0},0);`;
+          let pv = t + .3;
+          IT.forEach((s, i) => { const ti = Math.max(pv, tAt(s, t + .4 + i * .9)); pv = ti + .4;
+            code += `tl.fromTo('#${id}w${i}',{opacity:0},{opacity:1,duration:.25,immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'pop' }); });
+          const tS = t + .4, tE = Math.max(pv + 1, td ?? pv + 2.2), turns = Math.max(2, Math.round((tE - tS) / .9));
+          code += `tl.fromTo('#${id}dr',{rotation:0},{rotation:${turns * 360},duration:${R2(tE - tS)},ease:'power1.inOut',immediateRender:false},${R2(tS)});`
+            + `tl.fromTo('#${id}',{x:-2},{x:2,duration:.08,yoyo:true,repeat:${Math.max(1, Math.round((tE - tS - .6) / .08)) | 1},ease:'none',immediateRender:false},${R2(tS + .3)});tl.to('#${id}',{x:0,duration:.08,immediateRender:false},${R2(tE)});`;
+          sfx.push(...Array.from({ length: Math.floor((tE - tS) / .6) }, (_, i) => ({ t: tS + i * .6, k: 'whoosh' })));
+          code += `tl.fromTo('#${id}k',{opacity:0,x:-120,scale:.5},{opacity:1,x:0,scale:1,duration:.5,ease:'back.out(1.8)',immediateRender:false},${R2(tE + .3)});`;
+          sfx.push({ t: tE, k: 'ding' }, { t: tE + .3, k: 'card' });
+          out(); break; }
+        // drain: shower; each worry appears, drops to the tiles and swirls down the drain
+        case 'drain': { const IT = (b.items || []).map(x => typeof x === 'string' ? { text: x } : x); if (!IT.length || IT.length > 5) throw new Error(`${where}: drain needs 1–5 items`);
+          const XS = [280, 720, 370, 630, 500], DX = 500, DY = 520;
+          box(`<div class="st-drn">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<svg viewBox="0 0 1000 600" width="1000" height="600"><g filter="${P}">
+            <rect x="10" y="10" width="980" height="580" rx="22" fill="#dcebf0" stroke="#3a2e28" stroke-width="5"/>${Array.from({ length: 8 }, (_, i) => `<path d="M${130 + i * 110} 12 V588" stroke="#b9d0da" stroke-width="3"/>`).join('')}${Array.from({ length: 5 }, (_, i) => `<path d="M12 ${110 + i * 110} H988" stroke="#b9d0da" stroke-width="3"/>`).join('')}
+            <path d="M12 440 H988" stroke="#8fb3c9" stroke-width="6"/>
+            <path d="M560 12 V40 H500" stroke="#9aa3a8" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M440 40 H560 L540 64 H460Z" fill="#c9c9cf" stroke="#3a2e28" stroke-width="5"/>
+            ${Array.from({ length: 9 }, (_, i) => `<path class="st-drw" d="M${470 + i * 7.5} 70 L${380 + i * 30} 520" stroke="#8fb3c9" stroke-width="5" stroke-dasharray="18 26" stroke-linecap="round" opacity=".8"/>`).join('')}
+            <ellipse cx="${DX}" cy="${DY}" rx="60" ry="22" fill="#9aa3a8" stroke="#3a2e28" stroke-width="5"/>${[-30, -15, 0, 15, 30].map(x => `<path d="M${DX + x} ${DY - 10} V${DY + 10}" stroke="#3a2e28" stroke-width="4"/>`).join('')}
+            ${IT.map((s, i) => `<text id="${id}w${i}" x="${XS[i]}" y="160" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="42" fill="#3a2e28" stroke="#fffaf0" stroke-width="8" paint-order="stroke" opacity="0">${esc(s.text)}</text>`).join('')}</g></svg>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); if (b.label) code += `tl.set('#${id}l',{opacity:0},0);`;
+          code += `tl.fromTo('#${id} .st-drw',{strokeDashoffset:0},{strokeDashoffset:-88,duration:.35,ease:'none',repeat:${Math.max(1, Math.ceil(stop / .35))},immediateRender:false},${R2(t)});`;
+          sfx.push(...Array.from({ length: Math.floor(stop / 1.2) }, (_, i) => ({ t: t + i * 1.2, k: 'whoosh' })));
+          let pv = t + .3;
+          IT.forEach((s, i) => { const ti = Math.max(pv, tAt(s, t + .4 + i * 1.6)); pv = ti + .9; const dx = DX - XS[i];
+            code += `tl.fromTo('#${id}w${i}',{opacity:0,y:-40},{opacity:1,y:0,duration:.3,ease:'back.out(2)',immediateRender:false},${R2(ti)});`
+              + `tl.to('#${id}w${i}',{y:${DY - 160 - 120},duration:.5,ease:'power2.in',immediateRender:false},${R2(ti + .7)});`
+              + `tl.to('#${id}w${i}',{keyframes:[{x:${R2(dx * .5 + (dx > 0 ? -60 : 60))},y:${DY - 160 - 60},rotation:200,scale:.6,duration:.5},{x:${R2(dx)},y:${DY - 160},rotation:540,scale:.05,opacity:0,duration:.6}],transformOrigin:'50% 50%',ease:'none',immediateRender:false},${R2(ti + 1.2)});`;
+            sfx.push({ t: ti, k: 'pop' }, { t: ti + 1.2, k: 'swish' }); });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + 1)});`;
+          out(); break; }
+        // converge: separate roads of the day: each item travels along its own line to a seat around the table
+        case 'converge': { const I = b.items || []; if (I.length < 2 || I.length > 5) throw new Error(`${where}: converge needs 2–5 items`); const C = b.center || { icon: 'repas' };
+          const SEAT = [[400, 330], [1000, 330], [480, 500], [920, 500], [700, 120]], FROM = [[80, 80], [1320, 80], [80, 560], [1320, 560], [700, -60]];
+          box(`<div class="st-cv">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-cvw"><svg viewBox="0 0 1400 600" width="1400" height="600" style="position:absolute;left:0;top:0"><g filter="${P}">
+            ${I.map((_, i) => `<path id="${id}r${i}" d="M${FROM[i][0]} ${FROM[i][1]} Q${R2((FROM[i][0] + SEAT[i][0]) / 2 + (i % 2 ? -80 : 80))} ${R2((FROM[i][1] + SEAT[i][1]) / 2)} ${SEAT[i][0]} ${SEAT[i][1]}" pathLength="1" stroke="#d9b48e" stroke-width="7" stroke-linecap="round" fill="none" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('')}
+            <ellipse cx="700" cy="400" rx="250" ry="76" fill="#c9a77c" stroke="#3a2e28" stroke-width="6"/><path d="M560 460 V560 M840 460 V560" stroke="#3a2e28" stroke-width="10" stroke-linecap="round"/></g></svg>
+            <div class="st-cvi st-cvc" id="${id}c" style="left:700px;top:320px">${iconSVG(ILLUS, C.icon, 150)}${C.label ? `<b>${esc(C.label)}</b>` : ''}</div>
+            ${I.map((it, i) => `<div class="st-cvi" id="${id}i${i}" style="left:${SEAT[i][0]}px;top:${SEAT[i][1]}px">${iconSVG(ILLUS, it.icon, 160)}${it.label ? `<b>${esc(it.label)}</b>` : ''}</div>`).join('')}</div></div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); popIn(`#${id}c`, t + .1); code += drawCode(`#${id}c`, t + .2, iconSVG(ILLUS, C.icon, 150)); sfx.push({ t: t + .1, k: 'pop' });
+          let pv = t + .5;
+          I.forEach((it, i) => { const ti = Math.max(pv, tAt(it, t + .6 + i * 1)); pv = ti + .5; const mx = (FROM[i][0] + SEAT[i][0]) / 2 + (i % 2 ? -80 : 80) - SEAT[i][0], my = (FROM[i][1] + SEAT[i][1]) / 2 - SEAT[i][1];
+            code += `tl.set('#${id}i${i}',{opacity:1,x:${FROM[i][0] - SEAT[i][0]},y:${FROM[i][1] - SEAT[i][1]},scale:.7},${R2(ti)});`
+              + `tl.to('#${id}i${i}',{keyframes:[{x:${R2(mx * .9)},y:${R2(my * .9)},duration:.55},{x:0,y:0,scale:1,duration:.55}],ease:'sine.inOut',immediateRender:false},${R2(ti)});`
+              + `tl.to('#${id}r${i}',{strokeDashoffset:0,duration:1.1,ease:'sine.inOut',immediateRender:false},${R2(ti)});tl.to('#${id}i${i}',{y:-12,duration:.12,yoyo:true,repeat:1,immediateRender:false},${R2(ti + 1.1)});`
+              + drawCode(`#${id}i${i}`, ti, iconSVG(ILLUS, it.icon, 160));
+            sfx.push({ t: ti, k: 'swish' }, { t: ti + 1.1, k: 'pop' }); });
+          out(); break; }
+        // hanger: door-knob sign swings in and settles; flipAt = turns to its back side
+        case 'hanger': { const words = String(b.text ?? 'Ne pas déranger').toUpperCase().split(/\s+/), half = Math.ceil(words.length / 2), L1 = words.slice(0, half).join(' '), L2 = words.slice(half).join(' ');
+          const bw = (b.back ? String(b.back).toUpperCase().split(/\s+/) : []), bh = Math.ceil(bw.length / 2);
+          const tf = b.flipAt ? +R2(wordT(k, b.flipAt, where)) : null;
+          box(`<div class="st-hng">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<svg viewBox="-280 -300 560 600" width="560" height="600"><g filter="${P}">
+            <rect x="-250" y="-290" width="500" height="580" rx="10" fill="#c98a6a" stroke="#3a2e28" stroke-width="7"/><rect x="-200" y="-240" width="400" height="200" rx="8" fill="none" stroke="#a8724e" stroke-width="7"/><rect x="-200" y="40" width="400" height="200" rx="8" fill="none" stroke="#a8724e" stroke-width="7"/>
+            <rect x="96" y="-60" width="48" height="110" rx="12" fill="#e2a53f" stroke="#3a2e28" stroke-width="5"/><circle cx="120" cy="-24" r="20" fill="#f3c96b" stroke="#3a2e28" stroke-width="5"/>
+            <g id="${id}h"><path d="M30 -10 C30 -66 210 -66 210 -10 L210 250 C210 268 198 280 180 280 H60 C42 280 30 268 30 250Z M120 -46 m-26 0 a26 26 0 1 0 52 0 a26 26 0 1 0 -52 0Z" fill="#fffaf0" fill-rule="evenodd" stroke="#3a2e28" stroke-width="6"/>
+              <g id="${id}f"><text x="120" y="${L2 ? 100 : 130}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="${Math.min(32, 160 / Math.max(1, L1.length) / .66).toFixed(0)}" fill="#b8552a">${esc(L1)}</text>${L2 ? `<text x="120" y="140" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="${Math.min(32, 160 / Math.max(1, L2.length) / .66).toFixed(0)}" fill="#b8552a">${esc(L2)}</text>` : ''}
+                <path d="M84 170 q18 -16 36 0 q18 16 36 0" stroke="#5b7398" stroke-width="5" fill="none"/>${b.sub ? `<text x="120" y="230" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="20" fill="#3a2e28">${esc(b.sub)}</text>` : '<text x="120" y="232" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="34" fill="#5b7398">z z z</text>'}</g>
+              ${bw.length ? `<g id="${id}bk" opacity="0"><text x="120" y="110" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="28" fill="#4f7a4b">${esc(bw.slice(0, bh).join(' '))}</text><text x="120" y="150" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="28" fill="#4f7a4b">${esc(bw.slice(bh).join(' '))}</text></g>` : ''}</g></g></svg></div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}h',{svgOrigin:'120 -46',rotation:-40},0);`
+            + `tl.to('#${id}h',{keyframes:[{rotation:24,duration:.45},{rotation:-14,duration:.4},{rotation:7,duration:.35},{rotation:-3,duration:.3},{rotation:0,duration:.3}],ease:'sine.inOut',immediateRender:false},${R2(t + .2)});`;
+          sfx.push({ t: t + .2, k: 'swish' }, { t: t + .6, k: 'tap' });
+          if (tf && bw.length) { code += `tl.to('#${id}h',{scaleX:0,duration:.15,ease:'power2.in',immediateRender:false},${R2(tf)});tl.set('#${id}f',{opacity:0},${R2(tf + .15)});tl.set('#${id}bk',{opacity:1},${R2(tf + .15)});tl.to('#${id}h',{scaleX:1,duration:.15,ease:'power2.out',immediateRender:false},${R2(tf + .15)});`; sfx.push({ t: tf, k: 'flip' }); }
+          out(); break; }
         case 'hide': (b.ids || []).forEach(n => { const tgt = (st.beats || []).find(x => x.id === n); if (!tgt) throw new Error(`${where}: no beat with id "${n}"`); code += `tl.to('[id^="${tgt._el}"]',{opacity:0,duration:.35,immediateRender:false},${t});`; }); break;
       }
     });
@@ -1764,6 +2312,41 @@ export function buildStories(list, ctx) {
     .st-scl{height:74px;display:flex;align-items:center;font:700 42px Caveat,cursive;color:#2f4d7a;white-space:nowrap;border-bottom:2px dashed #dfe6ee}
     .st-scs{position:absolute;left:-30px;top:130px;font:900 120px Nunito;color:#c8553d;line-height:1}
     .st-sck{position:absolute;left:50%;top:200px;transform:translateX(-50%);isolation:isolate;padding:30px 50px;font:800 52px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-hl,.st-stk,.st-gro,.st-spr,.st-foc,.st-hof{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .st-hl h3,.st-stk h3,.st-gro h3,.st-spr h3,.st-foc h3,.st-hof h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
+    .st-hlw{position:relative;width:1300px;height:640px}
+    .st-hlc{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:230px;padding:30px 26px 16px;background:#fffaf0;border:5px solid #3a2e28;border-radius:22px;box-shadow:0 8px 0 rgba(58,46,40,.15)}
+    .st-hlc i{position:absolute;top:-24px;left:50%;transform:translateX(-50%);padding:4px 18px;border-radius:12px;font:italic 800 28px Nunito;color:#fffaf0;white-space:nowrap}
+    .st-hlc b{font:800 38px Nunito;color:#3a2e28;white-space:nowrap} .st-hlc s{position:absolute;left:8%;right:8%;top:50%;height:9px;border-radius:5px;background:#c8553d}
+    .st-stkc{font:800 40px Nunito;color:#3a2e28} .st-stkc span{display:inline-block;min-width:40px;color:#4f7a4b;font-weight:900}
+    .st-grow{position:relative;width:1200px;height:520px} .st-grf{position:absolute;right:80px;top:384px;font:700 40px Caveat,cursive;color:#6b665f;white-space:nowrap}
+    .st-gre{position:absolute;padding:6px 22px;background:#b8552a;border-radius:14px;font:900 40px Nunito;color:#fffaf0;white-space:nowrap}
+    .st-focw{position:relative;width:1500px;height:640px} .st-foct{position:absolute;top:300px;transform:translateX(-50%);font:italic 800 40px Nunito;white-space:nowrap}
+    .st-foci{position:absolute;display:flex;align-items:center;gap:8px;padding:8px 22px;background:#fffaf0;border:4px solid #3a2e28;border-radius:14px;box-shadow:0 6px 0 rgba(58,46,40,.15)} .st-foci b{font:800 36px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-fock{background:#f6e3a6}
+    .st-hofw{position:relative;width:1400px;height:520px} .st-hoft{position:absolute;top:56px;transform:translateX(-50%);font:900 44px Nunito;white-space:nowrap}
+    .st-hoi{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px} .st-hoi b{font:800 32px Nunito;color:#3a2e28;white-space:nowrap;background:#fffaf0;padding:2px 14px;border-radius:10px;border:3px solid #c9b48e}
+    .st-hok{position:absolute;left:1110px;top:400px;transform:translateX(-50%);font:700 64px Caveat,cursive;color:#b8552a;white-space:nowrap}
+    .st-rt,.st-lid,.st-thr,.st-fb,.st-unp,.st-bf{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .st-rt h3,.st-lid h3,.st-thr h3,.st-fb h3,.st-unp h3,.st-bf h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
+    .st-rtw{position:relative;width:1300px;height:600px} .st-rtl{position:absolute;display:flex;align-items:center;gap:4px} .st-rtl b{font:700 42px Caveat,cursive;color:#3a2e28;white-space:nowrap;background:rgba(255,250,240,.85);padding:0 12px;border-radius:10px}
+    .st-rth{position:absolute;transform:translateX(-50%);font:900 30px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-rtx{position:absolute;left:760px;top:300px;padding:10px 30px;border:7px solid #c8553d;border-radius:14px;font:900 54px Nunito;color:#c8553d;white-space:nowrap;background:rgba(255,250,240,.9)}
+    .st-fbe{display:flex;align-items:center;gap:16px;font:800 34px Nunito;color:#3a2e28} .st-fbg{width:360px;height:40px;border:5px solid #3a2e28;border-radius:12px;padding:4px;background:#fffaf0;box-sizing:border-box} .st-fbg div{height:100%;border-radius:6px;background:#8fae8b}
+    .st-fbw{position:relative;display:flex;gap:90px;align-items:center;margin-top:30px}
+    .st-fbc{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:400px;padding:40px 30px 22px;background:#fffaf0;border:5px solid #3a2e28;border-radius:24px;box-shadow:0 8px 0 rgba(58,46,40,.15)}
+    .st-fbc i{position:absolute;top:-24px;left:50%;transform:translateX(-50%);padding:4px 18px;border-radius:12px;font:italic 800 30px Nunito;color:#fffaf0;white-space:nowrap}
+    .st-fbc b{font:800 42px Nunito;color:#3a2e28;white-space:nowrap} .st-fbc em{font:700 42px Caveat,cursive;color:#6b665f;font-style:normal;white-space:nowrap}
+    .st-fbs{position:absolute;left:76%;top:92%;padding:6px 26px;border:7px solid #4f7a4b;border-radius:14px;font:900 50px Nunito;color:#4f7a4b;background:#fffaf0;white-space:nowrap}
+    .st-unw{position:relative;width:1300px;height:560px}
+    .st-unc{position:absolute;display:flex;align-items:center;gap:8px;padding:8px 20px 8px 12px;background:#fffaf0;border:4px solid #3a2e28;border-radius:16px;box-shadow:0 6px 0 rgba(58,46,40,.15)} .st-unc b{font:800 34px Nunito;color:#3a2e28;white-space:nowrap} .st-unc span{display:flex}
+    .st-una{position:absolute;left:1020px;top:170px;display:flex;flex-direction:column;align-items:center;gap:4px} .st-una b{font:700 52px Caveat,cursive;color:#b8552a;white-space:nowrap}
+    .st-bfw{position:relative;width:1340px}
+    .st-bfb,.st-bfm,.st-bfd{position:absolute;height:96px;border:5px solid #3a2e28;border-radius:14px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;overflow:hidden}
+    .st-bfb b,.st-bfd b{font:800 32px Nunito;color:#fffaf0;white-space:nowrap} .st-bfd{background:#c8553d}
+    .st-bfm{border-style:dashed;border-color:#4f7a4b;background:repeating-linear-gradient(45deg,#e6efdc 0 14px,#d3e2c6 14px 28px)} .st-bfm b{font:700 42px Caveat,cursive;color:#2f5a2c;white-space:nowrap}
+    .st-bff{position:absolute;top:-30px;transform:translateX(-50%);font:900 30px Nunito;color:#c8553d;white-space:nowrap}
+    .st-bfr{position:absolute;left:30px;transform:translateY(-100%);font:700 40px Caveat,cursive;color:#6b665f;white-space:nowrap}
     .st-alm,.st-tst,.st-pom,.st-day,.st-lmp,.st-frg,.st-sk{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
     .st-alm h3,.st-tst h3,.st-pom h3,.st-day h3,.st-lmp h3,.st-frg h3,.st-sk h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
     .st-almt{margin-top:-8px;padding:6px 26px;background:#3a2e28;border-radius:14px;font:900 56px Nunito;color:#f3c96b;letter-spacing:2px;white-space:nowrap}
@@ -1774,7 +2357,25 @@ export function buildStories(list, ctx) {
     .st-frgi{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0}
     .st-frgi b,.st-ski b{font:800 30px Nunito;color:#3a2e28;white-space:nowrap;background:#fffaf0;padding:2px 14px;border-radius:10px;border:3px solid #c9b48e}
     .st-skw{position:relative;width:1500px;height:480px} .st-ski{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
-    .st-skm{position:absolute;left:0;top:0} .st-skk{position:absolute;transform:translate(-50%,-50%);font:900 96px Nunito;color:#4f7a4b;line-height:1}`;
+    .st-skm{position:absolute;left:0;top:0} .st-skk{position:absolute;transform:translate(-50%,-50%);font:900 96px Nunito;color:#4f7a4b;line-height:1}
+    .st-snz,.st-pol,.st-clt,.st-cur,.st-fdo,.st-wsh,.st-drn,.st-cv,.st-hng{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .st-snz h3,.st-pol h3,.st-clt h3,.st-cur h3,.st-fdo h3,.st-wsh h3,.st-drn h3,.st-cv h3,.st-hng h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
+    .st-dayc.st-snzc,.st-dayc.st-curc{width:900px} .st-snzlw{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%)}
+    .st-snzl{padding:8px 30px;border:7px solid #c8443a;border-radius:14px;background:rgba(255,250,240,.9);font:900 66px Nunito;color:#c8443a;white-space:nowrap;letter-spacing:2px}
+    .st-polr{display:flex;gap:40px;align-items:flex-start} .st-polc{position:relative;isolation:isolate;width:330px;padding:26px 20px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0}
+    .st-polc b{width:96px;height:96px;border-radius:50%;border:5px solid #3a2e28;display:flex;align-items:center;justify-content:center;font:900 60px Nunito;color:#fffaf0} .st-polc span{font:800 34px Nunito;color:#3a2e28;text-align:center;line-height:1.15}
+    .st-polm{position:relative;isolation:isolate;margin-top:26px;padding:16px 30px;display:flex;align-items:center;gap:20px;opacity:0}
+    .st-polm i{flex:none;width:64px;height:64px;border-radius:50%;background:#8fae8b;border:4px solid #3a2e28;font:900 34px/56px Nunito;font-style:normal;color:#fffaf0;text-align:center} .st-polm div{font:700 50px Caveat,cursive;color:#2f4d7a;white-space:nowrap}
+    .st-cltw{position:relative;width:1400px;height:520px} .st-clti,.st-cvi{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0}
+    .st-clti b,.st-cvi b{font:800 30px Nunito;color:#3a2e28;white-space:nowrap;background:#fffaf0;padding:2px 14px;border-radius:10px;border:3px solid #c9b48e}
+    .st-fd{position:relative;width:1300px;height:620px} .st-fdp{position:absolute;left:150px;top:0;width:380px;height:620px;box-sizing:border-box;border:12px solid #3a2e28;border-radius:48px;background:#f3efe6;overflow:hidden}
+    .st-fdc{position:absolute;left:0;right:0;top:0} .st-fdpo{height:280px;margin:14px;box-sizing:border-box;border-radius:20px;background:#fffaf0;border:3px solid #d9cdb5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+    .st-fdpo span{font:800 26px Nunito;color:#3a2e28;text-align:center;padding:0 10px;line-height:1.15} .st-fdpo em{font:900 28px Nunito;font-style:normal;color:#c8443a}
+    .st-fdm{position:absolute;left:700px;top:150px;width:440px;box-sizing:border-box;isolation:isolate;padding:24px;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0}
+    .st-fdm h4{margin:0;font:700 42px "Playfair Display";color:#3a2e28} .st-fdm span{font:700 48px Caveat,cursive;color:#2f4d7a;text-align:center;line-height:1.05} .st-fdk{position:absolute;right:-24px;top:-40px;font:900 80px Nunito;color:#c8443a}
+    .st-wshr{display:flex;align-items:center;gap:50px} .st-wsd{position:relative;isolation:isolate;padding:26px 44px;display:flex;flex-direction:column;align-items:center;gap:4px}
+    .st-wsd b{font:900 84px Nunito;color:#4f7a4b;line-height:1} .st-wsd span{font:700 52px Caveat,cursive;color:#2f4d7a;white-space:nowrap}
+    .st-cvw{position:relative;width:1400px;height:600px}`;
   return { html, css, js, sfx, wins };
 }
 function faceCode(C, face, t) {

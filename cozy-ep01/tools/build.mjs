@@ -1143,6 +1143,7 @@ const talk = `<template>
     q('#talk-scene .cflame').forEach((fl,i)=>tl.fromTo(fl,{scaleY:1,scaleX:1},{scaleY:rnd(.78,.88),scaleX:rnd(1.06,1.14),transformOrigin:'50% 100%',duration:rnd(.25,.4),yoyo:true,repeat:rep(.25),ease:'sine.inOut'},i*.1));
     q('#talk-scene .tige').forEach(g=>tl.fromTo(g,{rotation:-3},{rotation:3,transformOrigin:'50% 100%',duration:rnd(1.6,2.4),yoyo:true,repeat:rep(1.6),ease:'sine.inOut'},rnd(0,1)));
     q('#talk-scene .vapeur').forEach((v,i)=>tl.fromTo(v,{y:0,opacity:0},{y:-30,opacity:.75,duration:2,ease:'sine.out',repeat:rep(2)},i*.65));
+    q('#talk-scene .metro').forEach(m=>tl.fromTo(m,{rotation:-22},{rotation:22,svgOrigin:'442 318',duration:.5,yoyo:true,repeat:rep(.5),ease:'sine.inOut'},0));
     q('#talk-scene .spin').forEach(r=>tl.fromTo(r,{rotation:0},{rotation:360,transformOrigin:'50% 50%',duration:1.8,ease:'none',repeat:rep(1.8)},0));
     q('#talk-scene .clockhand').forEach((h,i)=>tl.fromTo(h,{rotation:i?0:120},{rotation:i?360:150,transformOrigin:'50% 100%',duration:i?60:TOTAL,ease:'none',repeat:i?rep(60):0},0));
     q('#talk-scene [data-roll]').forEach(el=>{ const [w,v]=el.dataset.roll.split(',').map(Number); tl.fromTo(el,{x:0},{x:-w,duration:w/v,ease:'none',repeat:rep(w/v)},0); });

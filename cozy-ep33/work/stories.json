@@ -1,0 +1,850 @@
+[
+ {
+  "c": [
+   0,
+   9
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 0,
+    "w": "Bonjour",
+    "do": "title",
+    "text": "The Cozy French",
+    "sub": "Plus de discipline, en douceur",
+    "y": 300,
+    "mark": "Cozy",
+    "until": {
+     "c": 3,
+     "w": "pourquoi"
+    }
+   },
+   {
+    "c": 1,
+    "w": "Léa.",
+    "do": "write",
+    "text": "Léa",
+    "x": 640,
+    "y": 600,
+    "size": 110,
+    "color": "#b8552a",
+    "until": {
+     "c": 3,
+     "w": "pourquoi"
+    }
+   },
+   {
+    "c": 2,
+    "w": "Mathieu.",
+    "do": "write",
+    "text": "Mathieu",
+    "x": 1280,
+    "y": 600,
+    "size": 110,
+    "color": "#5b7398",
+    "until": {
+     "c": 3,
+     "w": "pourquoi"
+    }
+   },
+   {
+    "c": 3,
+    "w": "apporté",
+    "do": "note",
+    "text": "Une boîte à outils… pour la discipline ?",
+    "x": 430,
+    "y": 250,
+    "rot": -3
+   },
+   {
+    "c": 5,
+    "w": "promis",
+    "do": "draw",
+    "icon": "k:vis",
+    "x": 430,
+    "y": 540,
+    "size": 260,
+    "label": "resserrer la poignée"
+   },
+   {
+    "c": 8,
+    "w": "placard",
+    "do": "draw",
+    "icon": "k:placard",
+    "x": 1490,
+    "y": 330,
+    "size": 300,
+    "label": "le placard"
+   },
+   {
+    "c": 9,
+    "w": "erreur",
+    "do": "stamp",
+    "text": "Par erreur !",
+    "x": 1490,
+    "y": 640,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   13,
+   16
+  ],
+  "place": "papier",
+  "tag": "Léa|quatre papiers",
+  "beats": [
+   {
+    "c": 13,
+    "w": "quatre",
+    "do": "icons",
+    "y": 290,
+    "items": [
+     {
+      "icon": "k:mot"
+     },
+     {
+      "icon": "k:mot"
+     },
+     {
+      "icon": "k:mot"
+     },
+     {
+      "icon": "k:mot"
+     }
+    ]
+   },
+   {
+    "c": 15,
+    "w": "jolie",
+    "do": "draw",
+    "icon": "k:dossier",
+    "x": 700,
+    "y": 580,
+    "size": 260,
+    "label": "une jolie chemise"
+   },
+   {
+    "c": 16,
+    "w": "encore",
+    "do": "note",
+    "text": "Les 4 papiers : toujours là !",
+    "x": 1280,
+    "y": 580,
+    "rot": 3
+   }
+  ]
+ },
+ {
+  "c": [
+   18,
+   20
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 18,
+    "w": "Comment",
+    "do": "tug",
+    "title": "Tenir une petite promesse",
+    "left": {
+     "label": "ma promesse",
+     "icon": "x:check"
+    },
+    "right": {
+     "label": "le canapé",
+     "icon": "sommeil"
+    },
+    "steps": [
+     {
+      "v": -0.3,
+      "c": 18,
+      "w": "promesse"
+     },
+     {
+      "v": 0.35,
+      "c": 19,
+      "w": "canapé"
+     },
+     {
+      "v": 0.8,
+      "c": 20,
+      "w": "convaincante"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   22,
+   28
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 22,
+    "w": "vois",
+    "do": "vs",
+    "x": 960,
+    "y": 400,
+    "left": {
+     "icon": "sport",
+     "label": "la piscine à l'ouverture"
+    },
+    "right": {
+     "icon": "k:tartine",
+     "label": "une tartine et un bus",
+     "c": 27,
+     "w": "tartine"
+    }
+   },
+   {
+    "c": 28,
+    "w": "parler",
+    "do": "stamp",
+    "text": "Discipline aussi !",
+    "x": 960,
+    "y": 660,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   35,
+   38
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 35,
+    "w": "aimez",
+    "do": "title",
+    "text": "Vous aimez ces conversations ?",
+    "y": 170,
+    "mark": "conversations"
+   },
+   {
+    "c": 35,
+    "w": "conversations",
+    "do": "icons",
+    "y": 430,
+    "items": [
+     {
+      "icon": "x:yes",
+      "label": "un pouce",
+      "c": 36,
+      "w": "pouce"
+     },
+     {
+      "icon": "b:heart",
+      "label": "un abonnement",
+      "c": 36,
+      "w": "abonnement"
+     },
+     {
+      "icon": "telephone",
+      "label": "un partage",
+      "c": 36,
+      "w": "partage"
+     },
+     {
+      "icon": "x:mail",
+      "label": "vos commentaires",
+      "c": 38,
+      "w": "commentaires"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   46,
+   51
+  ],
+  "place": "papier",
+  "tag": "Mathieu|la clé de la cave",
+  "beats": [
+   {
+    "c": 46,
+    "w": "Laisser",
+    "do": "handoff",
+    "y": 480,
+    "item": {
+     "icon": "k:clef",
+     "label": "la clé de la cave"
+    },
+    "from": {
+     "label": "le soir"
+    },
+    "to": {
+     "label": "le matin"
+    },
+    "handAt": {
+     "c": 50,
+     "w": "lendemain"
+    },
+    "thanksAt": {
+     "c": 51,
+     "w": "Carrément"
+    },
+    "label": "le soir pense au matin"
+   }
+  ]
+ },
+ {
+  "c": [
+   78,
+   97
+  ],
+  "place": "papier",
+  "tag": "Mathieu|la guitare",
+  "beats": [
+   {
+    "c": 78,
+    "w": "cases",
+    "do": "streak",
+    "y": 470,
+    "title": "Mon programme de guitare",
+    "marks": [
+     {
+      "v": "ok",
+      "c": 81,
+      "w": "deux",
+      "text": "deux soirées"
+     },
+     {
+      "v": "ok",
+      "c": 81,
+      "w": "soirées"
+     },
+     {
+      "v": "x",
+      "c": 82,
+      "w": "troisième",
+      "text": "« je rattraperai samedi »"
+     },
+     {
+      "v": "x",
+      "c": 85,
+      "w": "trois"
+     },
+     {
+      "v": "ok",
+      "c": 90,
+      "w": "Trois",
+      "text": "juste trois minutes"
+     },
+     {
+      "v": "ok",
+      "c": 95,
+      "w": "quart",
+      "text": "un quart d'heure !"
+     },
+     {
+      "v": "ok",
+      "c": 97,
+      "w": "recommencer",
+      "text": "on recommence"
+     }
+    ],
+    "label": "trois minutes, ça compte",
+    "labelAt": {
+     "c": 97,
+     "w": "minutes"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   100,
+   109
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 100,
+    "w": "rappelle",
+    "do": "growth",
+    "title": "Un pour cent",
+    "flat": "sans rien changer",
+    "steps": [
+     {
+      "c": 101,
+      "w": "pour",
+      "text": "s'améliorer d'un pour cent"
+     },
+     {
+      "c": 104,
+      "w": "mieux"
+     },
+     {
+      "c": 106,
+      "w": "Mardi",
+      "text": "mardi : les chaussures"
+     },
+     {
+      "c": 108,
+      "w": "Mercredi",
+      "text": "mercredi : le square"
+     },
+     {
+      "c": 109,
+      "w": "court"
+     }
+    ],
+    "end": "un peu mieux"
+   }
+  ]
+ },
+ {
+  "c": [
+   137,
+   165
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 137,
+    "w": "déclencheur",
+    "do": "habitloop",
+    "title": "La boucle de l'habitude",
+    "cue": {
+     "text": "les clés tombent",
+     "icon": "k:clef",
+     "c": 140,
+     "w": "clés"
+    },
+    "routine": {
+     "text": "des vidéos",
+     "icon": "telephone",
+     "c": 143,
+     "w": "vidéos"
+    },
+    "reward": {
+     "text": "un peu de calme",
+     "icon": "x:e-happy",
+     "c": 145,
+     "w": "récompense"
+    },
+    "swap": {
+     "text": "un petit tour",
+     "icon": "nature",
+     "c": 154,
+     "w": "tour"
+    },
+    "label": "même signal, même récompense",
+    "labelAt": {
+     "c": 165,
+     "w": "récompense"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   189,
+   200
+  ],
+  "place": "papier",
+  "tag": "Mathieu|le dîner de mardi",
+  "beats": [
+   {
+    "c": 189,
+    "w": "prévu",
+    "do": "draw",
+    "icon": "k:casserole",
+    "x": 430,
+    "y": 330,
+    "size": 280,
+    "label": "des lentilles"
+   },
+   {
+    "c": 195,
+    "w": "coopératives",
+    "do": "stamp",
+    "text": "Peu coopératives",
+    "x": 430,
+    "y": 640,
+    "color": "#c8553d"
+   },
+   {
+    "c": 197,
+    "w": "biscuits",
+    "do": "draw",
+    "icon": "k:fromage",
+    "x": 1490,
+    "y": 330,
+    "size": 280,
+    "label": "une planche"
+   },
+   {
+    "c": 200,
+    "w": "restaurant",
+    "do": "write",
+    "text": "… un peu restaurant",
+    "x": 1490,
+    "y": 640,
+    "size": 64,
+    "color": "#b8552a"
+   }
+  ]
+ },
+ {
+  "c": [
+   231,
+   243
+  ],
+  "place": "papier",
+  "tag": "Mathieu|une vision",
+  "beats": [
+   {
+    "c": 231,
+    "w": "choisi",
+    "do": "dream",
+    "icons": [
+     "musique",
+     "famille"
+    ],
+    "label": "arriver au refrain ensemble",
+    "x": 960,
+    "y": 360
+   },
+   {
+    "c": 235,
+    "w": "vision",
+    "do": "stamp",
+    "text": "une vision",
+    "x": 1500,
+    "y": 640,
+    "color": "#5b7398"
+   },
+   {
+    "c": 243,
+    "w": "vélo",
+    "do": "write",
+    "text": "dix minutes de vélo",
+    "x": 640,
+    "y": 660,
+    "size": 66,
+    "color": "#b8552a"
+   }
+  ]
+ },
+ {
+  "c": [
+   263,
+   268
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 263,
+    "w": "Oui",
+    "do": "sprout",
+    "title": "D'un jour à l'autre",
+    "steps": [
+     {
+      "c": 263,
+      "w": "propre",
+      "text": "mardi : très propre"
+     },
+     {
+      "c": 264,
+      "w": "porte",
+      "text": "mercredi : un bruit de porte"
+     },
+     {
+      "c": 267,
+      "w": "lentement",
+      "text": "jeudi : je reprends lentement"
+     }
+    ],
+    "label": "regarder sur plusieurs jours",
+    "labelAt": {
+     "c": 268,
+     "w": "mieux"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   302,
+   306
+  ],
+  "place": "papier",
+  "tag": "Mathieu|la tentation",
+  "beats": [
+   {
+    "c": 302,
+    "w": "dimanche",
+    "do": "chorus",
+    "center": {
+     "icon": "sommeil",
+     "label": "le dimanche"
+    },
+    "items": [
+     {
+      "text": "« cinq minutes »",
+      "c": 303,
+      "w": "couette"
+     },
+     {
+      "text": "« encore une »",
+      "c": 304,
+      "w": "vidéo"
+     },
+     {
+      "text": "« je ne dirai rien »",
+      "c": 306,
+      "w": "promet"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   321,
+   333
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 321,
+    "w": "simple",
+    "do": "battery",
+    "from": 100,
+    "to": 12,
+    "x": 960,
+    "y": 360,
+    "d": 7,
+    "label": "à vingt-deux heures"
+   },
+   {
+    "c": 329,
+    "w": "trait",
+    "do": "write",
+    "text": "plus qu'un petit trait…",
+    "x": 960,
+    "y": 640,
+    "size": 66,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   357,
+   367
+  ],
+  "place": "papier",
+  "tag": "Mathieu|une pause",
+  "beats": [
+   {
+    "c": 357,
+    "w": "semaine",
+    "do": "stairs",
+    "title": "Revenir après une pause",
+    "steps": [
+     {
+      "text": "trois séances",
+      "c": 358,
+      "w": "trois"
+     },
+     {
+      "text": "une semaine de pause",
+      "landing": true,
+      "c": 359,
+      "w": "suivante"
+     },
+     {
+      "text": "le passage que je connais",
+      "c": 364,
+      "w": "repris"
+     },
+     {
+      "text": "toujours là",
+      "c": 367,
+      "w": "toujours"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   379,
+   388
+  ],
+  "place": "papier",
+  "tag": "Mathieu|la liste du dimanche",
+  "beats": [
+   {
+    "c": 379,
+    "w": "dimanche",
+    "do": "swarm",
+    "title": "Les listes du dimanche soir",
+    "center": {
+     "icon": "x:e-tired",
+     "label": "Mathieu"
+    },
+    "items": [
+     {
+      "text": "un album photo",
+      "c": 379,
+      "w": "album"
+     },
+     {
+      "text": "un tabouret",
+      "c": 380,
+      "w": "tabouret"
+     },
+     {
+      "text": "trois sorties à vélo",
+      "c": 380,
+      "w": "vélo"
+     },
+     {
+      "text": "la cuisine de ma sœur",
+      "c": 382,
+      "w": "cuisine"
+     },
+     {
+      "text": "des vis",
+      "c": 385,
+      "w": "vis"
+     },
+     {
+      "text": "trois tutos",
+      "c": 386,
+      "w": "tutos"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   393,
+   402
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 393,
+    "w": "passes",
+    "do": "focus",
+    "y": 440,
+    "items": [
+     {
+      "text": "l'album photo"
+     },
+     {
+      "text": "le vélo",
+      "keep": true,
+      "icon": "sport"
+     },
+     {
+      "text": "le tabouret"
+     },
+     {
+      "text": "la cuisine de ma sœur",
+      "keep": true
+     },
+     {
+      "text": "trois tutos"
+     }
+    ],
+    "sortAt": {
+     "c": 397,
+     "w": "vélo"
+    },
+    "label": "une petite liste « pas maintenant »",
+    "labelAt": {
+     "c": 402,
+     "w": "liste"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   506,
+   513
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 506,
+    "w": "promesse",
+    "do": "letter",
+    "x": 960,
+    "y": 400,
+    "to": "Ma petite promesse :",
+    "lines": [
+     {
+      "text": "Demain, je vais…",
+      "c": 507,
+      "w": "Demain"
+     },
+     {
+      "text": "Quand je rentre…",
+      "c": 508,
+      "w": "rentre"
+     },
+     {
+      "text": "→ ranger un papier !",
+      "c": 511,
+      "w": "range"
+     }
+    ],
+    "sign": "Léa"
+   }
+  ]
+ },
+ {
+  "c": [
+   525,
+   529
+  ],
+  "place": "papier",
+  "tag": "Mathieu|la poignée",
+  "beats": [
+   {
+    "c": 525,
+    "w": "rapporte",
+    "do": "draw",
+    "icon": "k:placard",
+    "x": 640,
+    "y": 380,
+    "size": 300,
+    "label": "la poignée"
+   },
+   {
+    "c": 528,
+    "w": "tournevis",
+    "do": "draw",
+    "icon": "k:vis",
+    "x": 1280,
+    "y": 380,
+    "size": 260,
+    "label": "le tournevis"
+   },
+   {
+    "c": 529,
+    "w": "poignée",
+    "do": "stamp",
+    "text": "À suivre…",
+    "x": 960,
+    "y": 650,
+    "color": "#b8552a"
+   }
+  ]
+ }
+]

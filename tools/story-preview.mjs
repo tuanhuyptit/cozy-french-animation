@@ -3,7 +3,8 @@
 //
 // Usage (repo root):
 //   node tools/story-preview.mjs [preset] [--snapshot] [--preview]
-//   presets: intro (ep17 first 2 min, the "hook" density) · guitar (ep17 Mathieu's guitar story) · kit (feelings & games beats, ep26 kit) · day (a day of feelings beats, ep27 kit) · calm (calm kit beats, ep29) · gaze (regard des autres kit, ep30)
+//   --scene=<name> = draw the desk in another scene (try a new background)
+//   presets: sante (habitudes saines kit, ep34) · maison (maison kit, ep32) · intro (ep17 first 2 min, the "hook" density) · guitar (ep17 Mathieu's guitar story) · kit (feelings & games beats, ep26 kit) · day (a day of feelings beats, ep27 kit) · calm (calm kit beats, ep29) · gaze (regard des autres kit, ep30)
 // Chunk numbers in the presets are the episode's own (as in its episode.json); the tool shifts them.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -119,6 +120,36 @@ const PRESETS = {
       { c: 48, do: 'draw', icon: 'k:agenda', x: 430, y: 600, size: 220, label: 'agenda' }, { c: 48, do: 'draw', icon: 'k:fromage', x: 760, y: 600, size: 220, label: 'fromage' },
       { c: 49, do: 'draw', icon: 'k:balle', x: 1090, y: 600, size: 220, label: 'balle' }, { c: 49, do: 'draw', icon: 'k:recu', x: 1420, y: 600, size: 220, label: 'reçu' } ] },
   ], drop: [12, 24] },
+  discipline: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 5], place: 'papier', beats: [
+      { c: 1, do: 'habitloop', title: 'La boucle de l\'habitude', cue: { text: 'les clés tombent', icon: 'x:home' }, routine: { text: 'des vidéos', icon: 'telephone', c: 2 }, reward: { text: 'un peu de calme', icon: 'x:e-happy', c: 3 }, swap: { text: 'un petit tour', icon: 'nature', c: 4 }, label: 'même signal, même récompense' } ] },
+    { c: [8, 13], place: 'papier', beats: [
+      { c: 8, do: 'streak', title: 'Ma guitare', marks: [{ v: 'ok', text: 'trois minutes' }, { v: 'ok', c: 9 }, { v: 'x', c: 10, text: 'je rattraperai samedi…' }, { v: 'rest', c: 11 }, { v: 'ok', c: 12, text: 'je reprends' }, { v: 'ok', c: 13 }], label: 'on revient' } ] },
+    { c: [19, 23], place: 'papier', beats: [
+      { c: 19, do: 'growth', title: 'Un pour cent', flat: 'sans rien changer', steps: [{ c: 19, text: 'mardi : les chaussures' }, { c: 20, text: 'mercredi : le square' }, { c: 21 }, { c: 22, text: 'jeudi : encore' }, { c: 23 }], end: 'un peu mieux' } ] },
+    { c: [25, 29], place: 'papier', beats: [
+      { c: 25, do: 'sprout', title: 'La régularité', steps: [{ c: 25, text: 'lundi' }, { c: 26, text: 'mardi' }, { c: 27, text: 'mercredi' }], label: 'petit à petit' },
+    ] },
+    { c: [31, 34], place: 'papier', beats: [
+      { c: 31, do: 'handoff', title: 'Le Mathieu du soir…', item: { icon: 'k:cle', label: 'la clé de la cave' }, handAt: { c: 32 }, thanksAt: { c: 33 }, label: 'quel cadeau !' } ] },
+    { c: [37, 42], place: 'papier', beats: [
+      { c: 37, do: 'focus', title: 'Ma semaine', items: [{ text: 'l\'album photo' }, { text: 'le vélo', keep: true, icon: 'sport' }, { text: 'le tabouret', c: 38 }, { text: 'la cuisine de ma sœur', keep: true, c: 38 }, { text: 'trois tutos', c: 39 }], sortAt: { c: 41 }, label: 'deux choses, pas plus' } ] },
+  ], drop: [12, 24] },
+  sante: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 5], place: 'papier', beats: [
+      { c: 1, do: 'route', title: 'Mon tour de midi', stops: [{ label: 'le square', icon: 'nature' }, { label: 'les quais', c: 2 }, { label: 'la boulangerie', icon: 'repas', c: 3 }], crossAt: { c: 4 }, crossText: 'trop ambitieux',
+        short: { label: 'la boîte aux lettres', icon: 'x:mail', c: 4 }, label: 'le tour de la boîte aux lettres' } ] },
+    { c: [8, 12], place: 'papier', beats: [
+      { c: 8, do: 'lids', title: 'Huit boîtes, des couvercles…', boxes: [{}, {}, {}, { sticker: 'feutres' }, {}, {}], tries: [{ box: 0, fit: 'big', text: 'trop grand' }, { box: 1, fit: 'small', c: 9, text: 'trop petit' }, { box: 4, fit: true, c: 10, text: 'presque compatible…' }], label: 'une boîte qui ferme' } ] },
+    { c: [19, 23], place: 'papier', beats: [
+      { c: 19, do: 'thread', title: 'Reprendre le fil', days: [{ v: 'ok', text: 'lundi : mon tour' }, { v: 'ok', c: 20 }, { v: 'gap', c: 21, text: 'mardi : il pleut' }, { v: 'ok', c: 22, text: 'mercredi : je prends mes clés' }, { v: 'ok', c: 23 }], label: 'c\'est tout' } ] },
+    { c: [25, 29], place: 'papier', beats: [
+      { c: 25, do: 'fallback', title: 'Ma version courte', long: { text: 'le grand parcours', icon: 'nature', sub: 'trente minutes' }, short: { text: 'la boîte aux lettres', icon: 'x:mail', sub: 'aller-retour', c: 26 }, tiredAt: { c: 27 }, doneAt: { c: 28 } } ] },
+    { c: [31, 34], place: 'papier', beats: [
+      { c: 31, do: 'unplug', title: 'Décrocher', pings: ['un mail', { text: 'le dossier', icon: 'travail' }, 'un message'], pullAt: { c: 32 }, relapseAt: { c: 33 }, after: { icon: 'cafe', text: 'une tisane', c: 34 } } ] },
+    { c: [37, 42], place: 'papier', beats: [
+      { c: 37, do: 'buffer', title: 'Une marge de manœuvre', blocks: ['café', { text: 'douche', c: 38 }, { text: 'trajet', size: 1.4, c: 38 }], deadline: '9 h', margin: 'marge', delay: { text: 'bus en retard', after: 1, c: 40 }, tight: true } ] },
+  ], drop: [12, 24] },
   routine: { ep: 'cozy-ep17', c: [0, 64], stories: [
     { c: [1, 4], place: 'papier', beats: [
       { c: 1, do: 'alarm', x: 560, time: '6:45', rings: [{ c: 1 }, { c: 2 }], offAt: { c: 3 }, label: 'je coupe le réveil' },
@@ -135,6 +166,24 @@ const PRESETS = {
       { c: 27, do: 'draw', icon: 'k:chaussette', x: 1300, y: 680, size: 180 }, { c: 27, do: 'draw', icon: 'k:gourde', x: 1560, y: 680, size: 180 } ] },
     { c: [37, 42], place: 'papier', beats: [
       { c: 37, do: 'seek', title: 'Où est mon pyjama ?', items: [{ icon: 'k:chaussons', label: 'les chaussons' }, { icon: 'k:carnet', label: 'le carnet' }, { icon: 'k:oreiller', label: 'le bon oreiller' }, { icon: 'k:plante', label: 'la plante' }], target: 2, steps: [{ c: 38 }, { c: 39 }, { c: 40 }], foundAt: { c: 41 }, label: 'sous le bon oreiller !' } ] },
+  ], drop: [12, 24] },
+  maison: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 4], place: 'papier', beats: [
+      { c: 1, do: 'snooze', x: 560, steps: [{ time: '7:00', text: '« Encore cinq minutes… »' }, { time: '7:20', c: 2 }, { time: '7:30', c: 3 }], lateAt: { c: 4 }, lateText: 'En retard !' },
+      { c: 2, do: 'hanger', x: 1450, text: 'Ne pas déranger', back: 'Bienvenue', flipAt: { c: 4 } } ] },
+    { c: [8, 12], place: 'papier', beats: [
+      { c: 8, do: 'poll', q: 'Le matin, tu es plutôt…', items: [{ text: 'je me lève vite' }, { text: 'je regarde mon téléphone', c: 9 }, { text: 'je repousse le réveil', c: 10 }], pick: 2, pickAt: { c: 11 }, comment: { text: 'C, surtout quand il pleut !', c: 12 } } ] },
+    { c: [19, 23], place: 'papier', beats: [
+      { c: 19, do: 'clutter', title: 'La tête encombrée', items: ['k:pyjama', 'k:chaussette', 'k:sac', 'k:carton', 'k:couverture'], goal: { icon: 'soleil', label: 'la fenêtre' }, clearAt: { c: 22 }, label: 'dégager le passage' } ] },
+    { c: [25, 29], place: 'papier', beats: [
+      { c: 25, do: 'curtains', x: 500, rain: true, openAt: { c: 26 }, items: [{ text: 'un toit mouillé', c: 27 }, { text: 'le monde est déjà là', c: 28 }] },
+      { c: 25, do: 'wash', x: 1450, title: 'La lessive mentale', items: ['le mail', { text: 'le pain', c: 26 }, { text: 'l\'enveloppe', c: 27 }], doneAt: { c: 28 }, doneText: 'c\'est noté' } ] },
+    { c: [37, 42], place: 'papier', beats: [
+      { c: 37, do: 'feed', posts: [{ icon: 'k:gateau', text: 'Brioche maison à 6 h', likes: 3870 }, { icon: 'sport', text: '8 km avant le café', c: 38 }, { icon: 'k:plante', text: 'Ma routine parfaite', c: 39 }], me: { icon: 'k:cuillere', text: 'J\'ai trouvé une cuillère.', c: 40 }, downAt: { c: 41 } } ] },
+    { c: [45, 47], place: 'papier', beats: [
+      { c: 45, do: 'drain', title: 'Sous la douche', items: ['le rendez-vous raté', { text: 'la remarque', c: 46 }], label: 'ça part avec l\'eau', labelAt: { c: 47 } } ] },
+    { c: [49, 53], place: 'papier', beats: [
+      { c: 49, do: 'converge', center: { icon: 'k:soupe', label: 'une seule table' }, items: [{ icon: 'travail', label: 'le bureau', c: 50 }, { icon: 'k:sac', label: 'l\'école', c: 51 }, { icon: 'telephone', label: 'le Wi-Fi', c: 52 }, { icon: 'k:assiette', c: 53 }] } ] },
   ], drop: [12, 24] },
   gaze: { ep: 'cozy-ep17', c: [0, 64], stories: [
     { c: [1, 5], place: 'papier', beats: [
@@ -198,7 +247,7 @@ for (const f of ['AGENTS.md', 'CLAUDE.md', 'hyperframes.json', 'package.json']) 
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(T0), '-to', String(T1), '-i', path.join(SRC, 'assets/voice.mp3'), '-q:a', '4', path.join(DIR, 'assets/voice.mp3')]);
 fs.writeFileSync(path.join(DIR, 'assets/words.json'), JSON.stringify(words));
 fs.writeFileSync(path.join(DIR, 'episode.json'), JSON.stringify({
-  scene: EP.scene, lea: EP.lea, mat: EP.mat, decor: EP.decor, audio: 'assets/voice.mp3', audioEnd: +(T1 - T0).toFixed(2),
+  scene: args.find(a => a.startsWith('--scene='))?.slice(8) ?? EP.scene, lea: EP.lea, mat: EP.mat, decor: EP.decor, audio: 'assets/voice.mp3', audioEnd: +(T1 - T0).toFixed(2),
   outro: false, chunks, vocab: EP.vocab.slice(first.v0, last.v0 + last.nv), stories: shift(PR.stories),
 }, null, 1));
 execFileSync(process.execPath, [path.join(DIR, 'tools/build.mjs')], { cwd: DIR, stdio: 'inherit' });

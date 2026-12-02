@@ -118,7 +118,7 @@
    scene: cafe | salon | parc | cuisine | biblio | terrasse | chalet | boulangerie | train | quai
           marche | plage | atelier | lavande | bureau
           bistrot | verriere | peniche | toits | cinema | fleuriste | musee | disquaire | fromagerie | guinguette | laverie
-          creperie | cave | camping | piscine | potager
+          creperie | cave | camping | piscine | potager | balcon | conservatoire | primeur
           đi dạo: promenade | ruelle | automne | corniche | village | jardin | canal | noel | vignoble | pluie | port
    lea:   pull | mariniere | trench | chemise | cardigan | pois | jean | lilas | foulard | doudoune | rose | tartan | torsade | vichy | fleurs | camel
    mat:   denim | hoodie | colroule | blazer | pull | carreaux | velours | polo | gilet | tablier | raye | chale | bomber | rouille | canard | jacquard
@@ -849,6 +849,7 @@ function walkAmb(tl){
   Q('.cflame').forEach((f,i)=>tl.fromTo(f,{scaleY:1,scaleX:1},{scaleY:rnd(.78,.88),scaleX:rnd(1.06,1.14),transformOrigin:'50% 100%',duration:rnd(.25,.4),yoyo:true,repeat:rep(.25),ease:'sine.inOut'},i*.1));
   Q('.tige').forEach(g=>tl.fromTo(g,{rotation:-3},{rotation:3,transformOrigin:'50% 100%',duration:rnd(1.6,2.4),yoyo:true,repeat:rep(1.6),ease:'sine.inOut'},rnd(0,1)));
   Q('.vapeur').forEach((v,i)=>tl.fromTo(v,{y:0,opacity:0},{y:-30,opacity:.75,duration:2,ease:'sine.out',repeat:rep(2)},i*.65));
+  Q('.metro').forEach(m=>tl.fromTo(m,{rotation:-22},{rotation:22,svgOrigin:'442 318',duration:.5,yoyo:true,repeat:rep(.5),ease:'sine.inOut'},0));
   Q('.spin').forEach(r=>tl.fromTo(r,{rotation:0},{rotation:360,transformOrigin:'50% 50%',duration:1.8,ease:'none',repeat:rep(1.8)},0));
   if(document.querySelector('#leaves')) tl.fromTo('#leaves',{rotation:0},{rotation:2,transformOrigin:'50% 0%',duration:2.2,yoyo:true,repeat:rep(2.2),ease:'sine.inOut'},0);
 }
@@ -1849,6 +1850,155 @@ const SCENES={
   <rect y="760" width="1920" height="320" fill="#b7cf96"/>${range(12,i=>`<path d="M0 ${790+i*26} C600 ${780+i*26} 1300 ${800+i*26} 1920 ${788+i*26}" stroke="#a9c487" stroke-width="5" fill="none"/>`)}
   ${TABLE('#f7f3ea','#c9bca0')}${[300,1620].map(x=>`<path d="M${x} 762 c-10 60 -30 90 -40 120 M${x} 762 c10 60 30 90 40 120" stroke="#e9e4da" stroke-width="8" fill="none"/>`).join('')}</svg>`;},
   anim(tl){ sitAmb(tl); tl.fromTo('#clouds',{x:0},{x:-400,duration:TOTAL,ease:'none'},0); }},
+
+ /* ---------------- cảnh ngồi mới (ep32): salle de musique ---------------- */
+ conservatoire:{label:'44. Salle de musique', html:()=>{
+   // evening rehearsal room: cream wallpaper with faint staves, wood wainscot, arched window on the night (stars, moon, rooftops) with velvet curtains,
+   // upright piano + sheet music + swinging metronome (.metro) on the left, violin on the wall, guitar on a stand, sheet-music shelf, recital poster, floating notes (.mote)
+   const staff=(y)=>`<g opacity=".16" stroke="#6e4630" stroke-width="2">${range(5,i=>`<path d="M0 ${y+i*10} H1920"/>`)}</g>${range(9,()=>{const x=rnd(30,1880),yy=y+Math.floor(rnd(0,5))*10-5;return `<ellipse cx="${x}" cy="${yy+5}" rx="7" ry="5" fill="#6e4630" opacity=".16" transform="rotate(-20 ${x} ${yy+5})"/><path d="M${x+6} ${yy+4} v-30" stroke="#6e4630" stroke-width="2" opacity=".16"/>`;})}`;
+   const pendant=x=>`<path d="M${x} 0 v96" stroke="#3a2e28" stroke-width="4"/><circle class="glow" cx="${x}" cy="160" r="180" fill="url(#lg)" opacity=".55"/><path d="M${x-50} 150 Q${x} 76 ${x+50} 150Z" fill="#b8552a"/><ellipse cx="${x}" cy="150" rx="50" ry="8" fill="#9a4522"/><circle cx="${x}" cy="156" r="10" fill="#ffe9b8"/>`;
+   const note=(x,y,c)=>`<g class="mote"><ellipse cx="${x}" cy="${y}" rx="11" ry="8" fill="${c}" transform="rotate(-20 ${x} ${y})"/><path d="M${x+10} ${y-2} v-40 q14 6 18 20" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+   const piano=`<g>
+     <rect x="70" y="330" width="470" height="390" rx="10" fill="#3b2a24"/><rect x="70" y="330" width="470" height="26" rx="8" fill="#4e3830"/>
+     <rect x="96" y="370" width="418" height="150" rx="6" fill="#4a352d"/><path d="M120 395 h370 M120 495 h370" stroke="#6b4c3e" stroke-width="3"/>
+     <rect x="150" y="380" width="120" height="140" rx="3" fill="#f7f1e2" transform="rotate(-4 210 450)"/>${range(5,i=>`<path d="M165 ${408+i*22} h90" stroke="#9a8a74" stroke-width="2" transform="rotate(-4 210 450)"/>`)}
+     <rect x="290" y="384" width="120" height="136" rx="3" fill="#fbf6ea" transform="rotate(3 350 450)"/>${range(5,i=>`<path d="M305 ${410+i*22} h90" stroke="#9a8a74" stroke-width="2" transform="rotate(3 350 450)"/>`)}
+     <rect x="80" y="540" width="450" height="22" rx="4" fill="#2c1f1a"/><rect x="88" y="562" width="434" height="44" fill="#f7f3ea"/>
+     ${range(24,i=>`<path d="M${88+i*18.1} 562 v44" stroke="#c9bca0" stroke-width="2"/>`)}${range(24,i=>[1,2,4,5,6].includes(i%7)?`<rect x="${100+i*18.1}" y="562" width="11" height="26" fill="#2c1f1a"/>`:'')}
+     <rect x="70" y="606" width="470" height="18" fill="#2c1f1a"/>
+     <g class="tige"><path d="M130 330 q-6 -40 -2 -80" stroke="#5f8a4a" stroke-width="5" fill="none"/>${[[-20,290],[16,270],[-14,250],[12,236]].map(([dx,y])=>`<ellipse cx="${128+dx}" cy="${y}" rx="18" ry="8" fill="#6f9a52" transform="rotate(${dx<0?-25:25} ${128+dx} ${y})"/>`).join('')}</g>
+     <path d="M108 330 h44 l-6 -30 h-32Z" fill="#c9784f"/>
+     <path d="M400 330 L428 214 h28 L484 330Z" fill="#8a5a3c"/><path d="M412 330 L434 236 h16 L472 330Z" fill="#a8744e"/><rect x="396" y="324" width="92" height="10" rx="3" fill="#6e4630"/>
+     <g class="metro"><path d="M442 318 L442 226" stroke="#3a2e28" stroke-width="4" stroke-linecap="round"/><rect x="434" y="246" width="16" height="14" rx="3" fill="#f3c96b" stroke="#3a2e28" stroke-width="2"/></g>
+     <circle cx="442" cy="318" r="5" fill="#3a2e28"/></g>`;
+   const violin=(x,y)=>`<g transform="rotate(-18 ${x} ${y})"><path d="M${x} ${y-70} c-34 0 -40 26 -26 44 c-18 8 -20 34 -8 50 c-14 24 6 56 34 56 c28 0 48 -32 34 -56 c12 -16 10 -42 -8 -50 c14 -18 8 -44 -26 -44Z" fill="#a8582c"/>
+     <path d="M${x-8} ${y-8} q-6 8 0 16 M${x+8} ${y-8} q6 8 0 16" stroke="#3a2e28" stroke-width="3" fill="none"/><rect x="${x-5}" y="${y-150}" width="10" height="84" fill="#2c1f1a"/><circle cx="${x}" cy="${y-156}" r="9" fill="#2c1f1a"/>
+     ${[-3,0,3].map(d=>`<path d="M${x+d} ${y-146} V${y+52}" stroke="#e9dcc4" stroke-width="1.2"/>`).join('')}<rect x="${x-12}" y="${y+20}" width="24" height="6" fill="#2c1f1a"/></g>`;
+   const guitar=(x)=>`<g><path d="M${x-30} 716 l30 -60 l30 60" stroke="#3a2e28" stroke-width="5" fill="none"/>
+     <path d="M${x} 430 c-46 0 -56 40 -40 68 c-36 14 -44 70 -14 98 c22 22 86 22 108 0 c30 -28 22 -84 -14 -98 c16 -28 6 -68 -40 -68Z" transform="translate(-20 0)" fill="#d9a35b"/>
+     <circle cx="${x-12}" cy="540" r="18" fill="#3a2e28"/><rect x="${x-18}" y="250" width="14" height="190" fill="#5e3a28"/><rect x="${x-22}" y="226" width="22" height="32" rx="4" fill="#3a2e28"/>
+     <rect x="${x-32}" y="600" width="40" height="8" fill="#3a2e28"/></g>`;
+   const binders=(x0,y)=>{let s='',x=x0;const C=['#5d7fa0','#c8443a','#3f6b5a','#e2c08a','#8a5a7a','#d9774b'];while(x<x0+380){const w=rnd(22,34);s+=`<rect x="${x}" y="${y-rnd(90,120)}" width="${w}" height="140" rx="3" fill="${pick(C)}"/><rect x="${x+5}" y="${y-60}" width="${w-10}" height="20" rx="2" fill="#f7f1e2" opacity=".85"/>`;x+=w+3;}
+     return `<g>${s}</g><rect x="${x0-14}" y="${y+20}" width="410" height="14" rx="3" fill="#6e4630"/>`;};
+   return `<svg class="bg" viewBox="0 0 1920 1080"><defs>${lampGrad}${gradV('cvsky','#1f2c52','#46507e')}
+   <radialGradient id="cvmoon"><stop offset="0" stop-color="#fff6d6" stop-opacity=".7"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1920" height="1080" fill="#efe2c8"/>${staff(120)}${staff(260)}${staff(400)}
+  <rect y="520" width="1920" height="200" fill="#8a5a3c"/><rect y="512" width="1920" height="14" fill="#6e4630"/>${range(12,i=>`<rect x="${i*160+18}" y="546" width="124" height="150" rx="6" fill="none" stroke="#7a4e36" stroke-width="5"/>`)}
+  <g><path d="M740 512 V230 A220 220 0 0 1 1180 230 V512Z" fill="url(#cvsky)"/>
+    <circle cx="1060" cy="190" r="90" fill="url(#cvmoon)"/><circle cx="1060" cy="190" r="34" fill="#f6edc9"/><circle cx="1072" cy="182" r="30" fill="#2a3660" opacity=".0"/>
+    ${stars(22,760,1160,80,360)}
+    <path d="M740 512 V430 h60 v-40 h50 v30 h70 l40 -50 l40 50 v-60 h60 v40 h70 v-20 h50 v110Z" fill="#141b36"/>${range(9,i=>`<rect x="${770+i*44}" y="${450+(i%3)*16}" width="14" height="18" fill="#ffd98a" opacity=".85"/>`)}
+    <path d="M960 70 V512 M740 330 H1180" stroke="#f7f1e2" stroke-width="12"/><path d="M740 512 V230 A220 220 0 0 1 1180 230 V512Z" fill="none" stroke="#f7f1e2" stroke-width="18"/>
+    <rect x="724" y="506" width="472" height="22" rx="4" fill="#f7f1e2"/></g>
+  <g class="curtain"><path d="M690 40 h90 c-10 160 10 320 -30 486 h-70Z" fill="#7a2f3a"/><path d="M712 60 c4 150 0 300 -10 450 M744 60 c0 150 -4 300 -16 456" stroke="#5e2430" stroke-width="5" fill="none"/></g>
+  <g class="curtain"><path d="M1230 40 h-90 c10 160 -10 320 30 486 h70Z" fill="#7a2f3a"/><path d="M1208 60 c-4 150 0 300 10 450 M1176 60 c0 150 4 300 16 456" stroke="#5e2430" stroke-width="5" fill="none"/></g>
+  <rect x="670" y="30" width="580" height="18" rx="9" fill="#6e4630"/>
+  ${pendant(600)}${pendant(1320)}
+  ${violin(1440,250)}
+  <g transform="translate(1600 120)"><rect width="200" height="270" rx="4" fill="#6e4630"/><rect x="14" y="14" width="172" height="242" fill="#f4e6c8"/>
+    <text x="100" y="74" text-anchor="middle" font-family="Playfair Display, Fraunces, serif" font-style="italic" font-weight="700" font-size="38" fill="#7a2f3a">Récital</text>
+    <path d="M40 92 h120" stroke="#b8552a" stroke-width="3"/>${note(80,160,'#3a2e28')}${note(124,180,'#b8552a')}
+    <text x="100" y="236" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="24" fill="#3a2e28">samedi · 19 h</text></g>
+  ${binders(1440,440)}
+  ${piano}
+  ${guitar(1820)}
+  ${note(620,300,'#b8552a')}${note(1250,260,'#5d7fa0')}${note(560,470,'#3f6b5a')}${note(1300,430,'#b8552a')}
+  ${TABLE('#a86f4a','#7a4e36')}</svg>`;},
+  anim(tl){ sitAmb(tl); }},
+
+ balcon:{label:'43. Balcon au crépuscule', html:()=>{
+   // Paris flat, blue hour: opposite Haussmann façade (windows lighting up, one curtain), zinc roof + chimneys, birds,
+   // our wrought-iron railing with geranium boxes, string lights, open French window with sheer curtain, terracotta tiles
+   const curl=(x,y)=>`<path d="M${x} ${y+60} q-22 -20 0 -40 q22 -20 0 -40 M${x} ${y+60} q22 -20 0 -40 q-22 -20 0 -40" stroke="#2a2420" stroke-width="4" fill="none"/>`;
+   const win=(x,y,lit,cur)=>`<rect x="${x-6}" y="${y-8}" width="112" height="170" rx="4" fill="#d9caad"/>
+     <rect x="${x}" y="${y}" width="100" height="150" fill="${lit?'#ffd98a':'#3d4a6e'}"/>${lit?`<circle class="glow" cx="${x+50}" cy="${y+75}" r="110" fill="url(#lg)" opacity=".5"/>`:''}
+     ${cur?`<path class="curtain" d="M${x} ${y} h46 q-10 75 6 150 h-52Z" fill="#c8443a" opacity=".85"/>`:''}
+     <path d="M${x+50} ${y} v150 M${x} ${y+60} h100" stroke="#e9dcc3" stroke-width="5"/>
+     <rect x="${x-14}" y="${y+150}" width="128" height="10" fill="#cbb995"/>
+     <rect x="${x-10}" y="${y+112}" width="120" height="38" fill="none" stroke="#2a2420" stroke-width="3"/>${range(7,k=>`<path d="M${x-4+k*18} ${y+114} v34" stroke="#2a2420" stroke-width="2.5"/>`)}`;
+   const box=(x,w)=>`<rect x="${x}" y="566" width="${w}" height="40" rx="6" fill="#c9784f"/><rect x="${x}" y="566" width="${w}" height="8" fill="#a85f3c"/>
+     <g class="tige">${range(Math.floor(w/34),k=>`<path d="M${x+20+k*34} 568 q-6 -24 4 -44" stroke="#5f8a4a" stroke-width="5" fill="none"/><ellipse cx="${x+12+k*34}" cy="552" rx="16" ry="10" fill="#6f9a52"/>`)}</g>
+     ${range(Math.floor(w/34),k=>`<g>${range(5,j=>`<circle cx="${x+24+k*34+Math.cos(j*1.26)*9}" cy="${520+Math.sin(j*1.26)*9}" r="7" fill="${k%3===1?'#f3a3b5':'#d9443a'}"/>`)}<circle cx="${x+24+k*34}" cy="520" r="4" fill="#f3c96b"/></g>`)}`;
+   return `<svg class="bg" viewBox="0 0 1920 1080"><defs>${lampGrad}${gradV('blsky','#3b4677','#e8a98a')}</defs>
+  <rect width="1920" height="1080" fill="url(#blsky)"/>${stars(18,0,1920,10,140)}
+  <circle cx="1530" cy="48" r="30" fill="#fbeec8"/>
+  ${range(3,i=>`<path class="bird" d="M${-100-i*90} ${120+i*26} q12 -12 24 0 q12 -12 24 0" stroke="#2a2420" stroke-width="4" fill="none" stroke-linecap="round"/>`)}
+  <path d="M120 230 L200 140 H1720 L1800 230Z" fill="#7d8aa0"/>${range(15,i=>`<path d="M${250+i*100} 140 l-6 90" stroke="#6b778c" stroke-width="3"/>`)}
+  ${[330,760,1180,1590].map(x=>`<rect x="${x}" y="90" width="70" height="60" fill="#c98a6a"/><rect x="${x-6}" y="84" width="82" height="12" fill="#a8724e"/>${range(3,k=>`<rect x="${x+8+k*20}" y="66" width="12" height="20" fill="#b8552a"/>`)}`).join('')}
+  ${[420,960,1500].map(x=>`<path d="M${x-40} 230 V170 h80 V230" fill="#8f9bb0"/><rect x="${x-26}" y="180" width="52" height="40" fill="${x===960?'#ffd98a':'#3d4a6e'}"/><path d="M${x-50} 172 q50 -34 100 0" fill="#6b778c"/>`).join('')}
+  <rect x="120" y="230" width="1680" height="330" fill="#ede1c8"/>${range(12,i=>`<path d="M120 ${250+i*26} H1800" stroke="#e0d2b4" stroke-width="2"/>`)}
+  <rect x="120" y="230" width="1680" height="14" fill="#d9caad"/>
+  ${[[260,0,0],[480,1,0],[700,0,0],[1120,1,1],[1340,0,0],[1560,1,0]].map(([x,l,c])=>win(x,280,l,c)).join('')}
+  ${win(900,280,0,0)}
+  <rect x="0" y="230" width="120" height="330" fill="#d9caad"/><rect x="1800" y="230" width="120" height="330" fill="#d9caad"/>
+  <path d="M90 0 V560" stroke="#2a2420" stroke-width="3"/>
+  <path d="M60 60 Q960 150 1860 60" stroke="#2a2420" stroke-width="3" fill="none"/>${range(18,k=>{const t=(k+.5)/18,x=60+1800*t,y=60+180*t*(1-t);return `<circle class="bulbg" cx="${x}" cy="${y+12}" r="22" fill="#ffe6a3" opacity=".25"/><circle cx="${x}" cy="${y+12}" r="7" fill="${['#ffe6a3','#f3a37a','#fff3cf'][k%3]}"/>`;})}
+  <rect x="0" y="0" width="70" height="760" fill="#f4ead6"/><rect x="58" y="0" width="16" height="760" fill="#e0d2b4"/>
+  <path class="curtain" d="M70 0 h120 q-30 300 10 620 q-60 30 -130 0Z" fill="#fbf6ec" opacity=".75"/>
+  <rect x="1850" y="0" width="70" height="760" fill="#f4ead6"/><rect x="1846" y="0" width="16" height="760" fill="#e0d2b4"/>
+  <g id="leaves" data-pivot="top"><path d="M1650 0 v200" stroke="#6e4630" stroke-width="3"/><path d="M1610 200 h80 l-10 50 h-60Z" fill="#c9784f"/>
+   ${range(9,k=>`<path d="M${1620+k*8} 240 q${(k-4)*10} 60 ${(k-4)*6} ${110+k%3*30}" stroke="#5f9a4a" stroke-width="6" fill="none" stroke-linecap="round"/>`)}</g>
+  <rect x="0" y="556" width="1920" height="16" fill="#2a2420"/><rect x="0" y="606" width="1920" height="8" fill="#2a2420"/>
+  ${box(150,230)}${box(1540,230)}
+  ${range(48,i=>`<path d="M${20+i*40} 614 v102" stroke="#2a2420" stroke-width="4"/>`)}${range(24,i=>curl(40+i*80,630))}
+  <rect x="0" y="712" width="1920" height="10" fill="#2a2420"/>
+  ${range(10,()=>`<circle class="mote" cx="${rnd(300,1600)}" cy="${rnd(380,560)}" r="${rnd(2,3)}" fill="#fff1c4" opacity="0"/>`)}
+  <rect y="760" width="1920" height="320" fill="#c9784f"/>${range(16,i=>range(5,j=>`<rect x="${i*120+(j%2)*60+3}" y="${763+j*64}" width="114" height="58" rx="4" fill="${(i+j)%3?'#c47249':'#b8683f'}"/>`))}
+  <g class="lav"><path d="M1660 780 h120 l-14 130 h-92Z" fill="#b8683f"/>${[[-50,-10],[-30,-60],[0,-80],[30,-60],[50,-10]].map(([dx,dy])=>`<path d="M1720 782 Q${1720+dx*.4} ${740+dy} ${1720+dx} ${700+dy}" stroke="#4f8a5a" stroke-width="14" fill="none" stroke-linecap="round"/>`).join('')}</g>
+  ${TABLE('#3f5a4c','#2f4a3e')}${[300,1620].map(x=>`<path d="M${x} 762 c-10 60 -20 90 -30 120 M${x} 762 c10 60 20 90 30 120" stroke="#2a2420" stroke-width="7" fill="none"/>`).join('')}</svg>`;},
+  anim(tl){ sitAmb(tl); }},
+
+ primeur:{label:'45. Primeur du coin', html:()=>{
+   // neighbourhood greengrocer, sunny morning: white metro tiles over sage wood panelling, big shop window on the street
+   // (striped awning outside with a scalloped edge that flaps .flag, sunny façade opposite), stepped wooden crates of apples / pears /
+   // oranges / leeks on the left, chalkboard "Fruits de saison" + hanging scale on the right, paper bags + garlic braid swinging (.flag),
+   // basil pots (.tige), pendant lamps (.glow), dust in the sunbeam (.mote)
+   const tiles=`${range(14,r=>range(26,c=>`<rect x="${c*76-(r%2?38:0)}" y="${r*36}" width="72" height="32" rx="4" fill="#f7f2e6" stroke="#e3d9c4" stroke-width="2"/>`))}`;
+   const pendant=x=>`<path d="M${x} 0 v86" stroke="#3a2e28" stroke-width="4"/><circle class="glow" cx="${x}" cy="150" r="170" fill="url(#lg)" opacity=".5"/><path d="M${x-46} 140 Q${x} 70 ${x+46} 140Z" fill="#4f6e4b"/><ellipse cx="${x}" cy="140" rx="46" ry="8" fill="#3d573a"/><circle cx="${x}" cy="146" r="9" fill="#ffe9b8"/>`;
+   const fruit=(x,y,r,c,hl)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.28}" fill="${hl}" opacity=".7"/>`;
+   const apple=(x,y)=>`${fruit(x,y,17,pick(['#c8443a','#d9563f','#b8382f']),'#f3a28a')}<path d="M${x} ${y-16} q2 -8 6 -10" stroke="#5e3a28" stroke-width="3" fill="none"/>`;
+   const pear=(x,y)=>`<path d="M${x} ${y-24} c-8 0 -8 10 -12 16 c-8 8 -10 26 12 26 c22 0 20 -18 12 -26 c-4 -6 -4 -16 -12 -16Z" fill="${pick(['#c9c25a','#b7b54c','#d6c766'])}"/><path d="M${x} ${y-24} v-8" stroke="#5e3a28" stroke-width="3"/>`;
+   const orange=(x,y)=>fruit(x,y,16,pick(['#f08a2e','#e9792a']),'#ffc98a');
+   const lemon=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="17" ry="13" fill="#f3d55a"/><ellipse cx="${x-5}" cy="${y-4}" rx="5" ry="3" fill="#fff3b0" opacity=".8"/>`;
+   const crate=(x,y,w,f,label)=>{let s='';for(let k=0;k<Math.floor((w-20)/30);k++)for(let j=0;j<2;j++)s+=f(x+24+k*30+(j?15:0),y+6-j*18);
+     return `<g>${s}<rect x="${x}" y="${y}" width="${w}" height="54" fill="#c99a62"/><path d="M${x} ${y+18} h${w} M${x} ${y+36} h${w}" stroke="#a87c48" stroke-width="4"/><rect x="${x}" y="${y}" width="${w}" height="54" fill="none" stroke="#8a6238" stroke-width="4"/>
+       <rect x="${x+w/2-44}" y="${y+12}" width="88" height="30" rx="4" fill="#fbf6ec" stroke="#3a2e28" stroke-width="2"/><text x="${x+w/2}" y="${y+34}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="18" fill="#3a2e28">${label}</text></g>`;};
+   const leeks=(x,y)=>`<g>${range(7,k=>`<path d="M${x+20+k*24} ${y+10} v-70" stroke="#f2efe2" stroke-width="16" stroke-linecap="round"/><path d="M${x+20+k*24} ${y-56} q-14 -40 -20 -70 M${x+20+k*24} ${y-56} q10 -44 22 -66" stroke="#4f8a4a" stroke-width="9" fill="none" stroke-linecap="round"/>`)}
+     <rect x="${x}" y="${y}" width="200" height="54" fill="#c99a62"/><path d="M${x} ${y+18} h200 M${x} ${y+36} h200" stroke="#a87c48" stroke-width="4"/><rect x="${x}" y="${y}" width="200" height="54" fill="none" stroke="#8a6238" stroke-width="4"/></g>`;
+   const bag=(x,y)=>`<g class="flag"><path d="M${x} ${y} v20" stroke="#3a2e28" stroke-width="3"/><path d="M${x-26} ${y+20} h52 l-6 76 h-40Z" fill="#d8b98a"/><path d="M${x-26} ${y+20} l8 10 l8 -10 l8 10 l8 -10 l8 10 l8 -10" stroke="#b8955f" stroke-width="3" fill="none"/></g>`;
+   const garlic=(x,y)=>`<g class="flag"><path d="M${x} ${y} v40" stroke="#c9b07a" stroke-width="6"/>${range(5,k=>`<path d="M${x+(k%2?10:-10)} ${y+46+k*28} c-16 0 -18 -22 0 -30 c18 8 16 30 0 30Z" fill="#f4ecdc" stroke="#cdbf9e" stroke-width="2"/>`)}</g>`;
+   const basil=x=>`<g><path d="M${x-30} 716 l6 -60 h48 l6 60Z" fill="#c9784f"/><rect x="${x-34}" y="650" width="68" height="12" rx="3" fill="#b0663f"/>
+     <g class="tige">${range(7,k=>{const a=-60+k*20,len=rnd(40,70),ex=x+Math.sin(a*Math.PI/180)*len,ey=650-Math.cos(a*Math.PI/180)*len;return `<path d="M${x} 652 Q${(x+ex)/2} ${ey+20} ${ex} ${ey}" stroke="#5f8a4a" stroke-width="4" fill="none"/><ellipse cx="${ex}" cy="${ey}" rx="16" ry="10" fill="${pick(['#6f9a52','#5f8a44','#7fae5e'])}" transform="rotate(${a} ${ex} ${ey})"/>`;})}</g></g>`;
+   return `<svg class="bg" viewBox="0 0 1920 1080"><defs>${lampGrad}${gradV('prsky','#bfe0ee','#f3ecd2')}
+   <linearGradient id="prbeam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs>
+  <rect width="1920" height="1080" fill="#f1e8d4"/>${tiles}
+  <rect y="470" width="1920" height="250" fill="#7f9a78"/><rect y="462" width="1920" height="14" fill="#5f7a58"/>${range(16,i=>`<path d="M${i*124} 476 V720" stroke="#6f8a68" stroke-width="5"/>`)}
+  <g><rect x="690" y="90" width="540" height="372" fill="url(#prsky)"/>
+    <rect x="690" y="250" width="540" height="212" fill="#e7c9a0"/>${range(6,i=>`<rect x="${716+i*88}" y="${282+(i%2)*10}" width="52" height="80" rx="4" fill="#9cb8c8"/><rect x="${712+i*88}" y="${364+(i%2)*10}" width="60" height="8" fill="#c9a67a"/>`)}
+    <circle cx="1150" cy="140" r="36" fill="#fff1b8"/><path d="M690 430 h540 v32 h-540Z" fill="#cdbfa4"/>
+    <g class="flag"><path d="M690 90 h540 v64 h-540Z" fill="#fbf6ec"/>${range(9,i=>`<rect x="${690+i*60}" y="90" width="30" height="64" fill="#4f7a4b"/>`)}<path d="M690 154 ${range(18,i=>`q15 22 30 0`)}" fill="#fbf6ec" stroke="#4f7a4b" stroke-width="4"/></g>
+    <path d="M960 90 V462" stroke="#f7f1e2" stroke-width="14"/><rect x="690" y="90" width="540" height="372" fill="none" stroke="#3f5a3c" stroke-width="18"/>
+    <text x="960" y="232" text-anchor="middle" font-family="Playfair Display, Fraunces, serif" font-style="italic" font-weight="700" font-size="40" fill="#c9a24a" opacity=".9">Fruits &amp; Légumes</text></g>
+  <path d="M690 462 L470 1080 H1080 L1230 462Z" fill="url(#prbeam)" opacity=".5"/>
+  ${pendant(420)}${pendant(1500)}
+  ${garlic(600,0)}${bag(1290,0)}${bag(1350,0)}
+  <g><rect x="40" y="380" width="560" height="16" rx="4" fill="#6e4a30"/><path d="M60 396 v320 M580 396 v320" stroke="#6e4a30" stroke-width="14"/>
+    ${crate(50,320,260,apple,'Pommes')}${crate(320,320,270,pear,'Poires')}
+    ${crate(50,520,260,orange,'Oranges')}${leeks(330,520)}
+    <rect x="40" y="580" width="560" height="14" rx="4" fill="#6e4a30"/></g>
+  <g transform="translate(1520 190)"><rect x="-10" y="-10" width="340" height="300" rx="10" fill="#8a6238"/><rect width="320" height="280" rx="6" fill="#2f3a33"/>
+    <text x="160" y="56" text-anchor="middle" font-family="Playfair Display, Fraunces, serif" font-style="italic" font-weight="700" font-size="36" fill="#f6f0e0">Fruits de saison</text>
+    <path d="M50 74 h220" stroke="#f3c96b" stroke-width="3"/>
+    ${[['Pommes','2,90 €'],['Poires','3,40 €'],['Poireaux','1,80 €'],['Clémentines','3,20 €']].map(([a,b],i)=>`<text x="34" y="${126+i*42}" font-family="Nunito" font-weight="700" font-size="24" fill="#f6f0e0">${a}</text><text x="290" y="${126+i*42}" text-anchor="end" font-family="Nunito" font-weight="800" font-size="24" fill="#f3c96b">${b}</text>`).join('')}</g>
+  <g transform="translate(1520 470)"><rect x="-120" y="150" width="380" height="96" rx="6" fill="#6e4a30"/>
+    <path d="M70 150 v-70" stroke="#8a8f94" stroke-width="10"/><circle cx="70" cy="58" r="52" fill="#f7f1e2" stroke="#8a8f94" stroke-width="10"/><path d="M70 58 l22 -30" stroke="#c8443a" stroke-width="5" stroke-linecap="round"/>${range(9,i=>{const a=(-150+i*15)*Math.PI/180;return `<path d="M${70+Math.cos(a)*40} ${58+Math.sin(a)*40} L${70+Math.cos(a)*46} ${58+Math.sin(a)*46}" stroke="#3a2e28" stroke-width="3"/>`;})}
+    <path d="M0 150 h140 l-18 -24 h-104Z" fill="#a9adb2"/>${apple(40,112)}${apple(70,108)}${apple(100,114)}
+    ${range(4,i=>lemon(180+i*24,140-(i%2)*12))}</g>
+  ${basil(660)}${basil(1260)}
+  ${range(14,()=>`<circle class="mote" cx="${rnd(720,1180)}" cy="${rnd(480,700)}" r="${rnd(2,4)}" fill="#fff3c4" opacity="0"/>`)}
+  <rect y="716" width="1920" height="364" fill="#e9dcc2"/>${range(17,i=>range(6,j=>`<rect x="${i*120+(j%2)*60-60+3}" y="${720+j*60+3}" width="114" height="54" fill="${(i+j)%2?'#d6c4a2':'#efe4cc'}"/>`))}
+  ${TABLE('#c8a06a','#a07a48')}</svg>`;},
+  anim(tl){ sitAmb(tl); }},
 
  /* ---------------- 5 cảnh đi bộ mới ---------------- */
  canal:{label:'25. Canal Saint-Martin (đi dạo)', walk:true, html:()=>{
