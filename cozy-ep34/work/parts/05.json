@@ -1,0 +1,359 @@
+[
+ {
+  "who": "mat",
+  "fr": "« J'ai pris l'habitude",
+  "en": "\"I've got into the habit"
+ },
+ {
+  "who": "mat",
+  "fr": "de lire deux pages dans le bus. »",
+  "en": "of reading two pages on the bus.\""
+ },
+ {
+  "who": "lea",
+  "fr": "« Avoir quelque chose sous la main ».",
+  "en": "\"Avoir quelque chose sous la main\".",
+  "board": {
+   "mode": "quiz",
+   "bg": "carnet",
+   "q": "« Avoir quelque chose sous la main », c'est…",
+   "options": [
+    "l'avoir tout près, prêt à servir",
+    "le tenir dans la main",
+    "l'avoir oublié"
+   ],
+   "answer": 0,
+   "reveal": 3,
+   "explain": "Je garde un crayon sous la main."
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "Mathieu voulait trouver facilement",
+  "en": "Mathieu wanted to easily find"
+ },
+ {
+  "who": "lea",
+  "fr": "de quoi déjeuner.",
+  "en": "something for lunch."
+ },
+ {
+  "who": "lea",
+  "fr": "Quand une chose est sous la main,",
+  "en": "When something is \"sous la main\","
+ },
+ {
+  "who": "lea",
+  "fr": "elle est tout près et prête à servir.",
+  "en": "it's close by and ready to use.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "« Je garde un crayon sous la main",
+  "en": "\"I keep a pencil handy"
+ },
+ {
+  "who": "mat",
+  "fr": "pour noter les mots nouveaux. »",
+  "en": "to write down new words.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Dites-le une fois.",
+  "en": "Say it once."
+ },
+ {
+  "who": "mat",
+  "fr": "« Je garde un crayon sous la main. »",
+  "en": "\"I keep a pencil handy.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Ensuite, « décrocher ».",
+  "en": "Next, \"décrocher\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Quand je ferme l'ordinateur",
+  "en": "When I close the computer"
+ },
+ {
+  "who": "lea",
+  "fr": "et que je laisse vraiment le boulot derrière moi,",
+  "en": "and really leave work behind me,"
+ },
+ {
+  "who": "lea",
+  "fr": "je décroche.",
+  "en": "I switch off."
+ },
+ {
+  "who": "mat",
+  "fr": "« Le samedi, jardiner m'aide à décrocher. »",
+  "en": "\"On Saturdays, gardening helps me switch off.\"",
+  "illus": "nature",
+  "label": "jardiner"
+ },
+ {
+  "who": "mat",
+  "fr": "À vous.",
+  "en": "Your turn."
+ },
+ {
+  "who": "mat",
+  "fr": "« Jardiner m'aide à décrocher. »",
+  "en": "\"Gardening helps me switch off.\""
+ },
+ {
+  "who": "lea",
+  "fr": "« Reprendre le fil ».",
+  "en": "\"Reprendre le fil\".",
+  "board": {
+   "mode": "fill",
+   "bg": "craie",
+   "sentence": "Attends, je ___ le fil.",
+   "answer": "reprends",
+   "hint": "reprendre le fil",
+   "en": "Hang on, let me pick up the thread.",
+   "reveal": 5
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai repris ma promenade après une journée",
+  "en": "I went back to my walk after a day"
+ },
+ {
+  "who": "lea",
+  "fr": "où je n'étais pas sortie.",
+  "en": "when I hadn't gone out."
+ },
+ {
+  "who": "lea",
+  "fr": "On peut reprendre le fil d'une activité,",
+  "en": "You can pick up the thread of an activity,"
+ },
+ {
+  "who": "lea",
+  "fr": "d'une histoire ou d'une conversation.",
+  "en": "a story or a conversation."
+ },
+ {
+  "who": "mat",
+  "fr": "« Attends, je reprends le fil.",
+  "en": "\"Hang on, let me pick up the thread."
+ },
+ {
+  "who": "mat",
+  "fr": "On parlait de ton frère. »",
+  "en": "We were talking about your brother.\"",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Répétez juste le début.",
+  "en": "Repeat just the beginning."
+ },
+ {
+  "who": "mat",
+  "fr": "« Attends, je reprends le fil. »",
+  "en": "\"Hang on, let me pick up the thread.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Et enfin, « une marge de manœuvre ».",
+  "en": "And finally, \"une marge de manœuvre\"."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est la liberté qu'on a pour modifier un plan",
+  "en": "It's the freedom you have to change a plan"
+ },
+ {
+  "who": "lea",
+  "fr": "ou choisir une autre façon de faire.",
+  "en": "or choose another way of doing things."
+ },
+ {
+  "who": "mat",
+  "fr": "« Je pars un peu plus tôt pour avoir",
+  "en": "\"I leave a bit earlier to have"
+ },
+ {
+  "who": "mat",
+  "fr": "une marge de manœuvre si le bus est en retard. »",
+  "en": "some leeway in case the bus is late.\""
+ },
+ {
+  "who": "mat",
+  "fr": "On répète doucement.",
+  "en": "Let's repeat it slowly."
+ },
+ {
+  "who": "mat",
+  "fr": "« Pour avoir une marge de manœuvre. »",
+  "en": "\"To have some leeway.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Vous en reconnaissez une que vous",
+  "en": "Do you recognise one",
+  "board": {
+   "mode": "match",
+   "bg": "liege",
+   "title": "On récapitule !",
+   "pairs": [
+    [
+     "prendre l'habitude de",
+     "to get into the habit of"
+    ],
+    [
+     "sous la main",
+     "to hand"
+    ],
+    [
+     "décrocher",
+     "to switch off"
+    ],
+    [
+     "reprendre le fil",
+     "to pick up the thread"
+    ],
+    [
+     "une marge de manœuvre",
+     "leeway"
+    ]
+   ],
+   "reveal": 3
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "pourriez employer aujourd'hui ?",
+  "en": "you could use today?"
+ },
+ {
+  "who": "lea",
+  "fr": "Essayez de la glisser dans votre propre phrase",
+  "en": "Try to slip it into your own sentence"
+ },
+ {
+  "who": "lea",
+  "fr": "avant de passer à autre chose.",
+  "en": "before moving on to something else.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Si vous avez envie d'écrire votre phrase,",
+  "en": "If you feel like writing your sentence,"
+ },
+ {
+  "who": "mat",
+  "fr": "on vous lit.",
+  "en": "we read them."
+ },
+ {
+  "who": "mat",
+  "fr": "« J'aimerais prendre l'habitude",
+  "en": "\"I'd like to get into the habit"
+ },
+ {
+  "who": "mat",
+  "fr": "de marcher après le déjeuner",
+  "en": "of walking after lunch"
+ },
+ {
+  "who": "mat",
+  "fr": "parce que j'ai besoin de prendre l'air. »",
+  "en": "because I need some fresh air.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Chez vous, ça donnera peut-être quelque chose",
+  "en": "For you, it might come out"
+ },
+ {
+  "who": "mat",
+  "fr": "de très différent.",
+  "en": "very differently."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous pouvez aussi raconter un jour",
+  "en": "You can also tell us about a day"
+ },
+ {
+  "who": "lea",
+  "fr": "où vous avez repris le fil.",
+  "en": "when you picked up the thread."
+ },
+ {
+  "who": "lea",
+  "fr": "On se souvient vite du jour où on a oublié.",
+  "en": "We quickly remember the day we forgot."
+ },
+ {
+  "who": "lea",
+  "fr": "Le lendemain mérite aussi sa petite histoire.",
+  "en": "The next day deserves its little story too."
+ },
+ {
+  "who": "mat",
+  "fr": "Et si ces conversations font déjà partie",
+  "en": "And if these conversations are already part"
+ },
+ {
+  "who": "mat",
+  "fr": "de votre trajet ou de votre pause,",
+  "en": "of your commute or your break,"
+ },
+ {
+  "who": "mat",
+  "fr": "vous pouvez vous abonner à The Cozy French.",
+  "en": "you can subscribe to The Cozy French."
+ },
+ {
+  "who": "mat",
+  "fr": "On se retrouve ici pour le prochain épisode.",
+  "en": "See you here for the next episode."
+ },
+ {
+  "who": "lea",
+  "fr": "Merci d'avoir passé ce moment avec nous.",
+  "en": "Thanks for spending this time with us.",
+  "emote": "coeur"
+ },
+ {
+  "who": "lea",
+  "fr": "Prends soin de toi, Mathieu.",
+  "en": "Take care, Mathieu."
+ },
+ {
+  "who": "lea",
+  "fr": "Et prenez soin de vous, où que vous soyez.",
+  "en": "And take care, wherever you are."
+ },
+ {
+  "who": "mat",
+  "fr": "À bientôt ! Bon.",
+  "en": "See you soon! Right."
+ },
+ {
+  "who": "mat",
+  "fr": "Je crois que je vais enfin manger ma pomme.",
+  "en": "I think I'm finally going to eat my apple."
+ },
+ {
+  "who": "lea",
+  "fr": "Pense à enlever la chaussette.",
+  "en": "Remember to take off the sock.",
+  "react": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Merci. Petit à petit, j'apprends.",
+  "en": "Thanks. Little by little, I'm learning."
+ }
+]

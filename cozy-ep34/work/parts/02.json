@@ -1,0 +1,550 @@
+[
+ {
+  "who": "lea",
+  "fr": "Si je peux, je le fais plus tard.",
+  "en": "If I can, I do it later."
+ },
+ {
+  "who": "lea",
+  "fr": "Sinon, je saute un jour.",
+  "en": "If not, I skip a day."
+ },
+ {
+  "who": "lea",
+  "fr": "Avant, dès que je sautais un jour,",
+  "en": "Before, as soon as I skipped a day,"
+ },
+ {
+  "who": "lea",
+  "fr": "je voulais tout rattraper le lendemain.",
+  "en": "I wanted to make it all up the next day."
+ },
+ {
+  "who": "mat",
+  "fr": "Rattraper toute une semaine",
+  "en": "Making up a whole week"
+ },
+ {
+  "who": "mat",
+  "fr": "de marche un dimanche sous la pluie,",
+  "en": "of walking on a rainy Sunday,"
+ },
+ {
+  "who": "mat",
+  "fr": "c'est ambitieux.",
+  "en": "that's ambitious.",
+  "emote": "rire",
+  "react": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "C'est surtout un bon moyen",
+  "en": "It's mostly a good way"
+ },
+ {
+  "who": "lea",
+  "fr": "de rester sous le plaid.",
+  "en": "to stay under the blanket."
+ },
+ {
+  "who": "lea",
+  "fr": "Cette fois, je suis partie",
+  "en": "This time, I started"
+ },
+ {
+  "who": "lea",
+  "fr": "d'un trajet que je faisais déjà.",
+  "en": "from a trip I was already making."
+ },
+ {
+  "who": "lea",
+  "fr": "Petit à petit,",
+  "en": "Little by little,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai [pris l'habitude]",
+  "en": "I got into the habit"
+ },
+ {
+  "who": "lea",
+  "fr": "d'attraper mes clés après le déjeuner.",
+  "en": "of grabbing my keys after lunch."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça me rappelle ce que je fais le soir.",
+  "en": "That reminds me of what I do at night."
+ },
+ {
+  "who": "mat",
+  "fr": "Pour [décompresser,] j'ai un petit trajet",
+  "en": "To unwind, I have a little walk"
+ },
+ {
+  "who": "mat",
+  "fr": "entre l'arrêt de bus et chez moi.",
+  "en": "between the bus stop and my place."
+ },
+ {
+  "who": "mat",
+  "fr": "Certains jours, je ne rallonge rien.",
+  "en": "Some days, I don't make it any longer."
+ },
+ {
+  "who": "mat",
+  "fr": "Je prends juste cette rue-là.",
+  "en": "I just take that one street."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah oui, celle où tu regardes les menus ?",
+  "en": "Oh yes, the one where you read the menus?"
+ },
+ {
+  "who": "mat",
+  "fr": "Évidemment. Je fais travailler les jambes",
+  "en": "Of course. I work my legs",
+  "illus": "sport",
+  "label": "les jambes"
+ },
+ {
+  "who": "mat",
+  "fr": "et mon vocabulaire de bistrot.",
+  "en": "and my bistro vocabulary."
+ },
+ {
+  "who": "lea",
+  "fr": "Si vous essayez de parler plus souvent",
+  "en": "If you're trying to speak more often",
+  "board": {
+   "mode": "steps",
+   "bg": "carnet",
+   "title": "Parler en marchant",
+   "items": [
+    {
+     "text": "choisir un bout de trajet",
+     "at": 2
+    },
+    {
+     "text": "raconter à voix basse",
+     "at": 3
+    },
+    {
+     "text": "une chose que vous avez vue",
+     "at": 4
+    },
+    {
+     "text": "une phrase complète",
+     "at": 7
+    }
+   ]
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "en français, vous pouvez faire pareil.",
+  "en": "in French, you can do the same."
+ },
+ {
+  "who": "lea",
+  "fr": "Choisissez un bout de trajet",
+  "en": "Pick a stretch of your journey"
+ },
+ {
+  "who": "lea",
+  "fr": "et racontez à voix basse",
+  "en": "and describe, under your breath,"
+ },
+ {
+  "who": "lea",
+  "fr": "une chose que vous avez vue.",
+  "en": "one thing you've seen."
+ },
+ {
+  "who": "mat",
+  "fr": "« Le chien de la pharmacie attend quelqu'un. »",
+  "en": "\"The chemist's dog is waiting for someone.\""
+ },
+ {
+  "who": "mat",
+  "fr": "C'est peut-être faux,",
+  "en": "It might be wrong,"
+ },
+ {
+  "who": "mat",
+  "fr": "mais c'est une phrase complète.",
+  "en": "but it's a full sentence.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Tu sais ce que j'aime bien,",
+  "en": "You know what I like,"
+ },
+ {
+  "who": "mat",
+  "fr": "un jour où je n'ai pas envie de ressortir ?",
+  "en": "on a day I don't feel like going out again?"
+ },
+ {
+  "who": "mat",
+  "fr": "Aller chercher le pain avec quelqu'un.",
+  "en": "Going to get bread with someone.",
+  "illus": "courses",
+  "label": "le pain"
+ },
+ {
+  "who": "mat",
+  "fr": "Je pars plus facilement",
+  "en": "I leave more easily"
+ },
+ {
+  "who": "mat",
+  "fr": "quand une personne m'attend en bas.",
+  "en": "when someone's waiting for me downstairs."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi aussi, à condition qu'elle",
+  "en": "Me too, as long as they"
+ },
+ {
+  "who": "lea",
+  "fr": "marche à mon rythme.",
+  "en": "walk at my pace."
+ },
+ {
+  "who": "lea",
+  "fr": "Une collègue m'a dit un jour",
+  "en": "A colleague once said to me"
+ },
+ {
+  "who": "lea",
+  "fr": "« On va juste prendre l'air ».",
+  "en": "\"We're just getting some fresh air\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Au bout de trois minutes,",
+  "en": "After three minutes,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'étais déjà loin derrière.",
+  "en": "I was already way behind."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle avait du pain à aller chercher ?",
+  "en": "Did she have bread to go and get?",
+  "emote": "question"
+ },
+ {
+  "who": "lea",
+  "fr": "Elle avait un train à prendre.",
+  "en": "She had a train to catch.",
+  "illus": "voyage",
+  "label": "un train"
+ },
+ {
+  "who": "lea",
+  "fr": "En même temps, elle aurait pu me le dire avant.",
+  "en": "Then again, she could have told me before.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "Alors si j'invite un ami,",
+  "en": "So if I invite a friend,",
+  "board": {
+   "mode": "word",
+   "bg": "liege",
+   "note": "= la liberté de dire oui, non ou plus tard",
+   "icon": "amis"
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "je lui dis « Je fais un petit tour, tu viens ? »",
+  "en": "I say \"I'm going for a little walk, coming?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Ça lui laisse [une marge de manœuvre.]",
+  "en": "It gives them some room to manoeuvre."
+ },
+ {
+  "who": "mat",
+  "fr": "Il peut dire oui,",
+  "en": "They can say yes,"
+ },
+ {
+  "who": "mat",
+  "fr": "proposer une autre heure ou rester tranquille.",
+  "en": "suggest another time or stay put.",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Et si vous voulez retenir la question,",
+  "en": "And if you want to remember the question,"
+ },
+ {
+  "who": "lea",
+  "fr": "répétez-la telle quelle.",
+  "en": "repeat it word for word."
+ },
+ {
+  "who": "lea",
+  "fr": "« Je fais un petit tour, tu viens ? »",
+  "en": "\"I'm going for a little walk, coming?\""
+ },
+ {
+  "who": "lea",
+  "fr": "Ça fonctionne aussi pour une pause café.",
+  "en": "It works for a coffee break too.",
+  "illus": "cafe",
+  "label": "une pause café"
+ },
+ {
+  "who": "lea",
+  "fr": "Et chez vous, quel trajet est assez court",
+  "en": "And for you, which walk is short enough"
+ },
+ {
+  "who": "lea",
+  "fr": "pour avoir encore envie de le faire",
+  "en": "that you'd still want to do it"
+ },
+ {
+  "who": "lea",
+  "fr": "un jour bien rempli ?",
+  "en": "on a really busy day?"
+ },
+ {
+  "who": "mat",
+  "fr": "Bon, mardi.",
+  "en": "Right, Tuesday."
+ },
+ {
+  "who": "mat",
+  "fr": "Je [m'étais mis en tête] de cuisiner à l'avance",
+  "en": "I'd got it into my head to cook ahead"
+ },
+ {
+  "who": "mat",
+  "fr": "pour toute la semaine.",
+  "en": "for the whole week."
+ },
+ {
+  "who": "mat",
+  "fr": "Dimanche, j'ouvre le placard",
+  "en": "On Sunday, I open the cupboard"
+ },
+ {
+  "who": "mat",
+  "fr": "et je sors huit boîtes.",
+  "en": "and take out eight boxes."
+ },
+ {
+  "who": "lea",
+  "fr": "Pour une personne ?",
+  "en": "For one person?",
+  "emote": "surpris"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Enfin, sept boîtes pour une personne",
+  "en": "Yes. Well, seven boxes for one person"
+ },
+ {
+  "who": "mat",
+  "fr": "et une pour ce que j'aurais oublié de compter.",
+  "en": "and one for whatever I'd forgotten to count."
+ },
+ {
+  "who": "mat",
+  "fr": "J'avais aussi sorti un carnet",
+  "en": "I'd also got out a notebook"
+ },
+ {
+  "who": "mat",
+  "fr": "pour faire un tableau.",
+  "en": "to make a chart."
+ },
+ {
+  "who": "lea",
+  "fr": "Et dans les boîtes ?",
+  "en": "And what was in the boxes?"
+ },
+ {
+  "who": "mat",
+  "fr": "On y vient.",
+  "en": "I'm getting there."
+ },
+ {
+  "who": "mat",
+  "fr": "Je cherche les couvercles.",
+  "en": "I look for the lids."
+ },
+ {
+  "who": "mat",
+  "fr": "Trois sont trop grands.",
+  "en": "Three are too big."
+ },
+ {
+  "who": "mat",
+  "fr": "Deux ne vont avec rien.",
+  "en": "Two don't go with anything."
+ },
+ {
+  "who": "mat",
+  "fr": "L'un d'eux porte un autocollant",
+  "en": "One of them has a sticker on it"
+ },
+ {
+  "who": "mat",
+  "fr": "qui dit « feutres ».",
+  "en": "that says \"felt-tip pens\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, les feutres ont eu droit à une boîte.",
+  "en": "Oh, the felt-tips got their own box."
+ },
+ {
+  "who": "mat",
+  "fr": "Ils anticipent mieux que moi.",
+  "en": "They plan ahead better than I do."
+ },
+ {
+  "who": "mat",
+  "fr": "Finalement, j'ai passé une heure",
+  "en": "In the end, I spent an hour"
+ },
+ {
+  "who": "mat",
+  "fr": "à préparer deux déjeuners.",
+  "en": "making two lunches."
+ },
+ {
+  "who": "mat",
+  "fr": "Mardi, j'ai renversé le deuxième dans le métro.",
+  "en": "On Tuesday, I spilled the second one on the metro."
+ },
+ {
+  "who": "lea",
+  "fr": "Dans la boîte sans couvercle ?",
+  "en": "In the box with no lid?"
+ },
+ {
+  "who": "mat",
+  "fr": "Avec un couvercle presque compatible.",
+  "en": "With an almost compatible lid."
+ },
+ {
+  "who": "mat",
+  "fr": "La nuance est importante,",
+  "en": "The difference matters,"
+ },
+ {
+  "who": "mat",
+  "fr": "surtout sur un pantalon clair.",
+  "en": "especially on light trousers."
+ },
+ {
+  "who": "lea",
+  "fr": "Alors tu as laissé tomber ?",
+  "en": "So you gave up?"
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai laissé tomber les huit boîtes.",
+  "en": "I gave up on the eight boxes.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "[En revanche,] j'avais remarqué un truc.",
+  "en": "On the other hand, I'd noticed something."
+ },
+ {
+  "who": "mat",
+  "fr": "Quand j'avais un vrai déjeuner sous la main,",
+  "en": "When I had a proper lunch to hand,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'arrivais moins affamé",
+  "en": "I got to my three o'clock meeting"
+ },
+ {
+  "who": "mat",
+  "fr": "au rendez-vous de quinze heures.",
+  "en": "less starving.",
+  "illus": "rendezvous",
+  "label": "le rendez-vous"
+ },
+ {
+  "who": "lea",
+  "fr": "Et tu pensais à autre chose qu'au menu ?",
+  "en": "And you thought about something besides the menu?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Il faut dire qu'une fois,",
+  "en": "Yes. I have to say that once,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'avais demandé à une collègue",
+  "en": "I'd asked a colleague"
+ },
+ {
+  "who": "mat",
+  "fr": "de me transférer « la quiche »",
+  "en": "to forward me \"the quiche\""
+ },
+ {
+  "who": "mat",
+  "fr": "au lieu de « la fiche ».",
+  "en": "instead of \"the file\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu avais faim à ce point ?",
+  "en": "You were that hungry?",
+  "emote": "surpris"
+ },
+ {
+  "who": "mat",
+  "fr": "En plus, elle m'a envoyé la fiche.",
+  "en": "And on top of that, she sent me the file."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai été déçu deux fois.",
+  "en": "I was disappointed twice."
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce qui a fini par tenir ?",
+  "en": "What ended up sticking?"
+ },
+ {
+  "who": "mat",
+  "fr": "Au marché, j'ai acheté des pommes",
+  "en": "At the market, I bought some apples"
+ },
+ {
+  "who": "mat",
+  "fr": "que j'avais vraiment envie de manger.",
+  "en": "I really wanted to eat."
+ },
+ {
+  "who": "mat",
+  "fr": "J'en ai mis une à côté de mes clés.",
+  "en": "I put one next to my keys."
+ }
+]

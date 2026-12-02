@@ -1,0 +1,950 @@
+[
+ {
+  "c": [
+   0,
+   9
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 0,
+    "w": "Bonjour",
+    "do": "title",
+    "text": "The Cozy French",
+    "sub": "Les petites habitudes qui font du bien",
+    "y": 290,
+    "mark": "Cozy",
+    "until": {
+     "c": 6,
+     "w": "Ici"
+    }
+   },
+   {
+    "c": 4,
+    "w": "Léa.",
+    "do": "write",
+    "text": "Léa",
+    "x": 640,
+    "y": 600,
+    "size": 110,
+    "color": "#b8552a",
+    "until": {
+     "c": 6,
+     "w": "Ici"
+    }
+   },
+   {
+    "c": 5,
+    "w": "Mathieu.",
+    "do": "write",
+    "text": "Mathieu",
+    "x": 1280,
+    "y": 600,
+    "size": 110,
+    "color": "#5b7398",
+    "until": {
+     "c": 6,
+     "w": "Ici"
+    }
+   },
+   {
+    "c": 6,
+    "w": "apprend",
+    "do": "icons",
+    "y": 360,
+    "items": [
+     {
+      "icon": "x:home",
+      "label": "la vie quotidienne",
+      "c": 7,
+      "w": "vie"
+     },
+     {
+      "icon": "amis",
+      "label": "de vraies conversations",
+      "c": 8,
+      "w": "conversations"
+     },
+     {
+      "icon": "x:e-happy",
+      "label": "un rythme facile",
+      "c": 9,
+      "w": "rythme"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   14,
+   24
+  ],
+  "place": "papier",
+  "tag": "Mathieu|son goûter",
+  "beats": [
+   {
+    "c": 14,
+    "w": "pomme",
+    "do": "draw",
+    "icon": "k:pomme",
+    "x": 430,
+    "y": 330,
+    "size": 260,
+    "label": "une pomme"
+   },
+   {
+    "c": 16,
+    "w": "chaussette",
+    "do": "draw",
+    "icon": "k:chaussette",
+    "x": 960,
+    "y": 330,
+    "size": 260,
+    "label": "une chaussette propre"
+   },
+   {
+    "c": 19,
+    "w": "clés",
+    "do": "draw",
+    "icon": "k:clef",
+    "x": 1490,
+    "y": 330,
+    "size": 240,
+    "label": "la forme de mes clés"
+   },
+   {
+    "c": 22,
+    "w": "pomme",
+    "do": "stamp",
+    "text": "La pomme en chaussette",
+    "x": 960,
+    "y": 610,
+    "color": "#b8552a"
+   },
+   {
+    "c": 24,
+    "w": "survécu",
+    "do": "note",
+    "text": "Résolution de janvier : toujours vivante !",
+    "x": 1480,
+    "y": 620,
+    "rot": 3
+   }
+  ]
+ },
+ {
+  "c": [
+   27,
+   32
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 27,
+    "w": "niveaux",
+    "do": "stamp",
+    "text": "B1 · B2",
+    "x": 1500,
+    "y": 250,
+    "color": "#5b7398"
+   },
+   {
+    "c": 28,
+    "w": "apprendre",
+    "do": "list",
+    "title": "Aujourd'hui",
+    "x": 760,
+    "y": 400,
+    "items": [
+     {
+      "text": "parler d'une habitude",
+      "icon": "x:calendar",
+      "c": 28,
+      "w": "habitude"
+     },
+     {
+      "text": "dire ce qui nous bloque",
+      "icon": "x:warning",
+      "c": 29,
+      "w": "bloque"
+     },
+     {
+      "text": "expliquer comment on reprend",
+      "icon": "x:steps",
+      "c": 30,
+      "w": "reprend"
+     },
+     {
+      "text": "parler à voix haute",
+      "icon": "x:microphone",
+      "c": 32,
+      "w": "voix"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   36,
+   41
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 36,
+    "w": "habitude",
+    "do": "title",
+    "text": "Une habitude ?",
+    "y": 200,
+    "mark": "habitude"
+   },
+   {
+    "c": 37,
+    "w": "déjeuner",
+    "do": "icons",
+    "y": 430,
+    "items": [
+     {
+      "icon": "repas",
+      "label": "un vrai déjeuner"
+     },
+     {
+      "icon": "nature",
+      "label": "une petite marche",
+      "c": 37,
+      "w": "marche"
+     },
+     {
+      "icon": "sommeil",
+      "label": "se coucher plus tôt",
+      "c": 38,
+      "w": "coucher"
+     }
+    ]
+   },
+   {
+    "c": 40,
+    "w": "vraie",
+    "do": "stamp",
+    "text": "La vraie vie",
+    "x": 960,
+    "y": 650,
+    "color": "#c8553d"
+   },
+   {
+    "c": 41,
+    "w": "mardi",
+    "do": "write",
+    "text": "… dès mardi !",
+    "x": 1450,
+    "y": 650,
+    "size": 70,
+    "color": "#5b7398"
+   }
+  ]
+ },
+ {
+  "c": [
+   44,
+   48
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 44,
+    "w": "commentaire",
+    "do": "chat",
+    "x": 960,
+    "y": 400,
+    "title": "Vos commentaires",
+    "msgs": [
+     {
+      "text": "J'aimerais prendre l'habitude de…",
+      "c": 45,
+      "w": "J'aimerais",
+      "hearts": 3,
+      "heartsAt": {
+       "c": 46,
+       "w": "mots"
+      }
+     },
+     {
+      "text": "J'ai abandonné une résolution…",
+      "c": 47,
+      "w": "abandonné"
+     },
+     {
+      "text": "Racontez-nous !",
+      "me": true,
+      "c": 48,
+      "w": "racontez"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   58,
+   65
+  ],
+  "place": "papier",
+  "tag": "Léa|le plan de mars",
+  "beats": [
+   {
+    "c": 58,
+    "w": "tracé",
+    "do": "route",
+    "title": "Le grand parcours de midi",
+    "y": 400,
+    "stops": [
+     {
+      "label": "le square",
+      "icon": "nature",
+      "c": 59,
+      "w": "square"
+     },
+     {
+      "label": "les quais",
+      "icon": "voyage",
+      "c": 60,
+      "w": "quais"
+     },
+     {
+      "label": "la boulangerie",
+      "icon": "repas",
+      "c": 61,
+      "w": "boulangerie"
+     }
+    ],
+    "crossAt": {
+     "c": 65,
+     "w": "réunion"
+    },
+    "crossText": "midi douze : en réunion"
+   }
+  ]
+ },
+ {
+  "c": [
+   77,
+   88
+  ],
+  "place": "papier",
+  "tag": "Léa|un vendredi",
+  "beats": [
+   {
+    "c": 77,
+    "w": "enveloppe",
+    "do": "draw",
+    "icon": "x:letter",
+    "x": 420,
+    "y": 300,
+    "size": 240,
+    "label": "une enveloppe"
+   },
+   {
+    "c": 78,
+    "w": "boîte",
+    "do": "draw",
+    "icon": "x:mail",
+    "x": 960,
+    "y": 300,
+    "size": 240,
+    "label": "au bout de ma rue"
+   },
+   {
+    "c": 80,
+    "w": "soleil",
+    "do": "draw",
+    "icon": "soleil",
+    "x": 1500,
+    "y": 300,
+    "size": 300,
+    "label": "du soleil"
+   },
+   {
+    "c": 86,
+    "w": "peut",
+    "do": "quote",
+    "text": "On ne peut pas dire bonjour à toutes les portes.",
+    "by": "le maître du chien",
+    "mark": "bonjour",
+    "x": 960,
+    "y": 610
+   }
+  ]
+ },
+ {
+  "c": [
+   95,
+   98
+  ],
+  "place": "papier",
+  "tag": "Léa|le nouveau tour",
+  "beats": [
+   {
+    "c": 95,
+    "w": "tour",
+    "do": "route",
+    "y": 400,
+    "stops": [
+     {
+      "label": "le square"
+     },
+     {
+      "label": "les quais"
+     },
+     {
+      "label": "la boulangerie"
+     }
+    ],
+    "crossAt": {
+     "c": 96,
+     "w": "dure"
+    },
+    "short": {
+     "label": "la boîte aux lettres",
+     "icon": "x:mail",
+     "c": 96,
+     "w": "temps"
+    },
+    "label": "il dure le temps qu'il dure",
+    "labelAt": {
+     "c": 98,
+     "w": "reviens"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   159,
+   181
+  ],
+  "place": "papier",
+  "tag": "Mathieu|le grand dimanche",
+  "beats": [
+   {
+    "c": 159,
+    "w": "placard",
+    "do": "lids",
+    "title": "Huit boîtes… et des couvercles",
+    "y": 380,
+    "boxes": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {
+      "sticker": "feutres"
+     },
+     {},
+     {}
+    ],
+    "tries": [
+     {
+      "box": 0,
+      "fit": "big",
+      "text": "trop grand",
+      "c": 169,
+      "w": "grands"
+     },
+     {
+      "box": 2,
+      "fit": "small",
+      "text": "ne va avec rien",
+      "c": 170,
+      "w": "rien"
+     },
+     {
+      "box": 6,
+      "fit": "big",
+      "text": "presque compatible…",
+      "c": 179,
+      "w": "compatible"
+     }
+    ],
+    "label": "renversé dans le métro",
+    "labelAt": {
+     "c": 181,
+     "w": "pantalon"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   197,
+   206
+  ],
+  "place": "papier",
+  "tag": "Mathieu|ce qui tient",
+  "beats": [
+   {
+    "c": 197,
+    "w": "pommes",
+    "do": "draw",
+    "icon": "k:pomme",
+    "x": 420,
+    "y": 320,
+    "size": 240,
+    "label": "des pommes"
+   },
+   {
+    "c": 199,
+    "w": "clés",
+    "do": "draw",
+    "icon": "k:clef",
+    "x": 420,
+    "y": 620,
+    "size": 200,
+    "label": "à côté de mes clés"
+   },
+   {
+    "c": 200,
+    "w": "soupe",
+    "do": "draw",
+    "icon": "k:casserole",
+    "x": 1000,
+    "y": 330,
+    "size": 280,
+    "label": "assez de soupe"
+   },
+   {
+    "c": 200,
+    "w": "deux",
+    "do": "icons",
+    "x": 1450,
+    "y": 330,
+    "items": [
+     {
+      "icon": "k:bol",
+      "label": "ce soir"
+     },
+     {
+      "icon": "k:bol",
+      "label": "demain"
+     }
+    ]
+   },
+   {
+    "c": 205,
+    "w": "côté",
+    "do": "handoff",
+    "x": 1150,
+    "y": 640,
+    "item": {
+     "icon": "k:bol"
+    },
+    "from": {
+     "label": "dimanche"
+    },
+    "to": {
+     "label": "lundi"
+    },
+    "until": {
+     "c": 206,
+     "w": "lendemain"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   243,
+   244
+  ],
+  "place": "papier",
+  "tag": "Mathieu|enfin",
+  "beats": [
+   {
+    "c": 243,
+    "w": "Voilà",
+    "do": "lids",
+    "y": 400,
+    "boxes": 1,
+    "tries": [
+     {
+      "fit": true,
+      "text": "une boîte qui ferme !",
+      "c": 243,
+      "w": "ferme"
+     }
+    ],
+    "label": "testée au-dessus de l'évier",
+    "labelAt": {
+     "c": 244,
+     "w": "évier"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   255,
+   258
+  ],
+  "place": "papier",
+  "tag": "Nora|sa soirée",
+  "beats": [
+   {
+    "c": 255,
+    "w": "rentrait",
+    "do": "flow",
+    "y": 420,
+    "items": [
+     {
+      "text": "elle rentre",
+      "icon": "x:home",
+      "c": 255,
+      "w": "rentrait"
+     },
+     {
+      "text": "elle mange",
+      "icon": "repas",
+      "c": 255,
+      "w": "mangeait"
+     },
+     {
+      "text": "les messages",
+      "icon": "telephone",
+      "c": 256,
+      "w": "messages"
+     },
+     {
+      "text": "23 h : enfin à elle",
+      "icon": "sommeil",
+      "c": 257,
+      "w": "enfin"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   269,
+   274
+  ],
+  "place": "papier",
+  "tag": "Nora|un soir",
+  "beats": [
+   {
+    "c": 269,
+    "w": "appelé",
+    "do": "call",
+    "x": 560,
+    "who": "sa sœur",
+    "initial": "S",
+    "sub": "dix minutes pour papoter",
+    "acceptAt": {
+     "c": 270,
+     "w": "dîner"
+    },
+    "endAt": {
+     "c": 272,
+     "w": "après"
+    }
+   },
+   {
+    "c": 273,
+    "w": "entrée",
+    "do": "draw",
+    "icon": "telephone",
+    "x": 1400,
+    "y": 300,
+    "size": 260,
+    "label": "le téléphone dans l'entrée"
+   },
+   {
+    "c": 274,
+    "w": "tisane",
+    "do": "draw",
+    "icon": "cafe",
+    "x": 1400,
+    "y": 610,
+    "size": 240,
+    "label": "une tisane"
+   }
+  ]
+ },
+ {
+  "c": [
+   282,
+   285
+  ],
+  "place": "papier",
+  "tag": "Nora|la version courte",
+  "beats": [
+   {
+    "c": 282,
+    "w": "soirs",
+    "do": "fallback",
+    "y": 410,
+    "long": {
+     "text": "une émission",
+     "icon": "x:screen",
+     "sub": "certains soirs"
+    },
+    "short": {
+     "text": "une tisane à la fenêtre",
+     "icon": "cafe",
+     "sub": "quand la journée déborde",
+     "c": 284,
+     "w": "Quand"
+    },
+    "tiredAt": {
+     "c": 284,
+     "w": "déborde"
+    },
+    "doneAt": {
+     "c": 285,
+     "w": "courte"
+    },
+    "stamp": "la version courte"
+   }
+  ]
+ },
+ {
+  "c": [
+   287,
+   290
+  ],
+  "place": "papier",
+  "tag": "Léa|le soir",
+  "beats": [
+   {
+    "c": 287,
+    "w": "travaille",
+    "do": "unplug",
+    "y": 440,
+    "pings": [
+     {
+      "text": "un mail",
+      "c": 287,
+      "w": "tard"
+     },
+     {
+      "text": "le dossier",
+      "icon": "travail",
+      "c": 288,
+      "w": "mal"
+     }
+    ],
+    "pullAt": {
+     "c": 289,
+     "w": "ferme"
+    },
+    "relapseAt": {
+     "c": 290,
+     "w": "rouvre"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   318,
+   323
+  ],
+  "place": "papier",
+  "tag": "Léa|la semaine dernière",
+  "beats": [
+   {
+    "c": 318,
+    "w": "parler",
+    "do": "thread",
+    "title": "Reprendre le fil",
+    "y": 400,
+    "days": [
+     {
+      "v": "ok",
+      "day": "L",
+      "c": 318,
+      "w": "parler"
+     },
+     {
+      "v": "gap",
+      "day": "M",
+      "text": "mardi : il pleut",
+      "c": 319,
+      "w": "pleuvait"
+     },
+     {
+      "v": "ok",
+      "day": "M",
+      "text": "mercredi : je prends mes clés",
+      "c": 321,
+      "w": "clés"
+     },
+     {
+      "v": "ok",
+      "day": "J",
+      "text": "c'est tout",
+      "c": 322,
+      "w": "tout"
+     },
+     {
+      "v": "ok",
+      "day": "V",
+      "c": 323,
+      "w": "contente"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   342,
+   343
+  ],
+  "place": "papier",
+  "tag": "Mathieu|le sac",
+  "beats": [
+   {
+    "c": 342,
+    "w": "range",
+    "do": "handoff",
+    "y": 420,
+    "title": "Le Mathieu du soir…",
+    "item": {
+     "icon": "k:pomme",
+     "label": "le fruit"
+    },
+    "from": {
+     "label": "après le dîner"
+    },
+    "to": {
+     "label": "le matin"
+    },
+    "handAt": {
+     "c": 343,
+     "w": "rejoint"
+    },
+    "thanksAt": {
+     "c": 343,
+     "w": "clés"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   345,
+   348
+  ],
+  "place": "papier",
+  "tag": "Léa|décider avant",
+  "beats": [
+   {
+    "c": 345,
+    "w": "décider",
+    "do": "battery",
+    "from": 100,
+    "to": 15,
+    "x": 560,
+    "y": 380,
+    "d": 4,
+    "label": "avant d'être fatiguée"
+   },
+   {
+    "c": 346,
+    "w": "courte",
+    "do": "draw",
+    "icon": "x:mail",
+    "x": 1360,
+    "y": 340,
+    "size": 260,
+    "label": "ma version courte"
+   },
+   {
+    "c": 348,
+    "w": "revenir",
+    "do": "write",
+    "text": "aller-retour, c'est tout",
+    "x": 1360,
+    "y": 640,
+    "size": 64,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   430,
+   432
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 430,
+    "w": "pars",
+    "do": "buffer",
+    "title": "Une marge de manœuvre",
+    "y": 420,
+    "tight": true,
+    "tightText": "je pars à l'heure juste",
+    "marginText": "je pars un peu plus tôt",
+    "blocks": [
+     {
+      "text": "je pars"
+     },
+     {
+      "text": "le trajet en bus",
+      "size": 2
+     }
+    ],
+    "margin": "marge",
+    "deadline": "le rendez-vous",
+    "delay": {
+     "text": "bus en retard",
+     "after": 0,
+     "c": 431,
+     "w": "retard"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   456,
+   457
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 456,
+    "w": "bientôt",
+    "do": "draw",
+    "icon": "k:pomme",
+    "x": 760,
+    "y": 380,
+    "size": 300,
+    "label": "enfin !"
+   },
+   {
+    "c": 457,
+    "w": "crois",
+    "do": "draw",
+    "icon": "k:chaussette",
+    "x": 1160,
+    "y": 380,
+    "size": 260
+   },
+   {
+    "c": 457,
+    "w": "pomme",
+    "do": "stamp",
+    "text": "Petit à petit",
+    "x": 960,
+    "y": 650,
+    "color": "#4f7a4b"
+   }
+  ]
+ }
+]
