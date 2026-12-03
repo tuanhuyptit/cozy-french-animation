@@ -1,0 +1,568 @@
+[
+ {
+  "who": "lea",
+  "fr": "le petit papier m'aide à reprendre le fil.",
+  "en": "the little note helps me pick up the thread."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça, je peux essayer.",
+  "en": "That, I can try."
+ },
+ {
+  "who": "mat",
+  "fr": "Un papier pour le mail et un autre pour",
+  "en": "One note for the email and another for"
+ },
+ {
+  "who": "mat",
+  "fr": "« Pourquoi les loutres se tiennent la patte ? »",
+  "en": "\"Why do otters hold paws?\""
+ },
+ {
+  "who": "lea",
+  "fr": "Tu peux mettre cette question de côté.",
+  "en": "You can put that question aside.",
+  "board": {
+   "mode": "dodont",
+   "bg": "craie",
+   "title": "Quand je me disperse",
+   "doHead": "Ça m'aide",
+   "dontHead": "Ça me disperse",
+   "do": [
+    {
+     "text": "un petit papier devant l'écran",
+     "at": 0
+    },
+    {
+     "text": "mettre la question de côté",
+     "at": 0
+    },
+    {
+     "text": "une seule chose à la fois",
+     "at": 4
+    }
+   ],
+   "dont": [
+    {
+     "text": "l'article sur les loutres",
+     "at": 1
+    },
+    {
+     "text": "tout chercher tout de suite",
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "Après le mail,",
+  "en": "After the email,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu décides si tu as envie de la chercher.",
+  "en": "you decide if you feel like looking it up."
+ },
+ {
+  "who": "mat",
+  "fr": "Alors je me donne un petit moment",
+  "en": "So I give myself a short moment"
+ },
+ {
+  "who": "mat",
+  "fr": "pour une seule chose.",
+  "en": "for just one thing."
+ },
+ {
+  "who": "mat",
+  "fr": "Même si je n'arrive pas à finir mon mail,",
+  "en": "Even if I can't finish my email,"
+ },
+ {
+  "who": "mat",
+  "fr": "je peux au moins trouver le nom de la salle.",
+  "en": "I can at least find the name of the room."
+ },
+ {
+  "who": "lea",
+  "fr": "Il y a aussi les choses auxquelles tu penses",
+  "en": "There are also things you think about"
+ },
+ {
+  "who": "lea",
+  "fr": "parce qu'elles comptent vraiment.",
+  "en": "because they really matter.",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "La semaine dernière,",
+  "en": "Last week,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'avais peur d'oublier d'appeler ma grand-mère.",
+  "en": "I was afraid I'd forget to call my grandmother."
+ },
+ {
+  "who": "lea",
+  "fr": "Son nom me revenait à chaque fois",
+  "en": "Her name kept coming back to me"
+ },
+ {
+  "who": "lea",
+  "fr": "que je me remettais à écrire.",
+  "en": "whenever I got back to writing."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu l'as appelée ?",
+  "en": "Did you call her?"
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai noté « Dimanche, dix-huit heures »,",
+  "en": "I wrote down \"Sunday, six p.m.\","
+ },
+ {
+  "who": "lea",
+  "fr": "comme d'habitude.",
+  "en": "as usual."
+ },
+ {
+  "who": "lea",
+  "fr": "Quand son nom me revenait,",
+  "en": "When her name came back to me,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'avais déjà décidé quand l'appeler.",
+  "en": "I'd already decided when to call her."
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, j'écris souvent « appeler »",
+  "en": "I often just write \"call\""
+ },
+ {
+  "who": "mat",
+  "fr": "sans préciser qui.",
+  "en": "without saying who."
+ },
+ {
+  "who": "mat",
+  "fr": "Le soir, je relis ma liste",
+  "en": "In the evening, I reread my list"
+ },
+ {
+  "who": "mat",
+  "fr": "et je découvre [une énigme.]",
+  "en": "and discover a riddle."
+ },
+ {
+  "who": "lea",
+  "fr": "Mets le prénom et le moment.",
+  "en": "Put the first name and the time.",
+  "emote": "idee"
+ },
+ {
+  "who": "lea",
+  "fr": "Demain, toi aussi,",
+  "en": "Tomorrow, you too"
+ },
+ {
+  "who": "lea",
+  "fr": "tu mérites de comprendre ce que tu as écrit.",
+  "en": "deserve to understand what you wrote."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est vrai. Le Mathieu du lendemain",
+  "en": "That's true. Tomorrow's Mathieu"
+ },
+ {
+  "who": "mat",
+  "fr": "a déjà suffisamment de questions.",
+  "en": "already has enough questions.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Et si tu [te surprends à] partir ailleurs ?",
+  "en": "And if you catch yourself drifting off?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je reviens au nom de la salle.",
+  "en": "I go back to the name of the room."
+ },
+ {
+  "who": "mat",
+  "fr": "Il ne faut pas que je passe",
+  "en": "I mustn't spend"
+ },
+ {
+  "who": "mat",
+  "fr": "les dix prochaines minutes à me demander",
+  "en": "the next ten minutes wondering"
+ },
+ {
+  "who": "mat",
+  "fr": "pourquoi je suis parti.",
+  "en": "why I wandered off."
+ },
+ {
+  "who": "lea",
+  "fr": "Essayez aussi pendant l'écoute.",
+  "en": "Try it while listening too.",
+  "illus": "musique",
+  "label": "l'écoute"
+ },
+ {
+  "who": "lea",
+  "fr": "Si vous perdez le fil,",
+  "en": "If you lose the thread,"
+ },
+ {
+  "who": "lea",
+  "fr": "attrapez la prochaine phrase.",
+  "en": "catch the next sentence."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous pouvez même choisir une seule [réplique]",
+  "en": "You can even pick a single line"
+ },
+ {
+  "who": "lea",
+  "fr": "et la redire.",
+  "en": "and say it again."
+ },
+ {
+  "who": "mat",
+  "fr": "Tiens, celle-ci.",
+  "en": "Here, this one."
+ },
+ {
+  "who": "mat",
+  "fr": "« Je reviens à ce que j'étais",
+  "en": "\"I'm going back to what I was"
+ },
+ {
+  "who": "mat",
+  "fr": "en train de faire. »",
+  "en": "doing.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Je reviens à ce que j'étais en train de faire.",
+  "en": "I'm going back to what I was doing."
+ },
+ {
+  "who": "mat",
+  "fr": "À vous. Dites la phrase avec nous.",
+  "en": "Your turn. Say the sentence with us."
+ },
+ {
+  "who": "mat",
+  "fr": "Puis choisissez ce que vous allez faire",
+  "en": "Then choose what you're going to do"
+ },
+ {
+  "who": "mat",
+  "fr": "dans les cinq prochaines minutes.",
+  "en": "in the next five minutes."
+ },
+ {
+  "who": "mat",
+  "fr": "Une seule chose, qui tient sur un bout de papier.",
+  "en": "Just one thing, that fits on a scrap of paper."
+ },
+ {
+  "who": "lea",
+  "fr": "On va essayer trois petites phrases ensemble.",
+  "en": "Let's try three little sentences together."
+ },
+ {
+  "who": "lea",
+  "fr": "Pensez à une situation ordinaire.",
+  "en": "Think of an ordinary situation."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous attendez un message,",
+  "en": "You're waiting for a message,"
+ },
+ {
+  "who": "lea",
+  "fr": "une réponse à une invitation",
+  "en": "a reply to an invitation"
+ },
+ {
+  "who": "lea",
+  "fr": "ou l'avis de quelqu'un.",
+  "en": "or someone's opinion."
+ },
+ {
+  "who": "mat",
+  "fr": "La première phrase commence comme ça.",
+  "en": "The first sentence starts like this."
+ },
+ {
+  "who": "mat",
+  "fr": "« Ce que je sais, c'est que… »",
+  "en": "\"What I know is that…\""
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, je sais que j'ai envoyé une invitation mardi.",
+  "en": "Me, I know I sent an invitation on Tuesday."
+ },
+ {
+  "who": "lea",
+  "fr": "La deuxième, « Je me demande si… »",
+  "en": "The second one, \"I wonder if…\""
+ },
+ {
+  "who": "lea",
+  "fr": "Je me demande si la personne a oublié",
+  "en": "I wonder if the person forgot"
+ },
+ {
+  "who": "lea",
+  "fr": "de me répondre.",
+  "en": "to reply to me."
+ },
+ {
+  "who": "mat",
+  "fr": "Et pour la troisième, « Je peux… »",
+  "en": "And for the third one, \"I can…\""
+ },
+ {
+  "who": "mat",
+  "fr": "Je peux lui demander jeudi",
+  "en": "I can ask her on Thursday"
+ },
+ {
+  "who": "mat",
+  "fr": "si elle a vu mon message.",
+  "en": "if she saw my message."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous pouvez aussi dire « Je ne sais pas encore ».",
+  "en": "You can also say \"I don't know yet.\"",
+  "board": {
+   "mode": "transform",
+   "bg": "liege",
+   "title": "Laisser de la place",
+   "from": "*Elle ne viendra pas.*",
+   "to": "*Je ne sais pas encore si* elle viendra.",
+   "fromTag": "je décide",
+   "toTag": "je laisse de la place",
+   "label": "+ je ne sais pas encore",
+   "en": "I don't know yet if she'll come.",
+   "changeAt": 3
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "Écoutez la différence entre",
+  "en": "Listen to the difference between"
+ },
+ {
+  "who": "lea",
+  "fr": "« Elle ne viendra pas »",
+  "en": "\"She won't come\""
+ },
+ {
+  "who": "lea",
+  "fr": "et « Je ne sais pas encore si elle viendra ».",
+  "en": "and \"I don't know yet if she'll come.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Dans la deuxième phrase,",
+  "en": "In the second sentence,"
+ },
+ {
+  "who": "mat",
+  "fr": "il y a de la place pour sa réponse.",
+  "en": "there's room for her answer.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Faites une pause",
+  "en": "Take a pause"
+ },
+ {
+  "who": "mat",
+  "fr": "si vous voulez chercher vos mots.",
+  "en": "if you want to look for your words."
+ },
+ {
+  "who": "mat",
+  "fr": "Trente secondes suffisent",
+  "en": "Thirty seconds is enough",
+  "illus": "temps",
+  "label": "trente secondes"
+ },
+ {
+  "who": "mat",
+  "fr": "pour raconter votre exemple.",
+  "en": "to tell your example."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous pouvez même dire une phrase au passé",
+  "en": "You can even say one sentence in the past"
+ },
+ {
+  "who": "mat",
+  "fr": "et l'autre au présent.",
+  "en": "and the other in the present."
+ },
+ {
+  "who": "mat",
+  "fr": "« Hier, je pensais qu'il avait oublié.",
+  "en": "\"Yesterday, I thought he'd forgotten."
+ },
+ {
+  "who": "mat",
+  "fr": "Aujourd'hui, je sais qu'il [était en déplacement. »]",
+  "en": "Today, I know he was away on a trip.\""
+ },
+ {
+  "who": "lea",
+  "fr": "C'est aussi une façon",
+  "en": "It's also a way"
+ },
+ {
+  "who": "lea",
+  "fr": "de raconter le moment où on change d'avis.",
+  "en": "to describe the moment you change your mind."
+ },
+ {
+  "who": "lea",
+  "fr": "La prochaine fois qu'il vous arrive",
+  "en": "Next time something"
+ },
+ {
+  "who": "lea",
+  "fr": "quelque chose comme ça,",
+  "en": "like that happens to you,"
+ },
+ {
+  "who": "lea",
+  "fr": "essayez de le dire en français.",
+  "en": "try to say it in French."
+ },
+ {
+  "who": "lea",
+  "fr": "Et si vous préférez l'écrire,",
+  "en": "And if you'd rather write it,",
+  "illus": "lecture",
+  "label": "l'écrire"
+ },
+ {
+  "who": "lea",
+  "fr": "commencez par une seule phrase.",
+  "en": "start with a single sentence."
+ },
+ {
+  "who": "lea",
+  "fr": "Celle que vous aimeriez vraiment savoir dire",
+  "en": "The one you'd really like to be able to say"
+ },
+ {
+  "who": "lea",
+  "fr": "dans une conversation.",
+  "en": "in a conversation."
+ },
+ {
+  "who": "mat",
+  "fr": "On revient sur cinq expressions.",
+  "en": "Let's go back over five expressions."
+ },
+ {
+  "who": "mat",
+  "fr": "Tout à l'heure, avec le point",
+  "en": "Earlier, with the full stop"
+ },
+ {
+  "who": "mat",
+  "fr": "à la fin du message,",
+  "en": "at the end of the message,"
+ },
+ {
+  "who": "mat",
+  "fr": "je me faisais des films.",
+  "en": "I was making up stories in my head."
+ },
+ {
+  "who": "mat",
+  "fr": "Je fabriquais une histoire entière",
+  "en": "I was building a whole story"
+ },
+ {
+  "who": "mat",
+  "fr": "à partir d'un petit détail.",
+  "en": "out of a tiny detail."
+ },
+ {
+  "who": "lea",
+  "fr": "Par exemple, « Il ne m'a pas dit bonjour.",
+  "en": "For example, \"He didn't say hello to me."
+ },
+ {
+  "who": "lea",
+  "fr": "Je me fais peut-être des films,",
+  "en": "Maybe I'm imagining things,"
+ },
+ {
+  "who": "lea",
+  "fr": "il était loin. »",
+  "en": "he was far away.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Répétez juste la partie du milieu.",
+  "en": "Just repeat the middle part."
+ },
+ {
+  "who": "lea",
+  "fr": "« Je me fais peut-être des films. »",
+  "en": "\"Maybe I'm imagining things.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Ensuite, « tirer des conclusions ».",
+  "en": "Next, \"jump to conclusions\".",
+  "board": {
+   "mode": "quiz",
+   "bg": "carnet",
+   "q": "« Tirer des conclusions », c'est…",
+   "options": [
+    "arriver à une idée à partir de ce qu'on observe",
+    "tirer sur une corde",
+    "finir une réunion"
+   ],
+   "answer": 0,
+   "reveal": 2,
+   "explain": "Trop tôt ? Il manque peut-être des informations."
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "On arrive à une idée",
+  "en": "You reach an idea"
+ },
+ {
+  "who": "mat",
+  "fr": "à partir de ce qu'on a observé.",
+  "en": "from what you've observed."
+ }
+]

@@ -4,7 +4,7 @@
 // Usage (repo root):
 //   node tools/story-preview.mjs [preset] [--snapshot] [--preview]
 //   --scene=<name> = draw the desk in another scene (try a new background)
-//   presets: sante (habitudes saines kit, ep34) · maison (maison kit, ep32) · intro (ep17 first 2 min, the "hook" density) · guitar (ep17 Mathieu's guitar story) · kit (feelings & games beats, ep26 kit) · day (a day of feelings beats, ep27 kit) · calm (calm kit beats, ep29) · gaze (regard des autres kit, ep30)
+//   presets: pensees (pensées kit, ep35) · silence (silence kit, ep36) · sante (habitudes saines kit, ep34) · maison (maison kit, ep32) · intro (ep17 first 2 min, the "hook" density) · guitar (ep17 Mathieu's guitar story) · kit (feelings & games beats, ep26 kit) · day (a day of feelings beats, ep27 kit) · calm (calm kit beats, ep29) · gaze (regard des autres kit, ep30)
 // Chunk numbers in the presets are the episode's own (as in its episode.json); the tool shifts them.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -135,6 +135,22 @@ const PRESETS = {
     { c: [37, 42], place: 'papier', beats: [
       { c: 37, do: 'focus', title: 'Ma semaine', items: [{ text: 'l\'album photo' }, { text: 'le vélo', keep: true, icon: 'sport' }, { text: 'le tabouret', c: 38 }, { text: 'la cuisine de ma sœur', keep: true, c: 38 }, { text: 'trois tutos', c: 39 }], sortAt: { c: 41 }, label: 'deux choses, pas plus' } ] },
   ], drop: [12, 24] },
+  silence: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 5], place: 'papier', beats: [
+      { c: 1, do: 'gap', title: 'Le blanc', say: 'Voici mon texte pour la campagne.', fills: [{ text: 'ou alors…', c: 2 }, { text: 'un autre titre ?', c: 2 }, { text: '« Ensemble, autrement »', c: 3 }], waitAt: { c: 4 }, reply: { text: 'Garde le titre.', who: 'ma collègue', c: 5 } } ] },
+    { c: [8, 12], place: 'papier', beats: [
+      { c: 8, do: 'shield', title: 'Ma soirée', items: ['avec quoi ?', { text: 'jusqu\'à quelle heure ?', c: 9 }, { text: 'pourquoi ?', c: 11 }, { text: 'et demain ?', c: 12 }], raiseAt: { c: 10 }, label: 'Ce soir, je ne suis pas disponible.' } ] },
+    { c: [19, 23], place: 'papier', beats: [
+      { c: 19, do: 'fire', title: 'Une petite dispute', logs: ['« toujours »', { text: 'Pour information…', c: 20 }, { text: 'réponse', c: 21 }], outAt: { c: 22 }, outText: 'une bûche de moins…' } ] },
+    { c: [25, 29], place: 'papier', beats: [
+      { c: 25, do: 'seedling', title: 'Un projet tout neuf', steps: ['un croquis', { text: 'la tasse', c: 26 }, { text: 'la cuillère', c: 27 }], showAt: { c: 28 }, showText: 'le citron !' } ] },
+    { c: [31, 35], place: 'papier', beats: [
+      { c: 31, do: 'hum', source: 'le frigo', stopAt: { c: 32 }, quiet: 'silence…', after: [{ text: 'la pluie', icon: 'pluie', c: 33 }, { text: 'une gorgée', icon: 'cafe', c: 34 }] } ] },
+    { c: [37, 42], place: 'papier', beats: [
+      { c: 37, do: 'draft', to: 'Dîner samedi 🧀', msgs: [{ who: 'Julien', text: 'Mathieu répond toujours après trois jours…' }], text: 'Pour information, j\'avais confirmé l\'heure la veille.', saveAt: { c: 40 }, reply: { who: 'Inès', text: 'Qui apporte le pain ?', c: 41 } } ] },
+  ], drop: [12, 24] },
+  // pensées kit (ep35): rewind (ressasser) + tabs (perdre / reprendre le fil) on ep35's own audio; film / inspect / triage are in cozy-ep35/work/stories.json
+  pensees: { ep: 'cozy-ep35', c: [200, 302], stories: [{"c": [204, 216], "place": "papier", "tag": "Mathieu|repasser la scène", "beats": [{"c": 204, "w": "reprends", "do": "rewind", "quote": "Pas mal.", "who": "— ma sœur", "stress": "Pas", "replays": [{"stress": "Pas", "c": 205, "w": "scène"}, {"c": 206, "w": "changé"}, {"stress": "mal", "c": 208, "w": "ton"}], "question": "Est-ce que je peux sortir le pain cinq minutes plus tôt ?", "stopAt": {"c": 211, "w": "noter"}}]}, {"c": [280, 300], "place": "papier", "tag": "Mathieu|mercredi", "beats": [{"c": 280, "w": "mail", "do": "tabs", "y": 440, "tabs": [{"text": "un mail pour l'association", "short": "Nouveau mail", "icon": "x:mail", "c": 280, "w": "mail"}, {"text": "le nom de la salle ?", "short": "salle", "icon": "x:question", "c": 283, "w": "chercher"}, {"text": "un article sur les loutres", "short": "Les loutres", "icon": "nature", "c": 286, "w": "loutres"}, {"text": "Mais… qu'est-ce que je fais là ?", "short": "???", "icon": "x:e-wow", "c": 290, "w": "adresse"}], "note": {"text": "Finir le mail sur la salle", "c": 294, "w": "Finir"}, "backAt": {"c": 300, "w": "reprendre"}, "backText": "on reprend le fil ✓"}]}] },
   sante: { ep: 'cozy-ep17', c: [0, 64], stories: [
     { c: [1, 5], place: 'papier', beats: [
       { c: 1, do: 'route', title: 'Mon tour de midi', stops: [{ label: 'le square', icon: 'nature' }, { label: 'les quais', c: 2 }, { label: 'la boulangerie', icon: 'repas', c: 3 }], crossAt: { c: 4 }, crossText: 'trop ambitieux',

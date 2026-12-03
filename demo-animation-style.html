@@ -118,7 +118,7 @@
    scene: cafe | salon | parc | cuisine | biblio | terrasse | chalet | boulangerie | train | quai
           marche | plage | atelier | lavande | bureau
           bistrot | verriere | peniche | toits | cinema | fleuriste | musee | disquaire | fromagerie | guinguette | laverie
-          creperie | cave | camping | piscine | potager | balcon | conservatoire | primeur
+          creperie | cave | camping | piscine | potager | balcon | conservatoire | primeur | observatoire | cloitre
           đi dạo: promenade | ruelle | automne | corniche | village | jardin | canal | noel | vignoble | pluie | port
    lea:   pull | mariniere | trench | chemise | cardigan | pois | jean | lilas | foulard | doudoune | rose | tartan | torsade | vichy | fleurs | camel
    mat:   denim | hoodie | colroule | blazer | pull | carreaux | velours | polo | gilet | tablier | raye | chale | bomber | rouille | canard | jacquard
@@ -851,6 +851,8 @@ function walkAmb(tl){
   Q('.vapeur').forEach((v,i)=>tl.fromTo(v,{y:0,opacity:0},{y:-30,opacity:.75,duration:2,ease:'sine.out',repeat:rep(2)},i*.65));
   Q('.metro').forEach(m=>tl.fromTo(m,{rotation:-22},{rotation:22,svgOrigin:'442 318',duration:.5,yoyo:true,repeat:rep(.5),ease:'sine.inOut'},0));
   Q('.spin').forEach(r=>tl.fromTo(r,{rotation:0},{rotation:360,transformOrigin:'50% 50%',duration:1.8,ease:'none',repeat:rep(1.8)},0));
+  Q('.orbit').forEach(o=>{ const p=+o.dataset.p; tl.fromTo(o,{rotation:0},{rotation:360,svgOrigin:o.dataset.o,duration:p,ease:'none',repeat:rep(p)},0); });
+  Q('.shoot').forEach((el,i)=>{ const s=gsap.timeline({repeat:rep(9),repeatDelay:8.1}); s.fromTo(el,{x:0,y:0,opacity:1},{x:-150,y:100,opacity:0,duration:.9,ease:'power1.in'}); s.set(el,{opacity:0}); tl.add(s,3+i*4); });
   if(document.querySelector('#leaves')) tl.fromTo('#leaves',{rotation:0},{rotation:2,transformOrigin:'50% 0%',duration:2.2,yoyo:true,repeat:rep(2.2),ease:'sine.inOut'},0);
 }
 const sitAmb=walkAmb;
@@ -1998,6 +2000,103 @@ const SCENES={
   ${range(14,()=>`<circle class="mote" cx="${rnd(720,1180)}" cy="${rnd(480,700)}" r="${rnd(2,4)}" fill="#fff3c4" opacity="0"/>`)}
   <rect y="716" width="1920" height="364" fill="#e9dcc2"/>${range(17,i=>range(6,j=>`<rect x="${i*120+(j%2)*60-60+3}" y="${720+j*60+3}" width="114" height="54" fill="${(i+j)%2?'#d6c4a2':'#efe4cc'}"/>`))}
   ${TABLE('#c8a06a','#a07a48')}</svg>`;},
+  anim(tl){ sitAmb(tl); }},
+
+ observatoire:{label:'46. Observatoire', html:()=>{
+   // old observatory at night: navy dome with brass ribs + painted gold constellations, open slit on the starry sky (.star, shooting star .shoot),
+   // big brass telescope on a tripod pointing into the slit, framed planisphere (left), moon-phase chart (right), brass orrery whose planets
+   // turn slowly (.orbit, data-o = svg pivot, data-p = seconds per turn), low bookshelf + globe, green banker pendants (.glow), gold dust (.mote)
+   const pendant=x=>`<path d="M${x} 0 v92" stroke="#2a2420" stroke-width="4"/><circle class="glow" cx="${x}" cy="160" r="180" fill="url(#lg)" opacity=".55"/><path d="M${x-52} 150 Q${x} 74 ${x+52} 150Z" fill="#3f6b4f"/><ellipse cx="${x}" cy="150" rx="52" ry="8" fill="#2f5a3e"/><circle cx="${x}" cy="156" r="10" fill="#ffe9b8"/>`;
+   const constel=(pts)=>`<path d="M${pts.map(p=>p.join(' ')).join(' L')}" stroke="#d9b45a" stroke-width="2" fill="none" opacity=".55" stroke-dasharray="6 6"/>${pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#f3d27a" opacity=".85"/>`).join('')}`;
+   const moon=(x,y,k)=>{const r=30;const d=[`<circle cx="${x}" cy="${y}" r="${r}" fill="#2b3354"/>`,`<circle cx="${x}" cy="${y}" r="${r}" fill="#2b3354"/><path d="M${x} ${y-r} A${r} ${r} 0 0 1 ${x} ${y+r} A${r*.55} ${r} 0 0 0 ${x} ${y-r}Z" fill="#f6e7b8"/>`,
+     `<circle cx="${x}" cy="${y}" r="${r}" fill="#2b3354"/><path d="M${x} ${y-r} A${r} ${r} 0 0 1 ${x} ${y+r}Z" fill="#f6e7b8"/>`,`<circle cx="${x}" cy="${y}" r="${r}" fill="#f6e7b8"/><path d="M${x} ${y-r} A${r} ${r} 0 0 0 ${x} ${y+r} A${r*.55} ${r} 0 0 1 ${x} ${y-r}Z" fill="#2b3354"/>`,`<circle cx="${x}" cy="${y}" r="${r}" fill="#f6e7b8"/>`][k];
+     return d+`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#c9a24a" stroke-width="3"/>`;};
+   const planisphere=`<g transform="translate(300 300)"><rect x="-176" y="-176" width="352" height="352" rx="10" fill="#6e4630"/><rect x="-162" y="-162" width="324" height="324" fill="#efe2c4"/>
+     <circle r="140" fill="#1d2647"/><circle r="140" fill="none" stroke="#c9a24a" stroke-width="8"/>${range(36,i=>{const a=i*10*Math.PI/180;return `<path d="M${Math.cos(a)*126} ${Math.sin(a)*126} L${Math.cos(a)*(i%3?134:122)} ${Math.sin(a)*(i%3?134:122)}" stroke="#c9a24a" stroke-width="2"/>`;})}
+     <circle r="96" fill="none" stroke="#c9a24a" stroke-width="1.5" opacity=".5" stroke-dasharray="4 6"/><path d="M-120 0 H120 M0 -120 V120" stroke="#c9a24a" stroke-width="1" opacity=".35"/>
+     ${constel([[-70,-50],[-40,-60],[-10,-50],[20,-30],[40,-55],[70,-60]])}${constel([[-60,40],[-30,60],[0,40],[-30,20],[-60,40]])}${constel([[30,30],[60,50],[80,90]])}
+     ${range(26,()=>`<circle cx="${rnd(-110,110)}" cy="${rnd(-110,110)}" r="${rnd(1,2.4)}" fill="#fff6d6" opacity=".8"/>`)}
+     <text y="196" text-anchor="middle" font-family="Playfair Display, Fraunces, serif" font-style="italic" font-weight="700" font-size="26" fill="#f3d27a">Carte du ciel</text></g>`;
+   const phases=`<g transform="translate(1480 176)"><rect width="330" height="130" rx="8" fill="#6e4630"/><rect x="10" y="10" width="310" height="110" fill="#efe2c4"/>
+     ${range(5,k=>moon(48+k*58,58,k))}<text x="165" y="114" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="17" fill="#6e4630">les phases de la Lune</text></g>`;
+   const orrery=(cx,cy)=>`<g><path d="M${cx} ${cy} V${cy+104} M${cx-50} ${cy+112} h100" stroke="#a8823a" stroke-width="8" stroke-linecap="round"/><rect x="${cx-60}" y="${cy+108}" width="120" height="20" rx="6" fill="#6e4630"/>
+     ${[56,86,116].map(r=>`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r}" fill="none" stroke="#c9a24a" stroke-width="2" opacity=".55"/>`).join('')}
+     ${[[56,11,'#c8443a',14],[86,16,'#5d9cd0',36],[116,21,'#e2b56a',58]].map(([r,pr,c,p],i)=>`<g class="orbit" data-o="${cx} ${cy}" data-p="${p}"><path d="M${cx} ${cy} L${cx+r} ${cy}" stroke="#a8823a" stroke-width="3"/><circle cx="${cx+r}" cy="${cy}" r="${pr}" fill="${c}" stroke="#3a2e28" stroke-width="2"/>${i===2?`<ellipse cx="${cx+r}" cy="${cy}" rx="${pr+14}" ry="6" fill="none" stroke="#c9a24a" stroke-width="3"/>`:''}</g>`).join('')}
+     <circle cx="${cx}" cy="${cy}" r="26" fill="#f3c96b" stroke="#c9862a" stroke-width="4"/><circle class="glow" cx="${cx}" cy="${cy}" r="70" fill="url(#lg)" opacity=".5"/></g>`;
+   const books=(x0,y,w0)=>{let s='',x=x0;const C=['#7a2f3a','#3f6b5a','#5d7fa0','#c9a24a','#8a5a7a','#b8552a','#2f3a5c'];while(x<x0+w0){const w=rnd(20,32),h=rnd(80,110);s+=`<rect x="${x}" y="${y-h}" width="${w}" height="${h}" rx="3" fill="${pick(C)}"/><rect x="${x+4}" y="${y-h+14}" width="${w-8}" height="5" fill="#f3d27a" opacity=".7"/>`;x+=w+3;}return s;};
+   const telescope=`<g><path d="M960 540 L890 716 M960 540 L1030 716 M960 540 V716" stroke="#3a2e28" stroke-width="10" stroke-linecap="round"/><circle cx="960" cy="540" r="18" fill="#a8823a"/>
+     <g transform="rotate(24 960 520)"><rect x="928" y="150" width="64" height="380" rx="10" fill="#c99a4a"/><rect x="920" y="140" width="80" height="34" rx="8" fill="#a8823a"/>
+     ${[230,330,430].map(y=>`<rect x="926" y="${y}" width="68" height="14" fill="#8a6a2c"/>`).join('')}<rect x="940" y="160" width="14" height="360" fill="#f3d27a" opacity=".45"/>
+     <rect x="944" y="520" width="32" height="40" rx="6" fill="#3a2e28"/><rect x="990" y="250" width="30" height="80" rx="6" fill="#a8823a"/></g></g>`;
+   return `<svg class="bg" viewBox="0 0 1920 1080"><defs>${lampGrad}${gradV('obdome','#1e2544','#3b4470')}${gradV('obsky','#0c1230','#26306a')}</defs>
+  <rect width="1920" height="1080" fill="url(#obdome)"/>
+  ${[-1,-.75,-.5,-.25,.25,.5,.75,1].map(k=>`<path d="M960 -420 Q${960+k*700} 40 ${960+k*1100} 520" stroke="#141a33" stroke-width="10" fill="none" opacity=".6"/>`).join('')}
+  <path d="M0 140 Q960 -40 1920 140" stroke="#c9a24a" stroke-width="6" fill="none" opacity=".5"/><path d="M0 300 Q960 160 1920 300" stroke="#c9a24a" stroke-width="5" fill="none" opacity=".4"/>
+  ${range(30,()=>`<circle cx="${rnd(40,1880)}" cy="${rnd(20,480)}" r="${rnd(1.5,3)}" fill="#f3d27a" opacity=".35"/>`)}
+  <g><rect x="860" y="0" width="200" height="520" fill="url(#obsky)"/>${stars(26,868,1052,10,500)}
+    <circle cx="1010" cy="96" r="26" fill="#f6edc9"/><circle cx="1020" cy="90" r="24" fill="#0c1230"/>
+    <g class="shoot"><path d="M1040 70 l-90 60" stroke="#fff6d6" stroke-width="3" stroke-linecap="round" opacity=".9"/><circle cx="1040" cy="70" r="4" fill="#fff"/></g>
+    <rect x="846" y="0" width="18" height="520" fill="#a8823a"/><rect x="1056" y="0" width="18" height="520" fill="#a8823a"/>${range(9,i=>`<circle cx="855" cy="${30+i*56}" r="4" fill="#6e4a1e"/><circle cx="1065" cy="${30+i*56}" r="4" fill="#6e4a1e"/>`)}</g>
+  <rect y="500" width="1920" height="220" fill="#7a4e36"/><rect y="492" width="1920" height="16" fill="#c9a24a"/>${range(12,i=>`<rect x="${i*160+18}" y="528" width="124" height="170" rx="6" fill="none" stroke="#6a4230" stroke-width="5"/>`)}
+  ${planisphere}${phases}
+  ${pendant(620)}${pendant(1300)}
+  <g><rect x="40" y="560" width="470" height="156" rx="6" fill="#5e3a28"/><rect x="40" y="552" width="470" height="14" rx="4" fill="#6e4630"/>${books(60,700,300)}
+    <g transform="translate(440 520)"><path d="M0 40 V-10 M-26 44 h52" stroke="#a8823a" stroke-width="6" stroke-linecap="round"/><circle cy="-36" r="34" fill="#4f7aa0"/><path d="M-20 -58 q14 10 6 26 q16 8 24 -6 M-30 -30 q10 4 18 -4" stroke="#8fae6b" stroke-width="7" fill="none"/><path d="M-38 -36 a38 38 0 0 1 76 0" stroke="#c9a24a" stroke-width="4" fill="none"/></g></g>
+  <g><rect x="1440" y="600" width="400" height="116" rx="6" fill="#5e3a28"/><rect x="1430" y="592" width="420" height="14" rx="4" fill="#6e4630"/></g>
+  ${orrery(1715,470)}
+  ${telescope}
+  ${range(14,()=>`<circle class="mote" cx="${rnd(700,1240)}" cy="${rnd(300,600)}" r="${rnd(2,3.5)}" fill="#f3d27a" opacity="0"/>`)}
+  <rect y="716" width="1920" height="364" fill="#5a3a28"/>${range(9,j=>`<path d="M0 ${740+j*40} H1920" stroke="#4a2e20" stroke-width="3"/>`)}${range(30,()=>`<path d="M${rnd(0,1900)} ${740+Math.floor(rnd(0,9))*40} v40" stroke="#4a2e20" stroke-width="3"/>`)}
+  ${TABLE('#8a5a3c','#6e4630')}</svg>`;},
+  anim(tl){ sitAmb(tl); }},
+
+ cloitre:{label:'47. Cloître (abbaye)', html:()=>{
+   // abbey cloister, quiet sunny afternoon: warm limestone gallery with five round arches on twin columns opening onto the garth —
+   // blue sky + bell tower and roofs beyond the far gallery, flowering lawn, boxwood balls, a cypress pair, lavender beds (.tige),
+   // a stone fountain whose basin ripples (.ripple) with a little jet, doves crossing (.bird), a falling leaf or two (.leaf);
+   // inside: ribbed vault shadows, a wrought-iron lantern with a candle (.cflame + .glow) on the left, a wooden board « Silence » on the right,
+   // ivy on a pillar, sunbeams with dust (.mote), flagstone floor
+   const arch=(x,w)=>`M${x} 640 V330 A${w/2} ${w/2} 0 0 1 ${x+w} 330 V640Z`;
+   const AX=[60,420,780,1140,1500], AW=320;
+   const garth=`<rect x="0" y="0" width="1920" height="640" fill="url(#clsky)"/>
+     <g><path d="M0 330 H1920 V420 H0Z" fill="#d9c59f"/>${range(16,i=>`<path d="M${i*124+20} 420 V370 A42 42 0 0 1 ${i*124+104} 370 V420Z" fill="#b8a07a"/>`)}<path d="M0 320 H1920 L1880 290 H40Z" fill="#b2573c"/>${range(48,i=>`<path d="M${i*40} 320 l20 -26" stroke="#8e4330" stroke-width="3"/>`)}</g>
+     <g><rect x="1240" y="120" width="120" height="210" fill="#e3d0aa"/><path d="M1230 120 L1300 30 L1370 120Z" fill="#8a4a3a"/><path d="M1300 30 v-30 M1288 10 h24" stroke="#3a2e28" stroke-width="5"/>
+       <path d="M1272 214 V178 A28 28 0 0 1 1328 178 V214Z" fill="#5a4636"/><path d="M1300 186 v20" stroke="#c9a24a" stroke-width="6"/></g>
+     <g>${range(3,i=>`<path d="M${620+i*90} 330 v-70 h60 v70" fill="#cdb38a"/>`)}<path d="M600 262 L700 200 L800 262Z" fill="#9a5a40"/></g>
+     <rect x="0" y="420" width="1920" height="220" fill="#8fbf6a"/><path d="M0 430 Q960 404 1920 430 V460 H0Z" fill="#7fae5e"/>
+     ${range(60,()=>`<circle cx="${rnd(0,1920)}" cy="${rnd(450,630)}" r="${rnd(3,5)}" fill="${pick(['#fff6d6','#f3c96b','#f2a6b8'])}"/>`)}
+     <path d="M0 560 Q960 520 1920 560 V600 Q960 560 0 600Z" fill="#e8d7b0"/>
+     ${[330,520,1400,1590].map(x=>`<g class="tige"><circle cx="${x}" cy="520" r="${rnd(36,44)}" fill="#4f7f45"/><circle cx="${x-12}" cy="506" r="14" fill="#6a9a58" opacity=".7"/></g>`).join('')}
+     ${[180,1740].map(x=>`<g class="tige"><path d="M${x} 540 C${x-40} 470 ${x-30} 300 ${x} 210 C${x+30} 300 ${x+40} 470 ${x} 540Z" fill="#3f6a3e"/><path d="M${x} 520 C${x-10} 430 ${x-4} 320 ${x} 250" stroke="#2f5230" stroke-width="4" fill="none"/></g>`).join('')}
+     ${[[660,600],[1260,600]].map(([x,y])=>`<g class="tige">${range(9,k=>`<path d="M${x-80+k*20} ${y} q${rnd(-6,6)} -40 0 -60" stroke="#6f8a4a" stroke-width="3" fill="none"/><ellipse cx="${x-80+k*20}" cy="${y-64}" rx="5" ry="14" fill="#9a7cc8"/>`)}</g>`).join('')}
+     <g><ellipse cx="960" cy="560" rx="170" ry="34" fill="#cdbb98"/><path d="M790 560 v-36 h340 v36Z" fill="#d9c7a3"/><ellipse cx="960" cy="524" rx="170" ry="30" fill="#bfa982"/><ellipse cx="960" cy="526" rx="152" ry="24" fill="#7fb0c4"/>
+       <ellipse class="ripple" cx="960" cy="526" rx="90" ry="12" fill="none" stroke="#e8f4f8" stroke-width="3"/><ellipse class="ripple" cx="960" cy="528" rx="130" ry="18" fill="none" stroke="#e8f4f8" stroke-width="2"/>
+       <path d="M940 526 V440 h40 V526Z" fill="#d9c7a3"/><ellipse cx="960" cy="440" rx="62" ry="14" fill="#bfa982"/><ellipse cx="960" cy="440" rx="50" ry="9" fill="#7fb0c4"/>
+       <path d="M960 432 C956 400 958 384 960 372 C962 384 964 400 960 432" fill="#cfe8f0"/><path d="M960 380 C940 396 930 420 924 440 M960 380 C980 396 990 420 996 440" stroke="#cfe8f0" stroke-width="4" fill="none" opacity=".8"/></g>
+     ${range(4,i=>`<path class="bird" d="M${-80-i*110} ${120+i*34} q14 -12 28 0 q14 -12 28 0" stroke="#6a6a72" stroke-width="4" fill="none" stroke-linecap="round"/>`)}`;
+   const wall=`<path d="M0 0 H1920 V640 H0Z ${AX.map(x=>arch(x+60,AW-120)).join(' ')}" fill="#e6d3b0" fill-rule="evenodd"/>`;
+   const stones=`<path d="M0 0 H1920 V640 H0Z ${AX.map(x=>arch(x+60,AW-120)).join(' ')}" fill="url(#clst)" fill-rule="evenodd"/>`;
+   const cols=AX.map((x,i)=>`<g>${[x+60,x+AW-60].map(cx=>`<rect x="${cx-16}" y="356" width="32" height="270" fill="#efe1c2" stroke="#c9b089" stroke-width="3"/><rect x="${cx-26}" y="340" width="52" height="20" rx="4" fill="#d9c39c"/><rect x="${cx-26}" y="620" width="52" height="20" rx="4" fill="#d9c39c"/>`).join('')}
+     <path d="M${x+60} 330 A${(AW-120)/2} ${(AW-120)/2} 0 0 1 ${x+AW-60} 330" fill="none" stroke="#c9b089" stroke-width="16"/>${range(9,k=>{const a=Math.PI*(1-k/8),r=(AW-120)/2+8;return `<path d="M${x+AW/2+Math.cos(a)*(r-8)} ${330-Math.sin(a)*(r-8)} L${x+AW/2+Math.cos(a)*(r+8)} ${330-Math.sin(a)*(r+8)}" stroke="#b49a72" stroke-width="3"/>`;})}</g>`).join('');
+   const vault=range(6,i=>`<path d="M${i*384-60} 0 Q${i*384+132} 120 ${i*384+324} 0" fill="#d8c39c" opacity=".55"/>`);
+   const lantern=`<g><path d="M300 0 V70" stroke="#2a2420" stroke-width="5"/><circle class="glow" cx="300" cy="140" r="200" fill="url(#lg)" opacity=".55"/>
+     <path d="M262 82 H338 L326 100 H274Z" fill="#2a2420"/><rect x="272" y="100" width="56" height="78" fill="#fff1c8" opacity=".85" stroke="#2a2420" stroke-width="5"/><path d="M300 100 V178 M272 139 H328" stroke="#2a2420" stroke-width="3"/>
+     <rect x="292" y="146" width="16" height="26" rx="3" fill="#f6efe0"/><path class="cflame" d="M300 146 C292 136 296 124 300 116 C304 124 308 136 300 146Z" fill="#f3a53a"/><path d="M266 178 H334 L320 196 H280Z" fill="#2a2420"/></g>`;
+   const board=`<g transform="translate(1660 410) rotate(3)"><path d="M0 -40 L-50 0 M0 -40 L50 0" stroke="#3a2e28" stroke-width="3"/><circle cy="-40" r="5" fill="#3a2e28"/>
+     <rect x="-110" y="0" width="220" height="86" rx="10" fill="#9a6a44" stroke="#6e4a30" stroke-width="5"/><text y="40" text-anchor="middle" font-family="Playfair Display, Fraunces, serif" font-style="italic" font-weight="700" font-size="34" fill="#f6ecd4">Silence</text>
+     <text y="70" text-anchor="middle" font-family="Nunito" font-weight="700" font-size="17" fill="#f3dcae">s'il vous plaît</text></g>`;
+   const ivy=`<g class="tige">${range(16,k=>`<ellipse cx="${1150+(k%2?14:-14)+rnd(-6,6)}" cy="${370+k*16}" rx="13" ry="9" fill="${pick(['#5f8a4a','#4f7a3e','#7fa65e'])}" transform="rotate(${rnd(-40,40)} 1150 ${370+k*16})"/>`)}</g>`;
+   return `<svg class="bg" viewBox="0 0 1920 1080"><defs>${lampGrad}${gradV('clsky','#a9d2ea','#e9f1ea')}
+   <pattern id="clst" width="280" height="80" patternUnits="userSpaceOnUse"><path d="M0 40 H280 M0 79 H280 M140 0 V40 M0 40 V80 M280 40 V80" stroke="#d4bf98" stroke-width="2" opacity=".7"/></pattern>
+   <linearGradient id="clbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".5"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs>
+  ${garth}${wall}${stones}${vault}${cols}${ivy}
+  ${AX.map(x=>`<path d="M${x+60} 640 L${x+10} 716 H${x+AW-10} L${x+AW-60} 640Z" fill="url(#clbeam)" opacity=".6"/>`).join('')}
+  ${lantern}${board}
+  <g><path d="M90 716 V600 h120 v116Z" fill="#d9c7a3"/><path d="M76 600 h148 l-10 -20 h-128Z" fill="#c9b089"/>${range(6,k=>`<ellipse cx="${100+k*20}" cy="${596-(k%2)*6}" rx="11" ry="8" fill="#5f8a4a"/>`)}</g>
+  ${range(16,()=>`<circle class="mote" cx="${rnd(500,1500)}" cy="${rnd(480,690)}" r="${rnd(2,3.5)}" fill="#fff3c4" opacity="0"/>`)}
+  ${range(3,i=>`<path class="leaf" d="M${700+i*260} 360 q10 -10 20 0 q-10 10 -20 0Z" fill="#c9a24a"/>`)}
+  <rect y="716" width="1920" height="364" fill="#d9c7a3"/>${range(17,i=>range(6,j=>`<rect x="${i*120+(j%2)*60-60+4}" y="${720+j*60+4}" width="112" height="52" rx="6" fill="${(i*7+j*3)%4?'#e4d4b2':'#cfbb94'}"/>`))}
+  ${TABLE('#9a6a44','#7a5034')}</svg>`;},
   anim(tl){ sitAmb(tl); }},
 
  /* ---------------- 5 cảnh đi bộ mới ---------------- */

@@ -117,6 +117,9 @@ export const KICON = {
   soupe: `<path d="M-30 -6 H30 V18 C30 26 -30 26 -30 18Z" fill="#b8552a"/><ellipse cx="0" cy="-6" rx="30" ry="6" fill="#e2a53f"/><path d="M-30 0 H-38 M30 0 H38" stroke="#3a2e28" stroke-width="5"/><path d="M-10 -16 c-6 -8 6 -12 0 -20 M8 -16 c-6 -8 6 -12 0 -20" stroke="#c9b48e" stroke-width="3" fill="none"/>`,
   bus: `<rect x="-36" y="-24" width="72" height="44" rx="8" fill="#6f8e6b"/><rect x="-30" y="-18" width="16" height="14" rx="2" fill="#cfe2ea"/><rect x="-10" y="-18" width="16" height="14" rx="2" fill="#cfe2ea"/><rect x="10" y="-18" width="20" height="14" rx="2" fill="#cfe2ea"/><circle cx="-20" cy="22" r="7" fill="#3a2e28"/><circle cx="20" cy="22" r="7" fill="#3a2e28"/><path d="M-36 4 H36" stroke="#f3c96b" stroke-width="4"/>`,
   verre: `<path d="M-20 -30 H20 L16 30 H-16Z" fill="#e6f1f4"/><path d="M-18 -6 H18 L16 30 H-16Z" fill="#8fb3c9"/><path d="M-12 -24 L-10 20" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/>`,
+  frigo: `<rect x="-24" y="-36" width="48" height="72" rx="6" fill="#dfe9ee"/><path d="M-24 -8 H24" stroke="#3a2e28" stroke-width="3"/><rect x="12" y="-28" width="5" height="12" rx="2" fill="#8a8f94"/><rect x="12" y="0" width="5" height="16" rx="2" fill="#8a8f94"/><circle cx="-8" cy="18" r="5" fill="#f3c96b"/><rect x="-14" y="-26" width="12" height="9" fill="#e8907e"/>`,
+  buche: `<rect x="-34" y="-11" width="60" height="24" rx="11" fill="#9a6a44"/><ellipse cx="26" cy="1" rx="8" ry="12" fill="#e2c79a"/><circle cx="26" cy="1" r="4" fill="none" stroke="#9a6a44" stroke-width="2"/><path d="M-24 -3 H10 M-18 6 H4" stroke="#7a5034" stroke-width="2"/>`,
+  graine: `<ellipse cx="0" cy="8" rx="15" ry="21" transform="rotate(20)" fill="#c9a06a"/><path d="M-5 -10 C3 2 3 14 -3 26" stroke="#9a7444" stroke-width="2" fill="none"/><path d="M2 -14 C8 -28 22 -30 28 -24 C20 -16 10 -14 2 -14Z" fill="#8fae8b"/>`,
   agenda: `<rect x="-28" y="-30" width="56" height="64" rx="5" fill="#b8552a"/><rect x="-22" y="-24" width="46" height="52" rx="2" fill="#fffaf0"/><path d="M-14 -12 H16 M-14 0 H16 M-14 12 H6" stroke="#c9b48e" stroke-width="3"/><path d="M-34 -18 H-24 M-34 -2 H-24 M-34 14 H-24" stroke="#3a2e28" stroke-width="4"/>`,
   fromage: `<ellipse cx="0" cy="18" rx="36" ry="10" fill="#cfe2ea"/><path d="M-26 12 L6 -16 L22 12Z" fill="#f3c96b"/><path d="M6 -16 L22 12 L28 6 L14 -20Z" fill="#e2a53f"/><circle cx="-4" cy="4" r="3" fill="#e2a53f"/><circle cx="10" cy="-2" r="2.5" fill="#e2a53f"/>`,
   balle: `<circle r="28" fill="#e8907e"/><path d="M-20 -20 C-6 -6 -6 6 -20 20 M20 -20 C6 -6 6 6 20 20" stroke="#fffaf0" stroke-width="4" fill="none"/>`,
@@ -395,6 +398,24 @@ const CORSE = `M${MX(9.4).toFixed(0)} ${MY(43.0).toFixed(0)} L${MX(9.55).toFixed
 //         fallback {long: {text, icon?, sub?}, short: {text, icon?, sub?}, tiredAt?: {c,w}, doneAt?: {c,w}, energy?, longTag?, shortTag?, stamp?, title?, label?} ideal plan vs. short version: energy drains, long card greys, short comes forward, "ça compte !"
 //         unplug {pings: [text | {text, icon?, c?, w?}] (0–5), pullAt?: {c,w}, relapseAt?: {c,w}, after?: {icon?, text?, c?, w?}, title?, label?} "décrocher": laptop pings; plug pulled (spark), screen dark, pings fall; relapse = screen flickers back on; after = a cosy thing glows in
 //         buffer {blocks: [text | {text, size?, color?, c?, w?}] (1–5), margin?, marginAt?, delay: {text, size?, after?, c?, w?}, deadline?, tight?: true, tightText?, marginText?, title?, label?} "une marge de manœuvre": time bar to a flag; delay drops in, later blocks slide into the hatched margin ✓ (tight = a bar without margin overflows ✗)
+// pensées kit (2026-12-03, ep35 — discipline your thinking):
+//         film {fact: text, scenes: [text | {text, icon?, c?, w?}] (1–4), cutAt?: {c,w}, cutText?, factTag?, filmTag?, title?, label?} "se faire des films": fact card vs. a projector throwing bigger and bigger imagined scenes; cutAt = projector off, fact card stamped
+//         inspect {msg, detail?, from?, clues: [text | {text, c?, w?}] (0–4), answer?, answerAt?: {c,w}, title?, label?} a message bubble under a magnifying glass, the tiny detail pulses red, clue notes pop; answer = stamp of what it simply meant
+//         tabs {tabs: [text | {text, short?, icon?, c?, w?}] (2–6), note?: text | {text, c?, w?}, backAt?: {c,w}, backText?, title?, label?} browser window drifting from tab to tab; note = sticky note on the screen; backAt = the extra tabs close, back to the first ✓
+//         rewind {quote, who?, stress?, replays: [{stress?, c?, w?}] (0–6), question?, questionTag?, stopAt?: {c,w}, title?, label?} "ressasser": a player replays the same line ⏪ ×n, a different word stressed each time; stopAt = player greys, note with a new question
+//         triage {items: [text | {text, col: 0|1|2, c?, w?}] (1–9, ≤ 3 per tray), cols?: [2–3 heads] (default Je sais / Je me demande / Je peux), title?, label?} thought cards pop and drop into their tray
+// silence kit (2026-12-03, ep36 — the power of silence, focus on yourself):
+//         gap {say, who?, fills: [text | {text, c?, w?}] (0–4), waitAt?: {c,w}, reply?: {text, who?, c?, w?}, gapText?, title?, label?} "le blanc": my bubble, then a dashed empty gap; fills = lines squeezed in (jittering);
+//               waitAt = they fade, an hourglass runs in the empty gap; reply = the other side answers at its word ✓
+//         shield {core?: {icon, label?} (default k:tasses "mon calme"), items: [text | {text, c?, w?}] (1–5), raiseAt?: {c,w}, title?, label?} requests fly in; before raiseAt they crowd the core (it shakes);
+//               raiseAt = a shield is drawn, the crowd is pushed off; later items bounce off and fall
+//         fire {logs: [text | {text, c?, w?}] (1–5), outAt?: {c,w}, outText?, title?, label?} drama feeds on reactions: each log drops on the campfire, the flame grows + sparks; outAt = it dies to a wisp of smoke
+//         seedling {steps: [text | {text, c?, w?}] (1–4), showAt?: {c,w}, showText?, emptyText?, title?, label?} goal kept private: roots grow deeper underground at each step (caption), nothing above; showAt = sprout + first leaves
+//         hum {icon? (default k:frigo), source?, text?: "bzzzzz", stopAt?: {c,w}, quiet?, after: [text | {text, icon?, c?, w?}] (0–4), title?, label?} constant noise: a pulsing sound line; stopAt = flat line, silence;
+//               after = small sounds you can hear now pop along the quiet line
+//         draft {to?, msgs: [text | {text, who?, c?, w?}] (0–2), text, typeAt?: {c,w}, saveAt?: {c,w}, folder?: "Brouillons", reply?: {text, who?, c?, w?}, title?, label?} group chat on a phone: my answer types itself;
+//               saveAt = it folds into a "Brouillons" card, ➤ greys; reply = someone else's message lands (life goes on)
+//         Icons "k:" new: frigo buche graine
 // Icons everywhere: demo ILLUS names · "b:<books icon>" · "x:<drawing>" from data/excalidraw/names.json (emoji faces e-*,
 //         objects: laptop smartphone clock calendar mail home basket alarm bell pencil letter parcel microphone headphones flag target…) · or a character.
 // Every drawing is traced (drawn on) when it appears; boxes have rough.js sketchy frames and "boil" (re-pose by ~1 px every 0.1 s).
@@ -410,7 +431,9 @@ export const BEATS = ['face', 'hold', 'drop', 'bob', 'work', 'walk', 'droop', 'b
   'alarm', 'toaster', 'pomodoro', 'daycycle', 'lamp', 'fridge', 'seek',
   'snooze', 'poll', 'clutter', 'curtains', 'feed', 'wash', 'drain', 'converge', 'hanger',
   'habitloop', 'streak', 'growth', 'sprout', 'focus', 'handoff',
-  'route', 'lids', 'thread', 'fallback', 'unplug', 'buffer'];
+  'route', 'lids', 'thread', 'fallback', 'unplug', 'buffer',
+  'film', 'inspect', 'tabs', 'rewind', 'triage',
+  'gap', 'shield', 'fire', 'seedling', 'hum', 'draft'];
 
 
 // ctx: { chunks, ILLUS, OUT_LEA, OUT_MAT, lea, mat }
@@ -1844,6 +1867,134 @@ export function buildStories(list, ctx) {
           code += `tl.to('#${id}ok',{opacity:1,duration:.2,immediateRender:false},${R2(td + (b.tight ? 1.4 : .9))});`; sfx.push({ t: td + (b.tight ? 1.4 : .9), k: 'ding' });
           if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : td + 1.8)});`;
           out(); break; }
+        // ---------- pensées kit (2026-12-03, ep35 — discipline your thinking) ----------
+        // film: "se faire des films" — the fact card on the left (what was really said / read); a projector lights up and throws 1–4 imagined
+        // scenes on a screen, each bigger than the last; cutAt = the projector goes off, the screen goes dark, the fact card is stamped
+        case 'film': { const SC = (b.scenes || []).map(x => typeof x === 'string' ? { text: x } : x), FT = typeof b.fact === 'string' ? b.fact : b.fact?.text;
+          if (!FT || SC.length < 1 || SC.length > 4) throw new Error(`${where}: film needs fact and 1–4 scenes`);
+          box(`<div class="st-qf">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-qfw">
+            <svg viewBox="0 0 1500 560" width="1500" height="560" style="position:absolute;left:0;top:0"><g filter="${P}">
+              <path id="${id}bm" d="M640 300 L880 84 L880 516Z" fill="#fff3c4" opacity="0"/>
+              <rect id="${id}sc" x="880" y="70" width="590" height="460" rx="10" fill="#3a3540" stroke="#3a2e28" stroke-width="7"/>
+              <path d="M960 530 l-30 30 M1390 530 l30 30" stroke="#3a2e28" stroke-width="6"/>
+              <g><rect x="500" y="250" width="150" height="110" rx="14" fill="#5b7398" stroke="#3a2e28" stroke-width="6"/><rect x="640" y="278" width="34" height="50" rx="6" fill="#3a2e28"/><circle cx="676" cy="303" r="14" fill="#fff3c4" stroke="#3a2e28" stroke-width="4"/>
+                <path d="M540 360 l-24 70 M610 360 l24 70" stroke="#3a2e28" stroke-width="7" stroke-linecap="round"/>
+                ${[[530, 206], [622, 196]].map(([x, y], i) => `<g id="${id}r${i}"><circle cx="${x}" cy="${y}" r="${i ? 44 : 40}" fill="#efe3c8" stroke="#3a2e28" stroke-width="6"/><circle cx="${x}" cy="${y}" r="9" fill="#3a2e28"/>${[0, 120, 240].map(a => `<circle cx="${R2(x + Math.cos(a * Math.PI / 180) * 22)}" cy="${R2(y + Math.sin(a * Math.PI / 180) * 22)}" r="9" fill="#3a2e28"/>`).join('')}</g>`).join('')}</g></g></svg>
+            <div class="st-qff" id="${id}f"><i>${esc(b.factTag ?? 'ce que j\'ai lu')}</i><b>${esc(FT)}</b></div>
+            <div class="st-qft" id="${id}t">${esc(b.filmTag ?? 'ce que j\'ai imaginé')}</div>
+            ${SC.map((s, i) => `<div class="st-qfs" id="${id}s${i}">${s.icon ? iconSVG(ILLUS, s.icon, 150) : ''}<b>${esc(s.text)}</b></div>`).join('')}
+            ${b.cutText ? `<div class="st-qfx" id="${id}x">${esc(b.cutText)}</div>` : ''}</div>${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-qfs',{xPercent:-50,yPercent:-50,opacity:0},0);tl.set('#${id}t',{opacity:0},0);tl.set('#${id}r0',{svgOrigin:'530 206'},0);tl.set('#${id}r1',{svgOrigin:'622 196'},0);`
+            + (b.cutText ? `tl.set('#${id}x',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .6; const TS = SC.map((s, i) => { const ti = Math.max(pv, tAt(s, t + .8 + i * 1.6)); pv = ti + .9; return ti; });
+          const tc = b.cutAt ? Math.max(pv, +R2(wordT(k, b.cutAt, where))) : null, tEnd = tc ?? (end ? +end : OUT);
+          code += `tl.to('#${id}bm',{opacity:.55,duration:.3,immediateRender:false},${R2(TS[0] - .3)});tl.to('#${id}sc',{fill:'#f7efd9',duration:.3,immediateRender:false},${R2(TS[0] - .3)});tl.to('#${id}t',{opacity:1,duration:.3,immediateRender:false},${R2(TS[0] - .2)});`
+            + `tl.fromTo('#${id}bm',{opacity:.55},{opacity:.4,duration:.12,yoyo:true,repeat:${Math.max(1, Math.floor((tEnd - TS[0]) / .12) | 1)},ease:'none',immediateRender:false},${R2(TS[0])});`
+            + `tl.to('#${id}r0,#${id}r1',{rotation:${Math.round((tEnd - TS[0] + .3) * 300)},duration:${R2(tEnd - TS[0] + .3)},ease:'none',immediateRender:false},${R2(TS[0] - .3)});`;
+          sfx.push({ t: TS[0] - .3, k: 'tap' });
+          TS.forEach((ti, i) => { const sc = 1 + i * .1;
+            if (i) code += `tl.to('#${id}s${i - 1}',{opacity:0,scale:.8,duration:.25,immediateRender:false},${R2(ti - .2)});`;
+            code += `tl.fromTo('#${id}s${i}',{opacity:0,scale:${R2(sc * .5)}},{opacity:1,scale:${R2(sc)},duration:.45,ease:'back.out(2)',immediateRender:false},${R2(ti)});`;
+            if (SC[i].icon) code += drawCode(`#${id}s${i}`, ti + .1, iconSVG(ILLUS, SC[i].icon, 150));
+            sfx.push({ t: ti, k: 'flip' }); });
+          if (tc) { code += `tl.to('#${id}bm',{opacity:0,duration:.2,overwrite:'auto',immediateRender:false},${R2(tc)});tl.to('#${id}sc',{fill:'#3a3540',duration:.3,immediateRender:false},${R2(tc)});tl.to('#${id} .st-qfs,#${id}t',{opacity:0,duration:.25,immediateRender:false},${R2(tc)});`
+              + `tl.to('#${id}f',{scale:1.1,borderColor:'#4f7a4b',duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tc + .2)});`;
+            if (b.cutText) code += `tl.fromTo('#${id}x',{opacity:0,scale:2,rotation:-8},{opacity:1,scale:1,rotation:-8,duration:.3,ease:'power3.in',immediateRender:false},${R2(tc + .45)});`;
+            sfx.push({ t: tc, k: 'thud' }, { t: tc + .45, k: 'stamp' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (tc ?? pv) + .8)});`;
+          out(); break; }
+        // inspect: "enquêter sur un détail" — a message bubble; a magnifying glass hunts over it, the tiny detail pulses red, clue notes pop round it;
+        // answerAt = the glass leaves, clues fade, a stamp says what the message simply meant
+        case 'inspect': { const MS = String(b.msg ?? ''), DT = String(b.detail ?? ''), CL = (b.clues || []).map(x => typeof x === 'string' ? { text: x } : x);
+          if (!MS || CL.length > 4) throw new Error(`${where}: inspect needs msg (and up to 4 clues)`);
+          const di = DT ? MS.lastIndexOf(DT) : -1; if (DT && di < 0) throw new Error(`${where}: detail "${DT}" not in msg`);
+          const FS = MS.length > 24 ? 64 : MS.length > 16 ? 80 : 110, CW = FS * .56, BWd = MS.length * CW + 90, BL = 700 - BWd / 2, dx = di >= 0 ? BL + 45 + (di + DT.length / 2) * CW : 700;
+          const SLOT = [[240, 430], [1160, 430], [230, 120], [1170, 120]];
+          box(`<div class="st-qi">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-qiw">
+            ${b.from ? `<div class="st-qin">${esc(b.from)}</div>` : ''}
+            <div class="st-qib" style="font-size:${FS}px">${di >= 0 ? `${esc(MS.slice(0, di))}<span id="${id}d">${esc(DT)}</span>${esc(MS.slice(di + DT.length))}` : esc(MS)}</div>
+            ${CL.map((c, i) => `<div class="st-qic" id="${id}c${i}" style="left:${SLOT[i][0]}px;top:${SLOT[i][1]}px">${esc(c.text)}</div>`).join('')}
+            <svg id="${id}m" class="st-qim" viewBox="-110 -110 260 260" width="260" height="260"><g filter="${P}"><circle r="84" fill="#dff0f6" fill-opacity=".12" stroke="#3a2e28" stroke-width="12"/><circle r="84" fill="none" stroke="#c9a24a" stroke-width="5"/><path d="M60 60 L128 128" stroke="#6e4630" stroke-width="24" stroke-linecap="round"/><path d="M-50 -30 q14 -26 40 -32" stroke="#fffaf0" stroke-width="8" fill="none" stroke-linecap="round"/></g></svg>
+            ${b.answer ? `<div class="st-qix" id="${id}x">${esc(b.answer)}</div>` : ''}</div>${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-qic',{xPercent:-50,opacity:0},0);tl.set('#${id}m',{x:1150,y:300,opacity:0},0);` + (b.answer ? `tl.set('#${id}x',{xPercent:-50,opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          const MX = x => R2(x - 130), MY = 140;   // glass centre over the bubble line
+          code += `tl.to('#${id}m',{opacity:1,duration:.3,immediateRender:false},${R2(t + .3)});tl.to('#${id}m',{keyframes:[{x:${MX(BL + 60)},y:${MY - 10},duration:.7},{x:${MX(700)},y:${MY + 10},duration:.6},{x:${MX(dx)},y:${MY},duration:.5}],ease:'sine.inOut',immediateRender:false},${R2(t + .3)});`;
+          const td = t + 2.2; sfx.push({ t: t + .3, k: 'swish' });
+          if (di >= 0) { code += `tl.fromTo('#${id}d',{scale:1,color:'#3a2e28'},{scale:1.9,color:'#c8553d',duration:.3,ease:'back.out(3)',immediateRender:false},${R2(td)});tl.to('#${id}d',{scale:1.5,duration:.35,yoyo:true,repeat:5,ease:'sine.inOut',immediateRender:false},${R2(td + .3)});`; sfx.push({ t: td, k: 'ding' }); }
+          let pv = td + .4, last = td; CL.forEach((c, i) => { const ti = Math.max(pv, tAt(c, td + .5 + i * 1.2)); pv = ti + .6; last = ti;
+            code += `tl.fromTo('#${id}c${i}',{opacity:0,scale:.4,rotation:${i % 2 ? 5 : -5}},{opacity:1,scale:1,rotation:${i % 2 ? 3 : -3},duration:.4,ease:'back.out(2.5)',immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'pop' }); });
+          if (b.answer) { const ta = Math.max(last + .8, b.answerAt ? +R2(wordT(k, b.answerAt, where)) : last + 1.4);
+            code += `tl.to('#${id}m',{x:1300,y:420,opacity:0,duration:.45,ease:'power2.in',immediateRender:false},${R2(ta)});tl.to('#${id} .st-qic',{opacity:.25,duration:.4,immediateRender:false},${R2(ta)});`
+              + (di >= 0 ? `tl.to('#${id}d',{scale:1,color:'#3a2e28',duration:.3,overwrite:'auto',immediateRender:false},${R2(ta)});` : '')
+              + `tl.fromTo('#${id}x',{opacity:0,scale:2,rotation:-6},{opacity:1,scale:1,rotation:-6,duration:.3,ease:'power3.in',immediateRender:false},${R2(ta + .3)});`;
+            sfx.push({ t: ta, k: 'swish' }, { t: ta + .3, k: 'stamp' }); last = ta; }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : last + 1)});`;
+          usesCaveat = true; out(); break; }
+        // tabs: "perdre le fil" — a browser window; each tab opens (the page shows it big), the trail drifts; note = a sticky note slapped on the
+        // screen (the real intention); backAt = the extra tabs close one by one, back to the first one ✓
+        case 'tabs': { const TB = (b.tabs || []).map(x => typeof x === 'string' ? { text: x } : x), n = TB.length; if (n < 2 || n > 6) throw new Error(`${where}: tabs needs 2–6 tabs`);
+          const TW = Math.min(250, 1180 / n);
+          box(`<div class="st-qt">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-qtw">
+            <div class="st-qtb">${TB.map((x, i) => `<div class="st-qtt" id="${id}t${i}" style="left:${R2(24 + i * (TW + 6))}px;width:${R2(TW)}px"><span>${esc(x.short ?? x.text)}</span><em>×</em></div>`).join('')}<div class="st-qtd"><i></i><i></i><i></i></div></div>
+            <div class="st-qtp">${TB.map((x, i) => `<div class="st-qtc" id="${id}p${i}">${x.icon ? iconSVG(ILLUS, x.icon, 170) : ''}<b>${esc(x.text)}</b></div>`).join('')}
+              ${b.backText ? `<div class="st-qtk" id="${id}k">${esc(b.backText)}</div>` : ''}</div>
+            ${b.note ? `<div class="st-qtn" id="${id}n">${esc(typeof b.note === 'string' ? b.note : b.note.text)}</div>` : ''}</div>${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-qtt',{opacity:0},0);tl.set('#${id} .st-qtc',{xPercent:-50,yPercent:-50,opacity:0},0);` + (b.note ? `tl.set('#${id}n',{opacity:0},0);` : '') + (b.backText ? `tl.set('#${id}k',{xPercent:-50,opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .2; const TS = TB.map((x, i) => { const ti = Math.max(pv, tAt(x, t + .3 + i * 1.1)); pv = ti + .6; return ti; });
+          const act = (i, ti) => `tl.to('#${id} .st-qtt',{backgroundColor:'#e6dcc6',duration:.15,immediateRender:false},${R2(ti)});tl.to('#${id}t${i}',{backgroundColor:'#fffaf0',duration:.15,immediateRender:false},${R2(ti + .01)});`;
+          TS.forEach((ti, i) => { code += `tl.fromTo('#${id}t${i}',{opacity:0,y:20},{opacity:1,y:0,duration:.3,ease:'back.out(2)',immediateRender:false},${R2(ti)});` + act(i, ti)
+              + (i ? `tl.to('#${id}p${i - 1}',{opacity:0,duration:.2,immediateRender:false},${R2(ti)});` : '') + `tl.fromTo('#${id}p${i}',{opacity:0,scale:.7},{opacity:1,scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(ti + .1)});`;
+            if (TB[i].icon) code += drawCode(`#${id}p${i}`, ti + .15, iconSVG(ILLUS, TB[i].icon, 170));
+            sfx.push({ t: ti, k: 'tap' }, { t: ti + .1, k: 'pop' }); });
+          let last = pv;
+          if (b.note) { const tn = Math.max(pv, b.note.c !== undefined ? tAt(b.note, pv) : pv); last = tn + .5;
+            code += `tl.fromTo('#${id}n',{opacity:0,scale:1.6,rotation:-14},{opacity:1,scale:1,rotation:-5,duration:.35,ease:'power3.in',immediateRender:false},${R2(tn)});`; sfx.push({ t: tn + .3, k: 'paper' }); }
+          if (b.backAt) { const tb = Math.max(last + .3, +R2(wordT(k, b.backAt, where)));
+            for (let i = n - 1, q = 0; i >= 1; i--, q++) { const tq = tb + q * .3;
+              code += `tl.to('#${id}t${i}',{opacity:0,y:-16,duration:.22,immediateRender:false},${R2(tq)});tl.to('#${id}p${i}',{opacity:0,duration:.15,immediateRender:false},${R2(tq)});`
+                + (i > 1 ? `tl.to('#${id}p${i - 1}',{opacity:1,duration:.12,immediateRender:false},${R2(tq + .12)});tl.to('#${id}p${i - 1}',{opacity:0,duration:.1,immediateRender:false},${R2(tq + .26)});` : '');
+              sfx.push({ t: tq, k: 'tick' }); }
+            const tz = tb + (n - 1) * .3; code += act(0, tz) + `tl.to('#${id}p0',{opacity:1,scale:1.06,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tz)});`;
+            if (b.backText) code += `tl.fromTo('#${id}k',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tz + .3)});`;
+            sfx.push({ t: tz + .2, k: 'ding' }); last = tz + .3; }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : last + .8)});`;
+          usesCaveat = true; out(); break; }
+        // rewind: "ressasser" — a little video player replays the same line; each replay ⏪ rewinds the bar and a different word is stressed
+        // (bigger, red), counter ×n; stopAt = the player greys out and a note with the new question (or next step) pops up
+        case 'rewind': { const QW = String(b.quote ?? '').split(/\s+/).filter(Boolean), RP = b.replays || []; if (!QW.length || RP.length > 6) throw new Error(`${where}: rewind needs quote and up to 6 replays`);
+          box(`<div class="st-qr">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-qrw" id="${id}pl">
+            <div class="st-qrs"><div class="st-qrq">${QW.map((w, i) => `<span id="${id}w${i}">${esc(w)}</span>`).join(' ')}</div>${b.who ? `<div class="st-qrn">${esc(b.who)}</div>` : ''}</div>
+            <div class="st-qrc"><svg viewBox="0 0 60 50" width="60" height="50"><path d="M30 6 L4 25 L30 44Z M56 6 L30 25 L56 44Z" fill="#fffaf0" id="${id}rw"/></svg><div class="st-qrt"><div id="${id}f"></div></div>
+              <div class="st-qrk">${[0, ...RP].map((_, i) => `<b id="${id}n${i}">×${i + 1}</b>`).join('')}</div></div></div>
+            ${b.question ? `<div class="st-qrn2" id="${id}q"><i>${esc(b.questionTag ?? 'une nouvelle question ?')}</i><b>${esc(b.question)}</b></div>` : ''}${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          const wi = s => { if (s === undefined) return -1; const nw = x => x.toLowerCase().replace(/[^a-zà-ÿœæç0-9']/g, ''); const i = QW.findIndex(w => nw(w) === nw(s)); if (i < 0) throw new Error(`${where}: stress "${s}" not in quote`); return i; };
+          popIn(); code += QW.map((_, i) => `tl.set('#${id}w${i}',{transformOrigin:'${QW.length < 2 ? 50 : i === 0 ? 100 : i === QW.length - 1 ? 0 : 50}% 80%'},0);`).join('') + `tl.set('#${id}f',{scaleX:0,transformOrigin:'0% 50%'},0);tl.set('#${id} .st-qrk b',{opacity:0},0);tl.set('#${id}n0',{opacity:1},0);tl.set('#${id}rw',{svgOrigin:'30 25'},0);` + (b.question ? `tl.set('#${id}q',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          const play = (ti, s) => { let c = `tl.to('#${id} .st-qrq span',{scale:1,color:'#3a2e28',duration:.15,immediateRender:false},${R2(ti)});tl.to('#${id}f',{scaleX:1,duration:1.3,ease:'none',immediateRender:false},${R2(ti + .1)});`;
+            if (s >= 0) c += `tl.to('#${id}w${s}',{scale:1.4,color:'#c8553d',duration:.3,ease:'back.out(3)',immediateRender:false},${R2(ti + .35)});`; return c; };
+          code += play(t + .3, wi(b.stress)); let pv = t + 1.8, last = t;
+          RP.forEach((r, i) => { const ti = Math.max(pv, tAt(r, pv + .2)); pv = ti + 1.7; last = ti;
+            code += `tl.fromTo('#${id}rw',{scale:1},{scale:1.5,duration:.15,yoyo:true,repeat:1,immediateRender:false},${R2(ti)});tl.to('#${id}f',{scaleX:0,duration:.3,ease:'power2.in',immediateRender:false},${R2(ti)});`
+              + `tl.fromTo('#${id} .st-qrq',{opacity:1},{opacity:.3,duration:.06,yoyo:true,repeat:3,immediateRender:false},${R2(ti)});tl.set('#${id}n${i}',{opacity:0},${R2(ti + .3)});tl.fromTo('#${id}n${i + 1}',{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},${R2(ti + .3)});`
+              + play(ti + .35, wi(r.stress)); sfx.push({ t: ti, k: 'whoosh' }, { t: ti + .3, k: 'tick' }); });
+          if (b.question) { const tq = Math.max(last + 1.4, b.stopAt ? +R2(wordT(k, b.stopAt, where)) : last + 1.8);
+            code += `tl.to('#${id}pl',{opacity:.35,scale:.94,duration:.4,immediateRender:false},${R2(tq)});tl.fromTo('#${id}q',{opacity:0,y:40,rotation:4},{opacity:1,y:0,rotation:-2,duration:.45,ease:'back.out(2)',immediateRender:false},${R2(tq + .2)});`;
+            sfx.push({ t: tq + .2, k: 'paper' }, { t: tq + .5, k: 'ding' }); last = tq; }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : last + 1)});`;
+          usesCaveat = true; out(); break; }
+        // triage: sort thoughts — three open trays (default « Je sais » / « Je me demande » / « Je peux »); each card pops at the top and drops into its tray
+        case 'triage': { const IT = (b.items || []).map(x => typeof x === 'string' ? { text: x } : x), CO = b.cols ?? ['Je sais', 'Je me demande', 'Je peux'];
+          if (CO.length < 2 || CO.length > 3 || !IT.length || IT.length > 9) throw new Error(`${where}: triage needs 2–3 cols and 1–9 items`);
+          const COL = ['#4f7a4b', '#5b7398', '#b8552a'], CX = CO.length === 3 ? [230, 700, 1170] : [400, 1000], cnt = CO.map(() => 0);
+          box(`<div class="st-qs">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-qsw">
+            ${CO.map((c, i) => `<div class="st-qsc" style="left:${CX[i]}px;border-color:${COL[i]}"><i style="background:${COL[i]}">${esc(c)}</i></div>`).join('')}
+            ${IT.map((x, j) => `<div class="st-qsi" id="${id}i${j}" style="border-color:${COL[x.col ?? 0]}">${esc(x.text)}</div>`).join('')}</div>${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); code += `tl.set('#${id} .st-qsi',{xPercent:-50,yPercent:-50,x:700,y:40,opacity:0},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .4, last = t; IT.forEach((x, j) => { const c = x.col ?? 0; if (c >= CO.length) throw new Error(`${where}: item ${j} col ${c}`); const sl = cnt[c]++; if (sl > 2) throw new Error(`${where}: max 3 cards per tray`);
+            const ti = Math.max(pv, tAt(x, pv + .3)); pv = ti + .9; last = ti;
+            code += `tl.fromTo('#${id}i${j}',{opacity:0,scale:.4},{opacity:1,scale:1.1,duration:.3,ease:'back.out(2.5)',immediateRender:false},${R2(ti)});tl.to('#${id}i${j}',{x:${CX[c]},y:${470 - sl * 108},scale:1,rotation:${(j % 3 - 1) * 2},duration:.45,ease:'power2.inOut',immediateRender:false},${R2(ti + .45)});`;
+            sfx.push({ t: ti, k: 'pop' }, { t: ti + .45, k: 'swish' }, { t: ti + .9, k: 'tap' }); });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : last + 1.2)});`;
+          out(); break; }
         // ---------- maison kit (2026-12-02, ep32) ----------
         // snooze: bedside clock; each step = SNOOZE pressed, digits flip to the next time, a z floats up; lateAt = red flash + stamp
         case 'snooze': { const ST = b.steps || []; if (!ST.length || ST.length > 5) throw new Error(`${where}: snooze needs 1–5 steps`); usesCaveat = true;
@@ -2038,6 +2189,177 @@ export function buildStories(list, ctx) {
             + `tl.to('#${id}h',{keyframes:[{rotation:24,duration:.45},{rotation:-14,duration:.4},{rotation:7,duration:.35},{rotation:-3,duration:.3},{rotation:0,duration:.3}],ease:'sine.inOut',immediateRender:false},${R2(t + .2)});`;
           sfx.push({ t: t + .2, k: 'swish' }, { t: t + .6, k: 'tap' });
           if (tf && bw.length) { code += `tl.to('#${id}h',{scaleX:0,duration:.15,ease:'power2.in',immediateRender:false},${R2(tf)});tl.set('#${id}f',{opacity:0},${R2(tf + .15)});tl.set('#${id}bk',{opacity:1},${R2(tf + .15)});tl.to('#${id}h',{scaleX:1,duration:.15,ease:'power2.out',immediateRender:false},${R2(tf + .15)});`; sfx.push({ t: tf, k: 'flip' }); }
+          out(); break; }
+        // gap: "le blanc" — a silence in a conversation. say = my bubble (top left); the gap = a dashed empty box with "…";
+        // fills (0–4) = extra lines I squeeze into the silence, each pops in and jitters (anxious); waitAt = they fade, the gap stays empty: an hourglass runs, the dots breathe;
+        // reply = the other side's bubble (bottom right) arrives at its word, ✓ (worth the wait)
+        case 'gap': { const FL = (b.fills || []).map(x => typeof x === 'string' ? { text: x } : x); if (!b.say || FL.length > 4) throw new Error(`${where}: gap needs say and up to 4 fills`);
+          const RP = b.reply ? (typeof b.reply === 'string' ? { text: b.reply } : b.reply) : null, FP = [[540, 200], [860, 250], [560, 380], [850, 400]];
+          box(`<div class="st-gp">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-gpw">
+            <div class="st-gps" id="${id}s">${rframe('#fffaf0')}<i>${esc(b.who ?? 'moi')}</i>${esc(b.say)}</div>
+            <div class="st-gpz" id="${id}z"><span id="${id}d">${esc(b.gapText ?? '…')}</span></div>
+            <svg class="st-gph" id="${id}h" viewBox="-40 -60 80 120" width="96" height="144"><g filter="${P}"><rect x="-32" y="-56" width="64" height="10" rx="4" fill="#9a6a44"/><rect x="-32" y="46" width="64" height="10" rx="4" fill="#9a6a44"/>
+              <path d="M-24 -46 H24 C24 -16 6 -8 4 0 C6 8 24 16 24 46 H-24 C-24 16 -6 8 -4 0 C-6 -8 -24 -16 -24 -46Z" fill="#eef4f6" stroke="#3a2e28" stroke-width="4"/>
+              <path id="${id}ht" d="M-20 -40 H20 C18 -20 6 -10 0 -2 C-6 -10 -18 -20 -20 -40Z" fill="#e2b56a"/><path id="${id}hb" d="M-20 42 H20 C18 26 8 16 0 14 C-8 16 -18 26 -20 42Z" fill="#e2b56a"/></g></svg>
+            ${FL.map((f, i) => `<div class="st-gpf" id="${id}f${i}" style="left:${FP[i][0]}px;top:${FP[i][1]}px">${esc(f.text)}</div>`).join('')}
+            ${RP ? `<div class="st-gpr" id="${id}r">${rframe('#e6efdc')}<i>${esc(RP.who ?? 'l\'autre')}</i>${esc(RP.text)}<b id="${id}k">✓</b></div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}h',{opacity:0},0);tl.set('#${id}hb',{scaleY:0,svgOrigin:'0 42'},0);tl.set('#${id}ht',{svgOrigin:'0 -2'},0);tl.set('#${id} .st-gpf',{opacity:0,xPercent:-50,yPercent:-50},0);`
+            + (RP ? `tl.set('#${id}r',{opacity:0},0);tl.set('#${id}k',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += `tl.fromTo('#${id}s',{opacity:0,x:-40},{opacity:1,x:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(t + .15)});tl.fromTo('#${id}z',{opacity:0,scale:.85},{opacity:1,scale:1,duration:.4,immediateRender:false},${R2(t + .6)});`;
+          sfx.push({ t: t + .15, k: 'pop' });
+          let pv = t + 1; const TF = FL.map((f, i) => { const ti = Math.max(pv, tAt(f, t + 1.1 + i * .8)); pv = ti + .4; return ti; });
+          const tw = Math.max(pv + .4, b.waitAt ? +R2(wordT(k, b.waitAt, where)) : pv + (FL.length ? 1 : .2));
+          TF.forEach((ti, i) => { code += `tl.fromTo('#${id}f${i}',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},${R2(ti)});`;
+            const jd = tw - ti - .3; if (jd > .3) code += `tl.fromTo('#${id}f${i}',{rotation:-3},{rotation:3,duration:.12,yoyo:true,repeat:${Math.max(1, Math.floor(jd / .12)) | 1},ease:'sine.inOut',immediateRender:false},${R2(ti + .3)});`;
+            sfx.push({ t: ti, k: 'pop' }); });
+          if (FL.length) { code += `tl.to('#${id} .st-gpf',{opacity:0,scale:.6,y:30,duration:.4,stagger:.06,immediateRender:false},${R2(tw)});`; sfx.push({ t: tw, k: 'swish' }); }
+          const tr = RP ? Math.max(tw + 1.2, tAt(RP, tw + 2.4)) : (end ? +end : OUT) - .2, hd = Math.max(.6, tr - tw - .3);
+          code += `tl.fromTo('#${id}h',{opacity:0,rotation:-180},{opacity:1,rotation:0,duration:.5,ease:'back.out(1.6)',immediateRender:false},${R2(tw + .15)});tl.to('#${id}ht',{scaleY:0,duration:${R2(hd)},ease:'none',immediateRender:false},${R2(tw + .4)});tl.to('#${id}hb',{scaleY:1,duration:${R2(hd)},ease:'none',immediateRender:false},${R2(tw + .4)});`
+            + `tl.fromTo('#${id}d',{opacity:1},{opacity:.25,duration:.6,yoyo:true,repeat:${Math.max(1, Math.floor(hd / .6)) | 1},ease:'sine.inOut',immediateRender:false},${R2(tw + .3)});`;
+          sfx.push({ t: tw + .2, k: 'tick' });
+          if (RP) { code += `tl.to('#${id}h',{opacity:0,duration:.3,immediateRender:false},${R2(tr)});tl.fromTo('#${id}r',{opacity:0,x:40},{opacity:1,x:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tr)});tl.fromTo('#${id}k',{opacity:0,scale:2.4},{opacity:1,scale:1,duration:.3,ease:'power3.in',immediateRender:false},${R2(tr + .5)});`;
+            sfx.push({ t: tr, k: 'pop' }, { t: tr + .5, k: 'ding' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : tr + 1)});`;
+          out(); break; }
+        // shield: protect your energy — core = what you keep (icon + label, left); items = requests that fly in from the right one at a time.
+        // Before raiseAt they reach the core and crowd it (it shakes); raiseAt = a shield is drawn in front, the crowd is pushed away; later items bounce off the shield and fall
+        case 'shield': { const IT = (b.items || []).map(x => typeof x === 'string' ? { text: x } : x); if (!IT.length || IT.length > 5) throw new Error(`${where}: shield needs 1–5 items`);
+          const C = b.core || { icon: 'k:tasses', label: 'mon calme' }, YS = [130, 250, 370, 190, 310];
+          box(`<div class="st-sh">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-shw">
+            <div class="st-shc" id="${id}c"><span id="${id}cg"></span>${iconSVG(ILLUS, C.icon, 230)}${C.label ? `<b>${esc(C.label)}</b>` : ''}</div>
+            <svg class="st-shs" id="${id}sh" viewBox="-110 -150 220 300" width="220" height="300"><g filter="${P}"><path id="${id}sp" d="M0 -136 C40 -112 80 -108 96 -112 C100 -20 80 80 0 136 C-80 80 -100 -20 -96 -112 C-80 -108 -40 -112 0 -136Z" fill="#8fb3c9" fill-opacity="0" stroke="#3a2e28" stroke-width="8" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/>
+              <path id="${id}sx" d="M0 -100 V100 M-70 -20 H70" stroke="#f3c96b" stroke-width="14" stroke-linecap="round" opacity="0"/></g></svg>
+            ${IT.map((it, i) => `<div class="st-shi" id="${id}i${i}">${esc(it.text)}</div>`).join('')}
+            ${b.label ? `<div class="st-shl" id="${id}l">${esc(b.label)}</div>` : ''}</div></div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); code += `tl.set('#${id} .st-shi',{opacity:0,xPercent:-50,yPercent:-50,x:1250,y:250},0);tl.set('#${id}sh',{opacity:1},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          if (C.icon) code += drawCode(`#${id}c`, t + .2, iconSVG(ILLUS, C.icon, 230));
+          let pv = t + .8; const TI = IT.map((it, i) => { const ti = Math.max(pv, tAt(it, t + .9 + i * .8)); pv = ti + .5; return ti; });
+          const tsh = b.raiseAt ? Math.max(t + .5, +R2(wordT(k, b.raiseAt, where))) : null;
+          let stuck = 0;
+          TI.forEach((ti, i) => { const y = YS[i];
+            if (tsh === null || ti < tsh) { const sx = 470 + (stuck % 2) * 90, sy = 120 + stuck * 70; stuck++;
+              code += `tl.fromTo('#${id}i${i}',{opacity:0,x:1250,y:${y}},{opacity:1,x:${sx},y:${sy},duration:.7,ease:'power2.in',immediateRender:false},${R2(ti)});tl.fromTo('#${id}c',{x:-12},{x:12,duration:.07,yoyo:true,repeat:5,immediateRender:false},${R2(ti + .7)});`;
+              const jd = (tsh ?? ((end ? +end : OUT))) - ti - .8; if (jd > .3) code += `tl.fromTo('#${id}i${i}',{rotation:-4},{rotation:4,duration:.15,yoyo:true,repeat:${Math.max(1, Math.floor(jd / .15)) | 1},ease:'sine.inOut',immediateRender:false},${R2(ti + .8)});`;
+              sfx.push({ t: ti, k: 'whoosh' }, { t: ti + .7, k: 'thud' }); }
+            else { code += `tl.fromTo('#${id}i${i}',{opacity:0,x:1250,y:${y}},{opacity:1,x:940,y:${y},duration:.6,ease:'power2.in',immediateRender:false},${R2(ti)});tl.to('#${id}i${i}',{x:1100,y:${y + 330},rotation:${i % 2 ? 40 : -35},opacity:0,duration:.8,ease:'power1.in',immediateRender:false},${R2(ti + .6)});`
+                + `tl.fromTo('#${id}sh',{x:0},{x:-14,duration:.08,yoyo:true,repeat:1,immediateRender:false},${R2(ti + .6)});`;
+              sfx.push({ t: ti, k: 'whoosh' }, { t: ti + .6, k: 'tap' }); } });
+          if (tsh !== null) { code += `tl.to('#${id}sp',{strokeDashoffset:0,duration:.6,ease:'power1.inOut',immediateRender:false},${R2(tsh)});tl.to('#${id}sp',{fillOpacity:1,duration:.3,immediateRender:false},${R2(tsh + .5)});tl.to('#${id}sx',{opacity:1,duration:.3,immediateRender:false},${R2(tsh + .6)});`
+              + `tl.fromTo('#${id}cg',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.6,immediateRender:false},${R2(tsh + .7)});`;
+            TI.forEach((ti, i) => { if (ti < tsh) code += `tl.to('#${id}i${i}',{x:1200,y:${YS[i] + 200},rotation:20,opacity:0,duration:.6,ease:'power2.in',immediateRender:false},${R2(tsh + .3 + i * .06)});`; });
+            sfx.push({ t: tsh, k: 'scribble' }, { t: tsh + .6, k: 'chime' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (tsh ?? pv) + 1.2)});`;
+          out(); break; }
+        // fire: drama feeds on reactions — a small campfire; each log (text tag) drops onto it and the flame grows, sparks fly; outAt = no more logs: the flame shrinks to a wisp of smoke
+        case 'fire': { const LG = (b.logs || []).map(x => typeof x === 'string' ? { text: x } : x); if (!LG.length || LG.length > 5) throw new Error(`${where}: fire needs 1–5 logs`); usesCaveat = true;
+          const LX = [[-300, 300], [300, 250], [-320, 170], [320, 120], [-300, 60]];
+          box(`<div class="st-fr">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-frw"><svg viewBox="0 0 1000 560" width="1000" height="560"><g filter="${P}">
+            <circle id="${id}gl" cx="500" cy="370" r="185" fill="#f6d68a" opacity=".25"/>
+            <g id="${id}fs"><g id="${id}ff"><path d="M500 440 C400 430 380 330 430 260 C440 310 470 300 460 250 C455 190 490 140 520 110 C515 170 560 200 580 260 C600 230 595 200 590 180 C640 240 650 400 500 440Z" fill="#e2553a"/>
+              <path d="M500 440 C440 430 425 370 455 320 C470 350 490 340 485 300 C500 260 520 240 535 220 C535 270 570 300 575 340 C590 390 560 435 500 440Z" fill="#f3913a"/>
+              <path d="M500 440 C470 432 462 400 480 370 C490 385 500 380 500 360 C512 345 520 335 528 325 C530 355 545 375 540 400 C536 425 520 438 500 440Z" fill="#f6d36a"/></g></g>
+            <g id="${id}sm" opacity="0"><circle cx="500" cy="380" r="22" fill="#cfc8c0"/><circle cx="520" cy="330" r="28" fill="#ddd7d0"/><circle cx="495" cy="270" r="34" fill="#e8e3dd"/></g>
+            <g id="${id}lg">${LG.map((_, i) => `<g id="${id}g${i}"><rect x="${R2(420 - (i % 2) * 20)}" y="${430 - i * 14}" width="${160 + (i % 2) * 30}" height="30" rx="14" fill="#9a6a44" stroke="#3a2e28" stroke-width="4" transform="rotate(${i % 2 ? 12 : -10} 500 ${445 - i * 14})"/></g>`).join('')}</g>
+            ${Array.from({ length: 7 }, (_, i) => `<ellipse cx="${330 + i * 57}" cy="${474 + (i % 2) * 6}" rx="34" ry="20" fill="${['#a59c92', '#8f877e', '#b3aaa0'][i % 3]}" stroke="#3a2e28" stroke-width="4"/>`).join('')}
+            <g id="${id}sk">${Array.from({ length: 6 }, (_, i) => `<circle cx="${450 + i * 20}" cy="${300 - (i % 3) * 20}" r="5" fill="#f3c96b"/>`).join('')}</g></g></svg>
+            ${LG.map((l, i) => `<div class="st-frl" id="${id}t${i}" style="left:${500 + LX[i][0]}px;top:${LX[i][1]}px">${esc(l.text)}</div>`).join('')}
+            ${b.outText ? `<div class="st-fro" id="${id}o">${esc(b.outText)}</div>` : ''}</div>${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}fs',{scale:.45,svgOrigin:'500 440'},0);tl.set('#${id}ff',{svgOrigin:'500 440'},0);tl.set('#${id} [id^="${id}g"]:not(#${id}gl)',{opacity:0},0);tl.set('#${id}sk',{opacity:0},0);tl.set('#${id} .st-frl',{opacity:0,xPercent:-50,yPercent:-50},0);`
+            + (b.outText ? `tl.set('#${id}o',{opacity:0,xPercent:-50},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .4; const TL = LG.map((l, i) => { const ti = Math.max(pv, tAt(l, t + .5 + i * .9)); pv = ti + .5; return ti; });
+          const to = b.outAt ? Math.max(pv + .3, +R2(wordT(k, b.outAt, where))) : null, fe = (to ?? (end ? +end : OUT)) - t;
+          code += `tl.fromTo('#${id}ff',{scaleX:.94,scaleY:1.04},{scaleX:1.06,scaleY:.95,duration:.18,yoyo:true,repeat:${Math.max(1, Math.floor(fe / .18)) | 1},ease:'sine.inOut',immediateRender:false},${R2(t)});`;
+          TL.forEach((ti, i) => { const s = Math.min(1.5, .45 + (i + 1) * (1.05 / LG.length));
+            code += `tl.fromTo('#${id}g${i}',{opacity:0,y:-320},{opacity:1,y:0,duration:.45,ease:'bounce.out',immediateRender:false},${R2(ti)});tl.fromTo('#${id}t${i}',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:'back.out(2.4)',immediateRender:false},${R2(ti + .1)});`
+              + `tl.to('#${id}fs',{scale:${R2(s)},duration:.6,ease:'back.out(2)',immediateRender:false},${R2(ti + .35)});tl.to('#${id}gl',{opacity:${R2(.25 + .1 * (i + 1))},duration:.5,immediateRender:false},${R2(ti + .35)});`
+              + `tl.fromTo('#${id}sk',{opacity:1,y:0},{opacity:0,y:-160,duration:.8,ease:'power1.out',immediateRender:false},${R2(ti + .4)});`;
+            sfx.push({ t: ti + .35, k: 'thud' }, { t: ti + .4, k: 'whoosh' }); });
+          if (to !== null) { code += `tl.to('#${id}fs',{scale:.04,opacity:0,duration:1.3,ease:'power2.in',immediateRender:false},${R2(to)});tl.to('#${id}gl',{opacity:0,duration:1.2,immediateRender:false},${R2(to)});tl.to('#${id}lg rect',{fill:'#5a4a40',duration:1,immediateRender:false},${R2(to + .3)});`
+              + `tl.to('#${id} .st-frl',{opacity:.35,duration:.6,immediateRender:false},${R2(to + .3)});tl.fromTo('#${id}sm',{opacity:0,y:40},{opacity:.9,y:-40,duration:1.4,ease:'sine.out',immediateRender:false},${R2(to + 1)});tl.to('#${id}sm',{opacity:0,y:-120,duration:1.2,immediateRender:false},${R2(to + 2.4)});`;
+            if (b.outText) code += `tl.fromTo('#${id}o',{opacity:0,y:16},{opacity:1,y:0,duration:.4,immediateRender:false},${R2(to + 1.3)});`;
+            sfx.push({ t: to, k: 'rise' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (to ?? pv) + 1.6)});`;
+          out(); break; }
+        // seedling: keep a new goal to yourself — soil cross-section with a seed; each step draws roots deeper (+ handwritten caption) while nothing shows above ground;
+        // showAt = a sprout pushes through, the first leaf unfolds, sparkles (showText)
+        case 'seedling': { const S = (b.steps || []).map(x => typeof x === 'string' ? { text: x } : x); if (!S.length || S.length > 4) throw new Error(`${where}: seedling needs 1–4 steps`); usesCaveat = true;
+          const ROOTS = [['M500 300 C490 330 470 350 455 380', 'M500 300 C510 330 530 350 545 375'], ['M455 380 C440 410 410 430 390 460', 'M545 375 C560 410 590 425 610 455', 'M500 305 C500 350 498 390 500 420'],
+            ['M390 460 C370 490 350 500 330 530', 'M610 455 C630 485 650 500 670 525', 'M500 420 C495 460 505 490 500 530'], ['M330 530 l-46 12', 'M670 525 l46 14', 'M455 380 l-56 -6', 'M545 375 l60 -4', 'M500 530 l-22 30', 'M500 530 l24 28']];
+          const lvl = j => Math.min(S.length - 1, Math.floor(j * S.length / 4));
+          box(`<div class="st-sd">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<svg viewBox="0 0 1000 580" width="1000" height="580"><g filter="${P}">
+            <rect x="20" y="20" width="960" height="250" rx="20" fill="#dcebf0"/><circle cx="860" cy="90" r="40" fill="#f6d68a"/>
+            <path d="M20 262 H980 V560 Q980 570 970 570 H30 Q20 570 20 560Z" fill="#8a6446"/><path d="M20 266 H980" stroke="#5a8a4a" stroke-width="12" stroke-linecap="round"/>
+            ${Array.from({ length: 26 }, (_, i) => `<circle cx="${50 + (i * 137) % 920}" cy="${300 + (i * 89) % 250}" r="${3 + i % 3}" fill="#6e4e36"/>`).join('')}
+            ${ROOTS.map((L, j) => L.map(d => `<path class="st-sdr${lvl(j)}" d="${d}" stroke="#efe0c0" stroke-width="${7 - j}" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/>`).join('')).join('')}
+            <ellipse cx="500" cy="300" rx="22" ry="15" fill="#c9a06a" stroke="#3a2e28" stroke-width="4" transform="rotate(-20 500 300)"/>
+            <path id="${id}st" d="M500 290 C496 250 504 210 500 160" stroke="#5a8a4a" stroke-width="9" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/>
+            <path id="${id}l1" d="M500 180 C470 150 430 150 410 170 C440 190 475 195 500 180Z" fill="#8fae8b" stroke="#3a2e28" stroke-width="4"/>
+            <path id="${id}l2" d="M500 165 C530 130 575 128 595 150 C565 172 528 178 500 165Z" fill="#8fae8b" stroke="#3a2e28" stroke-width="4"/>
+            <g id="${id}sp">${[[430, 110], [580, 90], [620, 190], [390, 200]].map(([x, y]) => `<path d="M${x} ${y - 14} L${x + 4} ${y - 4} L${x + 14} ${y} L${x + 4} ${y + 4} L${x} ${y + 14} L${x - 4} ${y + 4} L${x - 14} ${y} L${x - 4} ${y - 4}Z" fill="#f3c96b"/>`).join('')}</g>
+            <text id="${id}q" x="500" y="200" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="56" fill="#8a847c">${esc(b.emptyText ?? '…')}</text></g></svg>
+            <div class="st-tall">${S.map((s, i) => s.text ? `<span id="${id}x${i}">${esc(s.text)}</span>` : '').join('')}${b.showText ? `<span id="${id}xs" style="color:#4f7a4b">${esc(b.showText)}</span>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}lb">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-tall span',{opacity:0},0);tl.set('#${id}l1',{scale:0,svgOrigin:'500 180'},0);tl.set('#${id}l2',{scale:0,svgOrigin:'500 165'},0);tl.set('#${id}sp',{opacity:0},0);` + (b.label ? `tl.set('#${id}lb',{opacity:0},0);` : '');
+          let pv = t + .3; const TS = S.map((s, i) => { const ti = Math.max(pv, tAt(s, t + .4 + i * 1.1)); pv = ti + .8; return ti; });
+          TS.forEach((ti, i) => { code += `tl.to('#${id} .st-sdr${i}',{strokeDashoffset:0,duration:.9,ease:'power1.inOut',stagger:.1,immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'scribble' });
+            if (S[i].text) { code += `tl.fromTo('#${id}x${i}',{opacity:0,y:14},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ti + .1)});`; const nx = S.findIndex((q, j) => j > i && q.text); if (nx >= 0) code += `tl.to('#${id}x${i}',{opacity:0,duration:.2,immediateRender:false},${R2(TS[nx] - .05)});`; } });
+          const tsw = b.showAt ? Math.max(pv, +R2(wordT(k, b.showAt, where))) : null;
+          if (tsw !== null) { code += `tl.to('#${id}q',{opacity:0,duration:.3,immediateRender:false},${R2(tsw)});tl.to('#${id}st',{strokeDashoffset:0,duration:.7,ease:'power2.out',immediateRender:false},${R2(tsw)});`
+              + `tl.to('#${id}l1',{scale:1,duration:.5,ease:'back.out(2.4)',immediateRender:false},${R2(tsw + .6)});tl.to('#${id}l2',{scale:1,duration:.5,ease:'back.out(2.4)',immediateRender:false},${R2(tsw + .8)});tl.fromTo('#${id}sp',{opacity:0,scale:.5,svgOrigin:'500 160'},{opacity:1,scale:1,duration:.5,immediateRender:false},${R2(tsw + 1)});tl.to('#${id}sp',{opacity:0,duration:.5,immediateRender:false},${R2(tsw + 2.2)});`;
+            S.forEach((s, i) => { if (s.text) code += `tl.to('#${id}x${i}',{opacity:0,duration:.2,immediateRender:false},${R2(tsw)});`; });
+            if (b.showText) code += `tl.fromTo('#${id}xs',{opacity:0,y:14},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(tsw + .9)});`;
+            sfx.push({ t: tsw, k: 'rise' }, { t: tsw + 1, k: 'chime' }); }
+          if (b.label) code += `tl.fromTo('#${id}lb',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (tsw ?? pv) + 1.8)});`;
+          out(); break; }
+        // hum: the constant noise you stopped hearing — a source (icon, default k:frigo) hums: a wavy sound line pulses with "bzzz"; stopAt = the line goes flat, "bzzz" fades (silence);
+        // after (0–4) = the small sounds you can hear now, popping along the quiet line (text + icon), each with a tiny blip
+        case 'hum': { const AF = (b.after || []).map(x => typeof x === 'string' ? { text: x } : x); if (AF.length > 4) throw new Error(`${where}: hum takes up to 4 after sounds`);
+          const wv = 'M300 260 ' + Array.from({ length: 24 }, (_, i) => `Q${320 + i * 40} ${i % 2 ? 330 : 190} ${340 + i * 40} 260`).join(' ');
+          box(`<div class="st-hm">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-hmw"><svg viewBox="0 0 1300 520" width="1300" height="520"><g filter="${P}">
+            <path id="${id}w" d="${wv}" stroke="#c8553d" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="${id}fl" d="M300 260 H1260" stroke="#8fae8b" stroke-width="6" stroke-linecap="round" opacity="0"/>
+            ${AF.map((_, i) => { const x = 420 + i * 230; return `<path id="${id}b${i}" d="M${x - 40} 260 Q${x} 190 ${x + 40} 260" stroke="#4f7a4b" stroke-width="7" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/>`; }).join('')}</g></svg>
+            <div class="st-hms" id="${id}s">${iconSVG(ILLUS, b.icon ?? 'k:frigo', 260)}${b.source ? `<b>${esc(b.source)}</b>` : ''}</div>
+            <div class="st-hmz" id="${id}z">${esc(b.text ?? 'bzzzzz')}</div>${b.quiet ? `<div class="st-hmq" id="${id}q">${esc(b.quiet)}</div>` : ''}
+            ${AF.map((a, i) => `<div class="st-hma" id="${id}a${i}" style="left:${420 + i * 230}px">${a.icon ? iconSVG(ILLUS, a.icon, 110) : ''}<b>${esc(a.text)}</b></div>`).join('')}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}w',{svgOrigin:'780 260'},0);tl.set('#${id} .st-hma',{opacity:0,xPercent:-50},0);` + (b.quiet ? `tl.set('#${id}q',{opacity:0,xPercent:-50},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += drawCode(`#${id}s`, t + .1, iconSVG(ILLUS, b.icon ?? 'k:frigo', 260));
+          const ts = b.stopAt ? Math.max(t + 1, +R2(wordT(k, b.stopAt, where))) : null, he = (ts ?? (end ? +end : OUT)) - t;
+          code += `tl.fromTo('#${id}w',{scaleY:.55,x:-10},{scaleY:1,x:10,duration:.22,yoyo:true,repeat:${Math.max(1, Math.floor(he / .22) - 2) | 1},ease:'sine.inOut',immediateRender:false},${R2(t)});`
+            + `tl.fromTo('#${id}z',{rotation:-2,x:-4},{rotation:2,x:4,duration:.09,yoyo:true,repeat:${Math.max(1, Math.floor(he / .09)) | 1},ease:'none',immediateRender:false},${R2(t)});tl.fromTo('#${id}s',{x:-3},{x:3,duration:.06,yoyo:true,repeat:${Math.max(1, Math.floor(he / .06)) | 1},ease:'none',immediateRender:false},${R2(t)});`;
+          sfx.push({ t: t + .2, k: 'vibrate' });
+          if (ts !== null) { code += `tl.to('#${id}w',{scaleY:.02,opacity:0,duration:.6,ease:'power2.out',immediateRender:false},${R2(ts)});tl.to('#${id}fl',{opacity:1,duration:.4,immediateRender:false},${R2(ts + .2)});tl.to('#${id}z',{opacity:0,scale:.6,duration:.5,immediateRender:false},${R2(ts)});`;
+            if (b.quiet) code += `tl.fromTo('#${id}q',{opacity:0,y:12},{opacity:1,y:0,duration:.5,immediateRender:false},${R2(ts + .6)});`;
+            sfx.push({ t: ts, k: 'tap' });
+            let pv = ts + 1; AF.forEach((a, i) => { const ti = Math.max(pv, tAt(a, ts + 1.2 + i * .9)); pv = ti + .5;
+              code += `tl.to('#${id}b${i}',{strokeDashoffset:0,duration:.4,ease:'power1.out',immediateRender:false},${R2(ti)});tl.fromTo('#${id}a${i}',{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(ti + .1)});`;
+              if (a.icon) code += drawCode(`#${id}a${i}`, ti + .15, iconSVG(ILLUS, a.icon, 110)); sfx.push({ t: ti, k: 'tick' }); }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (ts ?? t) + 1.5)});`;
+          out(); break; }
+        // draft: write it, don't send it — a phone in a group chat (to = group name); msgs (0–2) = messages already there (the remark), then my reply types itself in the composer
+        // letter by letter (text), the ➤ button pulses; saveAt = the text folds away into a "Brouillons" card beside the phone, ➤ greys out; reply = someone else's message lands, life goes on
+        case 'draft': { const MS = (b.msgs || []).map(x => typeof x === 'string' ? { text: x } : x), TX = String(b.text ?? ''); if (!TX || MS.length > 2) throw new Error(`${where}: draft needs text and up to 2 msgs`);
+          const RP = b.reply ? (typeof b.reply === 'string' ? { text: b.reply } : b.reply) : null; usesCaveat = true;
+          box(`<div class="st-dr">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-drw">
+            <div class="st-drp"><div class="st-drh"><i></i><b>${esc(b.to ?? 'Le groupe')}</b></div><div class="st-drc">
+              ${MS.map((m, i) => `<div class="st-drm" id="${id}m${i}">${m.who ? `<i>${esc(m.who)}</i>` : ''}${esc(m.text)}</div>`).join('')}
+              ${RP ? `<div class="st-drm st-drr" id="${id}r">${RP.who ? `<i>${esc(RP.who)}</i>` : ''}${esc(RP.text)}</div>` : ''}</div>
+              <div class="st-dri"><div class="st-drt" id="${id}t">${[...TX].map(ch => `<span>${esc(ch)}</span>`).join('')}</div><div class="st-drb" id="${id}b">➤</div></div></div>
+            <div class="st-drd" id="${id}d"><i>${esc(b.folder ?? 'Brouillons')}</i>${iconSVG(ILLUS, 'k:mot', 90)}<b>${esc(TX.length > 44 ? TX.slice(0, 42).trimEnd() + '…' : TX)}</b></div></div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          popIn(); code += `tl.set('#${id}t span',{opacity:0},0);tl.set('#${id}d',{opacity:0},0);tl.set('#${id} .st-drm',{opacity:0},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .3; MS.forEach((m, i) => { const ti = Math.max(pv, tAt(m, t + .3 + i * .8)); pv = ti + .4; code += `tl.fromTo('#${id}m${i}',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'pop' }); });
+          const ty = Math.max(pv + .2, tAt({ c: b.typeAt?.c, w: b.typeAt?.w }, pv + .4)), tsv = b.saveAt ? Math.max(ty + .8, +R2(wordT(k, b.saveAt, where))) : null;
+          const typeD = Math.min(Math.max(.8, TX.length * .05), Math.max(.8, (tsv ?? ty + 3) - ty - .6));
+          code += `tl.to('#${id}t span',{opacity:1,duration:.01,stagger:${R2(typeD / TX.length)},immediateRender:false},${R2(ty)});`;
+          sfx.push(...Array.from({ length: Math.max(1, Math.floor(typeD / .25)) }, (_, i) => ({ t: ty + i * .25, k: 'tap' })));
+          const pd = (tsv ?? (end ? +end : OUT)) - ty - typeD; if (pd > .4) code += `tl.fromTo('#${id}b',{scale:1},{scale:1.18,duration:.3,yoyo:true,repeat:${Math.max(1, Math.floor(pd / .3)) | 1},ease:'sine.inOut',immediateRender:false},${R2(ty + typeD)});`;
+          if (tsv !== null) { code += `tl.to('#${id}t',{x:320,y:-120,scale:.3,opacity:0,duration:.6,ease:'power2.in',immediateRender:false},${R2(tsv)});tl.fromTo('#${id}d',{opacity:0,scale:.5,rotation:-8},{opacity:1,scale:1,rotation:-3,duration:.45,ease:'back.out(2)',immediateRender:false},${R2(tsv + .45)});tl.to('#${id}b',{backgroundColor:'#b9b2a8',duration:.3,immediateRender:false},${R2(tsv + .2)});`;
+            code += drawCode(`#${id}d`, tsv + .55, iconSVG(ILLUS, 'k:mot', 90)); sfx.push({ t: tsv, k: 'paper' }, { t: tsv + .5, k: 'pop' }); }
+          if (RP) { const tr = Math.max((tsv ?? ty + typeD) + .8, tAt(RP, (tsv ?? ty + typeD) + 1.4)); code += `tl.fromTo('#${id}r',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tr)});`; sfx.push({ t: tr, k: 'ding' }); pv = tr; }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : Math.max(pv, tsv ?? 0) + 1.2)});`;
           out(); break; }
         case 'hide': (b.ids || []).forEach(n => { const tgt = (st.beats || []).find(x => x.id === n); if (!tgt) throw new Error(`${where}: no beat with id "${n}"`); code += `tl.to('[id^="${tgt._el}"]',{opacity:0,duration:.35,immediateRender:false},${t});`; }); break;
       }
@@ -2327,6 +2649,44 @@ export function buildStories(list, ctx) {
     .st-hofw{position:relative;width:1400px;height:520px} .st-hoft{position:absolute;top:56px;transform:translateX(-50%);font:900 44px Nunito;white-space:nowrap}
     .st-hoi{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px} .st-hoi b{font:800 32px Nunito;color:#3a2e28;white-space:nowrap;background:#fffaf0;padding:2px 14px;border-radius:10px;border:3px solid #c9b48e}
     .st-hok{position:absolute;left:1110px;top:400px;transform:translateX(-50%);font:700 64px Caveat,cursive;color:#b8552a;white-space:nowrap}
+    .st-qf,.st-qi,.st-qt,.st-qr,.st-qs{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .st-qf h3,.st-qi h3,.st-qt h3,.st-qr h3,.st-qs h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
+    .st-qfw{position:relative;width:1500px;height:560px}
+    .st-qff{position:absolute;left:20px;top:150px;width:420px;box-sizing:border-box;padding:46px 26px 30px;background:#fffaf0;border:6px solid #3a2e28;border-radius:22px;box-shadow:0 8px 0 rgba(58,46,40,.15);text-align:center}
+    .st-qff i{position:absolute;top:-26px;left:50%;transform:translateX(-50%);padding:4px 18px;border-radius:12px;background:#3a2e28;font:italic 800 28px Nunito;color:#fffaf0;white-space:nowrap}
+    .st-qff b{font:800 40px Nunito;color:#3a2e28;line-height:1.2}
+    .st-qft{position:absolute;left:1175px;top:6px;transform:translateX(-50%);font:700 44px Caveat,cursive;color:#b8552a;white-space:nowrap}
+    .st-qfs{position:absolute;left:1175px;top:300px;display:flex;flex-direction:column;align-items:center;gap:6px;width:540px;text-align:center} .st-qfs b{font:800 40px Nunito;color:#3a2e28;line-height:1.15}
+    .st-qfx{position:absolute;left:230px;top:440px;transform:translateX(-50%);padding:6px 24px;border:7px solid #4f7a4b;border-radius:14px;font:900 44px Nunito;color:#4f7a4b;background:#fffaf0;white-space:nowrap}
+    .st-qiw{position:relative;width:1400px;height:560px}
+    .st-qin{position:absolute;left:700px;top:60px;transform:translateX(-50%);font:800 32px Nunito;color:#6b665f;white-space:nowrap}
+    .st-qib{position:absolute;left:700px;top:110px;transform:translateX(-50%);padding:10px 45px 18px;background:#fffaf0;border:6px solid #3a2e28;border-radius:40px 40px 40px 8px;font-family:Nunito;font-weight:900;color:#3a2e28;white-space:nowrap;box-shadow:0 8px 0 rgba(58,46,40,.15)}
+    .st-qib span{display:inline-block}
+    .st-qic{position:absolute;max-width:400px;padding:14px 24px;background:#f6e3a6;border:3px solid #3a2e28;border-radius:6px;font:700 40px Caveat,cursive;color:#3a2e28;text-align:center;line-height:1.1;box-shadow:0 6px 0 rgba(58,46,40,.12)}
+    .st-qim{position:absolute;left:0;top:0}
+    .st-qix{position:absolute;left:700px;top:420px;padding:6px 28px;border:7px solid #4f7a4b;border-radius:14px;font:900 56px Nunito;color:#4f7a4b;background:#fffaf0;white-space:nowrap}
+    .st-qtw{position:relative;width:1300px;height:560px;background:#fffaf0;border:6px solid #3a2e28;border-radius:22px;box-shadow:0 10px 0 rgba(58,46,40,.15);box-sizing:border-box}
+    .st-qtb{position:absolute;left:0;right:0;top:0;height:78px;background:#d9cdb4;border-radius:16px 16px 0 0;border-bottom:5px solid #3a2e28}
+    .st-qtt{position:absolute;top:18px;height:60px;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:0 14px;background:#e6dcc6;border:4px solid #3a2e28;border-bottom:none;border-radius:14px 14px 0 0}
+    .st-qtt span{flex:1;font:800 24px Nunito;color:#3a2e28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .st-qtt em{font:900 24px Nunito;color:#8a847c;font-style:normal}
+    .st-qtd{position:absolute;right:24px;top:24px;display:flex;gap:10px} .st-qtd i{width:22px;height:22px;border-radius:50%;background:#c9b48e;border:3px solid #3a2e28}
+    .st-qtp{position:absolute;left:0;right:0;top:83px;bottom:0}
+    .st-qtc{position:absolute;left:650px;top:230px;display:flex;flex-direction:column;align-items:center;gap:8px;width:1000px;text-align:center} .st-qtc b{font:800 50px Nunito;color:#3a2e28;line-height:1.15}
+    .st-qtk{position:absolute;left:650px;top:400px;font:700 52px Caveat,cursive;color:#4f7a4b;white-space:nowrap}
+    .st-qtn{position:absolute;right:-60px;bottom:-40px;width:330px;padding:26px 22px;background:#f6e3a6;border:3px solid #3a2e28;font:700 46px Caveat,cursive;color:#3a2e28;text-align:center;line-height:1.05;box-shadow:0 8px 0 rgba(58,46,40,.15)}
+    .st-qrw{position:relative;width:1200px;height:470px;background:#2f2a33;border:6px solid #3a2e28;border-radius:22px;box-sizing:border-box;box-shadow:0 10px 0 rgba(58,46,40,.18)}
+    .st-qrs{position:absolute;left:0;right:0;top:0;bottom:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+    .st-qrq{padding:18px 44px;background:#fffaf0;border:5px solid #3a2e28;border-radius:36px;font:900 72px Nunito;color:#3a2e28;white-space:nowrap;display:flex;align-items:baseline;gap:.45em} .st-qrq span{display:inline-block}
+    .st-qrn{font:700 40px Caveat,cursive;color:#f6e3a6;white-space:nowrap}
+    .st-qrc{position:absolute;left:30px;right:30px;bottom:24px;height:54px;display:flex;align-items:center;gap:22px}
+    .st-qrt{flex:1;height:14px;border-radius:7px;background:#5e5866;overflow:hidden} .st-qrt div{height:100%;background:#d9774b}
+    .st-qrk{position:relative;width:90px;height:54px} .st-qrk b{position:absolute;right:0;top:0;font:900 44px Nunito;color:#f3c96b}
+    .st-qrn2{position:absolute;left:50%;bottom:-70px;margin-left:-280px;width:560px;box-sizing:border-box;padding:40px 26px 26px;background:#f6e3a6;border:4px solid #3a2e28;text-align:center;box-shadow:0 8px 0 rgba(58,46,40,.15)}
+    .st-qrn2 i{position:absolute;top:8px;left:0;right:0;font:italic 800 24px Nunito;color:#6b665f} .st-qrn2 b{font:700 48px Caveat,cursive;color:#3a2e28;line-height:1.05}
+    .st-qsw{position:relative;width:1400px;height:600px}
+    .st-qsc{position:absolute;top:150px;width:420px;height:450px;margin-left:-210px;box-sizing:border-box;border:6px solid;border-top:none;border-radius:0 0 28px 28px;background:rgba(255,250,240,.6)}
+    .st-qsc i{position:absolute;top:-40px;left:50%;transform:translateX(-50%);padding:6px 22px;border-radius:14px;font:900 38px Nunito;color:#fffaf0;font-style:normal;white-space:nowrap}
+    .st-qsi{position:absolute;left:0;top:0;width:370px;box-sizing:border-box;padding:12px 18px;background:#fffaf0;border:5px solid;border-radius:16px;font:800 32px Nunito;color:#3a2e28;text-align:center;line-height:1.15;box-shadow:0 6px 0 rgba(58,46,40,.15)}
     .st-rt,.st-lid,.st-thr,.st-fb,.st-unp,.st-bf{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
     .st-rt h3,.st-lid h3,.st-thr h3,.st-fb h3,.st-unp h3,.st-bf h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
     .st-rtw{position:relative;width:1300px;height:600px} .st-rtl{position:absolute;display:flex;align-items:center;gap:4px} .st-rtl b{font:700 42px Caveat,cursive;color:#3a2e28;white-space:nowrap;background:rgba(255,250,240,.85);padding:0 12px;border-radius:10px}
@@ -2375,7 +2735,44 @@ export function buildStories(list, ctx) {
     .st-fdm h4{margin:0;font:700 42px "Playfair Display";color:#3a2e28} .st-fdm span{font:700 48px Caveat,cursive;color:#2f4d7a;text-align:center;line-height:1.05} .st-fdk{position:absolute;right:-24px;top:-40px;font:900 80px Nunito;color:#c8443a}
     .st-wshr{display:flex;align-items:center;gap:50px} .st-wsd{position:relative;isolation:isolate;padding:26px 44px;display:flex;flex-direction:column;align-items:center;gap:4px}
     .st-wsd b{font:900 84px Nunito;color:#4f7a4b;line-height:1} .st-wsd span{font:700 52px Caveat,cursive;color:#2f4d7a;white-space:nowrap}
-    .st-cvw{position:relative;width:1400px;height:600px}`;
+    .st-cvw{position:relative;width:1400px;height:600px}
+    .st-gp,.st-sh,.st-fr,.st-sd,.st-hm,.st-dr{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .st-gp h3,.st-sh h3,.st-fr h3,.st-sd h3,.st-hm h3,.st-dr h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
+    .st-gpw{position:relative;width:1400px;height:560px}
+    .st-gps,.st-gpr{position:absolute;isolation:isolate;max-width:560px;padding:34px 40px 26px;font:800 40px Nunito;color:#3a2e28;line-height:1.15}
+    .st-gps{left:0;top:10px} .st-gpr{right:0;bottom:0}
+    .st-gps i,.st-gpr i{position:absolute;top:-22px;left:30px;padding:2px 16px;border-radius:10px;background:#3a2e28;font:italic 800 26px Nunito;color:#fffaf0;white-space:nowrap}
+    .st-gpr b{position:absolute;right:-30px;top:-40px;font:900 80px Nunito;color:#4f7a4b}
+    .st-gpz{position:absolute;left:450px;top:150px;width:500px;height:300px;border:6px dashed #b9a98e;border-radius:30px;display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;padding-bottom:10px}
+    .st-gpz span{font:900 90px Nunito;color:#b9a98e;letter-spacing:6px;line-height:1}
+    .st-gph{position:absolute;left:652px;top:170px}
+    .st-gpf{position:absolute;padding:10px 22px;background:#f6e3a6;border:4px solid #3a2e28;border-radius:14px;font:800 32px Nunito;color:#3a2e28;white-space:nowrap;box-shadow:0 6px 0 rgba(58,46,40,.15)}
+    .st-shw{position:relative;width:1300px;height:560px} .st-shc{position:absolute;isolation:isolate;left:60px;top:90px;display:flex;flex-direction:column;align-items:center;gap:6px}
+    .st-shc span{position:absolute;left:50%;top:40%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(#f6d68a,rgba(246,214,138,0) 70%);z-index:-1}
+    .st-shc b{font:800 42px Nunito;color:#3a2e28;white-space:nowrap;background:#fffaf0;padding:2px 18px;border-radius:12px;border:3px solid #c9b48e}
+    .st-shs{position:absolute;left:560px;top:110px}
+    .st-shi{position:absolute;left:0;top:0;padding:10px 24px;background:#fffaf0;border:4px solid #c8553d;border-radius:16px;font:800 34px Nunito;color:#3a2e28;white-space:nowrap;box-shadow:0 6px 0 rgba(58,46,40,.15)}
+    .st-shl{position:absolute;left:50%;top:520px;transform:translateX(-50%);padding:8px 24px;background:#f6e3a6;border:3px solid #3a2e28;border-radius:12px;font:800 40px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-frw{position:relative;width:1000px;height:560px}
+    .st-frl{position:absolute;padding:8px 22px;background:#fffaf0;border:4px solid #9a6a44;border-radius:14px;font:800 34px Nunito;color:#3a2e28;white-space:nowrap;box-shadow:0 6px 0 rgba(58,46,40,.15)}
+    .st-fro{position:absolute;left:50%;top:30px;font:700 56px Caveat,cursive;color:#5b7398;white-space:nowrap}
+    .st-hmw{position:relative;width:1300px;height:520px} .st-hms{position:absolute;left:30px;top:120px;display:flex;flex-direction:column;align-items:center;gap:4px}
+    .st-hms b,.st-hma b{font:800 34px Nunito;color:#3a2e28;white-space:nowrap;background:#fffaf0;padding:2px 14px;border-radius:10px;border:3px solid #c9b48e}
+    .st-hmz{position:absolute;left:700px;top:50px;font:900 76px Nunito;color:#c8553d;letter-spacing:4px;white-space:nowrap}
+    .st-hmq{position:absolute;left:780px;top:60px;font:700 60px Caveat,cursive;color:#4f7a4b;white-space:nowrap}
+    .st-hma{position:absolute;top:290px;display:flex;flex-direction:column;align-items:center;gap:2px}
+    .st-drw{position:relative;width:1300px;height:640px}
+    .st-drp{position:absolute;left:150px;top:0;width:460px;height:640px;box-sizing:border-box;border:12px solid #3a2e28;border-radius:48px;background:#f3efe6;overflow:hidden;display:flex;flex-direction:column}
+    .st-drh{display:flex;align-items:center;gap:14px;padding:22px 24px 14px;background:#e6dcc6;border-bottom:3px solid #d0c3a8} .st-drh i{width:46px;height:46px;border-radius:50%;background:#8fae8b;border:3px solid #3a2e28} .st-drh b{font:900 28px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-drc{flex:1;display:flex;flex-direction:column;gap:14px;padding:18px 18px}
+    .st-drm{align-self:flex-start;max-width:330px;padding:12px 18px;background:#fffaf0;border:3px solid #d9cdb5;border-radius:20px 20px 20px 6px;font:700 26px Nunito;color:#3a2e28;line-height:1.2}
+    .st-drm i{display:block;font:italic 800 20px Nunito;color:#b8552a}
+    .st-dri{display:flex;align-items:flex-end;gap:10px;padding:12px 14px 22px;border-top:3px solid #d0c3a8;background:#fffaf0}
+    .st-drt{flex:1;min-height:60px;padding:10px 16px;border:3px solid #c9b48e;border-radius:20px;font:700 25px Nunito;color:#2f4d7a;line-height:1.2}
+    .st-drb{flex:none;width:58px;height:58px;border-radius:50%;background:#5b7398;color:#fffaf0;font:900 30px/58px Nunito;text-align:center}
+    .st-drd{position:absolute;left:760px;top:180px;width:440px;box-sizing:border-box;padding:40px 26px 24px;background:#f6e3a6;border:4px solid #3a2e28;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 8px 0 rgba(58,46,40,.15)}
+    .st-drd i{position:absolute;top:-24px;left:50%;transform:translateX(-50%);padding:4px 18px;border-radius:12px;background:#3a2e28;font:italic 800 28px Nunito;color:#fffaf0;white-space:nowrap}
+    .st-drd b{font:700 40px Caveat,cursive;color:#3a2e28;text-align:center;line-height:1.05}`;
   return { html, css, js, sfx, wins };
 }
 function faceCode(C, face, t) {

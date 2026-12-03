@@ -1,0 +1,14 @@
+let sc = 0; const res = (s, from) => F(s, from);
+const AT = ['defAt', 'total', 'pickAt', 'splitAt', 'flipAt', 'textAt', 'until', 'revealAt', 'labelAt', 'orderAt', 'litAt', 'acceptAt', 'endAt', 'msg', 'windAt', 'rootAt', 'vanishAt', 'pauseAt', 'playAt', 'popAt', 'calm', 'dimAt', 'outAt', 'cutAt', 'offAt', 'breakAt', 'openAt', 'foundAt', 'onAt', 'handAt', 'thanksAt', 'sortAt', 'cue', 'routine', 'reward', 'swap',
+  'crossAt', 'short', 'tiredAt', 'doneAt', 'pullAt', 'relapseAt', 'after', 'delay', 'marginAt', 'long', 'heartsAt', 'cutAt', 'answerAt', 'backAt', 'stopAt', 'note'];
+const out = S.map(st => {
+  const c0 = res(st.c[0], sc), c1 = res(st.c[1], c0); sc = c1 + 1;
+  const fix = o => { const r = { ...o }; if (typeof r.c === 'string') r.c = res(r.c, c0);
+    const sub = it => { if (typeof it !== 'object' || Array.isArray(it)) return it; const o = { ...it }; if (typeof o.c === 'string') o.c = res(o.c, c0); for (const k of AT) if (o[k] && typeof o[k].c === 'string') o[k] = { ...o[k], c: res(o[k].c, c0) }; return o; };
+    for (const k of ['items', 'lines', 'msgs', 'steps', 'checks', 'points', 'pushes', 'marks', 'strokes', 'rings', 'stops', 'tries', 'days', 'pings', 'blocks', 'scenes', 'clues', 'tabs', 'replays']) if (Array.isArray(r[k])) r[k] = r[k].map(sub);
+    for (const k of [...AT, 'left', 'right']) if (r[k] && typeof r[k].c === 'string') r[k] = { ...r[k], c: res(r[k].c, c0) };
+    return r; };
+  return { ...st, c: [c0, c1], beats: st.beats.map(fix) };
+});
+fs.writeFileSync(dir + 'stories.json', JSON.stringify(out, null, 1));
+console.log('extras', X.length, 'vocab', V.length, 'stories', out.length, out.map(s => s.c.join('-')).join(' '));

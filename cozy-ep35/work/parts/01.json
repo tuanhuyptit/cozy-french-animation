@@ -1,0 +1,530 @@
+[
+ {
+  "who": "lea",
+  "fr": "Bonjour tout le monde",
+  "en": "Hello everyone"
+ },
+ {
+  "who": "lea",
+  "fr": "et bienvenue sur The Cozy French.",
+  "en": "and welcome to The Cozy French."
+ },
+ {
+  "who": "lea",
+  "fr": "Ton petit coin tranquille",
+  "en": "Your quiet little corner"
+ },
+ {
+  "who": "lea",
+  "fr": "pour apprendre le français vrai.",
+  "en": "to learn real French."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, c'est Léa.",
+  "en": "I'm Léa."
+ },
+ {
+  "who": "mat",
+  "fr": "Et moi, c'est Mathieu.",
+  "en": "And I'm Mathieu."
+ },
+ {
+  "who": "mat",
+  "fr": "Ici, on parle du quotidien en français,",
+  "en": "Here, we talk about daily life in French,"
+ },
+ {
+  "who": "mat",
+  "fr": "tranquillement, comme on le ferait",
+  "en": "calmly, the way we would"
+ },
+ {
+  "who": "mat",
+  "fr": "autour d'un café.",
+  "en": "over a coffee."
+ },
+ {
+  "who": "lea",
+  "fr": "Aujourd'hui, on parle de la façon dont on pense.",
+  "en": "Today, we're talking about the way we think."
+ },
+ {
+  "who": "lea",
+  "fr": "Mathieu, tu as l'air très concentré.",
+  "en": "Mathieu, you look very focused."
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce que tu lis ?",
+  "en": "What are you reading?"
+ },
+ {
+  "who": "mat",
+  "fr": "Un message de ma sœur.",
+  "en": "A message from my sister."
+ },
+ {
+  "who": "lea",
+  "fr": "Un message compliqué ?",
+  "en": "A complicated message?"
+ },
+ {
+  "who": "mat",
+  "fr": "Il y a trois lettres.",
+  "en": "There are three letters."
+ },
+ {
+  "who": "mat",
+  "fr": "O, U, I. Et un point.",
+  "en": "Y, E, S. And a full stop.",
+  "emote": "question",
+  "react": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce que tu lui as demandé ?",
+  "en": "What did you ask her?"
+ },
+ {
+  "who": "mat",
+  "fr": "Si elle voulait que je lui apporte du comté.",
+  "en": "If she wanted me to bring her some Comté."
+ },
+ {
+  "who": "mat",
+  "fr": "Normalement, dans ces moments-là,",
+  "en": "Usually, at times like that,"
+ },
+ {
+  "who": "mat",
+  "fr": "elle met au moins un point d'exclamation.",
+  "en": "she adds at least an exclamation mark."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu [enquêtes sur] un point.",
+  "en": "You're investigating a full stop."
+ },
+ {
+  "who": "mat",
+  "fr": "Depuis onze minutes.",
+  "en": "For eleven minutes."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai même remonté la conversation",
+  "en": "I even scrolled back through the chat"
+ },
+ {
+  "who": "mat",
+  "fr": "pour comparer avec ses anciens « oui ».",
+  "en": "to compare it with her old \"yes\"es."
+ },
+ {
+  "who": "lea",
+  "fr": "Et est-ce qu'elle veut du comté ?",
+  "en": "And does she want some Comté?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui.",
+  "en": "Yes."
+ },
+ {
+  "who": "lea",
+  "fr": "Voilà. On a trouvé une information.",
+  "en": "There you go. We found some information."
+ },
+ {
+  "who": "mat",
+  "fr": "Attends, il faut que je l'écrive.",
+  "en": "Hang on, I need to write that down."
+ },
+ {
+  "who": "mat",
+  "fr": "J'étais parti très loin de cette information.",
+  "en": "I'd wandered very far from that information.",
+  "emote": "gene"
+ },
+ {
+  "who": "lea",
+  "fr": "Si vous êtes au niveau B1 ou B2,",
+  "en": "If you're at B1 or B2 level,"
+ },
+ {
+  "who": "lea",
+  "fr": "cet épisode est pour vous.",
+  "en": "this episode is for you."
+ },
+ {
+  "who": "lea",
+  "fr": "On va parler de ces moments",
+  "en": "We'll talk about those moments"
+ },
+ {
+  "who": "lea",
+  "fr": "où une petite pensée prend toute la place.",
+  "en": "when one little thought takes up all the space."
+ },
+ {
+  "who": "mat",
+  "fr": "Et vous allez entendre comment",
+  "en": "And you'll hear how"
+ },
+ {
+  "who": "mat",
+  "fr": "on fait la différence entre ce qu'on sait,",
+  "en": "we tell the difference between what we know,"
+ },
+ {
+  "who": "mat",
+  "fr": "ce qu'on imagine et ce qu'on peut vérifier.",
+  "en": "what we imagine and what we can check."
+ },
+ {
+  "who": "lea",
+  "fr": "On reprendra quelques expressions à la fin.",
+  "en": "We'll go over a few expressions at the end."
+ },
+ {
+  "who": "lea",
+  "fr": "D'ici là, [laissez-vous porter] par la conversation.",
+  "en": "Until then, let the conversation carry you."
+ },
+ {
+  "who": "lea",
+  "fr": "Même si votre tête part ailleurs",
+  "en": "Even if your mind wanders off"
+ },
+ {
+  "who": "lea",
+  "fr": "de temps en temps.",
+  "en": "from time to time."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça vous arrive de relire un message",
+  "en": "Do you ever reread a message"
+ },
+ {
+  "who": "mat",
+  "fr": "pour essayer de deviner le ton de la personne ?",
+  "en": "to try to guess the person's tone?"
+ },
+ {
+  "who": "lea",
+  "fr": "Ou de repenser à une phrase que vous avez dite,",
+  "en": "Or replay something you said,"
+ },
+ {
+  "who": "lea",
+  "fr": "alors que tout le monde",
+  "en": "when everyone else has already"
+ },
+ {
+  "who": "lea",
+  "fr": "est déjà passé à autre chose ?",
+  "en": "moved on to something else?"
+ },
+ {
+  "who": "mat",
+  "fr": "Racontez-nous un exemple en commentaire.",
+  "en": "Tell us an example in the comments."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous pouvez commencer par",
+  "en": "You can start with",
+  "board": {
+   "mode": "idiom",
+   "bg": "liege",
+   "expr": "se faire des films",
+   "literal": "to make films for yourself",
+   "meaning": "to imagine things, to overthink",
+   "icon": "telephone",
+   "ex": "Il n'a pas répondu ? Ne te fais pas de films.",
+   "exEn": "He didn't reply? Don't imagine the worst.",
+   "meaningAt": 2
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "« Je me fais des films quand… »",
+  "en": "\"I make up stories in my head when…\""
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, je me fais des films",
+  "en": "I make up stories in my head"
+ },
+ {
+  "who": "lea",
+  "fr": "quand on m'écrit « Tu as deux minutes ? »",
+  "en": "when someone writes \"Got two minutes?\""
+ },
+ {
+  "who": "lea",
+  "fr": "sans préciser pourquoi.",
+  "en": "without saying why.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Et moi, quand quelqu'un me dit « Pas mal »",
+  "en": "And me, when someone says \"Not bad\""
+ },
+ {
+  "who": "mat",
+  "fr": "en goûtant mon pain.",
+  "en": "while tasting my bread."
+ },
+ {
+  "who": "mat",
+  "fr": "J'écoute le « pas »",
+  "en": "I listen to the \"not\""
+ },
+ {
+  "who": "mat",
+  "fr": "avec beaucoup trop d'attention.",
+  "en": "far too carefully."
+ },
+ {
+  "who": "lea",
+  "fr": "Garde cette histoire.",
+  "en": "Hold on to that story."
+ },
+ {
+  "who": "lea",
+  "fr": "Je crois qu'on va en avoir besoin.",
+  "en": "I think we're going to need it."
+ },
+ {
+  "who": "lea",
+  "fr": "Jeudi dernier,",
+  "en": "Last Thursday,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'avais envoyé une affiche à une collègue.",
+  "en": "I'd sent a poster to a colleague."
+ },
+ {
+  "who": "lea",
+  "fr": "Vers cinq heures,",
+  "en": "Around five o'clock,"
+ },
+ {
+  "who": "lea",
+  "fr": "elle m'écrit",
+  "en": "she writes to me:"
+ },
+ {
+  "who": "lea",
+  "fr": "« Tu as deux minutes demain matin ? »",
+  "en": "\"Got two minutes tomorrow morning?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Ah. Le fameux message.",
+  "en": "Ah. The famous message.",
+  "emote": "idee"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. Je suis dans le métro, debout,",
+  "en": "Yes. I'm on the metro, standing,"
+ },
+ {
+  "who": "lea",
+  "fr": "et au lieu de descendre à ma station,",
+  "en": "and instead of getting off at my stop,"
+ },
+ {
+  "who": "lea",
+  "fr": "je relis « demain matin ».",
+  "en": "I reread \"tomorrow morning\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Je rate mon arrêt.",
+  "en": "I miss my stop.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "Tu as eu plus de deux minutes pour réfléchir.",
+  "en": "You had more than two minutes to think."
+ },
+ {
+  "who": "lea",
+  "fr": "Tout à fait.",
+  "en": "Absolutely."
+ },
+ {
+  "who": "lea",
+  "fr": "À la station suivante,",
+  "en": "By the next station,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'avais déjà imaginé",
+  "en": "I'd already imagined"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'elle n'aimait pas l'affiche.",
+  "en": "that she didn't like the poster."
+ },
+ {
+  "who": "lea",
+  "fr": "Quand je suis remontée dans l'autre sens,",
+  "en": "When I got back on going the other way,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'avais ajouté qu'elle en avait parlé",
+  "en": "I'd added that she'd told"
+ },
+ {
+  "who": "lea",
+  "fr": "à toute l'équipe.",
+  "en": "the whole team about it."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle avait eu une soirée très chargée",
+  "en": "She'd had a very busy evening"
+ },
+ {
+  "who": "mat",
+  "fr": "dans ta tête.",
+  "en": "in your head."
+ },
+ {
+  "who": "lea",
+  "fr": "Et moi aussi.",
+  "en": "So had I."
+ },
+ {
+  "who": "lea",
+  "fr": "Je suis rentrée, j'ai enlevé mon manteau,",
+  "en": "I got home, took off my coat,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai ouvert mon ordinateur.",
+  "en": "I opened my computer."
+ },
+ {
+  "who": "lea",
+  "fr": "J'étais prête à refaire l'affiche.",
+  "en": "I was ready to redo the poster."
+ },
+ {
+  "who": "mat",
+  "fr": "Le message disait de refaire l'affiche ?",
+  "en": "Did the message say to redo the poster?",
+  "emote": "question"
+ },
+ {
+  "who": "lea",
+  "fr": "Il disait « Tu as deux minutes demain matin ? »",
+  "en": "It said \"Got two minutes tomorrow morning?\""
+ },
+ {
+  "who": "lea",
+  "fr": "Mais je voulais [prendre les devants.]",
+  "en": "But I wanted to get ahead of things.",
+  "board": {
+   "mode": "word",
+   "bg": "carnet",
+   "note": "= agir avant que l'autre personne me le demande",
+   "icon": "travail"
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "Prendre les devants ?",
+  "en": "Get ahead of things?"
+ },
+ {
+  "who": "lea",
+  "fr": "Agir avant que l'autre personne me le demande.",
+  "en": "To act before the other person asks me."
+ },
+ {
+  "who": "lea",
+  "fr": "Sauf que là, je n'avais aucune idée",
+  "en": "Except that I had no idea"
+ },
+ {
+  "who": "lea",
+  "fr": "de ce qu'elle allait me demander.",
+  "en": "what she was going to ask me.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Alors, elle voulait quoi ?",
+  "en": "So, what did she want?"
+ },
+ {
+  "who": "lea",
+  "fr": "Attends. Avant de te dire, je te montre un truc.",
+  "en": "Wait. Before I tell you, let me show you something."
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai écrit la phrase exacte",
+  "en": "I wrote the exact sentence"
+ },
+ {
+  "who": "lea",
+  "fr": "sur le dos d'une enveloppe.",
+  "en": "on the back of an envelope."
+ },
+ {
+  "who": "lea",
+  "fr": "En dessous, j'ai écrit",
+  "en": "Underneath, I wrote"
+ },
+ {
+  "who": "lea",
+  "fr": "« Elle trouve l'affiche ratée ».",
+  "en": "\"She thinks the poster is a failure.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Ça fait drôle de voir les deux ensemble.",
+  "en": "It's funny to see the two together.",
+  "emote": "surpris"
+ },
+ {
+  "who": "lea",
+  "fr": "Ça fait surtout drôle de voir",
+  "en": "What's funny above all is to see"
+ },
+ {
+  "who": "lea",
+  "fr": "à quel point la deuxième phrase est précise.",
+  "en": "how precise the second sentence is."
+ },
+ {
+  "who": "lea",
+  "fr": "Je lui avais inventé un avis complet.",
+  "en": "I'd made up a whole opinion for her."
+ },
+ {
+  "who": "mat",
+  "fr": "Et qu'est-ce que tu as fait de l'enveloppe ?",
+  "en": "And what did you do with the envelope?"
+ },
+ {
+  "who": "lea",
+  "fr": "Je l'ai laissée à côté de mon ordinateur.",
+  "en": "I left it next to my computer.",
+  "illus": "travail",
+  "label": "mon ordinateur"
+ }
+]

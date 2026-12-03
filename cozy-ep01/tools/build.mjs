@@ -1145,6 +1145,8 @@ const talk = `<template>
     q('#talk-scene .vapeur').forEach((v,i)=>tl.fromTo(v,{y:0,opacity:0},{y:-30,opacity:.75,duration:2,ease:'sine.out',repeat:rep(2)},i*.65));
     q('#talk-scene .metro').forEach(m=>tl.fromTo(m,{rotation:-22},{rotation:22,svgOrigin:'442 318',duration:.5,yoyo:true,repeat:rep(.5),ease:'sine.inOut'},0));
     q('#talk-scene .spin').forEach(r=>tl.fromTo(r,{rotation:0},{rotation:360,transformOrigin:'50% 50%',duration:1.8,ease:'none',repeat:rep(1.8)},0));
+    q('#talk-scene .orbit').forEach(o=>{ const p=+o.dataset.p; tl.fromTo(o,{rotation:0},{rotation:360,svgOrigin:o.dataset.o,duration:p,ease:'none',repeat:rep(p)},0); });
+    q('#talk-scene .shoot').forEach((el,i)=>{ const s=gsap.timeline({repeat:rep(9),repeatDelay:8.1}); s.fromTo(el,{x:0,y:0,opacity:1},{x:-150,y:100,opacity:0,duration:.9,ease:'power1.in'}); s.set(el,{opacity:0}); tl.add(s,3+i*4); });
     q('#talk-scene .clockhand').forEach((h,i)=>tl.fromTo(h,{rotation:i?0:120},{rotation:i?360:150,transformOrigin:'50% 100%',duration:i?60:TOTAL,ease:'none',repeat:i?rep(60):0},0));
     q('#talk-scene [data-roll]').forEach(el=>{ const [w,v]=el.dataset.roll.split(',').map(Number); tl.fromTo(el,{x:0},{x:-w,duration:w/v,ease:'none',repeat:rep(w/v)},0); });
 

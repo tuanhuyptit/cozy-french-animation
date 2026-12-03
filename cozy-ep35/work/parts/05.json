@@ -1,0 +1,306 @@
+[
+ {
+  "who": "mat",
+  "fr": "Si on le fait trop tôt,",
+  "en": "If you do it too soon,"
+ },
+ {
+  "who": "mat",
+  "fr": "il nous manque peut-être des informations.",
+  "en": "you might be missing some information."
+ },
+ {
+  "who": "lea",
+  "fr": "« Attendons la fin de la réunion",
+  "en": "\"Let's wait for the end of the meeting"
+ },
+ {
+  "who": "lea",
+  "fr": "avant de tirer des conclusions. » À vous.",
+  "en": "before jumping to conclusions.\" Your turn."
+ },
+ {
+  "who": "lea",
+  "fr": "« Avant de tirer des conclusions. »",
+  "en": "\"Before jumping to conclusions.\"",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "« Ressasser », c'est repenser sans arrêt",
+  "en": "\"Ressasser\" means going over and over",
+  "board": {
+   "mode": "fill",
+   "bg": "craie",
+   "sentence": "Je ___ encore cette dispute.",
+   "answer": "ressasse",
+   "hint": "ressasser = repenser sans arrêt",
+   "en": "I'm still dwelling on that argument.",
+   "reveal": 4
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "à la même chose.",
+  "en": "the same thing."
+ },
+ {
+  "who": "mat",
+  "fr": "Comme moi avec mon pain,",
+  "en": "Like me with my bread,"
+ },
+ {
+  "who": "mat",
+  "fr": "pendant que ma sœur cherchait son couteau.",
+  "en": "while my sister was looking for her knife."
+ },
+ {
+  "who": "lea",
+  "fr": "« Je ressasse encore cette dispute. »",
+  "en": "\"I'm still dwelling on that argument.\""
+ },
+ {
+  "who": "lea",
+  "fr": "On peut aussi dire",
+  "en": "You can also say"
+ },
+ {
+  "who": "lea",
+  "fr": "« J'ai ressassé ça toute la soirée ».",
+  "en": "\"I went over it all evening.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Répétez la première phrase.",
+  "en": "Repeat the first sentence.",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "« Je ressasse encore cette dispute. »",
+  "en": "\"I'm still dwelling on that argument.\""
+ },
+ {
+  "who": "mat",
+  "fr": "« Prendre du recul ».",
+  "en": "\"Prendre du recul\" — to step back."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est regarder une situation",
+  "en": "It's looking at a situation"
+ },
+ {
+  "who": "mat",
+  "fr": "avec un peu de distance.",
+  "en": "with a bit of distance."
+ },
+ {
+  "who": "mat",
+  "fr": "Camille a pu repenser à son appel",
+  "en": "Camille could think back on her call"
+ },
+ {
+  "who": "mat",
+  "fr": "et décider ce qu'elle voulait faire ensuite.",
+  "en": "and decide what she wanted to do next."
+ },
+ {
+  "who": "lea",
+  "fr": "« Je vais prendre un peu de recul",
+  "en": "\"I'm going to step back a little"
+ },
+ {
+  "who": "lea",
+  "fr": "avant de te répondre. »",
+  "en": "before answering you.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Dites-le avec moi.",
+  "en": "Say it with me."
+ },
+ {
+  "who": "lea",
+  "fr": "« Je vais prendre un peu de recul. »",
+  "en": "\"I'm going to step back a little.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Et la dernière, « reprendre le fil ».",
+  "en": "And the last one, \"pick up the thread\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Après une interruption, on retrouve",
+  "en": "After an interruption, you get back to"
+ },
+ {
+  "who": "mat",
+  "fr": "l'idée ou l'activité qu'on avait laissée.",
+  "en": "the idea or activity you'd left."
+ },
+ {
+  "who": "mat",
+  "fr": "Comme mon mail, après les loutres.",
+  "en": "Like my email, after the otters."
+ },
+ {
+  "who": "lea",
+  "fr": "« Je reprends le fil de mon histoire.",
+  "en": "\"I'm picking up the thread of my story."
+ },
+ {
+  "who": "lea",
+  "fr": "Où est-ce que j'en étais ? »",
+  "en": "Where was I?\""
+ },
+ {
+  "who": "lea",
+  "fr": "Répétez la question.",
+  "en": "Repeat the question."
+ },
+ {
+  "who": "lea",
+  "fr": "« Où est-ce que j'en étais ? »",
+  "en": "\"Where was I?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Si vous retenez cette dernière question,",
+  "en": "If you remember this last question,",
+  "board": {
+   "mode": "match",
+   "bg": "liege",
+   "title": "On récapitule !",
+   "pairs": [
+    [
+     "se faire des films",
+     "to imagine things"
+    ],
+    [
+     "tirer des conclusions",
+     "to jump to conclusions"
+    ],
+    [
+     "ressasser",
+     "to dwell on"
+    ],
+    [
+     "prendre du recul",
+     "to step back"
+    ],
+    [
+     "reprendre le fil",
+     "to pick up the thread"
+    ]
+   ],
+   "reveal": 3
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "elle peut servir dès votre prochaine",
+  "en": "you can use it in your very next"
+ },
+ {
+  "who": "mat",
+  "fr": "conversation en français.",
+  "en": "conversation in French."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous pouvez nous laisser votre exemple",
+  "en": "You can leave us your example",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "en commentaire.",
+  "en": "in the comments."
+ },
+ {
+  "who": "lea",
+  "fr": "« Je me fais des films quand… »",
+  "en": "\"I make up stories in my head when…\""
+ },
+ {
+  "who": "lea",
+  "fr": "Et si vous avez envie d'ajouter une phrase,",
+  "en": "And if you'd like to add a sentence,"
+ },
+ {
+  "who": "lea",
+  "fr": "dites-nous ce qui vous aide à prendre du recul.",
+  "en": "tell us what helps you step back."
+ },
+ {
+  "who": "mat",
+  "fr": "Si vous aimez pratiquer le français",
+  "en": "If you enjoy practising French"
+ },
+ {
+  "who": "mat",
+  "fr": "avec nos conversations,",
+  "en": "with our conversations,",
+  "illus": "amis",
+  "label": "nos conversations"
+ },
+ {
+  "who": "mat",
+  "fr": "abonnez-vous à The Cozy French.",
+  "en": "subscribe to The Cozy French."
+ },
+ {
+  "who": "mat",
+  "fr": "On sera là pour le prochain épisode.",
+  "en": "We'll be here for the next episode."
+ },
+ {
+  "who": "lea",
+  "fr": "Merci d'avoir passé ce moment avec nous.",
+  "en": "Thank you for spending this time with us.",
+  "emote": "coeur"
+ },
+ {
+  "who": "lea",
+  "fr": "Prends soin de toi, Mathieu.",
+  "en": "Take care, Mathieu."
+ },
+ {
+  "who": "lea",
+  "fr": "Et prenez soin de vous, où que vous soyez.",
+  "en": "And take care, wherever you are."
+ },
+ {
+  "who": "mat",
+  "fr": "À bientôt !",
+  "en": "See you soon!"
+ },
+ {
+  "who": "mat",
+  "fr": "Attends, ma sœur vient de m'écrire.",
+  "en": "Wait, my sister just wrote to me."
+ },
+ {
+  "who": "lea",
+  "fr": "Et alors ?",
+  "en": "And?"
+ },
+ {
+  "who": "mat",
+  "fr": "« Oui. Et prends-en assez pour deux. »",
+  "en": "\"Yes. And get enough for two.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, encore un point.",
+  "en": "Ah, another full stop.",
+  "react": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Cette fois, j'ai compris le message.",
+  "en": "Yes. This time, I got the message."
+ }
+]

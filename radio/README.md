@@ -30,6 +30,7 @@ Kênh chị em của The Cozy French: **chỉ có Léa**, nói về phát triể
 | `tsf` | La radio TSF | chuyển | `lilas` | Léa trong ô cửa vòm của chiếc radio cổ; mặt dò đài tần số là thanh tiến độ, kim đỏ chỉ phần đang phát. Hợp lúc đổi phần |
 | `metro` | Station Léa | chuyển | `camel` | Ga métro Paris: tường gạch men trắng, Léa trong biển tròn viền xanh, câu chữ trên bảng men xanh; bản đồ tuyến "Ligne L" với 4 ga là thanh tiến độ, đoàn tàu nhỏ chạy giữa các ga. Hợp lúc đổi phần ("Prochaine station : …") |
 | `journal` | À la une | chuyển | `chemise` + tai nghe | Trang nhất "Le Petit Journal de Léa": Léa trong ảnh báo có chấm in, dấu "À LA UNE", câu nói là tít lớn, cột chữ bên dưới. Hợp mở đầu tập / câu chốt của Le thème |
+| `aube` | L'heure bleue | chuyển | `mariniere` | Léa trong khung cửa sổ vòm (trái), chữ lớn cột phải. Trời rạng đông sáng dần, mặt trời mọc chậm và đồng hồ báo thức chạy từ 5:00 theo thời gian thật suốt cả đoạn. Làm cho ep06 (5AM Mindset), dùng cả tập |
 | `polaroid` | Polaroïd du mot | chuyển | `rose` | Léa trong ảnh polaroid; bên phải chữ "mot du jour" thật lớn + IPA + nghĩa, câu ví dụ chạy chữ, tab 4 phần ở trên. Dành cho **Le mot du jour** |
 | `lettre` | Le courrier | chuyển | `foulard` | Léa trên con tem dán phong bì, dấu bưu điện; lá thư bên phải chữ viết tay (Caveat) với "Chère Léa," và tên người gửi. Dành cho **Le courrier** |
 
@@ -63,6 +64,9 @@ Léa dùng chung bộ cử chỉ của kênh chính (`gestTL` trong khối GEST-
 | ep02 | Être positif, chaque jour | `studio` | `rose` |
 | ep03 | Investis en toi-même | `train` | `pois` |
 | ep04 | Mentalité riche, mentalité pauvre | `grenier` | `lilas` |
+| ep05 | Sois reconnaissant pour ce que tu as | `journal` (chủ kênh chọn layout Léa trái, chữ phải) | `trench` |
+| ep06 | L'esprit de 5 heures du matin | `aube` (cảnh mới, Léa trái, chữ phải) | `mariniere` |
+| ep07 | Ne te compare à personne | `matin` (bốc lại, lần đầu là `train`) | `camel` |
 
 ## Chưa làm
 

@@ -464,6 +464,71 @@ journal: {
  <g class="press" fill="#d9774b"><circle cx="1790" cy="270" r="9"/><circle cx="1790" cy="270" r="22" fill="none" stroke="#d9774b" stroke-width="4"/></g>`;
   },
 },
+/* ---------------- aube : dawn window, Léa left in an arched window, big text right; the sky brightens,
+   the sun rises and the alarm clock runs from 5:00 over the whole segment (ep06 "The 5AM Mindset") ---------------- */
+aube: {
+  label: "L'heure bleue", kind: 'interlude', phones: false, outfit: 'mariniere', brand: 'flat', sub: 'kin', tag: '5 h 00 · Le matin',
+  lea: { x: 231, y: 190, s: 1.55, clip: "path('M-13.5 426 V185.8 A193.5 193.5 0 0 1 373.5 185.8 V426 Z')" },
+  kin: { x: 1000, y: 360, w: 820 },
+  gest: ['up', 'count', 'think', 'beat', 'scratch', 'palm'],
+  bg() {
+    const g = mk(56);
+    const stars = range(26, () => `<circle cx="${g.R(220, 800).toFixed(0)}" cy="${g.R(185, 520).toFixed(0)}" r="${g.R(1.6, 3.6).toFixed(1)}" fill="#fff6e0"/>`);
+    const win = 'M210 850 V470 A300 300 0 0 1 810 470 V850 Z';
+    return `<defs>
+  <linearGradient id="au-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3a66"/><stop offset=".55" stop-color="#6d6596"/><stop offset="1" stop-color="#e9a08a"/></linearGradient>
+  <linearGradient id="au-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc3e0"/><stop offset=".6" stop-color="#f7d7b0"/><stop offset="1" stop-color="#ffc98a"/></linearGradient>
+  <radialGradient id="au-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1c4"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+  <radialGradient id="au-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(520 520) scale(1250 900)"><stop offset="0" stop-color="#ffcf9a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf9a" stop-opacity="0"/></radialGradient>
+  <clipPath id="au-win"><path d="${win}"/></clipPath></defs>
+ <rect width="1920" height="1080" fill="#f3e5d2"/>
+ ${range(25, i => `<rect x="${i * 80}" y="0" width="40" height="1080" fill="#eedcc5"/>`)}
+ <rect class="dayLight" width="1920" height="1080" fill="url(#au-light)" opacity=".35"/>
+ <rect x="0" y="930" width="1920" height="150" fill="#d8b994"/><path d="M0 930 H1920" stroke="#b8936c" stroke-width="8"/>
+ <g filter="url(#pencil)">
+  <path d="M180 870 V470 A330 330 0 0 1 840 470 V870 Z" fill="#fbf4e8"/>
+  <g clip-path="url(#au-win)">
+   <rect x="200" y="150" width="620" height="720" fill="url(#au-night)"/>
+   <rect class="dayFade" x="200" y="150" width="620" height="720" fill="url(#au-day)" opacity="0"/>
+   <g class="starFade">${stars}</g>
+   <g class="sunUp"><circle cx="690" cy="760" r="150" fill="url(#au-sun)"/><circle cx="690" cy="760" r="54" fill="#ffe7a8"/></g>
+   <g class="cloud2" style="animation-duration:90s;animation-delay:-30s"><path d="M150 330 q30 -40 80 -20 q30 -40 80 0 q50 -6 50 30 H150Z" fill="#fff3e4" opacity=".75"/></g>
+   <g class="bird" style="animation-duration:26s;animation-delay:-8s" stroke="#4a3d55" stroke-width="4" fill="none" stroke-linecap="round"><path d="M0 300 q12 -12 24 0 q12 -12 24 0"/><path d="M40 330 q9 -9 18 0 q9 -9 18 0"/></g>
+   ${roofs(g, 860, 200, 830, '#5a4a6b', true)}
+  </g>
+ </g>`;
+  },
+  fg() {
+    const win = 'M210 850 V470 A300 300 0 0 1 810 470 V850 Z';
+    const ticks = range(12, i => { const a = i * Math.PI / 6; return `<path d="M${(1660 + Math.sin(a) * 74).toFixed(1)} ${(205 - Math.cos(a) * 74).toFixed(1)} L${(1660 + Math.sin(a) * (i % 3 ? 66 : 58)).toFixed(1)} ${(205 - Math.cos(a) * (i % 3 ? 66 : 58)).toFixed(1)}" stroke="#3a2e28" stroke-width="${i % 3 ? 3 : 6}" stroke-linecap="round"/>`; });
+    return `<g filter="url(#pencil)">
+  <path d="${win}" fill="none" stroke="#3a2e28" stroke-width="8"/>
+  <path d="M180 870 V470 A330 330 0 0 1 840 470 V870" fill="none" stroke="#c9a98a" stroke-width="6"/>
+  <!-- curtains -->
+  <path d="M120 156 C170 330 150 610 205 900 L120 900 Z" fill="#e7a98f"/><path d="M150 172 C190 350 175 630 205 900" stroke="#cf8b72" stroke-width="5" fill="none"/>
+  <path d="M900 156 C850 330 870 610 815 900 L900 900 Z" fill="#e7a98f"/><path d="M870 172 C830 350 845 630 815 900" stroke="#cf8b72" stroke-width="5" fill="none"/>
+  <path d="M90 154 H930" stroke="#8a5e42" stroke-width="12" stroke-linecap="round"/><circle cx="90" cy="154" r="14" fill="#8a5e42"/><circle cx="930" cy="154" r="14" fill="#8a5e42"/>
+  <!-- sill + cup + plant -->
+  <rect x="150" y="850" width="720" height="44" rx="8" fill="#a8744f"/><rect x="170" y="894" width="680" height="16" fill="#8a5e42"/>
+  <rect x="196" y="822" width="130" height="28" rx="4" fill="#8fae8b"/><rect x="206" y="796" width="112" height="26" rx="4" fill="#e7b9a2"/><path d="M216 809 H300" stroke="#fffaf0" stroke-width="4"/>
+  <path d="M796 850 l10 -58 h56 l10 58z" fill="#c9765a"/>
+  <path d="M834 794 C820 750 800 735 796 708 M834 794 C846 744 872 726 886 708 M834 794 C834 752 828 716 836 680" stroke="#6f9a6a" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <!-- alarm clock -->
+  <path d="M1590 128 a34 34 0 0 1 48 -24 M1730 128 a34 34 0 0 0 -48 -24" stroke="#3a2e28" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M1610 268 l-22 36 M1710 268 l22 36" stroke="#3a2e28" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="1660" cy="205" r="92" fill="#d9774b"/><circle cx="1660" cy="205" r="80" fill="#fffaf0"/>
+  ${ticks}
+ </g>
+ <g stroke="#3a2e28" stroke-linecap="round">
+  <path class="clkH" d="M1660 205 L1660 160" stroke-width="9" style="transform-origin:1660px 205px;transform:rotate(150deg)"/>
+  <path class="clkM" d="M1660 205 L1660 140" stroke-width="6" style="transform-origin:1660px 205px"/>
+  <circle cx="1660" cy="205" r="8" fill="#3a2e28" stroke="none"/>
+ </g>
+ <text x="1546" y="226" text-anchor="end" font-family="Caveat" font-weight="600" font-size="58" fill="#b8552a" transform="rotate(-4 1500 220)">le réveil</text>
+ <path d="M1000 300 H1440" stroke="#d9774b" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 18"/>
+ <text x="1000" y="276" font-family="Nunito" font-weight="800" font-size="24" fill="#8a7a6c" letter-spacing="4">UN MATIN AVEC LÉA</text>`;
+  },
+},
 };
 
 // Headphones drawn on Léa's head (her 360×480 viewBox), inserted before the face-fx layer.
@@ -504,6 +569,12 @@ export const SCENE_CSS = `
 .floaty{animation:floaty 6s ease-in-out infinite} @keyframes floaty{50%{transform:translateY(-6px) rotate(-.3deg)}}
 .stampmark{animation:stamp 5s ease-in-out infinite} @keyframes stamp{50%{transform:rotate(-4deg)}}
 
+.sunUp{animation:sunup 30s ease-out infinite} @keyframes sunup{from{transform:translateY(120px)}to{transform:translateY(-330px)}}
+.dayFade{animation:dayf 30s linear infinite} @keyframes dayf{from{opacity:0}to{opacity:1}}
+.starFade{animation:starf 30s linear infinite} @keyframes starf{from{opacity:1}60%,to{opacity:0}}
+.dayLight{animation:dayl 30s linear infinite} @keyframes dayl{from{opacity:.35}to{opacity:1}}
+.clkM{animation:clkm 30s linear infinite} @keyframes clkm{to{transform:rotate(132deg)}}
+.clkH{animation:clkh 30s linear infinite} @keyframes clkh{to{transform:rotate(161deg)}}
 .bulb{animation:bulb 2.4s ease-in-out infinite} @keyframes bulb{50%{fill:#f7c46b}}
 .rame{animation:rame 7s ease-in-out infinite} @keyframes rame{0%,15%{transform:translateX(0)}60%,100%{transform:translateX(var(--dx,410px))}}
 .press circle+circle{transform-box:fill-box;transform-origin:center;animation:press 1.6s ease-out infinite} @keyframes press{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}

@@ -1,0 +1,941 @@
+[
+ {
+  "c": [
+   0,
+   8
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 0,
+    "w": "Bonjour",
+    "do": "title",
+    "text": "The Cozy French",
+    "sub": "Une petite pensée qui prend toute la place",
+    "y": 290,
+    "mark": "Cozy",
+    "until": {
+     "c": 6,
+     "w": "Ici"
+    }
+   },
+   {
+    "c": 4,
+    "w": "Léa.",
+    "do": "write",
+    "text": "Léa",
+    "x": 640,
+    "y": 600,
+    "size": 110,
+    "color": "#b8552a",
+    "until": {
+     "c": 6,
+     "w": "Ici"
+    }
+   },
+   {
+    "c": 5,
+    "w": "Mathieu.",
+    "do": "write",
+    "text": "Mathieu",
+    "x": 1280,
+    "y": 600,
+    "size": 110,
+    "color": "#5b7398",
+    "until": {
+     "c": 6,
+     "w": "Ici"
+    }
+   },
+   {
+    "c": 6,
+    "w": "quotidien",
+    "do": "icons",
+    "y": 380,
+    "items": [
+     {
+      "icon": "x:home",
+      "label": "le quotidien",
+      "c": 6,
+      "w": "quotidien"
+     },
+     {
+      "icon": "x:e-happy",
+      "label": "tranquillement",
+      "c": 7,
+      "w": "tranquillement"
+     },
+     {
+      "icon": "cafe",
+      "label": "autour d'un café",
+      "c": 8,
+      "w": "café"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   13,
+   19
+  ],
+  "place": "papier",
+  "tag": "Mathieu|le message de sa sœur",
+  "beats": [
+   {
+    "c": 13,
+    "w": "message",
+    "do": "inspect",
+    "msg": "Oui.",
+    "detail": ".",
+    "from": "ma sœur",
+    "clues": [
+     {
+      "text": "trois lettres",
+      "c": 14,
+      "w": "lettres"
+     },
+     {
+      "text": "et un point…",
+      "c": 15,
+      "w": "point"
+     },
+     {
+      "text": "pas de point d'exclamation !",
+      "c": 19,
+      "w": "exclamation"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   22,
+   26
+  ],
+  "place": "papier",
+  "tag": "Mathieu|l'enquête",
+  "beats": [
+   {
+    "c": 22,
+    "w": "remonté",
+    "do": "chat",
+    "x": 470,
+    "y": 410,
+    "msgs": [
+     {
+      "text": "Oui !",
+      "who": "ma sœur",
+      "c": 22,
+      "w": "conversation"
+     },
+     {
+      "text": "Oui !!",
+      "who": "ma sœur",
+      "c": 23,
+      "w": "comparer"
+     },
+     {
+      "text": "Oui.",
+      "who": "ma sœur",
+      "c": 23,
+      "w": "oui"
+     }
+    ]
+   },
+   {
+    "c": 24,
+    "w": "comté",
+    "do": "draw",
+    "icon": "k:fromage",
+    "x": 1400,
+    "y": 300,
+    "size": 240,
+    "label": "du comté ?"
+   },
+   {
+    "c": 25,
+    "w": "Oui.",
+    "do": "stamp",
+    "text": "Oui = oui",
+    "x": 1400,
+    "y": 600,
+    "color": "#4f7a4b"
+   },
+   {
+    "c": 26,
+    "w": "information",
+    "do": "note",
+    "text": "Information trouvée !",
+    "x": 1450,
+    "y": 160,
+    "rot": 3
+   }
+  ]
+ },
+ {
+  "c": [
+   29,
+   35
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 29,
+    "w": "niveau",
+    "do": "stamp",
+    "text": "B1 · B2",
+    "x": 1500,
+    "y": 250,
+    "color": "#5b7398"
+   },
+   {
+    "c": 32,
+    "w": "pensée",
+    "do": "dream",
+    "icon": "x:question",
+    "label": "une petite pensée",
+    "x": 520,
+    "y": 330
+   },
+   {
+    "c": 34,
+    "w": "sait",
+    "do": "list",
+    "title": "La différence entre…",
+    "x": 1100,
+    "y": 470,
+    "items": [
+     {
+      "text": "ce qu'on sait",
+      "icon": "x:yes",
+      "c": 34,
+      "w": "sait"
+     },
+     {
+      "text": "ce qu'on imagine",
+      "icon": "x:e-wow",
+      "c": 35,
+      "w": "imagine"
+     },
+     {
+      "text": "ce qu'on peut vérifier",
+      "icon": "x:target",
+      "c": 35,
+      "w": "vérifier"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   40,
+   44
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 40,
+    "w": "relire",
+    "do": "draw",
+    "icon": "x:smartphone",
+    "x": 480,
+    "y": 330,
+    "size": 240,
+    "label": "relire un message"
+   },
+   {
+    "c": 41,
+    "w": "deviner",
+    "do": "draw",
+    "icon": "x:question",
+    "x": 960,
+    "y": 330,
+    "size": 220,
+    "label": "deviner le ton"
+   },
+   {
+    "c": 42,
+    "w": "repenser",
+    "do": "draw",
+    "icon": "x:e-sad",
+    "x": 1440,
+    "y": 330,
+    "size": 220,
+    "label": "repenser à une phrase"
+   },
+   {
+    "c": 44,
+    "w": "passé",
+    "do": "write",
+    "text": "… et tout le monde est passé à autre chose",
+    "x": 960,
+    "y": 620,
+    "size": 64,
+    "color": "#b8552a"
+   }
+  ]
+ },
+ {
+  "c": [
+   59,
+   80
+  ],
+  "place": "papier",
+  "tag": "Léa|jeudi dernier",
+  "beats": [
+   {
+    "c": 59,
+    "w": "heures",
+    "do": "film",
+    "fact": "« Tu as deux minutes demain matin ? »",
+    "scenes": [
+     {
+      "text": "elle n'aime pas l'affiche",
+      "icon": "x:e-sad",
+      "c": 71,
+      "w": "aimait"
+     },
+     {
+      "text": "elle en a parlé à toute l'équipe",
+      "icon": "amis",
+      "c": 74,
+      "w": "équipe"
+     },
+     {
+      "text": "je refais l'affiche !",
+      "icon": "travail",
+      "c": 80,
+      "w": "refaire"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   90,
+   97
+  ],
+  "place": "papier",
+  "tag": "Léa|l'enveloppe",
+  "beats": [
+   {
+    "c": 90,
+    "w": "phrase",
+    "do": "letter",
+    "width": 900,
+    "lines": [
+     {
+      "text": "Ce qu'elle a écrit :",
+      "c": 90,
+      "w": "exacte"
+     },
+     {
+      "text": "« Tu as deux minutes demain matin ? »",
+      "c": 91,
+      "w": "enveloppe"
+     },
+     {
+      "text": "Ce que j'ai imaginé :",
+      "c": 92,
+      "w": "dessous"
+     },
+     {
+      "text": "« Elle trouve l'affiche ratée. »",
+      "c": 93,
+      "w": "ratée"
+     }
+    ]
+   },
+   {
+    "c": 97,
+    "w": "inventé",
+    "do": "stamp",
+    "text": "inventé !",
+    "x": 1500,
+    "y": 600,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   109,
+   116
+  ],
+  "place": "papier",
+  "tag": "Léa|ce soir-là… et le lendemain",
+  "beats": [
+   {
+    "c": 109,
+    "w": "arrosé",
+    "do": "draw",
+    "icon": "k:plante",
+    "x": 500,
+    "y": 330,
+    "size": 260,
+    "label": "une nouvelle feuille"
+   },
+   {
+    "c": 112,
+    "w": "lendemain",
+    "do": "write",
+    "text": "Le lendemain…",
+    "x": 1350,
+    "y": 220,
+    "size": 90,
+    "color": "#5b7398"
+   },
+   {
+    "c": 115,
+    "w": "carré",
+    "do": "stamp",
+    "text": "format carré",
+    "x": 1350,
+    "y": 430,
+    "color": "#b8552a"
+   },
+   {
+    "c": 116,
+    "w": "publication",
+    "do": "note",
+    "text": "Juste pour une publication !",
+    "x": 1350,
+    "y": 640,
+    "rot": -3
+   }
+  ]
+ },
+ {
+  "c": [
+   130,
+   141
+  ],
+  "place": "papier",
+  "tag": "Léa|10 h du soir",
+  "beats": [
+   {
+    "c": 130,
+    "w": "téléphone",
+    "do": "chat",
+    "x": 470,
+    "y": 410,
+    "msgs": [
+     {
+      "text": "Si c'est au sujet de l'affiche, je peux…",
+      "me": true,
+      "c": 135,
+      "w": "sujet"
+     }
+    ]
+   },
+   {
+    "c": 136,
+    "w": "film",
+    "do": "draw",
+    "icon": "x:e-wow",
+    "x": 1420,
+    "y": 250,
+    "size": 200,
+    "label": "repartie dans mon film"
+   },
+   {
+    "c": 137,
+    "w": "effacé",
+    "do": "stamp",
+    "text": "brouillon effacé",
+    "x": 1420,
+    "y": 480,
+    "color": "#c8553d"
+   },
+   {
+    "c": 140,
+    "w": "neuf",
+    "do": "note",
+    "text": "On en parle à 9 h.",
+    "x": 1420,
+    "y": 650,
+    "rot": 3
+   }
+  ]
+ },
+ {
+  "c": [
+   152,
+   161
+  ],
+  "place": "papier",
+  "tag": "Mathieu|samedi",
+  "beats": [
+   {
+    "c": 152,
+    "w": "levain",
+    "do": "draw",
+    "icon": "repas",
+    "x": 430,
+    "y": 330,
+    "size": 300,
+    "label": "un pain au levain"
+   },
+   {
+    "c": 155,
+    "w": "Pas",
+    "do": "write",
+    "text": "« Pas mal. »",
+    "x": 1450,
+    "y": 330,
+    "size": 120,
+    "color": "#b8552a"
+   },
+   {
+    "c": 156,
+    "w": "fameux",
+    "do": "circle",
+    "x": 1350,
+    "y": 335,
+    "rx": 110,
+    "ry": 80
+   },
+   {
+    "c": 161,
+    "w": "silence",
+    "do": "note",
+    "text": "un silence très long…",
+    "x": 1450,
+    "y": 620,
+    "rot": -3
+   }
+  ]
+ },
+ {
+  "c": [
+   204,
+   216
+  ],
+  "place": "papier",
+  "tag": "Mathieu|repasser la scène",
+  "beats": [
+   {
+    "c": 204,
+    "w": "reprends",
+    "do": "rewind",
+    "quote": "Pas mal.",
+    "who": "— ma sœur",
+    "stress": "Pas",
+    "replays": [
+     {
+      "stress": "Pas",
+      "c": 205,
+      "w": "scène"
+     },
+     {
+      "c": 206,
+      "w": "changé"
+     },
+     {
+      "stress": "mal",
+      "c": 208,
+      "w": "ton"
+     }
+    ],
+    "question": "Est-ce que je peux sortir le pain cinq minutes plus tôt ?",
+    "stopAt": {
+     "c": 211,
+     "w": "noter"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   224,
+   246
+  ],
+  "place": "papier",
+  "tag": "Camille|un vendredi",
+  "beats": [
+   {
+    "c": 224,
+    "w": "téléphone",
+    "do": "draw",
+    "icon": "telephone",
+    "x": 430,
+    "y": 300,
+    "size": 260,
+    "label": "au téléphone"
+   },
+   {
+    "c": 229,
+    "w": "poireaux",
+    "do": "draw",
+    "icon": "k:poireau",
+    "x": 1460,
+    "y": 300,
+    "size": 260,
+    "label": "des poireaux"
+   },
+   {
+    "c": 234,
+    "w": "dix",
+    "do": "tally",
+    "id": "ta",
+    "title": "la phrase idéale",
+    "marks": [
+     {
+      "c": 234,
+      "w": "trouvée"
+     },
+     {
+      "c": 234,
+      "w": "dix"
+     },
+     {
+      "c": 234,
+      "w": "fois"
+     },
+     {
+      "c": 235,
+      "w": "toujours"
+     },
+     {
+      "c": 235,
+      "w": "cuisine"
+     }
+    ],
+    "until": {
+     "c": 238,
+     "w": "appeler"
+    }
+   },
+   {
+    "c": 238,
+    "w": "appeler",
+    "do": "call",
+    "who": "Papa",
+    "icon": "famille",
+    "acceptAt": {
+     "c": 239,
+     "w": "Hier"
+    }
+   },
+   {
+    "c": 244,
+    "w": "retrouvé",
+    "do": "note",
+    "text": "son ancien vélo, dans le garage",
+    "x": 1460,
+    "y": 640,
+    "rot": 3
+   }
+  ]
+ },
+ {
+  "c": [
+   254,
+   265
+  ],
+  "place": "papier",
+  "tag": "Mathieu|un message d'excuse",
+  "beats": [
+   {
+    "c": 254,
+    "w": "envoyé",
+    "do": "chat",
+    "x": 470,
+    "y": 410,
+    "msgs": [
+     {
+      "text": "Je suis désolé.",
+      "me": true,
+      "c": 255,
+      "w": "excuse"
+     }
+    ]
+   },
+   {
+    "c": 256,
+    "w": "lendemain",
+    "do": "write",
+    "text": "réponse : le lendemain",
+    "x": 1350,
+    "y": 220,
+    "size": 70,
+    "color": "#5b7398"
+   },
+   {
+    "c": 262,
+    "w": "oranges",
+    "do": "draw",
+    "icon": "courses",
+    "x": 1350,
+    "y": 430,
+    "size": 260,
+    "label": "de vraies oranges"
+   },
+   {
+    "c": 265,
+    "w": "sortie",
+    "do": "note",
+    "text": "le téléphone ? après le magasin",
+    "x": 1350,
+    "y": 650,
+    "rot": -3
+   }
+  ]
+ },
+ {
+  "c": [
+   280,
+   302
+  ],
+  "place": "papier",
+  "tag": "Mathieu|mercredi",
+  "beats": [
+   {
+    "c": 280,
+    "w": "mail",
+    "do": "tabs",
+    "y": 440,
+    "tabs": [
+     {
+      "text": "un mail pour l'association",
+      "short": "Nouveau mail",
+      "icon": "x:mail",
+      "c": 280,
+      "w": "mail"
+     },
+     {
+      "text": "le nom de la salle ?",
+      "short": "salle",
+      "icon": "x:question",
+      "c": 283,
+      "w": "chercher"
+     },
+     {
+      "text": "un article sur les loutres",
+      "short": "Les loutres",
+      "icon": "nature",
+      "c": 286,
+      "w": "loutres"
+     },
+     {
+      "text": "Mais… qu'est-ce que je fais là ?",
+      "short": "???",
+      "icon": "x:e-wow",
+      "c": 290,
+      "w": "adresse"
+     }
+    ],
+    "note": {
+     "text": "Finir le mail sur la salle",
+     "c": 294,
+     "w": "Finir"
+    },
+    "backAt": {
+     "c": 300,
+     "w": "reprendre"
+    },
+    "backText": "on reprend le fil ✓"
+   }
+  ]
+ },
+ {
+  "c": [
+   317,
+   328
+  ],
+  "place": "papier",
+  "tag": "Léa|sa grand-mère",
+  "beats": [
+   {
+    "c": 318,
+    "w": "Dimanche",
+    "do": "note",
+    "text": "Dimanche, 18 h : appeler Mamie",
+    "x": 460,
+    "y": 330,
+    "rot": -3
+   },
+   {
+    "c": 322,
+    "w": "appeler",
+    "do": "note",
+    "text": "appeler",
+    "x": 1450,
+    "y": 300,
+    "rot": 3
+   },
+   {
+    "c": 323,
+    "w": "qui",
+    "do": "write",
+    "text": "… qui ?",
+    "x": 1450,
+    "y": 470,
+    "size": 100,
+    "color": "#c8553d"
+   },
+   {
+    "c": 326,
+    "w": "prénom",
+    "do": "list",
+    "title": "Sur ma liste",
+    "x": 960,
+    "y": 560,
+    "items": [
+     {
+      "text": "le prénom",
+      "icon": "x:yes",
+      "c": 326,
+      "w": "prénom"
+     },
+     {
+      "text": "le moment",
+      "icon": "x:clock",
+      "c": 326,
+      "w": "moment"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   341,
+   348
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 341,
+    "w": "celle-ci",
+    "do": "karaoke",
+    "y": 330,
+    "lines": [
+     {
+      "text": "Je reviens à ce que j'étais en train de faire.",
+      "sync": true,
+      "c": 344,
+      "w": "Je"
+     }
+    ]
+   },
+   {
+    "c": 348,
+    "w": "chose",
+    "do": "note",
+    "text": "Une seule chose.",
+    "x": 960,
+    "y": 600,
+    "rot": -2
+   }
+  ]
+ },
+ {
+  "c": [
+   354,
+   361
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 354,
+    "w": "première",
+    "do": "triage",
+    "title": "Trois petites phrases",
+    "items": [
+     {
+      "text": "J'ai envoyé une invitation mardi.",
+      "col": 0,
+      "c": 356,
+      "w": "invitation"
+     },
+     {
+      "text": "La personne a oublié de répondre ?",
+      "col": 1,
+      "c": 358,
+      "w": "oublié"
+     },
+     {
+      "text": "Lui demander jeudi.",
+      "col": 2,
+      "c": 361,
+      "w": "peux"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   386,
+   395
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 386,
+    "w": "cinq",
+    "do": "title",
+    "text": "Cinq expressions",
+    "y": 200
+   },
+   {
+    "c": 389,
+    "w": "films",
+    "do": "film",
+    "y": 520,
+    "fact": "Oui.",
+    "factTag": "le message",
+    "filmTag": "mon film",
+    "scenes": [
+     {
+      "text": "une histoire entière",
+      "icon": "x:e-wow",
+      "c": 390,
+      "w": "histoire"
+     },
+     {
+      "text": "« Il ne m'a pas dit bonjour. »",
+      "icon": "x:e-sad",
+      "c": 392,
+      "w": "bonjour"
+     }
+    ],
+    "cutAt": {
+     "c": 394,
+     "w": "loin"
+    },
+    "cutText": "il était loin !"
+   }
+  ]
+ },
+ {
+  "c": [
+   447,
+   451
+  ],
+  "place": "papier",
+  "tag": "Mathieu|encore un point",
+  "beats": [
+   {
+    "c": 447,
+    "w": "écrire",
+    "do": "inspect",
+    "msg": "Oui. Et prends-en assez pour deux.",
+    "detail": ".",
+    "from": "ma sœur",
+    "clues": [],
+    "answer": "message compris !",
+    "answerAt": {
+     "c": 451,
+     "w": "Cette"
+    }
+   }
+  ]
+ }
+]

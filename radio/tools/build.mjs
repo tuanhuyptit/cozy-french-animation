@@ -298,6 +298,13 @@ const comp = `<template>
       q(P+'.bulb').forEach((el,i)=>yoyo(el,1.2,{opacity:1},{opacity:.75},i*.8));
       q(P+'.rame').forEach(el=>tl.fromTo(el,{x:0},{x:+el.dataset.dx||0,duration:3.2,ease:'power2.inOut',immediateRender:false},S+.8));
       q(P+'.press circle+circle').forEach(el=>loop(el,1.6,{scale:.4,opacity:1,transformOrigin:'50% 50%'},{scale:1.6,opacity:0,ease:'power1.out'}));
+      // aube: the dawn unfolds over the whole segment, the clock shows real time from 5:00
+      q(P+'.sunUp').forEach(el=>tl.fromTo(el,{y:120},{y:-330,duration:L,ease:'sine.out',immediateRender:false},S));
+      q(P+'.dayFade').forEach(el=>tl.fromTo(el,{opacity:0},{opacity:1,duration:L*.85,ease:'sine.inOut',immediateRender:false},S));
+      q(P+'.starFade').forEach(el=>tl.fromTo(el,{opacity:1},{opacity:0,duration:L*.5,ease:'none',immediateRender:false},S));
+      q(P+'.dayLight').forEach(el=>tl.fromTo(el,{opacity:.35},{opacity:1,duration:L*.85,ease:'none',immediateRender:false},S));
+      q(P+'.clkM').forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)||'0 0'},0); tl.fromTo(el,{rotation:0},{rotation:L/10,duration:L,ease:'none',immediateRender:false},S); });
+      q(P+'.clkH').forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)||'0 0'},0); tl.fromTo(el,{rotation:150},{rotation:150+L/120,duration:L,ease:'none',immediateRender:false},S); });
       q(P+'.prog').forEach(el=>{ const L0=el.getTotalLength?el.getTotalLength():800; tl.fromTo(el,{attr:{'stroke-dasharray':L0,'stroke-dashoffset':L0}},{attr:{'stroke-dashoffset':0},duration:1.4,ease:'power2.out',immediateRender:false},S+.3); });
       // interlude extras pop in
       q(P+'.note, '+P+'.mot, '+P+'.letterhead, '+P+'.sign').forEach((el,i)=>tl.fromTo(el,{opacity:0,y:-30},{opacity:1,y:0,duration:.5,ease:'back.out(1.8)',immediateRender:false},S+.35+i*.25));
