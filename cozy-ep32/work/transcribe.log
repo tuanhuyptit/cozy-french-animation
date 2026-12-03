@@ -1,0 +1,721 @@
+whisper (ggml-medium.bin)…
+read_audio_data: reading audio data from '/var/folders/56/_b44tlbd3l751q02zpnlxz1h0000gn/T/cozy-loZgxT/clip16k.wav' ...
+read_audio_data: trying to decode with miniaudio
+output_json: saving output to '/var/folders/56/_b44tlbd3l751q02zpnlxz1h0000gn/T/cozy-loZgxT/words.json'
+
+4203 words, 713 chunks → ./episode.draft.json
+  Léa     242Hz  Bonjour et bienvenue sur The Cosy French,
+  Léa     286Hz  ton petit coin tranquille pour apprendre le
+  Léa     182Hz  français vrai.
+  Léa     242Hz  Moi c'est Léa.
+  Mathieu 136Hz  Et moi c'est Mathieu.
+  Mathieu 138Hz  Ici, on te propose un podcast de français pour la
+  Mathieu 138Hz  vie quotidienne, de vraies conversations et une
+  Mathieu 167Hz  écoute facile.
+  Mathieu 123Hz  Aujourd'hui, tu peux même garder tes chaussons.
+  Mathieu 123Hz  On passe la journée à la maison du réveil au
+  Mathieu 136Hz  canapé.
+  Léa     235Hz  Justement Mathieu, ce matin, c'était calme ou le
+  Léa     190Hz  chaos total ?
+  Mathieu 140Hz  Attends, toi d'abord, tu as une petite marque de
+  Mathieu 119Hz  travers là, sur la joue.
+  Léa     205Hz  C'est mon oreiller.
+  Léa     222Hz  J'ai éteint le réveil et je suis restée couchée,
+  Léa     205Hz  les yeux grands, tout vert,
+  Léa     235Hz  à me demander "Est-ce que j'ai vraiment besoin
+  Léa     258Hz  d'être un adulte aujourd'hui ?" Tu réfléchissais à
+  Mathieu 123Hz  une grande question.
+  Mathieu 114Hz  Moi, je parlais à ma couverture.
+  Léa     190Hz  Et tu lui disais quoi ?
+  Mathieu 136Hz  Écoute, il faut que j'y aille.
+  Mathieu 116Hz  Et là, je tire un peu dessus pour dégager mon
+  Mathieu 125Hz  pied, elle me remonte jusqu'au menton.
+  Mathieu 123Hz  Comment tu veux discuter avec quelqu'un qui
+  Mathieu 121Hz  connaît ton point faible ?
+  Léa     222Hz  Alors, la couverture a gagné ou tu as gagné ?
+  Mathieu 121Hz  Match nul, j'ai pris mon petit déjeuner dans la
+  Mathieu 108Hz  cuisine, avec la couverture sur les épaules.
+  Léa     242Hz  Ah oui, un adulte en cap.
+  Léa     235Hz  Moi, ma spécialité, c'est cette petite phrase
+  Léa     205Hz  innocente.
+  Léa     296Hz  Encore 5 minutes.
+  Léa     211Hz  Ça, c'est à 7 heures.
+  Léa     222Hz  À 7h20, je regarde l'heure et je pense que
+  Léa     200Hz  j'ai encore le temps.
+  Léa     190Hz  À 7h30…
+  Mathieu 143Hz  Oh non, je suis en retard.
+  Léa     222Hz  Mots pour mots.
+  Léa     222Hz  Et après, je reproche à la bouilloire de ne
+  Léa     190Hz  pas aller assez vite.
+  Léa     195Hz  Elle a commencé à l'heure,
+  Léa     190Hz  elle.
+  Mathieu 129Hz  Et toi qui nous écoutes,
+  Mathieu 123Hz  le matin, tu es plutôt A,
+  Mathieu 138Hz  B ou C ?
+  Mathieu 114Hz  A, je me lève vite.
+  Mathieu 121Hz  B, je reste au lit et je regarde mon téléphone.
+  Mathieu 131Hz  C, je repousse le réveil encore et encore.
+  Léa     258Hz  Écris ta lettre en commentaire et ajoute une
+  Léa     229Hz  petite phrase.
+  Léa     229Hz  Par exemple, C, surtout quand il pleut.
+  Léa     229Hz  Tu peux même dire A en semaine,
+  Léa     235Hz  C le dimanche.
+  Léa     205Hz  On accepte les gens compliqués.
+  Mathieu 151Hz  Chaque commentaire est un petit workout pour ton
+  Mathieu 154Hz  cerveau français.
+  Mathieu 129Hz  Aujourd'hui, l'entraînement peut se faire coucher.
+  Mathieu 121Hz  Profite-en.
+  Léa     250Hz  On se retrouve aussi à la fin pour le
+  Léa     242Hz  petit récap' des mots.
+  Léa     200Hz  Tu pourras les répéter avec nous.
+  Léa     216Hz  Cette conversation s'adresse au niveau B1 à B2.
+  Léa     222Hz  Si tu cherches un épisode en français B1,
+  Léa     222Hz  clair, naturel, facile à suivre,
+  Léa     205Hz  installe-toi.
+  Léa     235Hz  Et si tu es en B2,
+  Léa     242Hz  écoute comment un tout petit détail change une
+  Léa     200Hz  histoire.
+  Mathieu 123Hz  Comme la marque de l'oreiller.
+  Mathieu 163Hz  Tu m'aurais dit, j'ai mal dormi,
+  Mathieu 131Hz  je t'aurais cru.
+  Mathieu 110Hz  Là, avec la joue rayée,
+  Mathieu 107Hz  j'y étais.
+  Léa     267Hz  Tu veux vraiment y être ?
+  Léa     205Hz  Je te donne le son.
+  Léa     333Hz  Bip, bip, bip.
+  Mathieu 145Hz  Ah non, ce petit son ressemble à une grosse
+  Mathieu 123Hz  attaque contre mon âme.
+  Mathieu 143Hz  Je l'ai choisi moi-même dans les réglages.
+  Mathieu 140Hz  Il s'appelle matin léger.
+  Mathieu 114Hz  On devrait pouvoir laisser un avis.
+  Léa     195Hz  Et tu mettrais quoi ?
+  Léa     211Hz  Très efficace.
+  Léa     195Hz  Une étoile.
+  Mathieu 114Hz  Dès la première note, mon cerveau dit non,
+  Mathieu 167Hz  juste non.
+  Mathieu 131Hz  Et pourtant, la seconde d'après,
+  Mathieu 110Hz  il se rappelle le mail à envoyer,
+  Mathieu 110Hz  le rendez-vous à déplacer, le pain à acheter.
+  Mathieu 154Hz  Une activité incroyable pour quelqu'un qui refuse
+  Mathieu 108Hz  de bouger un bras.
+  Léa     200Hz  Je vois bien.
+  Léa     229Hz  Ma tête est encombrée, comme une chambre avec des
+  Léa     200Hz  vêtements par terre.
+  Léa     235Hz  Tu veux juste aller ouvrir la fenêtre,
+  Léa     211Hz  mais il y a le pantalon d'hier,
+  Léa     216Hz  les chaussettes, le pull que tu ne sais plus
+  Léa     222Hz  si tu as porté.
+  Léa     216Hz  Dans ma tête, je dois enjamber tout ça pour
+  Léa     222Hz  trouver une première pensée à moi.
+  Mathieu 157Hz  Encombrée, on l'entend aussi pour un couloir plein
+  Mathieu 136Hz  de cartons.
+  Mathieu 138Hz  Tu arrives à passer, mais de côté,
+  Mathieu  98Hz  le ventre rentrait.
+  Mathieu 123Hz  Tu fais quoi, toi, pour dégager le passage ?
+  Léa     216Hz  Un bout de papier sur ma table de nuit.
+  Léa     222Hz  Lundi, j'y ai écrit "enveloppe".
+  Léa     276Hz  C'est tout.
+  Léa     222Hz  Je devais poster un courrier et j'avais peur
+  Léa     178Hz  d'oublier.
+  Léa     229Hz  Une fois le mot sur le papier,
+  Léa     195Hz  j'ai pu penser à autre chose.
+  Léa     205Hz  J'appelle ça la lessive mentale.
+  Mathieu 174Hz  Une machine entière pour une enveloppe ?
+  Léa     267Hz  Programme court.
+  Léa     242Hz  Et toi, qu'est-ce qui te fait enfin sortir du lit
+  Mathieu   0Hz  ?
+  Mathieu 167Hz  Si je me dis "allez,
+  Mathieu 129Hz  douche, petit déjeuner, vaisselle, départ dans 30
+  Mathieu 116Hz  minutes", je ramène la couverture.
+  Mathieu 133Hz  Maintenant, je me dis "assieds-toi d'abord,
+  Mathieu 103Hz  juste assieds-toi".
+  Mathieu 148Hz  Ça, même le Mathieu de 7 heures est d'accord.
+  Léa     235Hz  Et une fois assis ?
+  Mathieu 123Hz  Les pieds au sol, une grande respiration.
+  Mathieu 157Hz  Et je dis "bonjour désastre,
+  Mathieu 163Hz  on réessaie".
+  Mathieu 131Hz  C'est assez difficile de rester de mauvaise humeur
+  Mathieu 136Hz  quand on vient de saluer son propre désastre avec
+  Léa     216Hz  autant de politesse.
+  Léa     211Hz  Ça me plaît, ce matin qui peut recommencer à 7h30.
+  Léa     216Hz  Je crois que j'ai longtemps voulu un matin
+  Léa     186Hz  parfait.
+  Léa     222Hz  Je voulais être la personne qui écrit trois pages
+  Léa     211Hz  avant de manger une poire coupée en éventail.
+  Léa     229Hz  En réalité, le geste que j'aime,
+  Léa     190Hz  c'est ouvrir les rideaux de ma chambre.
+  Mathieu 151Hz  Même en novembre, quand la vue,
+  Mathieu 131Hz  c'est un toit mouillé ?
+  Léa     195Hz  Surtout ce jour-là.
+  Léa     216Hz  De mon lit, je m'attends toujours à pire.
+  Léa     222Hz  Puis j'ouvre, je vois une goutte qui pend au
+  Léa     229Hz  balcon d'en face, quelqu'un qui secoue une nappe.
+  Léa     211Hz  Tiens, le monde est déjà là.
+  Léa     205Hz  C'est un petit ancrage qui me tient dans la
+  Léa     186Hz  nouvelle journée.
+  Léa     211Hz  La lumière ne règle pas mes problèmes,
+  Léa     190Hz  mais elle les rend moins effrayants.
+  Mathieu 148Hz  Et pendant que tu regardes les toits,
+  Mathieu 140Hz  moi, je retrouve une personne très importante dans
+  Mathieu 129Hz  la cuisine.
+  Léa     205Hz  Je la connais ?
+  Mathieu 163Hz  Elle a une hanse.
+  Mathieu 123Hz  Je suis dans une relation sérieuse avec ma tasse.
+  Mathieu 136Hz  Je la prends à deux mains,
+  Mathieu 170Hz  même quand le café est encore trop chaud pour être
+  Mathieu   0Hz  bu.
+  Mathieu 119Hz  Rien que cette chaleur, déjà.
+  Mathieu 121Hz  Je sens que ma batterie se recharge doucement.
+  Léa     235Hz  Tu m'as fait un café dedans,
+  Léa     182Hz  une fois.
+  Léa     216Hz  Je me souviens que tu es resté debout devant
+  Léa     195Hz  moi à attendre que je le finisse.
+  Mathieu 167Hz  Ah, c'était toi qui l'avais !
+  Mathieu 145Hz  Je suis un hôte généreux pendant environ quatre
+  Mathieu  99Hz  minutes.
+  Léa     229Hz  Ce que j'aime bien dans ces quatre minutes,
+  Léa     250Hz  c'est que tu as quelque chose à attendre.
+  Léa     205Hz  Le café doit refroidir.
+  Léa     211Hz  Tu peux rester là.
+  Léa     222Hz  Personne ne va te demander de refroidir ton café
+  Léa     178Hz  plus efficacement.
+  Mathieu 174Hz  Sauf que j'ai trouvé une façon très efficace de
+  Mathieu 154Hz  gâcher ces quatre minutes.
+  Mathieu 119Hz  Hier, j'ai sorti mon téléphone.
+  Mathieu 145Hz  Une vidéo de quelqu'un qui faisait sa pâte à
+  Mathieu 118Hz  brioche à six heures.
+  Mathieu 163Hz  Une autre de quelqu'un qui avait déjà couru huit
+  Mathieu 111Hz  kilomètres.
+  Mathieu 123Hz  Moi, j'avais réussi à trouver une cuillère.
+  Léa     250Hz  C'est fou, hein ?
+  Léa     242Hz  Une minute, ça va.
+  Léa     229Hz  La minute d'après, tu te sens le seul sur
+  Léa     200Hz  terre à ne pas avoir sa vie en ordre.
+  Mathieu 116Hz  Exactement !
+  Mathieu 116Hz  J'ai levé le nez.
+  Léa     200Hz  Même cuisine, même café.
+  Mathieu 123Hz  Rien n'a changé, seulement mon humeur.
+  Mathieu 145Hz  Et j'ai pensé à ma sœur.
+  Mathieu 131Hz  Si elle entrait chez moi à ce moment-là,
+  Mathieu 131Hz  je ne lui demanderai pas combien de kilomètres
+  Mathieu 167Hz  elle a couru.
+  Mathieu 121Hz  Je lui demanderai si elle veut une tartine.
+  Léa     250Hz  Tu t'en es fait une,
+  Léa     348Hz  au moins ?
+  Léa     182Hz  Deux.
+  Mathieu 125Hz  Et aujourd'hui, j'ai laissé le téléphone à charger
+  Mathieu 131Hz  dans l'entrée pendant le petit-déjeuner.
+  Mathieu 125Hz  Après, j'ai regardé mes messages.
+  Mathieu 113Hz  J'avais un message de ma sœur.
+  Mathieu 157Hz  Une photo toute floue avec "C'est à toi,
+  Mathieu 151Hz  ce couvercle ?" Ça, c'est un matin auquel je peux
+  Mathieu 154Hz  me comparer.
+  Léa     205Hz  À ton tour, mon ami.
+  Léa     242Hz  Commence tout simplement par "Le matin,
+  Léa     211Hz  je..." Qu'est-ce que ta main cherche en premier ?
+  Léa     222Hz  Les lunettes ?
+  Léa     242Hz  Le téléphone ?
+  Léa     222Hz  La bouilloire ?
+  Léa     229Hz  Un seul geste suffit.
+  Mathieu 148Hz  Tu peux dire "Le matin,
+  Mathieu 125Hz  je reste au lit et je pense." Ou bien
+  Mathieu 131Hz  "Je lis mes messages avant de me lever." Tu
+  Mathieu 143Hz  entends "avant de me lever" ?
+  Mathieu 160Hz  Ça nous dit où tu es encore.
+  Mathieu 119Hz  Je te vois déjà sous la couverture.
+  Léa     216Hz  Moi, quand ma mère passe la nuit chez moi,
+  Léa     216Hz  le matin, je fais du thé pour ma mère.
+  Léa     222Hz  Je sais qu'elle est réveillée quand j'entends le
+  Léa     216Hz  petit clic de ses lunettes qu'elle déplie.
+  Léa     200Hz  Je mets l'eau à chauffer.
+  Léa     195Hz  On parle assez peu toutes les deux avant la
+  Léa     178Hz  première tasse.
+  Mathieu 119Hz  Tu viens de me faire entendre ses lunettes.
+  Mathieu 123Hz  Je ne connais même pas ta mère et je
+  Mathieu 129Hz  suis dans ta cuisine.
+  Léa     200Hz  Essaye avec ta phrase.
+  Léa     216Hz  Le matin, je prends le temps de la finir à voix
+  Mathieu   0Hz  haute.
+  Léa     205Hz  Et si tu as envie de continuer,
+  Léa     250Hz  ajoute "pendant que".
+  Léa     211Hz  Le matin, je coupe le pain pendant que l'eau
+  Mathieu   0Hz  chauffe.
+  Léa     216Hz  Deux gestes qui ont lieu en même temps et
+  Léa     222Hz  voilà ton petit déjeuner qui prend vie.
+  Mathieu 145Hz  Il manque le bruit qui arrive quelques heures plus
+  Mathieu 119Hz  tard, quand on est resté travaillé à la maison.
+  Léa     205Hz  Le ventre ?
+  Mathieu 133Hz  Non, le voisin qui perce un trou.
+  Mathieu 125Hz  Mais le ventre aussi.
+  Mathieu 138Hz  L'autre midi, j'étais encore devant l'ordinateur à
+  Mathieu 174Hz  une heure et demie.
+  Mathieu 127Hz  Je m'étais dit "je termine ce message et je
+  Mathieu 105Hz  mange".
+  Mathieu 136Hz  J'avais terminé le message, puis quelqu'un avait
+  Mathieu  90Hz  répondu.
+  Mathieu 167Hz  Ça pouvait durer jusqu'au dîner,
+  Mathieu 116Hz  cette histoire.
+  Léa     258Hz  Comment tu as compris qu'il était temps de
+  Léa     186Hz  t'arrêter ?
+  Mathieu 143Hz  J'étais en train d'écrire "bon appétit" à
+  Mathieu 133Hz  quelqu'un avec un bout de pain coincé entre les
+  Mathieu 131Hz  dents, deux bouts devant mon écran.
+  Mathieu 127Hz  J'ai eu envie de me souhaiter "bon appétit" à moi
+  Mathieu 104Hz  aussi.
+  Mathieu 143Hz  J'ai versé le reste de soupe dans un bol
+  Mathieu 125Hz  et j'ai poussé les papiers à l'autre bout de la
+  Mathieu   0Hz  table.
+  Léa     222Hz  C'est drôle, comme 20 centimètres de table peuvent
+  Léa     186Hz  suffire.
+  Léa     242Hz  Tu te fais une place pour déjeuner.
+  Léa     222Hz  Chez moi, quand je travaille dans le salon,
+  Léa     205Hz  j'aime bien changer de chaise à midi.
+  Léa     211Hz  De l'autre côté, je vois ma plante.
+  Léa     190Hz  Ça change de ma tête dans les réunions en vidéo.
+  Mathieu 129Hz  Et ta plante, elle te laisse finir tes phrases ?
+  Léa     235Hz  Toujours.
+  Léa     235Hz  Une collègue en or.
+  Léa     229Hz  D'ailleurs, un jour, j'ai déjeuné comme ça avec
+  Léa     195Hz  une amie au téléphone.
+  Léa     211Hz  Chacune dans son appartement, chacune avec son
+  Mathieu   0Hz  assiette.
+  Léa     222Hz  Au bout d'un moment, elle m'a dit "tu ne
+  Léa     211Hz  dis rien ?" J'ai répondu "je trie les arêtes".
+  Léa     211Hz  Elle a rigolé, on aurait vraiment dit qu'on
+  Léa     182Hz  mangeait ensemble.
+  Mathieu 121Hz  J'aime bien qu'on puisse répondre ça.
+  Léa     190Hz  On demande souvent à quelqu'un "qu'est-ce que tu
+  Mathieu 118Hz  as fait aujourd'hui ?" et la personne cherche un
+  Mathieu 125Hz  grand événement.
+  Mathieu 114Hz  Tu peux aussi me dire que tu as déjeuné
+  Mathieu 125Hz  avec une amie qui t'a écouté trier tes arêtes.
+  Léa     250Hz  Je préfère presque.
+  Léa     229Hz  Garde cette idée pour ce soir,
+  Léa     195Hz  quand tu raconteras ta journée.
+  Léa     242Hz  D'ailleurs Mathieu, les jours où tu travailles
+  Léa     195Hz  dehors, après ta petite marche de 10 minutes,
+  Léa     200Hz  tu rentres, tu tournes la clé,
+  Léa     200Hz  qu'est-ce que tu ressens ?
+  Mathieu 136Hz  Tu connais le moment où tu fermes la porte
+  Mathieu 118Hz  derrière toi et ton corps murmure "on a survécu".
+  Mathieu 140Hz  Hier, je suis resté là,
+  Mathieu 114Hz  dans l'entrée, la main sur la poignée.
+  Mathieu 131Hz  J'avais encore mon sac sur le dos.
+  Mathieu 160Hz  Je n'étais pas seulement fatigué dans le corps,
+  Mathieu 110Hz  j'étais fatigué dans la tête.
+  Léa     182Hz  Même choisir où poser le sac,
+  Mathieu 113Hz  ça m'a paru compliqué.
+  Léa     200Hz  Et finalement ?
+  Mathieu 143Hz  Il a glissé tout seul.
+  Mathieu 127Hz  Une décision de moi.
+  Mathieu 133Hz  J'ai enlevé mes chaussures, pieds nus,
+  Mathieu 103Hz  la paix, enfin sur le tapis.
+  Mathieu 127Hz  Sur le carrelage, en novembre,
+  Mathieu 136Hz  la paix dure moins longtemps.
+  Léa     242Hz  Moi, j'enfile un pantalon tout doux.
+  Léa     216Hz  J'ai l'impression que j'appuie sur un bouton
+  Mathieu   0Hz  calme.
+  Léa     229Hz  Une fois, j'ai remis mon jean parce que j'avais
+  Léa     250Hz  oublié le pain.
+  Léa     242Hz  J'ai presque entendu le bouton faire clic dans
+  Léa     190Hz  l'autre sens.
+  Mathieu 119Hz  Tu ne pouvais pas descendre en pantalon doux ?
+  Léa     235Hz  Si, j'y ai pensé en remontant.
+  Léa     216Hz  La prochaine fois, la boulangère découvrira les
+  Léa     250Hz  petits moutons imprimés sur mes genoux.
+  Léa     258Hz  Bref, il y a des soirs où je file
+  Léa     195Hz  directement dans la salle de bain.
+  Léa     205Hz  Sous la douche chaude, j'imagine le stress qui
+  Léa     178Hz  s'en va avec l'eau.
+  Léa     200Hz  Le rendez-vous de travers, la remarque qui m'est
+  Léa     195Hz  restée dans la tête.
+  Léa     205Hz  Je les regarde partir dans le trou de la douche.
+  Mathieu 136Hz  Quand tu ressors, le rendez-vous est toujours
+  Mathieu 148Hz  aussi raté ?
+  Léa     242Hz  Oui, mais je peux me sécher les cheveux sans
+  Léa     242Hz  refaire toute la conversation.
+  Léa     222Hz  Ça me suffit.
+  Léa     216Hz  Et chez toi, à part le tapis qui sauve tes pieds ?
+  Mathieu 123Hz  J'éteins le plafonnier.
+  Mathieu 125Hz  Tu sais, la grosse lumière au plafond.
+  Mathieu 119Hz  Très pratique pour retrouver une lentille de
+  Mathieu   0Hz  contact.
+  Mathieu 127Hz  Pour dîner, on a un peu l'impression que quelqu'un
+  Mathieu 116Hz  va nous demander nos papiers.
+  Mathieu 138Hz  Alors j'allume la petite lampe à côté du canapé.
+  Mathieu 118Hz  La pièce devient douce, pas agressive.
+  Léa     229Hz  Il m'arrive d'allumer une bougie pour manger une
+  Mathieu   0Hz  omelette.
+  Léa     250Hz  Au début, je trouvais ça un peu théâtral,
+  Léa     186Hz  toute seule avec mes deux œufs.
+  Léa     205Hz  Puis un soir, je l'ai fait.
+  Léa     229Hz  Les problèmes sont toujours là,
+  Léa     211Hz  mais ils arrêtent de crier.
+  Léa     205Hz  Et franchement, elle était bonne,
+  Léa     178Hz  cette omelette.
+  Mathieu 174Hz  Tu sais ce qui me frappe ?
+  Mathieu 136Hz  Tu aurais pu garder la bougie pour le jour
+  Mathieu 119Hz  où quelqu'un viendrait dîner.
+  Léa     216Hz  C'est ce que je faisais.
+  Léa     205Hz  Et la belle assiette aussi,
+  Léa     200Hz  en haut du placard.
+  Léa     190Hz  J'attendais du monde.
+  Léa     216Hz  Ça m'a pris du temps de me dire que moi aussi,
+  Léa     182Hz  j'habite ici.
+  Léa     216Hz  Je peux prendre l'assiette bleue un mardi soir.
+  Mathieu 125Hz  Ça, je vais te le piquer.
+  Mathieu 125Hz  Chez moi, il y a un verre que j'adore.
+  Mathieu 143Hz  Je vais le sortir pour l'apéro.
+  Mathieu 129Hz  Même si l'apéro consiste en un jus de pommes
+  Mathieu 136Hz  et trois olives un peu ridées.
+  Léa     211Hz  Fais-nous entendre ton soir à toi.
+  Léa     229Hz  Le soir, j'aime regarder une série,
+  Léa     195Hz  boire du thé, cuisiner.
+  Léa     235Hz  Si tu aimes le calme,
+  Léa     205Hz  essaie avec moi tout près de ma voix comme une
+  Mathieu   0Hz  ombre.
+  Léa     186Hz  Le soir, j'aime m'asseoir sur le balcon.
+  Mathieu 121Hz  Le soir, j'aime m'asseoir sur le balcon.
+  Léa     200Hz  Encore une fois, au rythme de ta respiration.
+  Léa     186Hz  Le soir, j'aime m'asseoir sur le balcon.
+  Léa     222Hz  Tu peux garder la musique de la phrase et changer
+  Mathieu   0Hz  la fin.
+  Mathieu 133Hz  Le soir, j'aime jouer avec mes enfants.
+  Mathieu 121Hz  Ou le soir, j'aime m'allonger sur le canapé et
+  Mathieu  94Hz  respirer.
+  Mathieu 163Hz  D'ailleurs, est-ce qu'il t'arrive de t'allonger et
+  Mathieu 174Hz  de te relever aussitôt parce que tu as vu
+  Mathieu 131Hz  le panier de linge ?
+  Léa     229Hz  Pire, l'autre soir, j'ai déplacé le panier
+  Léa     195Hz  derrière le fauteuil pour qu'il arrête de me
+  Léa     182Hz  regarder.
+  Léa     211Hz  J'avais passé la journée à courir.
+  Léa     242Hz  Je me suis assise et j'ai entendu une petite
+  Mathieu 167Hz  voix dans ma tête.
+  Léa     195Hz  Tu pourrais quand même plier les serviettes.
+  Mathieu 121Hz  Ah, ce quand même !
+  Mathieu 148Hz  Chez moi, il arrive juste après puisque tu as le
+  Mathieu 116Hz  temps.
+  Léa     229Hz  Voilà, comme si une soirée libre était une erreur
+  Léa     186Hz  dans mon emploi du temps.
+  Léa     211Hz  Si tu te reconnais là-dedans,
+  Mathieu 167Hz  écoute bien.
+  Léa     200Hz  Tu n'as pas à mériter le repos en étant
+  Léa     205Hz  parfait toute la journée.
+  Léa     200Hz  Ta valeur n'est pas une note de devoir.
+  Léa     200Hz  Les serviettes sèchent très bien pendant que tu
+  Léa     182Hz  regardes ta série.
+  Mathieu 127Hz  Ma sœur m'a fait comprendre ça un dimanche.
+  Mathieu 140Hz  Après le repas de famille,
+  Mathieu 133Hz  j'étais déjà en train de ramasser les verres.
+  Mathieu 131Hz  Elle a posé la main sur le mien et
+  Mathieu 143Hz  elle a dit Attends, je n'ai pas fini de te
+  Mathieu 121Hz  raconter.
+  Mathieu 127Hz  Je croyais lui rendre service.
+  Mathieu 154Hz  En fait, ce qu'elle voulait,
+  Mathieu 121Hz  c'était que je reste assis.
+  Léa     211Hz  Et tu te souviens de ce qu'elle racontait ?
+  Mathieu 127Hz  Oui, c'est rare d'ailleurs que je me rappelle un
+  Mathieu 107Hz  dimanche précis.
+  Mathieu 138Hz  Elle avait retrouvé dans un livre la liste de
+  Mathieu 118Hz  courses de mon grand-père.
+  Mathieu 127Hz  En bas, il avait écrit "Le bon fromage".
+  Mathieu 140Hz  On a passé dix minutes à se disputer très
+  Mathieu 129Hz  gentiment sur lequel c'était.
+  Léa     211Hz  Tu as voté Comté.
+  Mathieu 129Hz  Évidemment.
+  Mathieu 167Hz  Ma tante a dit "Le bon",
+  Mathieu 123Hz  c'était celui qui était en promotion.
+  Mathieu 133Hz  Et là, tout le monde a reconnu mon grand-père.
+  Mathieu 129Hz  Personne ne se rappelle qui a lavé les verres.
+  Mathieu 116Hz  Moi, je l'entends encore dire "Le bon fromage".
+  Léa     205Hz  Ça me fait penser à la table de salle
+  Léa     182Hz  à manger le soir.
+  Léa     190Hz  Il y a du pain,
+  Léa     195Hz  de la soupe, peut-être un fond de vin dans un
+  Mathieu   0Hz  verre.
+  Léa     222Hz  Les gens qui partagent tes murs ou ton wifi
+  Léa     195Hz  arrivent avec des histoires qui n'ont rien à voir
+  Léa     178Hz  entre elles.
+  Léa     195Hz  Et les routes séparées de la journée reviennent à
+  Léa     182Hz  une seule table.
+  Mathieu 131Hz  Oui, même quand ça râle.
+  Mathieu 138Hz  Il y en a un qui cherche le sel,
+  Mathieu 157Hz  une autre qui a froid,
+  Mathieu 133Hz  quelqu'un qui veut ouvrir la fenêtre.
+  Mathieu 127Hz  Même fatigué ou grognon, je sens que ce sont mes
+  Mathieu   0Hz  gens.
+  Mathieu 167Hz  Je peux leur dire "Attendez,
+  Mathieu 138Hz  j'ai besoin de manger deux cuillères et après,
+  Mathieu 114Hz  je vous écoute".
+  Léa     195Hz  Grognon, j'aime bien ce mot.
+  Léa     235Hz  On entend presque le bruit de quelqu'un qui répond
+  Mathieu 170Hz  "Hmmm" quand on lui parle.
+  Léa     200Hz  Ça arrive d'aimer très fort les gens et d'avoir
+  Léa     182Hz  besoin de ces deux cuillères.
+  Mathieu 133Hz  Et puis parfois, il y a une seule assiette
+  Mathieu 121Hz  sur la table et on aimerait bien entendre
+  Mathieu 133Hz  quelqu'un se plaindre de la fenêtre.
+  Mathieu 113Hz  Qu'est-ce que tu fais, toi,
+  Mathieu 113Hz  quand ta famille te manque ?
+  Léa     205Hz  Le dimanche, vers 6 heures,
+  Léa     182Hz  j'appelle ma grand-mère.
+  Léa     211Hz  L'autre jour, j'ai failli ne pas appeler.
+  Léa     190Hz  J'avais passé la journée à la maison.
+  Léa     250Hz  J'ai pensé "Mais qu'est-ce que je vais bien
+  Léa     200Hz  pouvoir lui raconter ?" Et puis,
+  Léa     200Hz  j'ai composé son numéro.
+  Mathieu 151Hz  Qu'est-ce que tu lui as dit ?
+  Léa     216Hz  Que j'avais changé ma plante de place.
+  Léa     178Hz  Silence.
+  Léa     229Hz  Et là, elle m'a demandé "Mais elle voit toujours
+  Léa     296Hz  la fenêtre ?" Comme si je lui parlais d'une
+  Léa     205Hz  personne qui avait déménagé.
+  Léa     235Hz  On est resté 5 minutes à choisir la meilleure
+  Léa     216Hz  place pour cette plante.
+  Léa     222Hz  Quand j'ai raccroché, le salon me semblait plus
+  Léa     178Hz  habité.
+  Mathieu 140Hz  J'ai un peu la même chose avec les miens.
+  Mathieu 121Hz  Entendre leur voix, c'est un ancrage fort pour mon
+  Mathieu   0Hz  cœur.
+  Mathieu 121Hz  Quand je me sens seul ou invisible,
+  Mathieu 148Hz  cet appel me rappelle que j'appartiens encore
+  Mathieu  83Hz  quelque part.
+  Mathieu 133Hz  Même si ma contribution à la conversation,
+  Mathieu 125Hz  c'est de confirmer que oui,
+  Mathieu 101Hz  ce couvercle est bien à moi.
+  Léa     195Hz  Il était à toi, alors ?
+  Mathieu 167Hz  Même pas.
+  Léa     178Hz  Mais elle a rappelé et on a papoté.
+  Mathieu 127Hz  Ça peut être des parents,
+  Mathieu 133Hz  des enfants, des grands-parents, des cousins,
+  Mathieu 157Hz  ton partenaire ou même un ami qui ressemble à la
+  Mathieu 114Hz  maison.
+  Mathieu 136Hz  Tu sais, celui chez qui tu sais déjà dans
+  Mathieu 127Hz  quel tiroir sont les cuillères.
+  Léa     216Hz  Et celui qui remarque que tu es plus silencieux
+  Léa     222Hz  que d'habitude et qui te laisse choisir si tu veux
+  Mathieu 167Hz  en parler.
+  Léa     211Hz  Ces gens-là, s'ils te font sentir en sécurité et
+  Mathieu 174Hz  vu, c'est la famille.
+  Léa     235Hz  Et parfois, après un très bon moment avec eux,
+  Léa     216Hz  tu as envie de refermer doucement une porte et
+  Léa     190Hz  de rester un peu avec toi.
+  Mathieu 140Hz  Ah, le fameux moment "do not disturb".
+  Mathieu 151Hz  Sur mon téléphone, c'est écrit "ne pas déranger".
+  Léa     205Hz  Chez toi, il commence où ?
+  Léa     222Hz  Au bout du canapé.
+  Léa     211Hz  J'ai une couverture, une lampe et désormais une
+  Léa     205Hz  plante avec vue sur la fenêtre.
+  Léa     190Hz  C'est ma petite zone de confort.
+  Léa     205Hz  Hier, j'ai ouvert un livre.
+  Léa     216Hz  Au bout de 10 minutes,
+  Léa     200Hz  j'étais toujours sur la même page.
+  Léa     200Hz  Et pour une fois, ça ne m'a pas agacé.
+  Léa     205Hz  Dans ce coin, ma respiration ralentit et mes
+  Léa     186Hz  pensées arrêtent de crier.
+  Léa     178Hz  Tu dis parfois "un moment à soi".
+  Mathieu 148Hz  J'ai longtemps cru que ça voulait dire "avoir une
+  Mathieu 154Hz  soirée entière devant soi".
+  Mathieu 145Hz  Moi, l'autre soir, mon moment à moi a duré
+  Mathieu 133Hz  le temps d'une chanson.
+  Mathieu 114Hz  J'ai mis mon casque, lancé ma playlist,
+  Mathieu 101Hz  fermé les yeux.
+  Mathieu 110Hz  Le son remplit mon esprit.
+  Mathieu 157Hz  Ça ne règle pas ma vie,
+  Mathieu 143Hz  mais ça m'aide à me ressourcer.
+  Léa     211Hz  À retrouver un peu d'énergie.
+  Léa     242Hz  Même une chanson qui bouge ?
+  Mathieu 160Hz  Surtout une chanson qui bouge !
+  Mathieu 143Hz  Je peux rentrer vidé et avoir besoin d'une
+  Mathieu 163Hz  batterie qui tape très fort.
+  Mathieu 140Hz  Ce qui me repose, c'est de choisir ce que
+  Mathieu 118Hz  j'écoute.
+  Mathieu 148Hz  Toute la journée, j'ai répondu à des voix,
+  Mathieu 133Hz  à des sonneries.
+  Mathieu 129Hz  Là, les trois prochaines minutes sont à moi.
+  Mathieu 125Hz  C'est un choix intentionnel.
+  Mathieu 133Hz  Et oui, je joue de la batterie sur mes genoux.
+  Léa     211Hz  J'aimerais bien voir ça.
+  Léa     205Hz  Moi, après une journée agitée,
+  Léa     200Hz  je prends parfois un carnet.
+  Léa     222Hz  Deux lignes.
+  Léa     211Hz  Aujourd'hui, j'étais fatiguée, mais fière.
+  Léa     216Hz  Et je cherche de quoi je suis fière.
+  Léa     235Hz  L'autre jour, c'était d'avoir dit à une amie
+  Léa     178Hz  qu'elle me manquait.
+  Léa     205Hz  Je voulais le lui dire depuis des semaines.
+  Mathieu 151Hz  Moi, j'écrirais "aujourd'hui, c'était dur,
+  Mathieu 129Hz  mais je n'ai pas abandonné".
+  Mathieu 131Hz  Ou certains soirs, plus simplement,
+  Mathieu 121Hz  "je suis encore agité et je ne sais pas pourquoi".
+  Mathieu 136Hz  Ça aussi, on peut le laisser sur le papier.
+  Mathieu 131Hz  Un petit nettoyage mental avant d'aller se
+  Mathieu 125Hz  coucher.
+  Léa     195Hz  Exactement.
+  Léa     242Hz  Et toi, quand tu restes à la maison,
+  Léa     190Hz  qu'est-ce que tu aimes faire ?
+  Léa     216Hz  Tu peux dire "quand je reste à la maison,
+  Léa     195Hz  j'aime cuisiner, dessiner, regarder le foot,
+  Léa     205Hz  écouter des podcasts".
+  Léa     205Hz  Choisis quelque chose que tu fais vraiment.
+  Mathieu 121Hz  "J'aime jouer avec mon animal".
+  Mathieu 133Hz  Et si c'est un chat comme celui qui m'a
+  Mathieu 143Hz  ignoré tout un après-midi chez des amis,
+  Mathieu 123Hz  tu peux aussi dire "j'aime proposer des jeux à mon
+  Mathieu 103Hz  chat".
+  Mathieu 121Hz  Le succès de l'activité n'est pas garanti.
+  Léa     200Hz  "J'aime m'asseoir sur le balcon et regarder le
+  Mathieu 174Hz  ciel".
+  Léa     235Hz  Tiens, on essaie 30 secondes de français ?
+  Léa     242Hz  Raconte ton dernier jour à la maison.
+  Léa     200Hz  Commence par "le matin, jeu",
+  Léa     250Hz  passe au soir, puis garde une petite place pour
+  Léa     200Hz  ce que tu as ressenti.
+  Léa     216Hz  Si tu cherches un mot,
+  Léa     235Hz  prends celui que tu connais déjà.
+  Léa     190Hz  Tu peux mettre l'épisode sur pause.
+  Léa     186Hz  Ces 30 secondes sont à toi.
+  Mathieu 133Hz  Et bon retour si tu as appuyé sur pause.
+  Mathieu 145Hz  Si tu as juste murmuré une phrase,
+  Mathieu 121Hz  j'espère que tu t'es entendu la dire.
+  Mathieu 127Hz  C'est drôle, le français qu'on comprend très bien
+  Mathieu 154Hz  dans son casque peut encore nous surprendre quand
+  Mathieu 113Hz  il sort de notre propre bouche.
+  Léa     211Hz  On a tous besoin d'activités faciles et sûres.
+  Léa     242Hz  Et parfois, tu fais une petite chose courageuse
+  Léa     205Hz  hors de ta zone de confort,
+  Léa     195Hz  comme pratiquer le français à voix haute,
+  Léa     211Hz  appeler quelqu'un en premier ou essayer un nouveau
+  Mathieu 160Hz  hobby.
+  Léa     205Hz  Ça peut se passer au même endroit sur le même
+  Léa     178Hz  canapé.
+  Léa     205Hz  C'est là que la confiance grandit,
+  Léa     205Hz  petit pas par petit pas.
+  Mathieu 151Hz  Finalement, si tu me demandes ce que c'est l'art
+  Mathieu 160Hz  de vivre ce soir, je te répondrai que c'est
+  Mathieu 129Hz  savoir laisser trois verres sur une table pour
+  Mathieu 113Hz  écouter la fin d'une histoire.
+  Mathieu 118Hz  Demain, je te dirai peut-être autre chose.
+  Mathieu 105Hz  Ce soir, c'est ça.
+  Léa     216Hz  Ta journée normale n'est pas ennuyeuse.
+  Léa     222Hz  Elle est pleine de petites histoires,
+  Léa     211Hz  de petits sentiments et de petits moments que tu
+  Léa     182Hz  peux raconter en français.
+  Léa     211Hz  Tu as le droit de te sentir débordé,
+  Léa     205Hz  vidé, grognon, au chaud ou agité.
+  Léa     200Hz  Et maintenant, tu as les mots pour le dire.
+  Mathieu 113Hz  Chaque fois que tu dis ou écris une phrase comme
+  Mathieu 167Hz  ça, tu ne pratiques pas seulement le français,
+  Mathieu 118Hz  tu racontes ton histoire.
+  Léa     258Hz  On retrouve les mots qui t'ont accompagné
+  Léa     258Hz  aujourd'hui ?
+  Léa     216Hz  C'est le petit récap des mots.
+  Léa     186Hz  Je vais ralentir un peu.
+  Léa     216Hz  Pour chaque mot, écoute l'image puis répète une
+  Léa     190Hz  phrase avec nous.
+  Mathieu 157Hz  D'abord, débordé.
+  Mathieu 167Hz  Pense à une tasse trop pleine.
+  Mathieu 107Hz  Quand tu es débordé, tu as tellement de choses
+  Mathieu 157Hz  à faire que tu ne sais plus par quoi commencer.
+  Mathieu 129Hz  Ce matin, avec tous ces messages,
+  Mathieu 118Hz  je me sens débordé.
+  Mathieu 133Hz  À toi de répéter la fin.
+  Mathieu 125Hz  Je me sens débordé.
+  Léa     216Hz  Encombré.
+  Léa     258Hz  Quelque chose prend de la place et gêne le
+  Léa     195Hz  passage.
+  Léa     205Hz  Mon entrée est encombrée de chaussures.
+  Léa     195Hz  Ça marche aussi pour les pensées.
+  Léa     222Hz  Répète avec moi.
+  Léa     216Hz  J'ai la tête encombrée.
+  Mathieu  94Hz  Intentionnel.
+  Mathieu 121Hz  Ça veut dire que tu as choisi de faire quelque
+  Mathieu 110Hz  chose exprès, en sachant pourquoi.
+  Mathieu 121Hz  Laisser mon téléphone dans l'entrée,
+  Mathieu 119Hz  c'est un choix intentionnel.
+  Mathieu 127Hz  Dis-le tranquillement, un choix intentionnel.
+  Léa     205Hz  Un ancrage.
+  Léa     242Hz  À l'origine, pense à l'encre qui tient le bateau
+  Mathieu   0Hz  en place.
+  Léa     229Hz  Dans ta journée, c'est quelque chose qui t'aide à
+  Léa     205Hz  te sentir stable.
+  Léa     211Hz  Le coup de fil du dimanche,
+  Mathieu 167Hz  c'est mon ancrage.
+  Léa     200Hz  À toi, c'est mon ancrage.
+  Mathieu 113Hz  Se ressourcer, c'est reprendre des forces grâce à
+  Mathieu 154Hz  quelque chose qui te fait du bien.
+  Mathieu 131Hz  Avec "je", on dit "je me ressource".
+  Mathieu 167Hz  Écoute, puis fais-moi écho.
+  Mathieu 107Hz  Je me ressource en écoutant de la musique.
+  Léa     242Hz  Agité.
+  Léa     222Hz  Tu sens que ça bouge beaucoup en toi ou autour de
+  Mathieu   0Hz  toi.
+  Léa     200Hz  J'ai passé une soirée agité.
+  Léa     222Hz  Et quand je parle de moi,
+  Léa     205Hz  je peux dire "je me sens encore agité".
+  Léa     195Hz  Et c'est cette dernière phrase.
+  Léa     200Hz  Je me sens encore agité.
+  Mathieu 133Hz  Vidé.
+  Mathieu 140Hz  Il ne te reste presque plus d'énergie.
+  Mathieu 133Hz  C'est plus fort que un peu fatigué.
+  Mathieu 116Hz  Après cette réunion, je suis vidé.
+  Mathieu 145Hz  À toi de le dire,
+  Mathieu 140Hz  même tout doucement.
+  Mathieu 105Hz  Je suis vidé.
+  Léa     200Hz  Douillet.
+  Léa     222Hz  Un endroit douillet est confortable,
+  Léa     211Hz  agréable.
+  Léa     190Hz  On a envie d'y rester.
+  Léa     200Hz  J'aime mon petit coin douillet.
+  Léa     235Hz  Pour une couverture, on dit "douillette".
+  Léa     205Hz  Répète les deux avec moi.
+  Léa     195Hz  Un coin douillet, une couverture douillette.
+  Mathieu 110Hz  La zone de confort.
+  Mathieu 114Hz  C'est ce que tu connais bien,
+  Mathieu  98Hz  là où tu te sens à l'aise.
+  Mathieu 174Hz  Par exemple, lire en français,
+  Mathieu 129Hz  c'est ma zone de confort.
+  Mathieu 133Hz  Téléphoner en français, c'est encore un petit
+  Mathieu   0Hz  défi.
+  Mathieu 133Hz  À toi de répéter.
+  Mathieu 125Hz  C'est ma zone de confort.
+  Léa     205Hz  Et le dernier, grognon.
+  Léa     222Hz  Quelqu'un de grognon est un peu de mauvaise humeur
+  Léa     195Hz  et le montre.
+  Léa     200Hz  Le matin, avant mon café,
+  Mathieu 174Hz  je suis grognon.
+  Léa     267Hz  Si tu es d'excellente humeur,
+  Léa     258Hz  tu peux quand même le répéter pour le plaisir du
+  Mathieu   0Hz  son.
+  Léa     186Hz  Grognon.
+  Léa     178Hz  Je suis grognon.
+  Mathieu 174Hz  Alors, maintenant que tu as tous ces mots,
+  Mathieu 143Hz  on revient dans ta chambre au moment précis où le
+  Mathieu  89Hz  réveil sonne.
+  Mathieu 111Hz  Tu es plutôt A, tu te lèves vite.
+  Mathieu 131Hz  B, tu regardes ton téléphone au lit.
+  Mathieu 107Hz  Ou C, tu repousses le réveil encore et encore.
+  Léa     235Hz  Laisse ta lettre et une phrase en commentaire.
+  Léa     222Hz  B, et ce soir, je laisse mon téléphone dans
+  Léa     205Hz  l'entrée.
+  Léa     216Hz  Ou raconte ta journée en français avec un détail
+  Léa     286Hz  que toi seul connais.
+  Léa     186Hz  Qu'est-ce qu'on entend dans ta cuisine ?
+  Léa     178Hz  Qui s'assoit à côté de toi ?
+  Léa     216Hz  À quel moment tu te dis "Ah,
+  Léa     182Hz  là, je suis chez moi" ?
+  Mathieu 131Hz  Moi, là, je rentre me faire une tisane.
+  Mathieu 107Hz  Et je laisse mon téléphone chargé le temps qu'elle
+  Mathieu  99Hz  refroidisse.
+  Mathieu 129Hz  Ça me fera un petit moment de déconnexion.
+  Léa     216Hz  Dans ta fameuse tasse ?
+  Mathieu 127Hz  Elle est déjà prise.
+  Mathieu 114Hz  Je te l'ai prêtée au début de l'enregistrement.
+  Mathieu 148Hz  Tu as largement dépassé les 4 minutes.
+  Léa     222Hz  Ah oui, tiens, merci pour la tasse Mathieu.
+  Léa     211Hz  Et merci à toi d'avoir passé ce moment avec nous.
+  Léa     195Hz  À très bientôt sur The Cozy French.
+  Mathieu 116Hz  À bientôt et bonne soirée sur ton bout de canapé.
+
+Next: check speakers, add "en", wrap vocab in [ ], add "vocab" entries, save as episode.json, then: node tools/build.mjs

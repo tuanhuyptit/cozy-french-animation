@@ -1,0 +1,521 @@
+[
+ {
+  "who": "lea",
+  "fr": "était une erreur dans mon emploi du temps.",
+  "en": "were a mistake in my schedule."
+ },
+ {
+  "who": "lea",
+  "fr": "Si tu te reconnais là-dedans, écoute bien.",
+  "en": "If you recognise yourself, listen carefully.",
+  "board": {
+   "mode": "truefalse",
+   "bg": "craie",
+   "q": "Il faut mériter le repos.",
+   "answer": false,
+   "reveal": 1,
+   "explain": "Les serviettes sèchent pendant ta série !"
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "Tu n'as pas à mériter le repos",
+  "en": "You don't have to earn rest"
+ },
+ {
+  "who": "lea",
+  "fr": "en étant parfait toute la journée.",
+  "en": "by being perfect all day."
+ },
+ {
+  "who": "lea",
+  "fr": "Ta valeur n'est pas une note de devoirs.",
+  "en": "Your worth isn't a homework grade."
+ },
+ {
+  "who": "lea",
+  "fr": "Les serviettes sèchent très bien",
+  "en": "The towels dry just fine"
+ },
+ {
+  "who": "lea",
+  "fr": "pendant que tu regardes ta série.",
+  "en": "while you watch your series.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Ma sœur m'a fait comprendre ça un dimanche.",
+  "en": "My sister made me understand that one Sunday."
+ },
+ {
+  "who": "mat",
+  "fr": "Après le repas de famille,",
+  "en": "After the family meal,",
+  "illus": "repas",
+  "label": "le repas de famille"
+ },
+ {
+  "who": "mat",
+  "fr": "j'étais déjà en train de ramasser les verres.",
+  "en": "I was already collecting the glasses."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle a posé la main",
+  "en": "She put her hand"
+ },
+ {
+  "who": "mat",
+  "fr": "sur le mien et elle a dit « Attends,",
+  "en": "on mine and said \"Wait,"
+ },
+ {
+  "who": "mat",
+  "fr": "je n'ai pas fini de te raconter ».",
+  "en": "I haven't finished telling you.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Je croyais lui rendre service.",
+  "en": "I thought I was helping her.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "En fait, ce qu'elle voulait,",
+  "en": "Actually, what she wanted"
+ },
+ {
+  "who": "mat",
+  "fr": "c'était que je reste assis.",
+  "en": "was for me to stay seated."
+ },
+ {
+  "who": "lea",
+  "fr": "Et tu te souviens de ce qu'elle racontait ?",
+  "en": "And do you remember what she was saying?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. C'est rare, d'ailleurs,",
+  "en": "Yes. It's rare, actually,"
+ },
+ {
+  "who": "mat",
+  "fr": "que je me rappelle un dimanche précis.",
+  "en": "that I remember a particular Sunday."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle avait retrouvé dans un livre la liste",
+  "en": "She'd found in a book the shopping list"
+ },
+ {
+  "who": "mat",
+  "fr": "de courses de mon grand-père.",
+  "en": "of my grandfather."
+ },
+ {
+  "who": "mat",
+  "fr": "En bas, il avait écrit « le bon fromage ».",
+  "en": "At the bottom, he'd written \"the good cheese.\""
+ },
+ {
+  "who": "mat",
+  "fr": "On a passé dix minutes",
+  "en": "We spent ten minutes"
+ },
+ {
+  "who": "mat",
+  "fr": "à se disputer très gentiment",
+  "en": "arguing very kindly"
+ },
+ {
+  "who": "mat",
+  "fr": "sur lequel c'était.",
+  "en": "about which one it was."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu as voté comté.",
+  "en": "You voted Comté.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Évidemment. Ma tante a dit « Le bon,",
+  "en": "Obviously. My aunt said \"The good one"
+ },
+ {
+  "who": "mat",
+  "fr": "c'était celui qui était en promotion ».",
+  "en": "was the one on special offer.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Et là, tout le monde a reconnu mon grand-père.",
+  "en": "And then everyone recognised my grandfather."
+ },
+ {
+  "who": "mat",
+  "fr": "Personne ne se rappelle qui a lavé les verres.",
+  "en": "Nobody remembers who washed the glasses."
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, je l'entends encore dire",
+  "en": "Me, I can still hear him say"
+ },
+ {
+  "who": "mat",
+  "fr": "« le bon fromage ».",
+  "en": "\"the good cheese.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Ça me fait penser à la table",
+  "en": "That makes me think of the table"
+ },
+ {
+  "who": "lea",
+  "fr": "de salle à manger le soir.",
+  "en": "in the dining room in the evening."
+ },
+ {
+  "who": "lea",
+  "fr": "Il y a du pain, de la soupe,",
+  "en": "There's bread, soup,"
+ },
+ {
+  "who": "lea",
+  "fr": "peut-être un fond de vin dans un verre.",
+  "en": "maybe a drop of wine in a glass."
+ },
+ {
+  "who": "lea",
+  "fr": "Les gens qui partagent tes murs",
+  "en": "The people who share your walls"
+ },
+ {
+  "who": "lea",
+  "fr": "ou ton Wi-Fi arrivent",
+  "en": "or your Wi-Fi arrive"
+ },
+ {
+  "who": "lea",
+  "fr": "avec des histoires qui n'ont rien",
+  "en": "with stories that have nothing"
+ },
+ {
+  "who": "lea",
+  "fr": "à voir entre elles.",
+  "en": "to do with each other."
+ },
+ {
+  "who": "lea",
+  "fr": "Et les routes séparées",
+  "en": "And the separate roads"
+ },
+ {
+  "who": "lea",
+  "fr": "de la journée reviennent à une seule table.",
+  "en": "of the day come back to one single table."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, même quand ça [râle.]",
+  "en": "Yes, even when someone grumbles."
+ },
+ {
+  "who": "mat",
+  "fr": "Il y en a un qui cherche le sel,",
+  "en": "There's one looking for the salt,"
+ },
+ {
+  "who": "mat",
+  "fr": "une autre qui a froid,",
+  "en": "another who's cold,"
+ },
+ {
+  "who": "mat",
+  "fr": "quelqu'un qui veut ouvrir la fenêtre…",
+  "en": "someone who wants to open the window…"
+ },
+ {
+  "who": "mat",
+  "fr": "Même fatigué ou [grognon,]",
+  "en": "Even tired or grumpy,"
+ },
+ {
+  "who": "mat",
+  "fr": "je sens que ce sont mes gens.",
+  "en": "I feel these are my people."
+ },
+ {
+  "who": "mat",
+  "fr": "Je peux leur dire « Attendez,",
+  "en": "I can tell them \"Wait,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'ai besoin de manger deux cuillères et après,",
+  "en": "I need two spoonfuls first, and then"
+ },
+ {
+  "who": "mat",
+  "fr": "je vous écoute ».",
+  "en": "I'll listen to you.\""
+ },
+ {
+  "who": "lea",
+  "fr": "« Grognon », j'aime bien ce mot.",
+  "en": "\"Grumpy,\" I love that word.",
+  "emote": "coeur"
+ },
+ {
+  "who": "lea",
+  "fr": "On entend presque le bruit",
+  "en": "You can almost hear the sound"
+ },
+ {
+  "who": "lea",
+  "fr": "de quelqu'un qui répond « Mmm »",
+  "en": "of someone answering \"Mmm\""
+ },
+ {
+  "who": "lea",
+  "fr": "quand on lui parle.",
+  "en": "when you talk to them."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça arrive d'aimer très fort les gens",
+  "en": "It happens: loving people very much"
+ },
+ {
+  "who": "lea",
+  "fr": "et d'avoir besoin de ses deux cuillères.",
+  "en": "and needing your two spoonfuls."
+ },
+ {
+  "who": "mat",
+  "fr": "Et puis parfois il y a une seule assiette",
+  "en": "And sometimes there's just one plate",
+  "emote": "triste"
+ },
+ {
+  "who": "mat",
+  "fr": "sur la table,",
+  "en": "on the table,"
+ },
+ {
+  "who": "mat",
+  "fr": "et on aimerait bien",
+  "en": "and you'd love"
+ },
+ {
+  "who": "mat",
+  "fr": "entendre quelqu'un se plaindre",
+  "en": "to hear someone complain"
+ },
+ {
+  "who": "mat",
+  "fr": "de la fenêtre.",
+  "en": "about the window."
+ },
+ {
+  "who": "mat",
+  "fr": "Qu'est-ce que tu fais, toi,",
+  "en": "What do you do"
+ },
+ {
+  "who": "mat",
+  "fr": "quand ta famille te manque ?",
+  "en": "when you miss your family?"
+ },
+ {
+  "who": "lea",
+  "fr": "Le dimanche, vers six heures,",
+  "en": "On Sundays, around six,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'appelle ma grand-mère.",
+  "en": "I call my grandmother."
+ },
+ {
+  "who": "lea",
+  "fr": "L'autre jour, j'ai failli ne pas appeler.",
+  "en": "The other day, I almost didn't call."
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais passé la journée à la maison.",
+  "en": "I'd spent the day at home."
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai pensé « Mais qu'est-ce",
+  "en": "I thought \"But what"
+ },
+ {
+  "who": "lea",
+  "fr": "que je vais bien pouvoir lui raconter ? »",
+  "en": "am I going to tell her?\""
+ },
+ {
+  "who": "lea",
+  "fr": "Et puis j'ai composé son numéro.",
+  "en": "And then I dialled her number."
+ },
+ {
+  "who": "mat",
+  "fr": "Qu'est-ce que tu lui as dit ?",
+  "en": "What did you tell her?"
+ },
+ {
+  "who": "lea",
+  "fr": "Que j'avais changé ma plante de place. Silence.",
+  "en": "That I'd moved my plant. Silence."
+ },
+ {
+  "who": "lea",
+  "fr": "Et là, elle m'a demandé",
+  "en": "And then she asked me"
+ },
+ {
+  "who": "lea",
+  "fr": "« Mais elle voit toujours la fenêtre ? »",
+  "en": "\"But can it still see the window?\""
+ },
+ {
+  "who": "lea",
+  "fr": "Comme si je lui parlais",
+  "en": "As if I were talking about"
+ },
+ {
+  "who": "lea",
+  "fr": "d'une personne qui avait déménagé !",
+  "en": "a person who had moved house!"
+ },
+ {
+  "who": "lea",
+  "fr": "On est restées cinq minutes",
+  "en": "We spent five minutes"
+ },
+ {
+  "who": "lea",
+  "fr": "à choisir la meilleure place pour cette plante.",
+  "en": "choosing the best spot for that plant."
+ },
+ {
+  "who": "lea",
+  "fr": "Quand j'ai raccroché,",
+  "en": "When I hung up,"
+ },
+ {
+  "who": "lea",
+  "fr": "le salon me semblait plus habité.",
+  "en": "the living room felt more lived-in."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai un peu la même chose avec les miens.",
+  "en": "I feel a bit the same with my family."
+ },
+ {
+  "who": "mat",
+  "fr": "Entendre leur voix,",
+  "en": "Hearing their voices"
+ },
+ {
+  "who": "mat",
+  "fr": "c'est un ancrage fort pour mon cœur.",
+  "en": "is a strong anchor for my heart."
+ },
+ {
+  "who": "mat",
+  "fr": "Quand je me sens seul ou invisible,",
+  "en": "When I feel lonely or invisible,"
+ },
+ {
+  "who": "mat",
+  "fr": "cet appel me rappelle",
+  "en": "that call reminds me"
+ },
+ {
+  "who": "mat",
+  "fr": "que [j'appartiens] encore quelque part.",
+  "en": "that I still belong somewhere."
+ },
+ {
+  "who": "mat",
+  "fr": "Même si ma contribution à la conversation,",
+  "en": "Even if my contribution to the conversation"
+ },
+ {
+  "who": "mat",
+  "fr": "c'est de confirmer que, oui,",
+  "en": "is to confirm that, yes,"
+ },
+ {
+  "who": "mat",
+  "fr": "ce couvercle est bien à moi.",
+  "en": "that lid is indeed mine."
+ },
+ {
+  "who": "lea",
+  "fr": "Il était à toi, alors ?",
+  "en": "So it was yours?",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "Même pas. Mais elle a rappelé, et on a [papoté.]",
+  "en": "Not even. But she called back, and we chatted.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Ça peut être des parents,",
+  "en": "It can be parents,"
+ },
+ {
+  "who": "mat",
+  "fr": "des enfants, des grands-parents,",
+  "en": "children, grandparents,"
+ },
+ {
+  "who": "mat",
+  "fr": "des cousins, ton partenaire ou même un ami",
+  "en": "cousins, your partner or even a friend",
+  "illus": "amis",
+  "label": "un ami"
+ },
+ {
+  "who": "mat",
+  "fr": "qui ressemble à la maison.",
+  "en": "who feels like home."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu sais, celui chez qui tu sais déjà",
+  "en": "You know, the one where you already know"
+ },
+ {
+  "who": "mat",
+  "fr": "dans quel tiroir sont les cuillères.",
+  "en": "which drawer the spoons are in."
+ },
+ {
+  "who": "lea",
+  "fr": "Et celui qui remarque",
+  "en": "And the one who notices"
+ },
+ {
+  "who": "lea",
+  "fr": "que tu es plus silencieux que d'habitude",
+  "en": "that you're quieter than usual"
+ }
+]
