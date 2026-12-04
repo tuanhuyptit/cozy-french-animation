@@ -1,0 +1,535 @@
+[
+ {
+  "who": "mat",
+  "fr": "et regarder où je mettais les pieds.",
+  "en": "and watch where I was putting my feet."
+ },
+ {
+  "who": "lea",
+  "fr": "La scène n'était que dans ta tête.",
+  "en": "The stage was only in your head."
+ },
+ {
+  "who": "mat",
+  "fr": "Le silence ne te rend pas invisible.",
+  "en": "Silence doesn't make you invisible."
+ },
+ {
+  "who": "mat",
+  "fr": "Il te rend libre.",
+  "en": "It makes you free."
+ },
+ {
+  "who": "lea",
+  "fr": "Et même quand je sais",
+  "en": "And even when I know",
+  "board": {
+   "mode": "word",
+   "bg": "liege",
+   "note": "= parler juste pour ne pas laisser de silence"
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "que les gens ne me jugent pas,",
+  "en": "people aren't judging me,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai du mal avec les blancs.",
+  "en": "I struggle with pauses."
+ },
+ {
+  "who": "lea",
+  "fr": "Franchement, le silence me met mal à l'aise.",
+  "en": "Honestly, silence makes me uncomfortable.",
+  "emote": "gene"
+ },
+ {
+  "who": "lea",
+  "fr": "Au bureau, je parle parfois juste",
+  "en": "At work, I sometimes talk just"
+ },
+ {
+  "who": "lea",
+  "fr": "pour [remplir le vide.]",
+  "en": "to fill the void.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Remplir le vide ?",
+  "en": "Fill the void?"
+ },
+ {
+  "who": "mat",
+  "fr": "Le genre de blanc",
+  "en": "The kind of pause"
+ },
+ {
+  "who": "mat",
+  "fr": "où quelqu'un baisse les yeux vers ses notes",
+  "en": "where someone looks down at their notes"
+ },
+ {
+  "who": "mat",
+  "fr": "et où toi, tu te sens obligée",
+  "en": "and you feel you have to"
+ },
+ {
+  "who": "mat",
+  "fr": "de vendre une deuxième fois la même idée ?",
+  "en": "sell the same idea a second time?"
+ },
+ {
+  "who": "lea",
+  "fr": "C'est exactement ce que j'ai fait mardi.",
+  "en": "That's exactly what I did on Tuesday."
+ },
+ {
+  "who": "lea",
+  "fr": "Je venais de présenter un texte",
+  "en": "I'd just presented a text"
+ },
+ {
+  "who": "lea",
+  "fr": "pour une campagne,",
+  "en": "for a campaign,"
+ },
+ {
+  "who": "lea",
+  "fr": "personne n'a répondu tout de suite,",
+  "en": "nobody answered right away,"
+ },
+ {
+  "who": "lea",
+  "fr": "alors j'ai proposé trois autres titres.",
+  "en": "so I suggested three other titles."
+ },
+ {
+  "who": "mat",
+  "fr": "Attends, les trois titres existaient déjà",
+  "en": "Wait, did the three titles already exist"
+ },
+ {
+  "who": "mat",
+  "fr": "ou tu les as inventés pendant le blanc ?",
+  "en": "or did you make them up during the pause?"
+ },
+ {
+  "who": "lea",
+  "fr": "Sur place.",
+  "en": "On the spot."
+ },
+ {
+  "who": "lea",
+  "fr": "Le troisième commençait",
+  "en": "The third one started"
+ },
+ {
+  "who": "lea",
+  "fr": "par « Ensemble, autrement »,",
+  "en": "with \"Together, differently\","
+ },
+ {
+  "who": "lea",
+  "fr": "ce qui est ma façon professionnelle de dire",
+  "en": "which is my professional way of saying"
+ },
+ {
+  "who": "lea",
+  "fr": "« Au secours, quelqu'un peut parler ? »",
+  "en": "\"Help, can someone speak?\""
+ },
+ {
+  "who": "mat",
+  "fr": "« Ensemble, autrement »,",
+  "en": "\"Together, differently\""
+ },
+ {
+  "who": "mat",
+  "fr": "c'est assez vague pour s'appliquer",
+  "en": "is vague enough to work"
+ },
+ {
+  "who": "mat",
+  "fr": "à une campagne ou à un déménagement.",
+  "en": "for a campaign or a house move."
+ },
+ {
+  "who": "mat",
+  "fr": "Et qu'est-ce que les autres faisaient",
+  "en": "And what were the others doing"
+ },
+ {
+  "who": "mat",
+  "fr": "pendant ce temps ?",
+  "en": "in the meantime?"
+ },
+ {
+  "who": "lea",
+  "fr": "Ils lisaient.",
+  "en": "They were reading."
+ },
+ {
+  "who": "lea",
+  "fr": "Une collègue suivait même les lignes",
+  "en": "One colleague was even following the lines"
+ },
+ {
+  "who": "lea",
+  "fr": "avec son stylo,",
+  "en": "with her pen,"
+ },
+ {
+  "who": "lea",
+  "fr": "ce que j'ai remarqué la deuxième fois,",
+  "en": "which I noticed the second time,"
+ },
+ {
+  "who": "lea",
+  "fr": "quand j'ai présenté la nouvelle version.",
+  "en": "when I presented the new version."
+ },
+ {
+  "who": "mat",
+  "fr": "Et ce deuxième jour, tu as réussi à attendre ?",
+  "en": "And that second day, did you manage to wait?"
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai posé mes deux pieds au sol",
+  "en": "I put both feet on the floor"
+ },
+ {
+  "who": "lea",
+  "fr": "et j'ai laissé ma collègue finir la page.",
+  "en": "and let my colleague finish the page."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle a levé la tête",
+  "en": "She looked up"
+ },
+ {
+  "who": "lea",
+  "fr": "et m'a dit « Garde le titre,",
+  "en": "and said \"Keep the title,"
+ },
+ {
+  "who": "lea",
+  "fr": "raccourcis la dernière phrase ».",
+  "en": "shorten the last sentence.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Je vois.",
+  "en": "I see."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle avait besoin de finir sa lecture",
+  "en": "She needed to finish reading"
+ },
+ {
+  "who": "mat",
+  "fr": "pour te donner un avis précis.",
+  "en": "to give you a precise opinion."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui, et je pouvais enfin l'écouter.",
+  "en": "Yes, and I could finally listen to her."
+ },
+ {
+  "who": "lea",
+  "fr": "La première fois, pendant que je parlais,",
+  "en": "The first time, while I was talking,"
+ },
+ {
+  "who": "lea",
+  "fr": "je cherchais déjà sur son visage",
+  "en": "I was already searching her face"
+ },
+ {
+  "who": "lea",
+  "fr": "un signe d'approbation.",
+  "en": "for a sign of approval."
+ },
+ {
+  "who": "mat",
+  "fr": "Un signe d'approbation,",
+  "en": "A sign of approval,"
+ },
+ {
+  "who": "mat",
+  "fr": "comme un sourire qui dit « oui, ça me plaît ».",
+  "en": "like a smile that says \"yes, I like it.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Et si tu attends ce feu vert après chaque phrase,",
+  "en": "And if you wait for that green light after every line,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu peux finir par oublier",
+  "en": "you can end up forgetting"
+ },
+ {
+  "who": "mat",
+  "fr": "ce que tu voulais dire au départ.",
+  "en": "what you meant to say at first."
+ },
+ {
+  "who": "lea",
+  "fr": "Si ça t'arrive, commence par repérer",
+  "en": "If that happens to you, start by spotting",
+  "board": {
+   "mode": "steps",
+   "bg": "carnet",
+   "title": "Face à un blanc",
+   "items": [
+    {
+     "text": "repérer le blanc gênant",
+     "at": 0
+    },
+    {
+     "text": "donner une seconde à l'autre",
+     "at": 2
+    },
+    {
+     "text": "garder ses deux phrases pour soi",
+     "at": 4
+    }
+   ]
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "le blanc qui te paraît gênant.",
+  "en": "the pause that feels awkward."
+ },
+ {
+  "who": "lea",
+  "fr": "Donne à l'autre une seconde",
+  "en": "Give the other person a second"
+ },
+ {
+  "who": "lea",
+  "fr": "pour finir de réfléchir, même si toi,",
+  "en": "to finish thinking, even if you"
+ },
+ {
+  "who": "lea",
+  "fr": "tu as déjà préparé deux nouvelles phrases.",
+  "en": "have already prepared two new sentences.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. On prend parfois l'aisance",
+  "en": "Yes. Sometimes we mistake being at ease"
+ },
+ {
+  "who": "mat",
+  "fr": "pour la capacité à parler sans s'arrêter.",
+  "en": "for being able to talk without stopping."
+ },
+ {
+  "who": "mat",
+  "fr": "À la réunion suivante,",
+  "en": "At the next meeting,"
+ },
+ {
+  "who": "mat",
+  "fr": "ton calme t'a permis d'écouter,",
+  "en": "your calm let you listen,"
+ },
+ {
+  "who": "mat",
+  "fr": "d'observer et de répondre au bon moment.",
+  "en": "observe and answer at the right moment."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça me fait penser à cette collègue",
+  "en": "That reminds me of that colleague"
+ },
+ {
+  "who": "lea",
+  "fr": "qui ne parle pas beaucoup en réunion.",
+  "en": "who doesn't talk much in meetings."
+ },
+ {
+  "who": "lea",
+  "fr": "Quand elle dit « Attendez,",
+  "en": "When she says \"Wait,"
+ },
+ {
+  "who": "lea",
+  "fr": "on parle du même problème ? »,",
+  "en": "are we talking about the same problem?\","
+ },
+ {
+  "who": "lea",
+  "fr": "tout le monde relève la tête.",
+  "en": "everyone looks up."
+ },
+ {
+  "who": "mat",
+  "fr": "Tout le monde relève la tête",
+  "en": "Everyone looks up"
+ },
+ {
+  "who": "mat",
+  "fr": "parce qu'elle vient de poser la question",
+  "en": "because she just asked the question"
+ },
+ {
+  "who": "mat",
+  "fr": "dont on avait besoin.",
+  "en": "we needed."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est comme quand on baisse la radio en voiture",
+  "en": "It's like turning the radio down in the car",
+  "illus": "voiture",
+  "label": "en voiture"
+ },
+ {
+  "who": "mat",
+  "fr": "pour entendre les indications.",
+  "en": "to hear the directions."
+ },
+ {
+  "who": "lea",
+  "fr": "Exactement. Moins de bruit autour,",
+  "en": "Exactly. Less noise around,"
+ },
+ {
+  "who": "lea",
+  "fr": "et tout à coup la phrase a du poids.",
+  "en": "and suddenly the sentence carries weight."
+ },
+ {
+  "who": "mat",
+  "fr": "Voilà une confiance",
+  "en": "Now that's confidence"
+ },
+ {
+  "who": "mat",
+  "fr": "qui tient debout sans approbation constante.",
+  "en": "that stands up without constant approval."
+ },
+ {
+  "who": "lea",
+  "fr": "Laisse un peu de silence.",
+  "en": "Leave a little silence."
+ },
+ {
+  "who": "lea",
+  "fr": "Tes mots auront plus de poids.",
+  "en": "Your words will carry more weight."
+ },
+ {
+  "who": "mat",
+  "fr": "Et cette énergie qu'on dépense",
+  "en": "And the energy we spend"
+ },
+ {
+  "who": "mat",
+  "fr": "à remplir une salle,",
+  "en": "filling a room,"
+ },
+ {
+  "who": "mat",
+  "fr": "on peut aussi la dépenser au téléphone.",
+  "en": "we can spend on the phone too."
+ },
+ {
+  "who": "mat",
+  "fr": "Il y a des gens qui nous appellent surtout",
+  "en": "Some people call us mostly"
+ },
+ {
+  "who": "mat",
+  "fr": "quand ils veulent un conseil, de l'attention",
+  "en": "when they want advice, attention"
+ },
+ {
+  "who": "mat",
+  "fr": "ou juste quelqu'un à qui se plaindre.",
+  "en": "or just someone to complain to."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça me rappelle une amie",
+  "en": "That reminds me of a friend"
+ },
+ {
+  "who": "lea",
+  "fr": "qui m'appelait en rentrant du travail.",
+  "en": "who used to call me on her way home from work.",
+  "illus": "travail",
+  "label": "le travail"
+ },
+ {
+  "who": "lea",
+  "fr": "J'aimais l'écouter,",
+  "en": "I liked listening to her,"
+ },
+ {
+  "who": "lea",
+  "fr": "mais dès que je disais que j'étais occupée,",
+  "en": "but as soon as I said I was busy,"
+ },
+ {
+  "who": "lea",
+  "fr": "elle voulait savoir avec quoi,",
+  "en": "she wanted to know with what,"
+ },
+ {
+  "who": "lea",
+  "fr": "jusqu'à quelle heure",
+  "en": "until what time"
+ },
+ {
+  "who": "lea",
+  "fr": "et pourquoi ça passait avant elle.",
+  "en": "and why it came before her."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah, je vois.",
+  "en": "Ah, I see."
+ },
+ {
+  "who": "mat",
+  "fr": "Et toi, tu répondais à toutes ses questions ?",
+  "en": "And you answered all her questions?"
+ },
+ {
+  "who": "lea",
+  "fr": "Toutes.",
+  "en": "All of them."
+ },
+ {
+  "who": "lea",
+  "fr": "Un jeudi, mon thé refroidissait sur la table",
+  "en": "One Thursday, my tea was going cold on the table",
+  "illus": "cafe",
+  "label": "mon thé"
+ },
+ {
+  "who": "lea",
+  "fr": "et j'étais debout dans la cuisine",
+  "en": "and I was standing in the kitchen"
+ },
+ {
+  "who": "lea",
+  "fr": "à lui détailler mon repas,",
+  "en": "giving her the details of my meal,"
+ }
+]

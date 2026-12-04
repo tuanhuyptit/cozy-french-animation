@@ -1,0 +1,711 @@
+[
+ {
+  "c": [
+   0,
+   4
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 0,
+    "w": "Bonjour",
+    "do": "title",
+    "text": "The Cozy French",
+    "sub": "Le pouvoir du silence",
+    "y": 290,
+    "mark": "Cozy"
+   },
+   {
+    "c": 4,
+    "w": "Léa.",
+    "do": "write",
+    "text": "Léa & Mathieu",
+    "x": 960,
+    "y": 600,
+    "size": 110,
+    "color": "#b8552a"
+   }
+  ]
+ },
+ {
+  "c": [
+   6,
+   8
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 6,
+    "w": "Que",
+    "do": "icons",
+    "y": 380,
+    "items": [
+     {
+      "icon": "voyage",
+      "label": "dans le métro",
+      "c": 6,
+      "w": "métro"
+     },
+     {
+      "icon": "x:home",
+      "label": "chez toi",
+      "c": 6,
+      "w": "toi"
+     },
+     {
+      "icon": "cafe",
+      "label": "ton café",
+      "c": 7,
+      "w": "café"
+     },
+     {
+      "icon": "travail",
+      "label": "au bureau",
+      "c": 8,
+      "w": "bureau"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   18,
+   23
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 18,
+    "w": "Si",
+    "do": "thread",
+    "y": 460,
+    "title": "Le fil de la conversation",
+    "days": [
+     {
+      "v": "ok",
+      "day": "…",
+      "c": 18,
+      "w": "Si"
+     },
+     {
+      "v": "gap",
+      "day": "?",
+      "text": "un mot t'échappe",
+      "c": 18,
+      "w": "échappe"
+     },
+     {
+      "v": "ok",
+      "day": "…",
+      "text": "la réplique suivante",
+      "c": 19,
+      "w": "réplique"
+     },
+     {
+      "v": "ok",
+      "day": "…",
+      "text": "on retrouve le fil",
+      "c": 20,
+      "w": "fil"
+     },
+     {
+      "v": "ok",
+      "day": "…",
+      "c": 23,
+      "w": "suivre"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   25,
+   30
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 25,
+    "w": "perdu",
+    "do": "chat",
+    "x": 620,
+    "y": 400,
+    "title": "Samedi soir",
+    "msgs": [
+     {
+      "text": "On rentre bientôt",
+      "who": "Mathieu",
+      "c": 27,
+      "w": "rentre"
+     },
+     {
+      "text": "?",
+      "me": true,
+      "c": 30,
+      "w": "souple"
+     }
+    ]
+   },
+   {
+    "c": 29,
+    "w": "Bientôt",
+    "do": "clock",
+    "x": 1350,
+    "y": 400,
+    "d": 3,
+    "turns": 3
+   },
+   {
+    "c": 30,
+    "w": "souple",
+    "do": "write",
+    "text": "« bientôt » = ???",
+    "x": 1350,
+    "y": 660,
+    "size": 64,
+    "color": "#b8552a"
+   }
+  ]
+ },
+ {
+  "c": [
+   34,
+   45
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 34,
+    "w": "café",
+    "do": "flow",
+    "y": 400,
+    "items": [
+     {
+      "text": "un apéro",
+      "icon": "cafe",
+      "c": 34,
+      "w": "café"
+     },
+     {
+      "text": "fromage, pain, vin",
+      "icon": "k:fromage",
+      "c": 35,
+      "w": "fromage"
+     },
+     {
+      "text": "« chez moi »",
+      "icon": "x:home",
+      "c": 38,
+      "w": "mieux"
+     },
+     {
+      "text": "minuit : une vidéo",
+      "icon": "x:smartphone",
+      "c": 43,
+      "w": "minuit"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   58,
+   68
+  ],
+  "place": "papier",
+  "tag": "Léa|un samedi calme",
+  "beats": [
+   {
+    "c": 58,
+    "w": "gris",
+    "do": "icons",
+    "y": 340,
+    "items": [
+     {
+      "icon": "pluie",
+      "label": "il fait gris",
+      "c": 58,
+      "w": "gris"
+     },
+     {
+      "icon": "k:soupe",
+      "label": "une soupe",
+      "c": 61,
+      "w": "soupe"
+     },
+     {
+      "icon": "lecture",
+      "label": "mon livre",
+      "c": 62,
+      "w": "livre"
+     }
+    ]
+   },
+   {
+    "c": 66,
+    "w": "métro",
+    "do": "vs",
+    "y": 640,
+    "left": {
+     "icon": "b:calendar",
+     "label": "8 pages"
+    },
+    "right": {
+     "icon": "lecture",
+     "label": "1 chapitre !"
+    },
+    "mid": "→"
+   }
+  ]
+ },
+ {
+  "c": [
+   97,
+   101
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 97,
+    "w": "pouvoir",
+    "do": "title",
+    "text": "Le pouvoir du silence",
+    "sub": "se concentrer sur soi",
+    "y": 360,
+    "mark": "silence"
+   }
+  ]
+ },
+ {
+  "c": [
+   110,
+   117
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 110,
+    "w": "phrase",
+    "do": "pause",
+    "y": 420,
+    "title": "Une phrase en suspens",
+    "pauseAt": {
+     "c": 112,
+     "w": "gorgée"
+    },
+    "text": "une gorgée de café…",
+    "playAt": {
+     "c": 117,
+     "w": "trouver"
+    },
+    "after": "la phrase qu'on voulait vraiment dire"
+   }
+  ]
+ },
+ {
+  "c": [
+   184,
+   192
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 184,
+    "w": "projecteur",
+    "do": "spotlight",
+    "y": 450,
+    "eyes": 4,
+    "title": "Le projecteur",
+    "dimAt": {
+     "c": 191,
+     "w": "occupés"
+    },
+    "others": [
+     "ma pince",
+     "mes répétitions",
+     "ma série",
+     "ma journée"
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   216,
+   242
+  ],
+  "place": "papier",
+  "tag": "Léa|au bureau",
+  "beats": [
+   {
+    "c": 216,
+    "w": "présenter",
+    "do": "gap",
+    "y": 420,
+    "title": "Le blanc",
+    "say": "Voici mon texte pour la campagne.",
+    "who": "Léa",
+    "fills": [
+     {
+      "text": "un autre titre ?",
+      "c": 219,
+      "w": "titres"
+     },
+     {
+      "text": "et un troisième…",
+      "c": 223,
+      "w": "troisième"
+     },
+     {
+      "text": "« Ensemble, autrement »",
+      "c": 224,
+      "w": "Ensemble"
+     }
+    ],
+    "waitAt": {
+     "c": 238,
+     "w": "pieds"
+    },
+    "reply": {
+     "text": "Garde le titre, raccourcis la dernière phrase.",
+     "who": "ma collègue",
+     "c": 241,
+     "w": "Garde"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   315,
+   323
+  ],
+  "place": "papier",
+  "tag": "Léa|le jeudi suivant",
+  "beats": [
+   {
+    "c": 315,
+    "w": "jeudi",
+    "do": "shield",
+    "y": 420,
+    "title": "Ma soirée",
+    "core": {
+     "icon": "k:tasses",
+     "label": "mon thé, mon calme"
+    },
+    "items": [
+     {
+      "text": "avec quoi ?",
+      "c": 315,
+      "w": "appelée"
+     },
+     {
+      "text": "pourquoi ?",
+      "c": 318,
+      "w": "pourquoi"
+     },
+     {
+      "text": "jusqu'à quelle heure ?",
+      "c": 319,
+      "w": "liste"
+     }
+    ],
+    "raiseAt": {
+     "c": 316,
+     "w": "disponible"
+    },
+    "label": "Samedi, je pourrai vraiment t'écouter.",
+    "labelAt": {
+     "c": 323,
+     "w": "Samedi"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   373,
+   397
+  ],
+  "place": "papier",
+  "tag": "Mathieu|le groupe du dîner",
+  "beats": [
+   {
+    "c": 373,
+    "w": "Mathieu",
+    "do": "draft",
+    "y": 410,
+    "to": "Dîner samedi",
+    "msgs": [
+     {
+      "who": "un ami",
+      "text": "Mathieu répond toujours après trois jours, sauf pour le fromage."
+     }
+    ],
+    "text": "Pour information, j'avais confirmé l'heure du dîner la veille…",
+    "typeAt": {
+     "c": 381,
+     "w": "écrit"
+    },
+    "saveAt": {
+     "c": 394,
+     "w": "brouillon"
+    },
+    "reply": {
+     "who": "quelqu'un",
+     "text": "Qui apporte le pain ?",
+     "c": 395,
+     "w": "pain"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   413,
+   420
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 413,
+    "w": "chaque",
+    "do": "fire",
+    "y": 400,
+    "title": "Une petite dispute",
+    "logs": [
+     {
+      "text": "une réaction",
+      "c": 413,
+      "w": "bûche"
+     },
+     {
+      "text": "je me défends",
+      "c": 414,
+      "w": "défends"
+     },
+     {
+      "text": "l'autre réplique",
+      "c": 414,
+      "w": "réplique"
+     }
+    ],
+    "outAt": {
+     "c": 420,
+     "w": "nourrir"
+    },
+    "outText": "ne pas nourrir le feu"
+   }
+  ]
+ },
+ {
+  "c": [
+   464,
+   471
+  ],
+  "place": "papier",
+  "tag": "Léa|le crayon ressort",
+  "beats": [
+   {
+    "c": 464,
+    "w": "chauffer",
+    "do": "draw",
+    "icon": "k:bouilloire",
+    "x": 460,
+    "y": 340,
+    "size": 240,
+    "label": "l'eau chauffe"
+   },
+   {
+    "c": 465,
+    "w": "tasse",
+    "do": "draw",
+    "icon": "k:tasses",
+    "x": 960,
+    "y": 340,
+    "size": 240,
+    "label": "la tasse"
+   },
+   {
+    "c": 466,
+    "w": "cuillère",
+    "do": "draw",
+    "icon": "k:cuillere",
+    "x": 1460,
+    "y": 340,
+    "size": 240,
+    "label": "la cuillère"
+   },
+   {
+    "c": 467,
+    "w": "citron",
+    "do": "write",
+    "text": "et le citron !",
+    "x": 640,
+    "y": 600,
+    "size": 90,
+    "color": "#c9a24a"
+   },
+   {
+    "c": 469,
+    "w": "reconnaissable",
+    "do": "stamp",
+    "text": "reconnaissable",
+    "x": 1320,
+    "y": 620,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   483,
+   486
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 483,
+    "w": "Préserver",
+    "do": "seedling",
+    "y": 400,
+    "title": "Un objectif à l'abri",
+    "steps": [
+     {
+      "text": "à l'abri",
+      "c": 483,
+      "w": "abri"
+     },
+     {
+      "text": "le temps qu'il prenne forme",
+      "c": 484,
+      "w": "forme"
+     },
+     {
+      "text": "des racines sous terre",
+      "c": 485,
+      "w": "racines"
+     }
+    ],
+    "showAt": {
+     "c": 486,
+     "w": "montrer"
+    },
+    "showText": "sa première feuille"
+   }
+  ]
+ },
+ {
+  "c": [
+   529,
+   534
+  ],
+  "place": "papier",
+  "tag": "Mathieu|onze heures",
+  "beats": [
+   {
+    "c": 529,
+    "w": "café",
+    "do": "vs",
+    "y": 380,
+    "left": {
+     "icon": "cafe",
+     "label": "un café dimanche"
+    },
+    "right": {
+     "icon": "x:clock",
+     "label": "rentrer à 23 h"
+    },
+    "mid": "+"
+   },
+   {
+    "c": 534,
+    "w": "décision",
+    "do": "stamp",
+    "text": "les deux !",
+    "x": 960,
+    "y": 640,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   574,
+   581
+  ],
+  "place": "papier",
+  "tag": "Léa|l'appel du dimanche",
+  "beats": [
+   {
+    "c": 574,
+    "w": "Dimanche",
+    "do": "call",
+    "x": 600,
+    "y": 400,
+    "who": "Mamie",
+    "icon": "famille",
+    "sub": "dimanche, 18 h",
+    "acceptAt": {
+     "c": 575,
+     "w": "appelé"
+    }
+   },
+   {
+    "c": 581,
+    "w": "soupe",
+    "do": "write",
+    "text": "« de la soupe, un livre »",
+    "x": 1380,
+    "y": 420,
+    "size": 64,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   622,
+   630
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 622,
+    "w": "paix",
+    "do": "hum",
+    "y": 400,
+    "title": "La vraie paix",
+    "source": "le frigo",
+    "stopAt": {
+     "c": 623,
+     "w": "arrêter"
+    },
+    "quiet": "silence…",
+    "after": [
+     {
+      "text": "une gorgée",
+      "icon": "cafe",
+      "c": 624,
+      "w": "gorgée"
+     },
+     {
+      "text": "autre chose",
+      "icon": "pluie",
+      "c": 628,
+      "w": "autre"
+     },
+     {
+      "text": "tout petit",
+      "icon": "k:cuillere",
+      "c": 629,
+      "w": "petit"
+     }
+    ]
+   }
+  ]
+ }
+]

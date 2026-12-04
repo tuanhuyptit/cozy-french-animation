@@ -1,0 +1,550 @@
+[
+ {
+  "who": "lea",
+  "fr": "que ton communiqué.",
+  "en": "than your press release."
+ },
+ {
+  "who": "mat",
+  "fr": "Clairement. Et au dîner,",
+  "en": "Clearly. And at dinner,",
+  "board": {
+   "mode": "idiom",
+   "bg": "liege",
+   "expr": "en faire une affaire d'État",
+   "literal": "to make it an affair of state",
+   "meaning": "to make a huge deal out of it",
+   "ex": "Il a oublié le pain, n'en fais pas une affaire d'État !",
+   "exEn": "He forgot the bread, don't make a huge deal out of it!",
+   "meaningAt": 3
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "le gars m'a passé le pain comme d'habitude.",
+  "en": "the guy passed me the bread as usual."
+ },
+ {
+  "who": "mat",
+  "fr": "Il ne savait même pas",
+  "en": "He didn't even know"
+ },
+ {
+  "who": "mat",
+  "fr": "que j'avais failli transformer sa phrase",
+  "en": "I'd nearly turned his sentence"
+ },
+ {
+  "who": "mat",
+  "fr": "en affaire d'État.",
+  "en": "into an affair of state.",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Si un commentaire te pique",
+  "en": "If a comment stings you",
+  "board": {
+   "mode": "dodont",
+   "bg": "carnet",
+   "title": "Un commentaire qui pique",
+   "do": [
+    {
+     "text": "écrire sa réponse dans ses notes",
+     "at": 2
+    },
+    {
+     "text": "la relire plus tard",
+     "at": 3
+    }
+   ],
+   "dont": [
+    {
+     "text": "répondre tout de suite",
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "sur les réseaux sociaux,",
+  "en": "on social media,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu peux écrire ta réponse dans tes notes",
+  "en": "you can write your reply in your notes"
+ },
+ {
+  "who": "lea",
+  "fr": "et revenir la lire après avoir fait autre chose.",
+  "en": "and come back to it after doing something else."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu verras peut-être mieux",
+  "en": "You might see better"
+ },
+ {
+  "who": "lea",
+  "fr": "ce à quoi tu veux répondre.",
+  "en": "what you actually want to answer.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Dans ce genre de petite dispute,",
+  "en": "Yes. In this kind of small argument,"
+ },
+ {
+  "who": "mat",
+  "fr": "chaque réaction ajoute une bûche au feu.",
+  "en": "every reaction adds a log to the fire."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu te défends, l'autre réplique,",
+  "en": "You defend yourself, the other one hits back,"
+ },
+ {
+  "who": "mat",
+  "fr": "puis tout le monde a les yeux sur les flammes.",
+  "en": "then everyone's eyes are on the flames."
+ },
+ {
+  "who": "lea",
+  "fr": "Exactement. Et se défendre, ici,",
+  "en": "Exactly. And to defend yourself, here,"
+ },
+ {
+  "who": "lea",
+  "fr": "c'est répondre à une critique",
+  "en": "means answering a criticism"
+ },
+ {
+  "who": "lea",
+  "fr": "pour protéger sa position.",
+  "en": "to protect your position."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu peux choisir",
+  "en": "You can choose"
+ },
+ {
+  "who": "lea",
+  "fr": "de ne pas nourrir une provocation",
+  "en": "not to feed a provocation"
+ },
+ {
+  "who": "lea",
+  "fr": "et quand même parler franchement à la personne",
+  "en": "and still talk frankly to the person"
+ },
+ {
+  "who": "lea",
+  "fr": "si la remarque continue à te peser.",
+  "en": "if the remark keeps weighing on you."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est ce que j'ai aimé sur le quai.",
+  "en": "That's what I liked on the platform."
+ },
+ {
+  "who": "mat",
+  "fr": "Dans cette culture du bruit,",
+  "en": "In this culture of noise,"
+ },
+ {
+  "who": "mat",
+  "fr": "on dirait qu'il faut avoir un avis sur tout,",
+  "en": "it seems you need an opinion on everything,"
+ },
+ {
+  "who": "mat",
+  "fr": "tout de suite.",
+  "en": "right away."
+ },
+ {
+  "who": "mat",
+  "fr": "Là, j'ai [repris la main] sur ma réponse.",
+  "en": "There, I took back control of my answer."
+ },
+ {
+  "who": "lea",
+  "fr": "Parfois la meilleure réponse",
+  "en": "Sometimes the best answer"
+ },
+ {
+  "who": "lea",
+  "fr": "est l'absence de réponse.",
+  "en": "is no answer at all."
+ },
+ {
+  "who": "mat",
+  "fr": "Une bûche de moins, et le feu s'éteint.",
+  "en": "One log fewer, and the fire goes out."
+ },
+ {
+  "who": "lea",
+  "fr": "Et en parlant",
+  "en": "And speaking"
+ },
+ {
+  "who": "lea",
+  "fr": "de ce qu'on n'est pas obligé d'envoyer,",
+  "en": "of what we don't have to send,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai un problème avec mes grandes annonces.",
+  "en": "I have a problem with my big announcements."
+ },
+ {
+  "who": "lea",
+  "fr": "Quand je parle trop de ce que je prévois de faire,",
+  "en": "When I talk too much about what I plan to do,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai déjà dépensé une partie de mon énergie",
+  "en": "I've already spent part of my energy"
+ },
+ {
+  "who": "lea",
+  "fr": "avant de commencer.",
+  "en": "before I even start."
+ },
+ {
+  "who": "mat",
+  "fr": "Tes grandes annonces ?",
+  "en": "Your big announcements?"
+ },
+ {
+  "who": "mat",
+  "fr": "Tu veux dire que le carnet a encore été consulté ?",
+  "en": "You mean the notebook's been consulted again?",
+  "emote": "question",
+  "react": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Pire, il est sorti de l'appartement.",
+  "en": "Worse, it left the flat."
+ },
+ {
+  "who": "lea",
+  "fr": "Un dimanche, au café,",
+  "en": "One Sunday, at the café,",
+  "illus": "cafe",
+  "label": "au café"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai annoncé que j'allais apprendre à dessiner",
+  "en": "I announced I was going to learn to draw"
+ },
+ {
+  "who": "lea",
+  "fr": "et mettre un croquis par semaine sur les réseaux.",
+  "en": "and post one sketch a week online."
+ },
+ {
+  "who": "mat",
+  "fr": "Attends. Tu avais dessiné quoi, à ce moment-là ?",
+  "en": "Wait. What had you drawn at that point?"
+ },
+ {
+  "who": "lea",
+  "fr": "Un citron qui ressemblait à une pomme de terre.",
+  "en": "A lemon that looked like a potato."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais j'avais déjà choisi",
+  "en": "But I'd already chosen"
+ },
+ {
+  "who": "lea",
+  "fr": "les jours de publication,",
+  "en": "the posting days,"
+ },
+ {
+  "who": "lea",
+  "fr": "et j'avais même imaginé le nom du compte.",
+  "en": "and I'd even imagined the account name."
+ },
+ {
+  "who": "mat",
+  "fr": "Et autour de la table, qu'est-ce qu'on t'a dit ?",
+  "en": "And around the table, what did they say?"
+ },
+ {
+  "who": "lea",
+  "fr": "Une amie m'a encouragée à continuer le citron.",
+  "en": "A friend encouraged me to keep at the lemon."
+ },
+ {
+  "who": "lea",
+  "fr": "Quelqu'un d'autre a demandé",
+  "en": "Someone else asked"
+ },
+ {
+  "who": "lea",
+  "fr": "« Et tu comptes en faire quoi ? »,",
+  "en": "\"And what do you plan to do with it?\","
+ },
+ {
+  "who": "lea",
+  "fr": "et là j'ai commencé à chercher une réponse",
+  "en": "and then I started looking for an answer"
+ },
+ {
+  "who": "lea",
+  "fr": "à une question que je ne m'étais jamais posée.",
+  "en": "to a question I'd never asked myself."
+ },
+ {
+  "who": "mat",
+  "fr": "Je vois.",
+  "en": "I see."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu voulais dessiner vingt minutes",
+  "en": "You wanted to draw for twenty minutes"
+ },
+ {
+  "who": "mat",
+  "fr": "et on te demandait déjà le plan sur trois ans.",
+  "en": "and they already wanted your three-year plan."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. J'ai senti cette pression de la réussite,",
+  "en": "Yes. I felt that pressure to succeed,"
+ },
+ {
+  "who": "lea",
+  "fr": "cette idée qu'un loisir doit mener",
+  "en": "that idea that a hobby has to lead"
+ },
+ {
+  "who": "lea",
+  "fr": "à quelque chose qu'on puisse montrer.",
+  "en": "to something you can show."
+ },
+ {
+  "who": "lea",
+  "fr": "Pendant une semaine",
+  "en": "For a week"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai comparé des comptes de dessin,",
+  "en": "I compared drawing accounts,"
+ },
+ {
+  "who": "lea",
+  "fr": "et le crayon est resté dans le tiroir.",
+  "en": "and the pencil stayed in the drawer."
+ },
+ {
+  "who": "mat",
+  "fr": "Et comment le crayon en est ressorti ?",
+  "en": "And how did the pencil come back out?"
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai mis l'eau à chauffer pour le thé",
+  "en": "I put the water on for tea"
+ },
+ {
+  "who": "lea",
+  "fr": "et j'ai dessiné la tasse en attendant.",
+  "en": "and drew the cup while I waited."
+ },
+ {
+  "who": "lea",
+  "fr": "Le lendemain j'ai dessiné la cuillère,",
+  "en": "The next day I drew the spoon,"
+ },
+ {
+  "who": "lea",
+  "fr": "et après, j'ai refait le citron.",
+  "en": "and after that, I redid the lemon."
+ },
+ {
+  "who": "mat",
+  "fr": "Le citron ! Verdict ?",
+  "en": "The lemon! Verdict?"
+ },
+ {
+  "who": "lea",
+  "fr": "Un citron reconnaissable.",
+  "en": "A recognisable lemon."
+ },
+ {
+  "who": "lea",
+  "fr": "Il avait encore un petit air",
+  "en": "It still had a little look"
+ },
+ {
+  "who": "lea",
+  "fr": "de pomme de terre du côté de sa mère.",
+  "en": "of potato on its mother's side."
+ },
+ {
+  "who": "mat",
+  "fr": "Si tu as un projet tout neuf,",
+  "en": "If you have a brand-new project,"
+ },
+ {
+  "who": "mat",
+  "fr": "demande-toi ce qui l'aiderait cette semaine.",
+  "en": "ask yourself what would help it this week."
+ },
+ {
+  "who": "mat",
+  "fr": "En parler à une personne qui peut t'aider,",
+  "en": "Talking about it to someone who can help,"
+ },
+ {
+  "who": "mat",
+  "fr": "ou lui donner vingt minutes mardi soir ?",
+  "en": "or giving it twenty minutes on Tuesday night?"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. Certaines personnes t'encouragent,",
+  "en": "Yes. Some people encourage you,",
+  "board": {
+   "mode": "register",
+   "bg": "craie",
+   "items": [
+    "se planter",
+    "rater",
+    "échouer"
+   ],
+   "en": "to fail"
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "d'autres lancent une critique",
+  "en": "others throw out a criticism"
+ },
+ {
+  "who": "lea",
+  "fr": "et parfois quelqu'un attend de voir",
+  "en": "and sometimes someone waits to see"
+ },
+ {
+  "who": "lea",
+  "fr": "si tu vas [te planter.]",
+  "en": "if you'll fall flat.",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "C'est fatigant de faire entrer",
+  "en": "It's tiring to let"
+ },
+ {
+  "who": "lea",
+  "fr": "toutes ces voix dans ton salon.",
+  "en": "all those voices into your living room."
+ },
+ {
+  "who": "mat",
+  "fr": "Voilà.",
+  "en": "That's it."
+ },
+ {
+  "who": "mat",
+  "fr": "Préserver un objectif, c'est le garder à l'abri",
+  "en": "Protecting a goal means keeping it sheltered"
+ },
+ {
+  "who": "mat",
+  "fr": "le temps qu'il prenne forme.",
+  "en": "while it takes shape."
+ },
+ {
+  "who": "mat",
+  "fr": "Comme une graine qui fait ses racines sous terre",
+  "en": "Like a seed growing its roots underground"
+ },
+ {
+  "who": "mat",
+  "fr": "avant de montrer sa première feuille.",
+  "en": "before showing its first leaf."
+ },
+ {
+  "who": "lea",
+  "fr": "Et je peux dessiner pour le plaisir.",
+  "en": "And I can draw just for pleasure."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça me repose de cette productivité toxique",
+  "en": "It's a rest from that toxic productivity"
+ },
+ {
+  "who": "lea",
+  "fr": "qui nous fait croire",
+  "en": "that makes us believe"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'on doit [rentabiliser] chaque minute.",
+  "en": "we have to make every minute pay."
+ },
+ {
+  "who": "lea",
+  "fr": "Mon petit art de vivre,",
+  "en": "My little art of living"
+ },
+ {
+  "who": "lea",
+  "fr": "c'est une tasse chaude et un crayon.",
+  "en": "is a hot cup and a pencil."
+ },
+ {
+  "who": "mat",
+  "fr": "Si tu as envie de le montrer un jour,",
+  "en": "If you feel like showing it one day,"
+ },
+ {
+  "who": "mat",
+  "fr": "le dessin sera là.",
+  "en": "the drawing will be there."
+ },
+ {
+  "who": "mat",
+  "fr": "Il parlera très bien pour toi.",
+  "en": "It'll speak very well for you."
+ },
+ {
+  "who": "lea",
+  "fr": "Parle moins de ton prochain pas. Fais-le.",
+  "en": "Talk less about your next step. Take it."
+ },
+ {
+  "who": "mat",
+  "fr": "Et à force de faire ces petits pas pour toi,",
+  "en": "And by taking these small steps for yourself,"
+ },
+ {
+  "who": "mat",
+  "fr": "les autres peuvent remarquer que tu as changé.",
+  "en": "others may notice that you've changed."
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, un ami m'a dit exactement ça",
+  "en": "A friend told me exactly that"
+ }
+]

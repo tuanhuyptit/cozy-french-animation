@@ -1,0 +1,550 @@
+[
+ {
+  "who": "lea",
+  "fr": "que j'en profite jusqu'au bout.",
+  "en": "that I enjoy it to the end."
+ },
+ {
+  "who": "mat",
+  "fr": "Je vois.",
+  "en": "I see."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu pouvais simplement être là",
+  "en": "You could simply be there"
+ },
+ {
+  "who": "mat",
+  "fr": "avec elle, au téléphone.",
+  "en": "with her, on the phone."
+ },
+ {
+  "who": "lea",
+  "fr": "Quand on a [raccroché,]",
+  "en": "When we hung up,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai entendu la pluie dans la cour.",
+  "en": "I heard the rain in the courtyard."
+ },
+ {
+  "who": "lea",
+  "fr": "Mon téléphone vibrait depuis un moment",
+  "en": "My phone had been buzzing for a while"
+ },
+ {
+  "who": "lea",
+  "fr": "et je n'y avais pas prêté attention.",
+  "en": "and I hadn't paid any attention."
+ },
+ {
+  "who": "lea",
+  "fr": "Cette agitation constante finit par m'épuiser.",
+  "en": "This constant restlessness ends up exhausting me.",
+  "emote": "fatigue"
+ },
+ {
+  "who": "mat",
+  "fr": "La pluie dans la cour…",
+  "en": "The rain in the courtyard…",
+  "illus": "pluie",
+  "label": "la pluie"
+ },
+ {
+  "who": "mat",
+  "fr": "Est-ce que tu as eu envie",
+  "en": "Did you feel like"
+ },
+ {
+  "who": "mat",
+  "fr": "de garder ce moment pour toi ?",
+  "en": "keeping that moment to yourself?"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. J'avais pris une photo de la fenêtre,",
+  "en": "Yes. I'd taken a photo of the window,"
+ },
+ {
+  "who": "lea",
+  "fr": "et elle est restée dans ma galerie.",
+  "en": "and it stayed in my gallery."
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai fini mon chapitre",
+  "en": "I finished my chapter"
+ },
+ {
+  "who": "lea",
+  "fr": "et j'ai réchauffé la soupe.",
+  "en": "and warmed up the soup."
+ },
+ {
+  "who": "mat",
+  "fr": "Si tu veux sentir ce que Léa décrit,",
+  "en": "If you want to feel what Léa's describing,"
+ },
+ {
+  "who": "mat",
+  "fr": "pense à une soirée que tu as appréciée",
+  "en": "think of an evening you enjoyed"
+ },
+ {
+  "who": "mat",
+  "fr": "sans te demander comment tu allais la raconter.",
+  "en": "without wondering how you'd tell it."
+ },
+ {
+  "who": "mat",
+  "fr": "Avec qui étais-tu ?",
+  "en": "Who were you with?"
+ },
+ {
+  "who": "mat",
+  "fr": "Qu'est-ce que tu entendais ?",
+  "en": "What could you hear?"
+ },
+ {
+  "who": "lea",
+  "fr": "Ah oui, le son aide.",
+  "en": "Oh yes, sound helps."
+ },
+ {
+  "who": "lea",
+  "fr": "Je crois que la vraie paix ressemble",
+  "en": "I think real peace is like"
+ },
+ {
+  "who": "lea",
+  "fr": "à une pièce où le frigo vient de s'arrêter.",
+  "en": "a room where the fridge has just stopped."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu prends une gorgée",
+  "en": "You take a sip"
+ },
+ {
+  "who": "lea",
+  "fr": "et tu réalises seulement à ce moment-là",
+  "en": "and only then do you realise"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'il faisait du bruit depuis une heure.",
+  "en": "it had been humming for an hour."
+ },
+ {
+  "who": "mat",
+  "fr": "Et quand il s'arrête,",
+  "en": "And when it stops,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu peux entendre autre chose,",
+  "en": "you can hear something else,"
+ },
+ {
+  "who": "mat",
+  "fr": "même si c'est tout petit.",
+  "en": "even if it's tiny."
+ },
+ {
+  "who": "mat",
+  "fr": "Ce changement, à l'intérieur,",
+  "en": "That change, inside,"
+ },
+ {
+  "who": "mat",
+  "fr": "c'est peut-être ça, la paix.",
+  "en": "maybe that's what peace is."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui.",
+  "en": "Yes."
+ },
+ {
+  "who": "lea",
+  "fr": "On dit « être en paix avec une décision »",
+  "en": "We say \"to be at peace with a decision\"",
+  "board": {
+   "mode": "quiz",
+   "bg": "craie",
+   "q": "« Être en paix avec une décision », c'est…",
+   "options": [
+    "l'avoir acceptée",
+    "la regretter un peu",
+    "en parler à tout le monde"
+   ],
+   "answer": 0,
+   "reveal": 2,
+   "explain": "… et arrêter de refaire le débat."
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "quand on l'a acceptée",
+  "en": "when we've accepted it"
+ },
+ {
+  "who": "lea",
+  "fr": "et qu'on arrête de refaire le débat dans sa tête.",
+  "en": "and stop rerunning the debate in our head.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Certaines personnes ont ce calme",
+  "en": "Some people have that calm"
+ },
+ {
+  "who": "mat",
+  "fr": "dans leur façon d'écouter.",
+  "en": "in the way they listen."
+ },
+ {
+  "who": "mat",
+  "fr": "Elles laissent finir une phrase,",
+  "en": "They let a sentence finish,"
+ },
+ {
+  "who": "mat",
+  "fr": "et même si on ne saurait pas dire pourquoi,",
+  "en": "and even if you couldn't say why,"
+ },
+ {
+  "who": "mat",
+  "fr": "ça se sent.",
+  "en": "you can feel it."
+ },
+ {
+  "who": "lea",
+  "fr": "Exactement.",
+  "en": "Exactly."
+ },
+ {
+  "who": "lea",
+  "fr": "Leur silence parle plus fort que le bruit.",
+  "en": "Their silence speaks louder than noise."
+ },
+ {
+  "who": "mat",
+  "fr": "La paix se sent.",
+  "en": "Peace can be felt."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle n'a rien à prouver.",
+  "en": "It has nothing to prove."
+ },
+ {
+  "who": "lea",
+  "fr": "Si on revient à ton siège de salle de sport,",
+  "en": "If we go back to your gym seat,",
+  "board": {
+   "mode": "mindmap",
+   "bg": "liege",
+   "word": "le silence",
+   "items": [
+    {
+     "text": "finir sa série",
+     "at": 3
+    },
+    {
+     "text": "laisser finir la lecture",
+     "at": 5
+    },
+    {
+     "text": "garder son jeudi soir",
+     "at": 8
+    },
+    {
+     "text": "laisser une dispute retomber",
+     "at": 10
+    },
+    {
+     "text": "donner du temps à un projet",
+     "at": 11
+    }
+   ]
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "au début tu avais des spectateurs dans la tête.",
+  "en": "at first you had spectators in your head."
+ },
+ {
+  "who": "lea",
+  "fr": "À la fin, tu avais les mains sur la machine",
+  "en": "At the end, you had your hands on the machine"
+ },
+ {
+  "who": "lea",
+  "fr": "et une série à terminer.",
+  "en": "and a set to finish."
+ },
+ {
+  "who": "mat",
+  "fr": "Et toi, au bureau,",
+  "en": "And you, at the office,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu as laissé une collègue finir sa lecture.",
+  "en": "let a colleague finish reading."
+ },
+ {
+  "who": "mat",
+  "fr": "Ensuite, au téléphone,",
+  "en": "Then, on the phone,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu as dit quand tu étais disponible",
+  "en": "you said when you were available"
+ },
+ {
+  "who": "mat",
+  "fr": "et tu as gardé ton jeudi soir.",
+  "en": "and kept your Thursday evening."
+ },
+ {
+  "who": "lea",
+  "fr": "Voilà. On peut aussi",
+  "en": "That's it. We can also"
+ },
+ {
+  "who": "lea",
+  "fr": "laisser une petite dispute retomber,",
+  "en": "let a small argument die down,"
+ },
+ {
+  "who": "lea",
+  "fr": "donner du temps à un projet avant d'en parler",
+  "en": "give a project time before talking about it"
+ },
+ {
+  "who": "lea",
+  "fr": "et laisser les gens s'habituer",
+  "en": "and let people get used"
+ },
+ {
+  "who": "lea",
+  "fr": "à la personne qu'on devient.",
+  "en": "to the person we're becoming.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, s'habituer prend du temps des deux côtés.",
+  "en": "Yes, getting used to it takes time on both sides."
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, j'apprends encore à mettre ma veste",
+  "en": "I'm still learning to put my jacket on"
+ },
+ {
+  "who": "mat",
+  "fr": "sans faire un discours d'adieu.",
+  "en": "without making a farewell speech.",
+  "emote": "rire",
+  "react": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Et toi qui écoutes,",
+  "en": "And you who are listening,"
+ },
+ {
+  "who": "lea",
+  "fr": "si tu veux essayer demain,",
+  "en": "if you want to try tomorrow,"
+ },
+ {
+  "who": "lea",
+  "fr": "choisis un seul moment.",
+  "en": "choose just one moment."
+ },
+ {
+  "who": "lea",
+  "fr": "Avant de répondre,",
+  "en": "Before you answer,"
+ },
+ {
+  "who": "lea",
+  "fr": "prends le temps d'une respiration",
+  "en": "take the time for one breath"
+ },
+ {
+  "who": "lea",
+  "fr": "et demande-toi",
+  "en": "and ask yourself"
+ },
+ {
+  "who": "lea",
+  "fr": "« Qu'est-ce que je veux vraiment dire ? »",
+  "en": "\"What do I really want to say?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Parfois, tu vas trouver une phrase très claire.",
+  "en": "Sometimes, you'll find a very clear sentence."
+ },
+ {
+  "who": "mat",
+  "fr": "Parfois, tu vas reprendre",
+  "en": "Sometimes, you'll go back"
+ },
+ {
+  "who": "mat",
+  "fr": "ce que tu étais en train de faire,",
+  "en": "to what you were doing,"
+ },
+ {
+  "who": "mat",
+  "fr": "et ça te suffira.",
+  "en": "and that'll be enough."
+ },
+ {
+  "who": "lea",
+  "fr": "Le silence n'est pas un vide.",
+  "en": "Silence isn't emptiness."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est de la clarté.",
+  "en": "It's clarity."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est de la force.",
+  "en": "It's strength."
+ },
+ {
+  "who": "mat",
+  "fr": "Et c'est le point de départ de la vraie confiance.",
+  "en": "And it's where real confidence starts."
+ },
+ {
+  "who": "mat",
+  "fr": "Le silence et la concentration",
+  "en": "Silence and focus"
+ },
+ {
+  "who": "mat",
+  "fr": "sont des super-pouvoirs, même en chaussons.",
+  "en": "are superpowers, even in slippers."
+ },
+ {
+  "who": "lea",
+  "fr": "Même en chaussons, mon ami.",
+  "en": "Even in slippers, my friend.",
+  "emote": "coeur"
+ },
+ {
+  "who": "lea",
+  "fr": "Tu n'as pas toujours besoin de te justifier.",
+  "en": "You don't always need to justify yourself."
+ },
+ {
+  "who": "mat",
+  "fr": "On y va pour le Wort-Tour ?",
+  "en": "Shall we go for the Wort-Tour?"
+ },
+ {
+  "who": "mat",
+  "fr": "Si tu peux parler là où tu es,",
+  "en": "If you can talk where you are,"
+ },
+ {
+  "who": "mat",
+  "fr": "répète après nous.",
+  "en": "repeat after us."
+ },
+ {
+  "who": "mat",
+  "fr": "Si tu es dans le métro,",
+  "en": "If you're on the metro,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu peux le faire dans ta tête.",
+  "en": "you can do it in your head."
+ },
+ {
+  "who": "lea",
+  "fr": "Premier mot, « juger ».",
+  "en": "First word, \"juger\" (to judge)."
+ },
+ {
+  "who": "lea",
+  "fr": "Quand tu juges quelqu'un,",
+  "en": "When you judge someone,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu te fais une opinion sur lui,",
+  "en": "you form an opinion about them,"
+ },
+ {
+  "who": "lea",
+  "fr": "parfois avant de bien le connaître.",
+  "en": "sometimes before really knowing them."
+ },
+ {
+  "who": "mat",
+  "fr": "« J'avais peur qu'on me juge",
+  "en": "\"I was afraid of being judged"
+ },
+ {
+  "who": "mat",
+  "fr": "à la salle de sport. »",
+  "en": "at the gym.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Écoute le petit bout « qu'on me juge ».",
+  "en": "Listen to the little bit \"qu'on me juge\"."
+ },
+ {
+  "who": "lea",
+  "fr": "À toi. « J'avais peur qu'on me juge. »",
+  "en": "Your turn. \"I was afraid of being judged.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Prends une seconde et redis-le à ton rythme.",
+  "en": "Take a second and say it again at your pace."
+ },
+ {
+  "who": "mat",
+  "fr": "Deuxième mot, « projecteur ».",
+  "en": "Second word, \"projecteur\" (spotlight)."
+ },
+ {
+  "who": "mat",
+  "fr": "Au théâtre, c'est une lampe puissante",
+  "en": "In a theatre, it's a powerful lamp"
+ },
+ {
+  "who": "mat",
+  "fr": "qui éclaire une personne",
+  "en": "that lights up a person"
+ },
+ {
+  "who": "mat",
+  "fr": "ou une partie de la scène.",
+  "en": "or part of the stage."
+ },
+ {
+  "who": "lea",
+  "fr": "« Le projecteur éclaire la chanteuse. »",
+  "en": "\"The spotlight lights up the singer.\""
+ }
+]
