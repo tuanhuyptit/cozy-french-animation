@@ -1,0 +1,528 @@
+[
+ {
+  "who": "lea",
+  "fr": "Oui, par réflexe.",
+  "en": "Yes, out of reflex.",
+  "emote": "gene"
+ },
+ {
+  "who": "lea",
+  "fr": "Puis je lui ai dit « J'étais déçue au début,",
+  "en": "Then I told him \"I was disappointed at first,"
+ },
+ {
+  "who": "lea",
+  "fr": "et je crois que je le suis encore un peu.",
+  "en": "and I think I still am a little."
+ },
+ {
+  "who": "lea",
+  "fr": "Je suis contente pour toi,",
+  "en": "I'm happy for you,"
+ },
+ {
+  "who": "lea",
+  "fr": "laisse-moi juste digérer mon mail ».",
+  "en": "just let me digest my email\"."
+ },
+ {
+  "who": "mat",
+  "fr": "« Digérer mon mail », c'est bien dit.",
+  "en": "\"Digest my email\", nicely put.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Et après avoir raccroché, tu as fait quoi ?",
+  "en": "And after hanging up, what did you do?"
+ },
+ {
+  "who": "lea",
+  "fr": "Je suis restée dans ma cuisine",
+  "en": "I stayed in my kitchen"
+ },
+ {
+  "who": "lea",
+  "fr": "à regarder mon café refroidir.",
+  "en": "watching my coffee go cold."
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais envie de manger",
+  "en": "I felt like eating"
+ },
+ {
+  "who": "lea",
+  "fr": "des cornflakes directement dans la boîte",
+  "en": "cornflakes straight out of the box"
+ },
+ {
+  "who": "lea",
+  "fr": "et de râler parce que la vie était injuste.",
+  "en": "and grumbling because life was unfair."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah.",
+  "en": "Ah."
+ },
+ {
+  "who": "mat",
+  "fr": "Le genre de matin où même sortir un bol",
+  "en": "The kind of morning where even getting out a bowl",
+  "illus": "repas",
+  "label": "un bol"
+ },
+ {
+  "who": "mat",
+  "fr": "ressemble à une décision de carrière.",
+  "en": "feels like a career decision.",
+  "react": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Exactement.",
+  "en": "Exactly."
+ },
+ {
+  "who": "lea",
+  "fr": "Et c'est de là que je partirais",
+  "en": "And that's where I'd start"
+ },
+ {
+  "who": "lea",
+  "fr": "pour la première habitude,",
+  "en": "for the first habit,"
+ },
+ {
+  "who": "lea",
+  "fr": "parce que ce moment-là, il m'a fait du bien.",
+  "en": "because that moment did me good."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, et en parlant de ce moment,",
+  "en": "Yes, and speaking of that moment,",
+  "board": {
+   "mode": "word",
+   "bg": "liege",
+   "note": "= revenir sans cesse à « pourquoi moi ? »"
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "[« s'apitoyer sur son sort »,]",
+  "en": "\"feeling sorry for yourself\""
+ },
+ {
+  "who": "mat",
+  "fr": "c'est revenir sans cesse",
+  "en": "means coming back again and again"
+ },
+ {
+  "who": "mat",
+  "fr": "à « pourquoi ça tombe toujours sur moi ? ».",
+  "en": "to \"why does it always happen to me?\".",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Ta matinée avec les cornflakes",
+  "en": "Your cornflakes morning,"
+ },
+ {
+  "who": "mat",
+  "fr": "a duré combien de temps ?",
+  "en": "how long did it last?"
+ },
+ {
+  "who": "lea",
+  "fr": "Jusqu'au milieu de l'après-midi",
+  "en": "Until the middle of the afternoon"
+ },
+ {
+  "who": "lea",
+  "fr": "si on compte la partie où je me suis mise",
+  "en": "if you count the part where I started"
+ },
+ {
+  "who": "lea",
+  "fr": "à regarder les photos de mes anciens collègues.",
+  "en": "looking at photos of my former colleagues."
+ },
+ {
+  "who": "lea",
+  "fr": "Chaque promotion me semblait être une preuve",
+  "en": "Every promotion seemed like proof"
+ },
+ {
+  "who": "lea",
+  "fr": "que moi, j'étais en retard.",
+  "en": "that I was falling behind."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah oui. Et à quel moment tu as senti",
+  "en": "Ah yes. And when did you feel"
+ },
+ {
+  "who": "mat",
+  "fr": "que regarder tout ça",
+  "en": "that looking at all that"
+ },
+ {
+  "who": "mat",
+  "fr": "te faisait tourner en rond ?",
+  "en": "was making you go round in circles?"
+ },
+ {
+  "who": "lea",
+  "fr": "Quand j'ai relu un message de ma mère",
+  "en": "When I reread a message from my mother"
+ },
+ {
+  "who": "lea",
+  "fr": "qui me demandait juste si j'avais pris un café.",
+  "en": "just asking if I'd had a coffee."
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais presque envie de lui répondre",
+  "en": "I almost wanted to answer her"
+ },
+ {
+  "who": "lea",
+  "fr": "avec la liste complète de mes malheurs,",
+  "en": "with the full list of my woes,"
+ },
+ {
+  "who": "lea",
+  "fr": "alors qu'elle me proposait",
+  "en": "when she was suggesting"
+ },
+ {
+  "who": "lea",
+  "fr": "de descendre prendre l'air.",
+  "en": "I go down for some fresh air."
+ },
+ {
+  "who": "mat",
+  "fr": "« La liste complète », je vois.",
+  "en": "\"The full list\", I see.",
+  "emote": "idee"
+ },
+ {
+  "who": "mat",
+  "fr": "Qu'est-ce que tu lui as dit finalement ?",
+  "en": "What did you tell her in the end?"
+ },
+ {
+  "who": "lea",
+  "fr": "« J'ai eu une mauvaise nouvelle.",
+  "en": "\"I got some bad news."
+ },
+ {
+  "who": "lea",
+  "fr": "Je te raconte en marchant ? »",
+  "en": "Can I tell you while we walk?\""
+ },
+ {
+  "who": "lea",
+  "fr": "On a fait le tour du quartier",
+  "en": "We walked around the neighbourhood"
+ },
+ {
+  "who": "lea",
+  "fr": "et je suis rentrée avec la même déception,",
+  "en": "and I came back with the same disappointment,"
+ },
+ {
+  "who": "lea",
+  "fr": "mais aussi l'envie de préparer",
+  "en": "but also feeling like making"
+ },
+ {
+  "who": "lea",
+  "fr": "quelque chose pour le dîner.",
+  "en": "something for dinner."
+ },
+ {
+  "who": "mat",
+  "fr": "Attends, quelqu'un pourrait entendre",
+  "en": "Wait, someone might hear"
+ },
+ {
+  "who": "mat",
+  "fr": "« arrête de te plaindre »",
+  "en": "\"stop complaining\""
+ },
+ {
+  "who": "mat",
+  "fr": "et se sentir encore plus mal.",
+  "en": "and feel even worse."
+ },
+ {
+  "who": "mat",
+  "fr": "Parfois, une déception te suit plusieurs jours,",
+  "en": "Sometimes a disappointment follows you for days,"
+ },
+ {
+  "who": "mat",
+  "fr": "même si tu fais tout pour avancer.",
+  "en": "even if you do everything to move on."
+ },
+ {
+  "who": "lea",
+  "fr": "Bien. J'attendais ça.",
+  "en": "Good. I was waiting for that.",
+  "emote": "idee"
+ },
+ {
+  "who": "lea",
+  "fr": "Tu peux être triste aussi longtemps",
+  "en": "You can be sad for as long"
+ },
+ {
+  "who": "lea",
+  "fr": "que tu en as besoin",
+  "en": "as you need to"
+ },
+ {
+  "who": "lea",
+  "fr": "et remarquer quand une pensée",
+  "en": "and notice when a thought"
+ },
+ {
+  "who": "lea",
+  "fr": "te ramène toujours au même endroit.",
+  "en": "always brings you back to the same place."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est l'image de la tente.",
+  "en": "It's the image of the tent."
+ },
+ {
+  "who": "mat",
+  "fr": "Il y a une grande différence",
+  "en": "There's a big difference"
+ },
+ {
+  "who": "mat",
+  "fr": "entre être triste un après-midi",
+  "en": "between being sad for an afternoon"
+ },
+ {
+  "who": "mat",
+  "fr": "et construire une tente",
+  "en": "and pitching a tent"
+ },
+ {
+  "who": "mat",
+  "fr": "dans cette tristesse et y vivre.",
+  "en": "in that sadness and living in it."
+ },
+ {
+  "who": "lea",
+  "fr": "Si tu te sens [découragé] en français",
+  "en": "If you feel discouraged in French"
+ },
+ {
+  "who": "lea",
+  "fr": "après une conversation difficile,",
+  "en": "after a hard conversation,"
+ },
+ {
+  "who": "lea",
+  "fr": "essaie de dire « Aujourd'hui,",
+  "en": "try saying \"Today,",
+  "board": {
+   "mode": "fill",
+   "bg": "carnet",
+   "sentence": "Aujourd'hui, je n'ai pas trouvé mes ___.",
+   "answer": "mots",
+   "hint": "trouver ses mots",
+   "en": "Today, I couldn't find my words.",
+   "reveal": 1
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "je n'ai pas trouvé mes mots.",
+  "en": "I couldn't find my words."
+ },
+ {
+  "who": "lea",
+  "fr": "Demain, je vais reprendre une seule phrase ».",
+  "en": "Tomorrow, I'll pick up just one sentence\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Une seule phrase,",
+  "en": "Just one sentence"
+ },
+ {
+  "who": "mat",
+  "fr": "ça suffit pour rouvrir la porte.",
+  "en": "is enough to reopen the door."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu peux être triste sans planter ta tente.",
+  "en": "You can be sad without pitching your tent.",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Et ça me fait penser à ces journées",
+  "en": "And that makes me think of those days"
+ },
+ {
+  "who": "lea",
+  "fr": "où une seule remarque décide de tout.",
+  "en": "when one single remark decides everything."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu m'avais raconté un truc là-dessus,",
+  "en": "You told me something about that"
+ },
+ {
+  "who": "lea",
+  "fr": "après une réunion.",
+  "en": "after a meeting."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. J'avais passé la matinée",
+  "en": "Yes. I'd spent the morning"
+ },
+ {
+  "who": "mat",
+  "fr": "à préparer un document au bureau,",
+  "en": "preparing a document at the office,",
+  "illus": "travail",
+  "label": "au bureau"
+ },
+ {
+  "who": "mat",
+  "fr": "et un collègue a dit",
+  "en": "and a colleague said"
+ },
+ {
+  "who": "mat",
+  "fr": "« C'est un peu brouillon »",
+  "en": "\"It's a bit messy\""
+ },
+ {
+  "who": "mat",
+  "fr": "au moment où je lui ai tendu la première page.",
+  "en": "just as I handed him the first page."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, « un peu brouillon ».",
+  "en": "Ah, \"a bit messy\".",
+  "emote": "question"
+ },
+ {
+  "who": "lea",
+  "fr": "Il t'a montré un passage en particulier ?",
+  "en": "Did he show you a specific part?"
+ },
+ {
+  "who": "mat",
+  "fr": "Sur le moment, je n'ai même pas demandé.",
+  "en": "At the time, I didn't even ask."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai [hoché la tête]",
+  "en": "I nodded"
+ },
+ {
+  "who": "mat",
+  "fr": "et je suis parti me faire un café",
+  "en": "and went off to make myself a coffee"
+ },
+ {
+  "who": "mat",
+  "fr": "avec toute la dignité d'un homme",
+  "en": "with all the dignity of a man"
+ },
+ {
+  "who": "mat",
+  "fr": "qui vient de mettre du sel dans sa tasse.",
+  "en": "who just put salt in his cup."
+ },
+ {
+  "who": "lea",
+  "fr": "Attends, le sel,",
+  "en": "Wait, the salt,"
+ },
+ {
+  "who": "lea",
+  "fr": "c'est pour l'image ou tu l'as vraiment fait ?",
+  "en": "is that a figure of speech or did you really do it?"
+ },
+ {
+  "who": "mat",
+  "fr": "Pour l'image. Dans la vraie vie,",
+  "en": "Figure of speech. In real life,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'ai oublié de mettre une tasse sous la machine,",
+  "en": "I forgot to put a cup under the machine,"
+ },
+ {
+  "who": "mat",
+  "fr": "ce qui a confirmé à mes yeux",
+  "en": "which confirmed in my eyes"
+ },
+ {
+  "who": "mat",
+  "fr": "que la journée entière était ratée.",
+  "en": "that the whole day was ruined."
+ },
+ {
+  "who": "lea",
+  "fr": "La journée entière, à cause d'un commentaire.",
+  "en": "The whole day, because of one comment."
+ },
+ {
+  "who": "lea",
+  "fr": "Et comment tu as découvert",
+  "en": "And how did you find out"
+ },
+ {
+  "who": "lea",
+  "fr": "ce qu'il voulait dire ?",
+  "en": "what he meant?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je suis retourné le voir avec la page",
+  "en": "I went back to see him with the page"
+ },
+ {
+  "who": "mat",
+  "fr": "et j'ai demandé",
+  "en": "and asked"
+ },
+ {
+  "who": "mat",
+  "fr": "« Qu'est-ce qui t'a paru brouillon ? »",
+  "en": "\"What seemed messy to you?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Il m'a montré deux chiffres",
+  "en": "He showed me two numbers"
+ },
+ {
+  "who": "mat",
+  "fr": "qui n'avaient pas de légende.",
+  "en": "that didn't have a caption."
+ }
+]

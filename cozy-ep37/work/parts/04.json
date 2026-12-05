@@ -1,0 +1,532 @@
+[
+ {
+  "who": "lea",
+  "fr": "Et tu as pu te faire un avis",
+  "en": "And you could make up your mind"
+ },
+ {
+  "who": "lea",
+  "fr": "après la première bouchée.",
+  "en": "after the first bite."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Après, il y a des changements",
+  "en": "Yes. Of course, some changes"
+ },
+ {
+  "who": "mat",
+  "fr": "qui prennent plus de cinq secondes, évidemment.",
+  "en": "take more than five seconds."
+ },
+ {
+  "who": "mat",
+  "fr": "Pour les petits, ce qui m'aide,",
+  "en": "For the small ones, what helps me"
+ },
+ {
+  "who": "mat",
+  "fr": "c'est d'ouvrir la porte comme on entrouvre",
+  "en": "is opening the door the way you open"
+ },
+ {
+  "who": "mat",
+  "fr": "une fenêtre pour voir quel air il fait dehors.",
+  "en": "a window a crack to see what it's like outside."
+ },
+ {
+  "who": "lea",
+  "fr": "Si tu es habitué",
+  "en": "If you're used"
+ },
+ {
+  "who": "lea",
+  "fr": "à une seule voix en français,",
+  "en": "to only one voice in French,"
+ },
+ {
+  "who": "lea",
+  "fr": "écoute trente secondes d'une autre voix.",
+  "en": "listen to thirty seconds of another voice."
+ },
+ {
+  "who": "lea",
+  "fr": "Choisis une phrase que tu as comprise",
+  "en": "Pick a sentence you understood"
+ },
+ {
+  "who": "lea",
+  "fr": "et dis-la à ton tour.",
+  "en": "and say it yourself."
+ },
+ {
+  "who": "mat",
+  "fr": "Une phrase, et tu vois comment ça se passe.",
+  "en": "One sentence, and you see how it goes."
+ },
+ {
+  "who": "mat",
+  "fr": "Goûte avant de râler.",
+  "en": "Taste before you grumble.",
+  "emote": "rire",
+  "react": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Et parfois, le changement que tu veux essayer,",
+  "en": "And sometimes, the change you want to try"
+ },
+ {
+  "who": "lea",
+  "fr": "c'est une nouvelle réponse à une vieille question.",
+  "en": "is a new answer to an old question."
+ },
+ {
+  "who": "lea",
+  "fr": "Est-ce que tu dis toujours oui",
+  "en": "Do you always say yes"
+ },
+ {
+  "who": "lea",
+  "fr": "avant d'avoir regardé ton agenda ?",
+  "en": "before looking at your calendar?",
+  "illus": "rendezvous",
+  "label": "ton agenda"
+ },
+ {
+  "who": "mat",
+  "fr": "Pas toujours.",
+  "en": "Not always."
+ },
+ {
+  "who": "mat",
+  "fr": "Disons que dimanche, un ami m'a demandé",
+  "en": "Let's say on Sunday, a friend asked me"
+ },
+ {
+  "who": "mat",
+  "fr": "de l'aider à déménager un canapé",
+  "en": "to help him move a sofa"
+ },
+ {
+  "who": "mat",
+  "fr": "et j'ai répondu « Bien sûr » avant même",
+  "en": "and I said \"Of course\" before I even"
+ },
+ {
+  "who": "mat",
+  "fr": "de savoir dans quel appartement il habitait.",
+  "en": "knew which apartment he lived in."
+ },
+ {
+  "who": "lea",
+  "fr": "Attends,",
+  "en": "Wait,"
+ },
+ {
+  "who": "lea",
+  "fr": "il a donné l'adresse après ton oui ?",
+  "en": "he gave you the address after your yes?"
+ },
+ {
+  "who": "lea",
+  "fr": "Et toi, tu avais déjà prévu quoi ce dimanche ?",
+  "en": "And you, what had you already planned that Sunday?"
+ },
+ {
+  "who": "mat",
+  "fr": "Un déjeuner en famille",
+  "en": "A family lunch"
+ },
+ {
+  "who": "mat",
+  "fr": "et mon pain au levain à sortir du four.",
+  "en": "and my sourdough bread to take out of the oven."
+ },
+ {
+  "who": "mat",
+  "fr": "Dans ma première version du programme,",
+  "en": "In my first version of the schedule,"
+ },
+ {
+  "who": "mat",
+  "fr": "le canapé pouvait tenir",
+  "en": "the sofa could fit"
+ },
+ {
+  "who": "mat",
+  "fr": "entre le four et le fromage.",
+  "en": "between the oven and the cheese."
+ },
+ {
+  "who": "lea",
+  "fr": "Entre le four et le fromage.",
+  "en": "Between the oven and the cheese."
+ },
+ {
+  "who": "lea",
+  "fr": "Et à quel moment tu as regardé l'adresse ?",
+  "en": "And when did you look at the address?"
+ },
+ {
+  "who": "mat",
+  "fr": "Quand il a ajouté « Il faut être trois,",
+  "en": "When he added \"It takes three people,"
+ },
+ {
+  "who": "mat",
+  "fr": "il y a quatre étages ».",
+  "en": "there are four floors\"."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai regardé le trajet et j'ai compris",
+  "en": "I looked at the route and realised"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'il aurait fallu traverser la ville",
+  "en": "I would have had to cross the city"
+ },
+ {
+  "who": "mat",
+  "fr": "deux fois sans jamais m'asseoir.",
+  "en": "twice without ever sitting down."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah oui.",
+  "en": "Ah yes."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu lui as dit quoi,",
+  "en": "What did you tell him"
+ },
+ {
+  "who": "lea",
+  "fr": "une fois que tu as ouvert ton agenda ?",
+  "en": "once you'd opened your calendar?"
+ },
+ {
+  "who": "mat",
+  "fr": "« Désolé, j'ai répondu trop vite.",
+  "en": "\"Sorry, I answered too fast."
+ },
+ {
+  "who": "mat",
+  "fr": "Dimanche, je ne peux pas.",
+  "en": "I can't make it on Sunday."
+ },
+ {
+  "who": "mat",
+  "fr": "Je peux t'aider",
+  "en": "I can help you"
+ },
+ {
+  "who": "mat",
+  "fr": "à préparer les cartons samedi. »",
+  "en": "pack the boxes on Saturday.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Et lui, il a fait quoi",
+  "en": "And what did he do"
+ },
+ {
+  "who": "lea",
+  "fr": "de ton changement de programme ?",
+  "en": "with your change of plans?"
+ },
+ {
+  "who": "mat",
+  "fr": "Il a appelé sa cousine.",
+  "en": "He called his cousin."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle habitait dans la rue d'à côté",
+  "en": "She lived on the next street"
+ },
+ {
+  "who": "mat",
+  "fr": "et elle avait déjà proposé son aide.",
+  "en": "and had already offered to help."
+ },
+ {
+  "who": "lea",
+  "fr": "Exactement. Dire oui à tout,",
+  "en": "Exactly. Saying yes to everything"
+ },
+ {
+  "who": "lea",
+  "fr": "c'est distribuer des places à table",
+  "en": "is handing out seats at the table"
+ },
+ {
+  "who": "lea",
+  "fr": "et oublier de garder une chaise pour toi.",
+  "en": "and forgetting to keep a chair for yourself."
+ },
+ {
+  "who": "mat",
+  "fr": "Et si tu hésites à refuser en français,",
+  "en": "And if you hesitate to say no in French,"
+ },
+ {
+  "who": "mat",
+  "fr": "essaie « Je regarde et je te redis »",
+  "en": "try \"Let me check and get back to you\"",
+  "board": {
+   "mode": "steps",
+   "bg": "carnet",
+   "title": "Dire non poliment",
+   "items": [
+    {
+     "text": "« Je regarde et je te redis »",
+     "at": 0
+    },
+    {
+     "text": "« Merci d'avoir pensé à moi… »",
+     "at": 2
+    },
+    {
+     "text": "« J'ai répondu trop vite »",
+     "at": 5
+    }
+   ]
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "avant de t'engager,",
+  "en": "before committing,"
+ },
+ {
+  "who": "mat",
+  "fr": "ou « Merci d'avoir pensé à moi,",
+  "en": "or \"Thanks for thinking of me,"
+ },
+ {
+  "who": "mat",
+  "fr": "je ne peux pas cette fois ».",
+  "en": "I can't this time\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui, et si tu as déjà dit oui,",
+  "en": "Yes, and if you've already said yes,"
+ },
+ {
+  "who": "lea",
+  "fr": "« j'ai répondu trop vite » est une phrase entière.",
+  "en": "\"I answered too fast\" is a full sentence."
+ },
+ {
+  "who": "lea",
+  "fr": "Un non poli peut faire du bien aux deux.",
+  "en": "A polite no can do both people good.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Et après avoir envoyé ton non poli,",
+  "en": "And after sending your polite no,"
+ },
+ {
+  "who": "mat",
+  "fr": "il reste parfois le débat de minuit.",
+  "en": "sometimes there's still the midnight debate.",
+  "emote": "coeur"
+ },
+ {
+  "who": "mat",
+  "fr": "Tu connais cette petite séance",
+  "en": "You know that little session"
+ },
+ {
+  "who": "mat",
+  "fr": "où ton cerveau ressort",
+  "en": "where your brain digs up"
+ },
+ {
+  "who": "mat",
+  "fr": "une phrase d'il y a trois jours ?",
+  "en": "a sentence from three days ago?"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. À un dîner entre amis,",
+  "en": "Yes. At a dinner with friends,",
+  "illus": "amis",
+  "label": "un dîner entre amis"
+ },
+ {
+  "who": "lea",
+  "fr": "on discutait d'un film",
+  "en": "we were discussing a film"
+ },
+ {
+  "who": "lea",
+  "fr": "et j'ai [coupé la parole] à une amie",
+  "en": "and I cut off a friend"
+ },
+ {
+  "who": "lea",
+  "fr": "juste au moment où elle posait son verre de vin.",
+  "en": "just as she was putting down her glass of wine."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle a repris sa phrase après,",
+  "en": "She picked up her sentence afterwards,"
+ },
+ {
+  "who": "lea",
+  "fr": "et moi j'ai gardé la scène en tête",
+  "en": "but I kept the scene in my head"
+ },
+ {
+  "who": "lea",
+  "fr": "jusqu'au mercredi.",
+  "en": "until Wednesday.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "Ah.",
+  "en": "Ah."
+ },
+ {
+  "who": "mat",
+  "fr": "Qu'est-ce qu'elle essayait de raconter",
+  "en": "What was she trying to tell"
+ },
+ {
+  "who": "mat",
+  "fr": "quand tu l'as interrompue ?",
+  "en": "when you interrupted her?"
+ },
+ {
+  "who": "lea",
+  "fr": "Un souvenir avec son père",
+  "en": "A memory of her father"
+ },
+ {
+  "who": "lea",
+  "fr": "qui expliquait pourquoi elle aimait le film.",
+  "en": "that explained why she loved the film."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, je voulais défendre",
+  "en": "Me, I wanted to defend"
+ },
+ {
+  "who": "lea",
+  "fr": "mon avis très urgent",
+  "en": "my very urgent opinion"
+ },
+ {
+  "who": "lea",
+  "fr": "sur la longueur du [générique.]",
+  "en": "on the length of the credits."
+ },
+ {
+  "who": "mat",
+  "fr": "Le générique.",
+  "en": "The credits."
+ },
+ {
+  "who": "mat",
+  "fr": "Et dans la version de minuit,",
+  "en": "And in the midnight version,"
+ },
+ {
+  "who": "mat",
+  "fr": "est-ce que tu finissais par l'écouter ?",
+  "en": "did you end up listening to her?"
+ },
+ {
+  "who": "lea",
+  "fr": "Non, je trouvais surtout",
+  "en": "No, mostly I found"
+ },
+ {
+  "who": "lea",
+  "fr": "de meilleures excuses pour avoir parlé.",
+  "en": "better excuses for having talked."
+ },
+ {
+  "who": "lea",
+  "fr": "Au bout de la troisième nuit,",
+  "en": "By the third night,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'aurais presque pu enregistrer",
+  "en": "I could almost have recorded"
+ },
+ {
+  "who": "lea",
+  "fr": "le commentaire audio du dîner.",
+  "en": "the audio commentary of the dinner."
+ },
+ {
+  "who": "mat",
+  "fr": "Je vois. Qu'est-ce qui a changé",
+  "en": "I see. What changed"
+ },
+ {
+  "who": "mat",
+  "fr": "quand tu lui en as vraiment parlé ?",
+  "en": "when you actually talked to her about it?"
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai dit « Je t'ai coupé la parole",
+  "en": "I said \"I cut you off"
+ },
+ {
+  "who": "lea",
+  "fr": "l'autre soir, j'aurais aimé entendre la fin ».",
+  "en": "the other night, I'd love to hear the end\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle m'a envoyé un vocal",
+  "en": "She sent me a voice message"
+ },
+ {
+  "who": "lea",
+  "fr": "et j'ai enfin entendu son histoire.",
+  "en": "and I finally heard her story."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, et « ressasser »,",
+  "en": "Yes, and \"ressasser\""
+ },
+ {
+  "who": "mat",
+  "fr": "c'est repasser la même scène en boucle.",
+  "en": "means replaying the same scene on a loop."
+ },
+ {
+  "who": "mat",
+  "fr": "Comme appuyer sur « replay »",
+  "en": "Like pressing \"replay\"",
+  "illus": "musique",
+  "label": "une chanson"
+ },
+ {
+  "who": "mat",
+  "fr": "pour une chanson que tu n'aimes même pas.",
+  "en": "on a song you don't even like."
+ },
+ {
+  "who": "lea",
+  "fr": "Je crois que notre culture du débat",
+  "en": "I think our culture of debate"
+ }
+]

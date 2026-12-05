@@ -416,6 +416,16 @@ const CORSE = `M${MX(9.4).toFixed(0)} ${MY(43.0).toFixed(0)} L${MX(9.55).toFixed
 //         draft {to?, msgs: [text | {text, who?, c?, w?}] (0–2), text, typeAt?: {c,w}, saveAt?: {c,w}, folder?: "Brouillons", reply?: {text, who?, c?, w?}, title?, label?} group chat on a phone: my answer types itself;
 //               saveAt = it folds into a "Brouillons" card, ➤ greys; reply = someone else's message lands (life goes on)
 //         Icons "k:" new: frigo buche graine
+// force mentale kit (2026-12-04, ep37 — 12 things mentally strong people don't do):
+//         remote {channels: [text | {text, icon?, c?, w?}] (1–5), holder?, holderTag?, takeAt?: {c,w}, mine?: text | {text, icon?}, pocket?, title?, label?} the remote of my mood in someone else's hand:
+//               each press = click + static + next channel on the TV; takeAt = remote flies into "ma poche", TV shows `mine` ✓
+//         honk {honks: [text | {text, c?, w?}] (1–4), letAt?: {c,w}, exit?, me?, title?, label?} traffic jam: horn bubbles « TUUUT ! » shake, nothing moves; letAt = bubbles go, arrow into a side street, my car takes it
+//         pie {slices: [text | {text, c?, w?}] (1–5), moreAt?: {c,w}, moreText?, title?, label?} a pizza in 6 slices, each taken (slides out + who); moreAt = more pizzas pop all around
+//         seats {chairs?: 4–8 (6), guests: [text | {text, c?, w?}] (1–chairs−1), keepAt?: {c,w}, keepText?: "moi", title?, label?} table from above: each yes = name card + plate on a chair; keepAt = next chair pulled back for me + heart
+//         detour {goal?, me?, block?: "Route barrée", blockAt?: {c,w}, signs: [text | {text, c?, w?}] (0–3), endText?, endAt?, title?, label?} road to a flag: barrier drops, car stops; green detour drawn, signs pop, car follows it to the flag ✓
+//         oven {items: [text | {text, icon?, c?, w?}] (1–4), bakeAt?: {c,w}, waitText?, doneAt?: {c,w}, doneText?: "C'est prêt !", title?, label?} ingredients drop in a bowl; bake = bowl into the oven, glow, timer, cake rises; done = ding + steaming cake + stamp
+//         steer {riders: [text | {text, face?: "x:e-…", c?, w?}] (1–3), driver?: "moi", song?: text | {text, c?, w?}, title?, label?} side view of a car driving: emotions climb into the back seats; song = notes out of the window; I keep the wheel
+//         tent {steps: [text | {text, c?, w?}] (1–4), home?: "chez moi", leaveAt?: {c,w}, leaveText?, title?, label?} grey rain cloud: each thought builds the tent (poles → canvas → door → doormat); leaveAt = it folds, my bag walks the path to the sun
 // Icons everywhere: demo ILLUS names · "b:<books icon>" · "x:<drawing>" from data/excalidraw/names.json (emoji faces e-*,
 //         objects: laptop smartphone clock calendar mail home basket alarm bell pencil letter parcel microphone headphones flag target…) · or a character.
 // Every drawing is traced (drawn on) when it appears; boxes have rough.js sketchy frames and "boil" (re-pose by ~1 px every 0.1 s).
@@ -433,7 +443,8 @@ export const BEATS = ['face', 'hold', 'drop', 'bob', 'work', 'walk', 'droop', 'b
   'habitloop', 'streak', 'growth', 'sprout', 'focus', 'handoff',
   'route', 'lids', 'thread', 'fallback', 'unplug', 'buffer',
   'film', 'inspect', 'tabs', 'rewind', 'triage',
-  'gap', 'shield', 'fire', 'seedling', 'hum', 'draft'];
+  'gap', 'shield', 'fire', 'seedling', 'hum', 'draft',
+  'remote', 'honk', 'pie', 'seats', 'detour', 'oven', 'steer', 'tent'];
 
 
 // ctx: { chunks, ILLUS, OUT_LEA, OUT_MAT, lea, mat }
@@ -2361,6 +2372,250 @@ export function buildStories(list, ctx) {
           if (RP) { const tr = Math.max((tsv ?? ty + typeD) + .8, tAt(RP, (tsv ?? ty + typeD) + 1.4)); code += `tl.fromTo('#${id}r',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tr)});`; sfx.push({ t: tr, k: 'ding' }); pv = tr; }
           if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : Math.max(pv, tsv ?? 0) + 1.2)});`;
           out(); break; }
+        // ---------- force mentale kit (2026-12-04, ep37) ----------
+        // remote: who holds the remote of my mood — a TV (left) shows the current "channel" (icon + text); the remote rests in the holder's card (right, holder = name);
+        // channels (1–5): at each word the remote's button flashes (click), the screen crackles with static, the next channel comes on;
+        // takeAt = the remote flies down into "ma poche" (pocket), the TV shows `mine` ✓ — keep the remote in your pocket
+        case 'remote': { const CH = (b.channels || []).map(x => typeof x === 'string' ? { text: x } : x); if (!CH.length || CH.length > 5) throw new Error(`${where}: remote needs 1–5 channels`);
+          const MI = b.mine ? (typeof b.mine === 'string' ? { text: b.mine } : b.mine) : null;
+          const scr = (c, i, m) => `<div class="st-tvc" id="${id}c${i}">${m ? '' : `<u>CH ${i + 1}</u>`}${c.icon ? iconSVG(ILLUS, c.icon, 160) : ''}<b>${esc(c.text)}</b>${m ? '<s>✓</s>' : ''}</div>`;
+          box(`<div class="st-tv">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-tvw">
+            <div class="st-tvt"><div class="st-tvs">${CH.map((c, i) => scr(c, i)).join('')}${MI ? scr(MI, 'm', true) : ''}
+              <svg class="st-tvz" id="${id}z" viewBox="0 0 560 330" preserveAspectRatio="none">${Array.from({ length: 22 }, (_, i) => `<rect x="0" y="${i * 15}" width="560" height="${4 + (i * 7) % 6}" fill="${['#cfc6b8', '#8f877e', '#efe6d6'][i % 3]}"/>`).join('')}</svg></div><i></i><i></i></div>
+            <div class="st-tvh" id="${id}h"><em>${esc(b.holderTag ?? 'dans la main de…')}</em><b>${esc(b.holder ?? 'quelqu\'un')}</b></div>
+            <div class="st-tvp"><svg viewBox="0 0 260 170" width="260" height="170"><path d="M10 10 H250 V100 Q250 160 130 165 Q10 160 10 100Z" fill="#5d7fa0" stroke="#3a2e28" stroke-width="6"/><path d="M14 16 Q130 74 246 16" fill="none" stroke="#3a2e28" stroke-width="5" stroke-dasharray="10 8"/></svg></div>
+            <svg class="st-tvr" id="${id}r" viewBox="0 0 110 260" width="110" height="260"><g filter="${P}"><rect x="8" y="6" width="94" height="248" rx="30" fill="#3f4652" stroke="#3a2e28" stroke-width="6"/>
+              <circle id="${id}bt" cx="55" cy="50" r="18" fill="#c8553d"/>${[0, 1, 2].map(r => [0, 1].map(c => `<rect x="${28 + c * 32}" y="${96 + r * 40}" width="22" height="22" rx="6" fill="#cfc6b8"/>`).join('')).join('')}<rect x="30" y="220" width="50" height="10" rx="5" fill="#8f877e"/></g></svg>
+            <div class="st-tvf"><svg viewBox="0 0 260 90" width="260" height="90"><path d="M10 0 H250 V30 Q250 86 130 88 Q10 86 10 30Z" fill="#5d7fa0" stroke="#3a2e28" stroke-width="6"/></svg><b>${esc(b.pocket ?? 'ma poche')}</b></div></div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-tvc',{opacity:0},0);tl.set('#${id}z',{opacity:0},0);tl.set('#${id}r',{rotation:12},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .3; const TC = CH.map((c, i) => { const ti = Math.max(pv, tAt(c, t + .4 + i * 1.3)); pv = ti + .6; return ti; });
+          TC.forEach((ti, i) => {
+            code += `tl.fromTo('#${id}bt',{fill:'#c8553d'},{fill:'#f6d36a',duration:.08,yoyo:true,repeat:1,immediateRender:false},${R2(ti)});tl.fromTo('#${id}r',{y:0},{y:-12,duration:.08,yoyo:true,repeat:1,immediateRender:false},${R2(ti)});`
+              + `tl.fromTo('#${id}z',{opacity:0},{opacity:1,duration:.06,yoyo:true,repeat:3,immediateRender:false},${R2(ti + .08)});`
+              + (i ? `tl.set('#${id}c${i - 1}',{opacity:0},${R2(ti + .15)});` : '') + `tl.set('#${id}c${i}',{opacity:1},${R2(ti + .15)});`;
+            if (CH[i].icon) code += drawCode(`#${id}c${i}`, ti + .2, iconSVG(ILLUS, CH[i].icon, 160));
+            sfx.push({ t: ti, k: 'click' }, { t: ti + .08, k: 'tick' }); });
+          const tk = b.takeAt ? Math.max(pv + .2, +R2(wordT(k, b.takeAt, where))) : null;
+          if (tk !== null) { code += `tl.to('#${id}r',{y:212,rotation:-6,scale:.7,duration:.8,ease:'power2.inOut',immediateRender:false},${R2(tk)});tl.to('#${id}h',{opacity:.35,duration:.4,immediateRender:false},${R2(tk + .2)});`;
+            if (MI) { code += `tl.fromTo('#${id}z',{opacity:0},{opacity:1,duration:.06,yoyo:true,repeat:3,immediateRender:false},${R2(tk + .8)});tl.set('#${id} .st-tvc',{opacity:0},${R2(tk + .9)});tl.set('#${id}cm',{opacity:1},${R2(tk + .9)});`;
+              if (MI.icon) code += drawCode(`#${id}cm`, tk + .95, iconSVG(ILLUS, MI.icon, 160)); }
+            sfx.push({ t: tk, k: 'whoosh' }, { t: tk + .8, k: 'tap' }, { t: tk + 1, k: 'chime' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (tk ?? pv) + 1.4)});`;
+          out(); break; }
+        // honk: what you can't control — a traffic jam (5 cars, mine in the middle with a `me` tag); honks (1–4) = horn bubbles « TUUUT ! » (+ text) burst over the other cars,
+        // everything shakes, nothing moves; letAt = the bubbles shrink away, a dashed arrow is drawn into a side street (exit = "ma marge de manœuvre") and my car takes it
+        case 'honk': { const HK = (b.honks || []).map(x => typeof x === 'string' ? { text: x } : x); if (!HK.length || HK.length > 4) throw new Error(`${where}: honk needs 1–4 honks`);
+          const CX = [40, 290, 560, 830, 1080], COL = ['#7a9cc0', '#8fae8b', '#b8552a', '#c9a24a', '#9a8fb0'], WHO = [3, 1, 4, 0];
+          const car = (x, c, i) => `<g id="${id}k${i}"><path d="M${x + 40} 202 L${x + 62} 160 H${x + 140} L${x + 165} 202Z" fill="${c}" stroke="#3a2e28" stroke-width="5" stroke-linejoin="round"/><rect x="${x}" y="200" width="200" height="70" rx="22" fill="${c}" stroke="#3a2e28" stroke-width="5"/>
+            <path d="M${x + 60} 198 L${x + 74} 170 H${x + 98} V198Z M${x + 106} 198 V170 H${x + 134} L${x + 150} 198Z" fill="#dcebf0"/>${[50, 150].map(w => `<circle cx="${x + w}" cy="272" r="22" fill="#3a2e28"/><circle cx="${x + w}" cy="272" r="8" fill="#cfc6b8"/>`).join('')}<rect x="${x + 184}" y="214" width="14" height="14" rx="4" fill="#f6d36a"/></g>`;
+          box(`<div class="st-hk">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-hkw"><svg viewBox="0 0 1300 450" width="1300" height="450"><g filter="${P}">
+            <rect x="600" y="300" width="160" height="150" fill="#8a8580"/><path d="M680 320 V450" stroke="#efe6d6" stroke-width="5" stroke-dasharray="18 16"/>
+            <rect x="0" y="150" width="1300" height="170" fill="#6f6a66"/><path d="M0 312 H1300 M0 158 H1300" stroke="#efe6d6" stroke-width="6"/><path d="M0 236 H1300" stroke="#f6d36a" stroke-width="5" stroke-dasharray="40 30" opacity=".6"/>
+            <g id="${id}cs">${CX.map((x, i) => car(x, COL[i], i)).join('')}</g>
+            <path id="${id}ar" d="M660 300 C660 350 680 380 680 440" stroke="#4f7a4b" stroke-width="9" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></g></svg>
+            ${HK.map((h, i) => `<div class="st-hkb" id="${id}b${i}" style="left:${CX[WHO[i]] + 100}px"><b>TUUUT !</b>${h.text ? `<span>${esc(h.text)}</span>` : ''}</div>`).join('')}
+            <div class="st-hkm">${esc(b.me ?? 'moi')}</div>${b.exit ? `<div class="st-hke" id="${id}e">${esc(b.exit)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-hkb',{opacity:0,xPercent:-50},0);tl.set('#${id} .st-hkm',{xPercent:-50},0);` + (b.exit ? `tl.set('#${id}e',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .4; const TH = HK.map((h, i) => { const ti = Math.max(pv, tAt(h, t + .5 + i * 1)); pv = ti + .5; return ti; });
+          const tlx = b.letAt ? Math.max(pv + .3, +R2(wordT(k, b.letAt, where))) : null;
+          TH.forEach((ti, i) => { code += `tl.fromTo('#${id}b${i}',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},${R2(ti)});tl.fromTo('#${id}cs',{x:-5},{x:5,duration:.05,yoyo:true,repeat:5,immediateRender:false},${R2(ti)});`;
+            const jd = (tlx ?? (end ? +end : OUT)) - ti - .3; if (jd > .3) code += `tl.fromTo('#${id}b${i}',{rotation:-4},{rotation:4,duration:.1,yoyo:true,repeat:${Math.max(1, Math.floor(jd / .1)) | 1},ease:'none',immediateRender:false},${R2(ti + .3)});`;
+            sfx.push({ t: ti, k: 'honk' }); });
+          if (tlx !== null) { code += `tl.to('#${id} .st-hkb',{opacity:0,scale:.5,duration:.35,stagger:.06,immediateRender:false},${R2(tlx)});tl.to('#${id}ar',{strokeDashoffset:0,duration:.6,ease:'power1.inOut',immediateRender:false},${R2(tlx + .4)});`
+              + `tl.to('#${id}k2',{x:30,y:150,scale:.85,duration:1.3,ease:'power2.inOut',immediateRender:false},${R2(tlx + 1.1)});tl.to('#${id} .st-hkm',{y:150,opacity:0,duration:1,immediateRender:false},${R2(tlx + 1.1)});`;
+            if (b.exit) code += `tl.fromTo('#${id}e',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tlx + .9)});`;
+            sfx.push({ t: tlx, k: 'swish' }, { t: tlx + .4, k: 'scribble' }, { t: tlx + 1.1, k: 'whoosh' }, { t: tlx + 2.2, k: 'chime' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (tlx ?? pv) + 2.4)});`;
+          out(); break; }
+        // pie: good things aren't one single pizza — a whole pizza in 6 slices; slices (1–5) = taken one by one (the slice slides out + who took it);
+        // moreAt = more whole pizzas pop in all around (moreText) — there's still room at the table
+        case 'pie': { const SL = (b.slices || []).map(x => typeof x === 'string' ? { text: x } : x); if (!SL.length || SL.length > 5) throw new Error(`${where}: pie needs 1–5 slices`);
+          const cx = 650, cy = 260, r = 190, rad = d => d * Math.PI / 180, pt = (a, rr) => `${R2(cx + Math.cos(rad(a)) * rr)} ${R2(cy + Math.sin(rad(a)) * rr)}`;
+          const slice = i => { const a0 = -90 + i * 60, a1 = a0 + 60, am = a0 + 30; return `<g id="${id}s${i}"><path d="M${cx} ${cy} L${pt(a0, r)} A${r} ${r} 0 0 1 ${pt(a1, r)}Z" fill="#d9903e" stroke="#3a2e28" stroke-width="4"/>
+            <path d="M${cx} ${cy} L${pt(a0 + 2, r - 22)} A${r - 22} ${r - 22} 0 0 1 ${pt(a1 - 2, r - 22)}Z" fill="#f6d36a"/>${[[am - 13, .62], [am + 12, .7], [am, .34]].map(([a, f]) => `<circle cx="${R2(cx + Math.cos(rad(a)) * r * f)}" cy="${R2(cy + Math.sin(rad(a)) * r * f)}" r="15" fill="#c8553d"/>`).join('')}
+            <circle cx="${R2(cx + Math.cos(rad(am + 4)) * r * .5)}" cy="${R2(cy + Math.sin(rad(am + 4)) * r * .5)}" r="6" fill="#5a8a4a"/></g>`; };
+          const MP = [[160, 110], [1140, 110], [170, 420], [1130, 420]];
+          const mini = ([x, y], i) => `<g id="${id}m${i}"><circle cx="${x}" cy="${y}" r="82" fill="#d9903e" stroke="#3a2e28" stroke-width="4"/><circle cx="${x}" cy="${y}" r="66" fill="#f6d36a"/>${[[-25, -20], [22, -26], [-6, 22], [30, 18]].map(([dx, dy]) => `<circle cx="${x + dx}" cy="${y + dy}" r="10" fill="#c8553d"/>`).join('')}<path d="M${x} ${y - 82} V${y + 82} M${x - 71} ${y - 41} L${x + 71} ${y + 41} M${x - 71} ${y + 41} L${x + 71} ${y - 41}" stroke="#d9903e" stroke-width="3"/></g>`;
+          const disp = i => { const am = rad(-60 + i * 60); return [Math.cos(am) * 300, Math.sin(am) * 110]; };
+          box(`<div class="st-pi">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-piw"><svg viewBox="0 0 1300 520" width="1300" height="520"><g filter="${P}">
+            <ellipse cx="${cx}" cy="${cy + 10}" rx="${r + 30}" ry="${r + 30}" fill="#efe2c4" stroke="#c9b48e" stroke-width="4"/>
+            ${Array.from({ length: 6 }, (_, i) => slice(i)).join('')}${MP.map(mini).join('')}</g></svg>
+            ${SL.map((s, i) => { const am = rad(-60 + i * 60), [dx, dy] = disp(i); const lx = cx + Math.cos(am) * r * .62 + dx, ly = Math.min(470, Math.max(30, cy + Math.sin(am) * r * .62 + dy + (Math.sin(am) >= 0 ? 90 : -90)));
+              return `<div class="st-pil" id="${id}l${i}" style="left:${R2(lx)}px;top:${R2(ly)}px">${esc(s.text)}</div>`; }).join('')}
+            ${b.moreText ? `<div class="st-pim" id="${id}mt">${esc(b.moreText)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}lb">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          popIn(); code += `tl.set('#${id} .st-pil',{opacity:0,xPercent:-50,yPercent:-50},0);tl.set('#${id} [id^="${id}m"]:not(#${id}mt)',{opacity:0},0);` + MP.map(([x, y], i) => `tl.set('#${id}m${i}',{scale:.2,svgOrigin:'${x} ${y}'},0);`).join('')
+            + (b.moreText ? `tl.set('#${id}mt',{opacity:0,xPercent:-50},0);` : '') + (b.label ? `tl.set('#${id}lb',{opacity:0},0);` : '');
+          let pv = t + .4; const TS = SL.map((s, i) => { const ti = Math.max(pv, tAt(s, t + .5 + i * 1)); pv = ti + .5; return ti; });
+          TS.forEach((ti, i) => { const [dx, dy] = disp(i); code += `tl.to('#${id}s${i}',{x:${R2(dx)},y:${R2(dy)},duration:.6,ease:'back.out(1.6)',immediateRender:false},${R2(ti)});tl.fromTo('#${id}l${i}',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:'back.out(2.4)',immediateRender:false},${R2(ti + .3)});`;
+            sfx.push({ t: ti, k: 'swish' }, { t: ti + .3, k: 'pop' }); });
+          const tm = b.moreAt ? Math.max(pv + .3, +R2(wordT(k, b.moreAt, where))) : null;
+          if (tm !== null) { MP.forEach((_, i) => { code += `tl.to('#${id}m${i}',{opacity:1,scale:1,duration:.45,ease:'back.out(2.2)',immediateRender:false},${R2(tm + i * .15)});`; sfx.push({ t: tm + i * .15, k: 'pop' }); });
+            code += `tl.to('#${id} .st-pil',{opacity:.45,duration:.4,immediateRender:false},${R2(tm)});`;
+            if (b.moreText) code += `tl.fromTo('#${id}mt',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tm + .8)});`;
+            sfx.push({ t: tm + .8, k: 'chime' }); }
+          if (b.label) code += `tl.fromTo('#${id}lb',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (tm ?? pv) + 1.4)});`;
+          out(); break; }
+        // seats: saying yes to everything — a table seen from above with `chairs` (4–8, default 6); guests (≤ chairs − 1) = each yes drops a name card + plate on the next chair;
+        // keepAt = the next free chair is pulled back for me: a heart and keepText ("moi") — keep a chair for yourself
+        case 'seats': { const n = b.chairs ?? 6, G = (b.guests || []).map(x => typeof x === 'string' ? { text: x } : x); if (n < 4 || n > 8 || !G.length || G.length > n - 1) throw new Error(`${where}: seats needs 4–8 chairs and 1–(chairs−1) guests`);
+          const nt = Math.ceil(n / 2), nb = n - nt, xs = m => Array.from({ length: m }, (_, i) => R2(330 + (i + .5) * 640 / m));
+          const CH = [...xs(nt).map(x => ({ x, top: 1 })), ...xs(nb).map(x => ({ x, top: 0 }))].sort((a, c) => a.x - c.x || c.top - a.top);
+          const chair = (c, i) => `<g id="${id}c${i}">${c.top ? `<rect x="${c.x - 55}" y="78" width="110" height="16" rx="8" fill="#9a6a44"/><rect x="${c.x - 48}" y="98" width="96" height="66" rx="16" fill="#e2c38e" stroke="#9a6a44" stroke-width="5" id="${id}cs${i}"/>`
+            : `<rect x="${c.x - 55}" y="386" width="110" height="16" rx="8" fill="#9a6a44"/><rect x="${c.x - 48}" y="316" width="96" height="66" rx="16" fill="#e2c38e" stroke="#9a6a44" stroke-width="5" id="${id}cs${i}"/>`}</g>`;
+          box(`<div class="st-se">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-sew"><svg viewBox="0 0 1300 480" width="1300" height="480"><g filter="${P}">
+            ${CH.map(chair).join('')}<rect x="300" y="168" width="700" height="144" rx="30" fill="#b07a4e" stroke="#3a2e28" stroke-width="6"/><path d="M330 240 H970" stroke="#9a6a44" stroke-width="3" stroke-dasharray="20 14"/>
+            ${CH.map((c, i) => `<g id="${id}p${i}"><circle cx="${c.x}" cy="${c.top ? 208 : 272}" r="26" fill="#fffaf0" stroke="#3a2e28" stroke-width="4"/><circle cx="${c.x}" cy="${c.top ? 208 : 272}" r="14" fill="none" stroke="#c9b48e" stroke-width="3"/></g>`).join('')}
+            <path id="${id}hz" d="M0 12 C-18 -6 -36 8 0 34 C36 8 18 -6 0 12Z" fill="#c8553d" stroke="#3a2e28" stroke-width="4"/></g></svg>
+            ${CH.map((c, i) => `<div class="st-set" id="${id}t${i}" style="left:${c.x}px;top:${c.top ? 34 : 446}px">${esc(i < G.length ? G[i].text : (b.keepText ?? 'moi'))}</div>`).join('')}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          const KI = G.length, KC = CH[KI];
+          popIn(); code += `tl.set('#${id} .st-set',{opacity:0,xPercent:-50,yPercent:-50},0);tl.set('#${id} [id^="${id}p"]',{opacity:0},0);tl.set('#${id}hz',{opacity:0,x:${KC.x},y:${KC.top ? 112 : 330}},0);tl.set('#${id}t${KI}',{color:'#4f7a4b'},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .4; const TG = G.map((g, i) => { const ti = Math.max(pv, tAt(g, t + .5 + i * .9)); pv = ti + .45; return ti; });
+          TG.forEach((ti, i) => { code += `tl.fromTo('#${id}t${i}',{opacity:0,y:${CH[i].top ? -40 : 40}},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(ti)});tl.to('#${id}cs${i}',{fill:'#b8552a',duration:.3,immediateRender:false},${R2(ti + .1)});tl.fromTo('#${id}p${i}',{opacity:0},{opacity:1,duration:.25,immediateRender:false},${R2(ti + .2)});`;
+            sfx.push({ t: ti, k: 'pop' }, { t: ti + .2, k: 'tap' }); });
+          const tkp = b.keepAt ? Math.max(pv + .3, +R2(wordT(k, b.keepAt, where))) : null;
+          if (tkp !== null) { code += `tl.to('#${id}c${KI}',{y:${KC.top ? -16 : 16},duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tkp)});tl.to('#${id}cs${KI}',{fill:'#8fae8b',duration:.3,immediateRender:false},${R2(tkp + .1)});`
+              + `tl.fromTo('#${id}hz',{opacity:0,scale:.2,transformOrigin:'50% 50%'},{opacity:1,scale:1.6,duration:.45,ease:'back.out(3)',immediateRender:false},${R2(tkp + .3)});tl.fromTo('#${id}t${KI}',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:'back.out(2.4)',immediateRender:false},${R2(tkp + .45)});`;
+            sfx.push({ t: tkp, k: 'swish' }, { t: tkp + .4, k: 'ding' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (tkp ?? pv) + 1.3)});`;
+          out(); break; }
+        // detour: a failure is a detour, not the end — a road from me (left) to the goal flag (right); my car drives up; blockAt = a « Route barrée » barrier drops, the car stops and shakes;
+        // then a green detour is drawn around it, signs (0–3) = the useful indications pop along it, the car follows the detour to the flag ✓ (endText)
+        case 'detour': { const SG = (b.signs || []).map(x => typeof x === 'string' ? { text: x } : x); if (SG.length > 3) throw new Error(`${where}: detour takes up to 3 signs`); usesCaveat = true;
+          const bez = (p, s) => { const u = 1 - s; return [0, 1].map(j => u * u * u * p[0][j] + 3 * u * u * s * p[1][j] + 3 * u * s * s * p[2][j] + s * s * s * p[3][j]); };
+          const C1 = [[420, 330], [480, 330], [470, 120], [650, 120]], C2 = [[650, 120], [830, 120], [820, 330], [880, 330]];
+          const SP = [[500, 120], [800, 120], [1010, 250]];
+          box(`<div class="st-dt">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-dtw"><svg viewBox="0 0 1300 470" width="1300" height="470"><g filter="${P}">
+            <path d="M80 330 H1220" stroke="#8a8580" stroke-width="52" stroke-linecap="round"/><path d="M100 330 H1200" stroke="#efe6d6" stroke-width="5" stroke-dasharray="26 22"/>
+            <path id="${id}dv" d="M420 330 C480 330 470 120 650 120 C830 120 820 330 880 330" stroke="#8fae8b" stroke-width="44" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/>
+            <g id="${id}bk"><rect x="600" y="270" width="100" height="26" rx="4" fill="#fffaf0" stroke="#3a2e28" stroke-width="4"/>${[0, 1, 2].map(i => `<path d="M${612 + i * 30} 270 l-14 26 h14 l14 -26Z" fill="#c8553d"/>`).join('')}<path d="M612 296 V380 M688 296 V380" stroke="#3a2e28" stroke-width="6"/></g>
+            <g transform="translate(1210 330)"><path d="M0 0 V-120" stroke="#3a2e28" stroke-width="7"/><path id="${id}fl" d="M0 -120 L70 -98 L0 -76Z" fill="#c8553d" stroke="#3a2e28" stroke-width="4"/></g>
+            <g id="${id}car"><rect x="-38" y="-22" width="76" height="40" rx="14" fill="#b8552a" stroke="#3a2e28" stroke-width="4"/><path d="M-20 -22 L-10 -40 H14 L26 -22Z" fill="#b8552a" stroke="#3a2e28" stroke-width="4"/><circle cx="-20" cy="20" r="10" fill="#3a2e28"/><circle cx="20" cy="20" r="10" fill="#3a2e28"/></g></g></svg>
+            <div class="st-dtb" id="${id}bt">${esc(b.block ?? 'Route barrée')} ✗</div>
+            ${SG.map((s, i) => `<div class="st-dts" id="${id}s${i}" style="left:${SP[i][0]}px;top:${SP[i][1] - 70}px">${esc(s.text)}</div>`).join('')}
+            <div class="st-dtg">${esc(b.goal ?? 'mon objectif')}</div><div class="st-dtm">${esc(b.me ?? 'moi')}</div>
+            ${b.endText ? `<div class="st-dte" id="${id}e">${esc(b.endText)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          popIn(); code += `tl.set('#${id}car',{x:110,y:318},0);tl.set('#${id}bk',{opacity:0},0);tl.set('#${id}bt',{opacity:0,xPercent:-50},0);tl.set('#${id} .st-dts',{opacity:0,xPercent:-50},0);tl.set('#${id}fl',{svgOrigin:'0 -98'},0);`
+            + (b.endText ? `tl.set('#${id}e',{opacity:0,xPercent:-50},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          const tb = Math.max(t + 1.4, b.blockAt ? +R2(wordT(k, b.blockAt, where)) : t + 2);
+          code += `tl.to('#${id}car',{x:370,duration:${R2(Math.min(2, tb - t - .4))},ease:'power1.inOut',immediateRender:false},${R2(t + .3)});`;
+          code += `tl.fromTo('#${id}bk',{opacity:0,y:-260},{opacity:1,y:0,duration:.45,ease:'bounce.out',immediateRender:false},${R2(tb)});tl.fromTo('#${id}bt',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.3,ease:'back.out(2.4)',immediateRender:false},${R2(tb + .35)});`
+            + `tl.fromTo('#${id}car',{rotation:-6},{rotation:6,duration:.07,yoyo:true,repeat:5,immediateRender:false},${R2(tb + .4)});tl.to('#${id}car',{rotation:0,duration:.1,immediateRender:false},${R2(tb + .85)});`;
+          sfx.push({ t: tb + .3, k: 'thud' }, { t: tb + .4, k: 'buzz' });
+          code += `tl.to('#${id}dv',{strokeDashoffset:0,duration:1,ease:'power1.inOut',immediateRender:false},${R2(tb + 1)});`; sfx.push({ t: tb + 1, k: 'scribble' });
+          let pv = tb + 1.6; const TS = SG.map((s, i) => { const ti = Math.max(pv, tAt(s, tb + 1.6 + i * .8)); pv = ti + .4; return ti; });
+          TS.forEach((ti, i) => { code += `tl.fromTo('#${id}s${i}',{opacity:0,y:-30},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'pop' }); });
+          const td = pv + .2, PTS = [[420, 318], ...[1, 2, 3, 4, 5, 6].map(s => bez(C1, s / 6)).map(([x, y]) => [x, y - 12]), ...[1, 2, 3, 4, 5, 6].map(s => bez(C2, s / 6)).map(([x, y]) => [x, y - 12]), [1150, 318]];
+          code += `tl.to('#${id}car',{x:420,duration:.3,immediateRender:false},${R2(td)});`;
+          PTS.slice(1).forEach(([x, y], i) => { code += `tl.to('#${id}car',{x:${R2(x)},y:${R2(y)},duration:${i === PTS.length - 2 ? .6 : .2},ease:'none',immediateRender:false},${R2(td + .3 + i * .2)});`; });
+          const ta = td + .3 + (PTS.length - 2) * .2 + .6;
+          code += `tl.fromTo('#${id}fl',{rotation:-10},{rotation:10,duration:.2,yoyo:true,repeat:5,immediateRender:false},${R2(ta)});`; sfx.push({ t: td + .3, k: 'whoosh' }, { t: ta, k: 'ding' });
+          if (b.endText) code += `tl.fromTo('#${id}e',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.endAt ? wordT(k, b.endAt, where) : ta + .2)});`;
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : ta + .8)});`;
+          out(); break; }
+        // oven: buying the ingredients doesn't bake the cake — items (1–4) = ingredients (icon + text) drop into a bowl; bakeAt = the bowl goes into the oven, the window glows,
+        // the timer turns and the cake rises slowly behind the glass; doneAt = ding, the risen cake comes out steaming (doneText stamp)
+        case 'oven': { const IT = (b.items || []).map(x => typeof x === 'string' ? { text: x } : x); if (!IT.length || IT.length > 4) throw new Error(`${where}: oven needs 1–4 items`);
+          const cake = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="6" rx="120" ry="18" fill="#fffaf0" stroke="#3a2e28" stroke-width="4"/><path d="M-96 0 V-80 Q0 -112 96 -80 V0Z" fill="#e2a65a" stroke="#3a2e28" stroke-width="5"/>
+            <path d="M-96 -80 Q0 -112 96 -80 Q90 -56 60 -64 Q30 -48 0 -62 Q-30 -48 -60 -64 Q-90 -56 -96 -80Z" fill="#fff4e0" stroke="#3a2e28" stroke-width="4"/><path d="M-60 -40 H60" stroke="#c9862a" stroke-width="4"/></g>`;
+          box(`<div class="st-ov">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-ovw"><svg viewBox="0 0 1300 500" width="1300" height="500"><g filter="${P}">
+            <g id="${id}bw"><path d="M240 330 H500 Q490 440 370 446 Q250 440 240 330Z" fill="#8fb3c9" stroke="#3a2e28" stroke-width="6"/><path d="M230 330 H510" stroke="#3a2e28" stroke-width="8" stroke-linecap="round"/><ellipse cx="370" cy="334" rx="120" ry="10" fill="#efe2c4"/></g>
+            <g id="${id}fc" opacity="0">${cake(370, 440, 1.2)}<g id="${id}stm">${[-40, 0, 40].map(dx => `<path d="M${370 + dx} 270 q-14 -22 0 -44 q14 -22 0 -44" stroke="#cfc8c0" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}</g></g>
+            <rect x="760" y="50" width="440" height="420" rx="26" fill="#e8e0d0" stroke="#3a2e28" stroke-width="6"/><rect x="760" y="50" width="440" height="84" rx="26" fill="#cfc6b8" stroke="#3a2e28" stroke-width="6"/>
+            <circle cx="1130" cy="92" r="28" fill="#fffaf0" stroke="#3a2e28" stroke-width="5"/><path id="${id}hd" d="M1130 92 V70" stroke="#c8553d" stroke-width="6" stroke-linecap="round"/>${[830, 890].map(x => `<circle cx="${x}" cy="92" r="16" fill="#8f877e"/>`).join('')}
+            <rect x="810" y="176" width="340" height="250" rx="18" fill="#3a2e28"/><rect id="${id}gl" x="818" y="184" width="324" height="234" rx="14" fill="#f3913a" opacity="0"/>
+            <g id="${id}ck" opacity="0">${cake(980, 400, .9)}</g><rect x="810" y="176" width="340" height="250" rx="18" fill="none" stroke="#9a948c" stroke-width="10"/><rect x="840" y="146" width="280" height="16" rx="8" fill="#9a948c"/></g></svg>
+            <div class="st-ovl">${IT.map((it, i) => `<div class="st-ovc" id="${id}t${i}">${esc(it.text)}</div>`).join('')}</div>
+            ${IT.map((it, i) => `<div class="st-ovi" id="${id}i${i}">${iconSVG(ILLUS, it.icon ?? 'x:basket', 120)}</div>`).join('')}
+            ${b.waitText ? `<div class="st-ovp" id="${id}p">${esc(b.waitText)}</div>` : ''}<div class="st-ovd" id="${id}d">${esc(b.doneText ?? 'C\'est prêt !')}</div></div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          popIn(); code += `tl.set('#${id} .st-ovc',{opacity:0},0);tl.set('#${id} .st-ovi',{opacity:0,xPercent:-50,yPercent:-50},0);tl.set('#${id}d',{opacity:0,xPercent:-50},0);tl.set('#${id}hd',{svgOrigin:'1130 92'},0);tl.set('#${id}ck',{scaleY:.25,svgOrigin:'980 400'},0);`
+            + (b.waitText ? `tl.set('#${id}p',{opacity:0,xPercent:-50},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .4; const TI = IT.map((it, i) => { const ti = Math.max(pv, tAt(it, t + .5 + i * .9)); pv = ti + .5; return ti; });
+          TI.forEach((ti, i) => { code += `tl.fromTo('#${id}i${i}',{opacity:0,x:370,y:-40,scale:1,rotation:0},{opacity:1,y:250,rotation:${i % 2 ? 25 : -20},duration:.55,ease:'power2.in',immediateRender:false},${R2(ti)});tl.to('#${id}i${i}',{opacity:0,scale:.3,y:320,duration:.25,immediateRender:false},${R2(ti + .55)});`
+            + `tl.fromTo('#${id}t${i}',{opacity:0,x:-30},{opacity:1,x:0,duration:.3,ease:'back.out(2)',immediateRender:false},${R2(ti + .2)});tl.fromTo('#${id}bw',{y:0},{y:8,duration:.08,yoyo:true,repeat:1,immediateRender:false},${R2(ti + .55)});`;
+            code += drawCode(`#${id}i${i}`, ti, iconSVG(ILLUS, IT[i].icon ?? 'x:basket', 120), .5); sfx.push({ t: ti, k: 'whoosh' }, { t: ti + .55, k: 'tap' }); });
+          const tb = Math.max(pv + .3, b.bakeAt ? +R2(wordT(k, b.bakeAt, where)) : pv + .6), tdn = b.doneAt ? Math.max(tb + 2, +R2(wordT(k, b.doneAt, where))) : null, bd = (tdn ?? (end ? +end : OUT)) - tb - .8;
+          code += `tl.to('#${id}bw',{x:610,y:-60,scale:.6,opacity:0,duration:.7,ease:'power2.in',immediateRender:false},${R2(tb)});tl.to('#${id}gl',{opacity:.85,duration:.5,immediateRender:false},${R2(tb + .6)});tl.to('#${id}ck',{opacity:1,duration:.3,immediateRender:false},${R2(tb + .7)});`
+            + `tl.to('#${id}ck',{scaleY:1,duration:${R2(Math.max(.8, bd))},ease:'sine.inOut',immediateRender:false},${R2(tb + .8)});tl.to('#${id}hd',{rotation:360,duration:${R2(Math.max(.8, bd))},ease:'none',immediateRender:false},${R2(tb + .8)});`
+            + `tl.fromTo('#${id}gl',{opacity:.85},{opacity:.6,duration:.6,yoyo:true,repeat:${Math.max(1, Math.floor(bd / .6)) | 1},ease:'sine.inOut',immediateRender:false},${R2(tb + 1.1)});`;
+          if (b.waitText) code += `tl.fromTo('#${id}p',{opacity:0,y:12},{opacity:1,y:0,duration:.4,immediateRender:false},${R2(tb + 1)});`;
+          sfx.push({ t: tb, k: 'swish' }, { t: tb + .6, k: 'thud' }, ...Array.from({ length: Math.min(6, Math.floor(bd)) }, (_, i) => ({ t: tb + 1.2 + i, k: 'tick' })));
+          if (tdn !== null) { code += `tl.to('#${id}gl',{opacity:.15,duration:.4,immediateRender:false},${R2(tdn)});tl.to('#${id}ck',{opacity:0,duration:.3,immediateRender:false},${R2(tdn + .2)});tl.fromTo('#${id}fc',{opacity:0,y:30},{opacity:1,y:0,duration:.5,ease:'back.out(2)',immediateRender:false},${R2(tdn + .4)});`
+              + `tl.fromTo('#${id}stm',{opacity:0,y:20},{opacity:.9,y:-10,duration:1,yoyo:true,repeat:3,ease:'sine.inOut',immediateRender:false},${R2(tdn + .8)});tl.fromTo('#${id}d',{opacity:0,scale:2.2,rotation:-12},{opacity:1,scale:1,rotation:-6,duration:.3,ease:'power3.in',immediateRender:false},${R2(tdn + 1)});`;
+            if (b.waitText) code += `tl.to('#${id}p',{opacity:0,duration:.3,immediateRender:false},${R2(tdn)});`;
+            sfx.push({ t: tdn, k: 'ding' }, { t: tdn + 1, k: 'stamp' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (tdn ?? tb) + 1.6)});`;
+          out(); break; }
+        // steer: emotions can ride along, you keep the wheel — a car seen from the side drives on (road + trees scroll, wheels turn); the driver (me, hands on the wheel);
+        // riders (1–3) = emotions that climb into the back seats (face icon + tag); song = one of them picks a song: notes float out of the window (+ text); label = the moral
+        case 'steer': { const RD = (b.riders || []).map(x => typeof x === 'string' ? { text: x } : x); if (!RD.length || RD.length > 3) throw new Error(`${where}: steer needs 1–3 riders`);
+          const SO = b.song ? (typeof b.song === 'string' ? { text: b.song } : b.song) : null, RX = [690, 500, 320], FACE = ['x:e-sad', 'x:e-angry', 'x:e-wow'];
+          const dur = (end ? +end : OUT) - t, tree = x => `<g><path d="M${x} 360 V300" stroke="#7a5a3c" stroke-width="12"/><circle cx="${x}" cy="270" r="48" fill="#8fae8b"/><circle cx="${x - 24}" cy="290" r="30" fill="#7fa07b"/></g>`;
+          box(`<div class="st-cr">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-crw"><svg viewBox="0 0 1300 520" width="1300" height="520"><g filter="${P}">
+            <g id="${id}tr">${Array.from({ length: 12 }, (_, i) => tree(60 + i * 260)).join('')}</g>
+            <rect x="0" y="430" width="1300" height="90" fill="#8a8580"/><g id="${id}rd">${Array.from({ length: 14 }, (_, i) => `<rect x="${i * 200}" y="472" width="110" height="10" rx="5" fill="#efe6d6"/>`).join('')}</g>
+            <g id="${id}cb"><path d="M150 410 V250 Q150 200 200 196 L330 120 H930 L1080 206 Q1170 214 1180 270 V410Z" fill="#5d7fa0" stroke="#3a2e28" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M230 210 L345 140 H900 L1020 214Z" fill="#dcebf0" stroke="#3a2e28" stroke-width="5" stroke-linejoin="round"/><path d="M600 140 V214 M790 140 V214 M420 140 V214" stroke="#3a2e28" stroke-width="7"/>
+              <circle cx="900" cy="186" r="32" fill="#f1c7a3" stroke="#3a2e28" stroke-width="4"/><path d="M868 178 Q900 140 932 178" fill="#5a3a28"/><ellipse cx="985" cy="214" rx="12" ry="34" fill="none" stroke="#3a2e28" stroke-width="7" transform="rotate(-14 985 214)"/>
+              <circle cx="980" cy="196" r="9" fill="#f1c7a3" stroke="#3a2e28" stroke-width="3"/><circle cx="988" cy="232" r="9" fill="#f1c7a3" stroke="#3a2e28" stroke-width="3"/>
+              <rect x="1150" y="300" width="30" height="22" rx="6" fill="#f6d36a" stroke="#3a2e28" stroke-width="3"/><path d="M150 330 H1180" stroke="#3a2e28" stroke-width="4" opacity=".4"/></g>
+            ${[310, 1010].map(x => `<g id="${id}w${x}"><circle cx="${x}" cy="410" r="52" fill="#3a2e28"/><circle cx="${x}" cy="410" r="22" fill="#cfc6b8"/><path d="M${x - 40} 410 H${x + 40} M${x} 370 V450" stroke="#8f877e" stroke-width="6"/></g>`).join('')}</g></svg>
+            ${RD.map((r, i) => `<div class="st-crf" id="${id}f${i}" style="left:${RX[i]}px">${iconSVG(ILLUS, r.face ?? FACE[i], 96)}</div><div class="st-crt" id="${id}t${i}" style="left:${RX[i]}px;top:${i % 2 ? 84 : 30}px">${esc(r.text)}</div>`).join('')}
+            <div class="st-crm">${esc(b.driver ?? 'moi')}</div>
+            ${SO ? `<div class="st-crn" id="${id}n">${['♪', '♫', '♪'].map((s, i) => `<span id="${id}n${i}">${s}</span>`).join('')}<b id="${id}nt">${esc(SO.text)}</b></div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          popIn(); code += `tl.set('#${id} .st-crf,#${id} .st-crt',{opacity:0,xPercent:-50},0);` + [310, 1010].map(x => `tl.set('#${id}w${x}',{svgOrigin:'${x} 410'},0);`).join('') + (SO ? `tl.set('#${id}n span,#${id}nt',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += `tl.fromTo('#${id}rd',{x:0},{x:-200,duration:.5,ease:'none',repeat:${Math.max(1, Math.ceil(dur / .5))},immediateRender:false},${R2(t)});tl.fromTo('#${id}tr',{x:0},{x:-260,duration:1.6,ease:'none',repeat:${Math.max(1, Math.ceil(dur / 1.6))},immediateRender:false},${R2(t)});`
+            + [310, 1010].map(x => `tl.fromTo('#${id}w${x}',{rotation:0},{rotation:360,duration:.6,ease:'none',repeat:${Math.max(1, Math.ceil(dur / .6))},immediateRender:false},${R2(t)});`).join('')
+            + `tl.fromTo('#${id}cb',{y:0},{y:-4,duration:.25,yoyo:true,repeat:${Math.max(1, Math.floor(dur / .25)) | 1},ease:'sine.inOut',immediateRender:false},${R2(t)});`;
+          sfx.push({ t: t + .2, k: 'whoosh' });
+          let pv = t + .5; const TR = RD.map((r, i) => { const ti = Math.max(pv, tAt(r, t + .6 + i * 1)); pv = ti + .5; return ti; });
+          TR.forEach((ti, i) => { code += `tl.fromTo('#${id}f${i}',{opacity:0,y:-120},{opacity:1,y:0,duration:.45,ease:'bounce.out',immediateRender:false},${R2(ti)});tl.fromTo('#${id}t${i}',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(ti + .25)});`;
+            code += drawCode(`#${id}f${i}`, ti + .1, iconSVG(ILLUS, RD[i].face ?? FACE[i], 96), .5); sfx.push({ t: ti, k: 'pop' }, { t: ti + .4, k: 'thud' }); });
+          if (SO) { const ts = Math.max(pv, tAt(SO, pv + .4)); pv = ts + .5;
+            [0, 1, 2].forEach(i => { code += `tl.fromTo('#${id}n${i}',{opacity:0,y:0,x:0},{opacity:1,y:${-70 - i * 20},x:${-30 + i * 30},duration:1.2,ease:'sine.out',immediateRender:false},${R2(ts + i * .25)});tl.to('#${id}n${i}',{opacity:0,duration:.5,immediateRender:false},${R2(ts + 1.4 + i * .25)});`; });
+            code += `tl.fromTo('#${id}nt',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.35,ease:'back.out(2.4)',immediateRender:false},${R2(ts + .3)});`; sfx.push({ t: ts, k: 'chime' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + 1)});`;
+          out(); break; }
+        // tent: being sad for an afternoon ≠ pitching a tent in it — a grey rain cloud over a campsite; steps (1–4) = each thought builds the tent a bit more
+        // (poles → canvas → door + pegs → doormat "chez moi"), with a handwritten caption; leaveAt = the tent folds away and my backpack walks the path to the sunny side (leaveText)
+        case 'tent': { const S = (b.steps || []).map(x => typeof x === 'string' ? { text: x } : x); if (!S.length || S.length > 4) throw new Error(`${where}: tent needs 1–4 steps`); usesCaveat = true;
+          const dur = (end ? +end : OUT) - t, lvl = j => Math.min(S.length - 1, Math.floor(j * S.length / 4));
+          box(`<div class="st-tn">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<svg viewBox="0 0 1300 500" width="1300" height="500"><g filter="${P}">
+            <rect x="20" y="20" width="1260" height="460" rx="22" fill="#cfd3d6"/><path d="M760 20 H1258 Q1280 20 1280 42 V478 Q1280 480 1258 480 H760Z" fill="#dcebf0"/><circle cx="1140" cy="120" r="54" fill="#f6d68a"/>
+            <g id="${id}sr">${Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return `<path d="M${R2(1140 + Math.cos(a) * 70)} ${R2(120 + Math.sin(a) * 70)} L${R2(1140 + Math.cos(a) * 92)} ${R2(120 + Math.sin(a) * 92)}" stroke="#f3c96b" stroke-width="7" stroke-linecap="round"/>`; }).join('')}</g>
+            <path d="M20 380 H1280 V458 Q1280 480 1258 480 H42 Q20 480 20 458Z" fill="#9aa59a"/><path d="M760 380 H1280 V458 Q1280 480 1258 480 H760Z" fill="#a8c48a"/>
+            <path d="M480 430 C620 450 760 400 900 420 C1000 432 1080 410 1160 400" stroke="#efe2c4" stroke-width="12" fill="none" stroke-dasharray="20 16" stroke-linecap="round"/>
+            <g id="${id}rn">${Array.from({ length: 16 }, (_, i) => `<path d="M${200 + (i * 47) % 480} ${150 + (i * 31) % 60} l-8 26" stroke="#7a9cc0" stroke-width="4" stroke-linecap="round"/>`).join('')}</g>
+            <g><ellipse cx="440" cy="110" rx="200" ry="56" fill="#8f979e"/><ellipse cx="340" cy="120" rx="110" ry="50" fill="#9aa2a8"/><ellipse cx="540" cy="124" rx="120" ry="46" fill="#9aa2a8"/></g>
+            <g id="${id}tt"><path class="st-tnp0" d="M440 400 L440 230 M320 400 L440 230 L560 400" stroke="#7a5a3c" stroke-width="9" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/>
+              <path id="${id}cv" d="M300 400 L440 226 L580 400Z" fill="#c8553d" stroke="#3a2e28" stroke-width="6" stroke-linejoin="round"/>
+              <g id="${id}dr"><path d="M440 400 L440 290 L400 400Z" fill="#8a3a2a" stroke="#3a2e28" stroke-width="4"/><path d="M300 400 L250 410 M580 400 L630 410 M440 226 L280 410 M440 226 L600 410" stroke="#3a2e28" stroke-width="3" opacity=".6"/>${[250, 630].map(x => `<path d="M${x} 404 v16" stroke="#3a2e28" stroke-width="6"/>`).join('')}</g>
+              <g id="${id}dm"><rect x="380" y="406" width="120" height="30" rx="8" fill="#e2c38e" stroke="#3a2e28" stroke-width="4"/><text x="440" y="428" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="24" fill="#3a2e28">${esc(b.home ?? 'chez moi')}</text></g></g>
+            <g id="${id}bp"><g transform="scale(1.1)">${KICON.sac}</g></g></g></svg>
+            <div class="st-tall">${S.map((s, i) => s.text ? `<span id="${id}x${i}">${esc(s.text)}</span>` : '').join('')}${b.leaveText ? `<span id="${id}xl" style="color:#4f7a4b">${esc(b.leaveText)}</span>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}lb">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-tall span',{opacity:0},0);tl.set('#${id}cv',{scaleY:0,svgOrigin:'440 400'},0);tl.set('#${id}dr',{opacity:0},0);tl.set('#${id}dm',{opacity:0},0);tl.set('#${id}bp',{opacity:0,x:440,y:380},0);tl.set('#${id}tt',{svgOrigin:'440 400'},0);tl.set('#${id}sr',{svgOrigin:'1140 120'},0);` + (b.label ? `tl.set('#${id}lb',{opacity:0},0);` : '');
+          code += `tl.fromTo('#${id}rn',{y:0,opacity:.9},{y:200,opacity:.2,duration:.7,ease:'none',repeat:${Math.max(1, Math.ceil(dur / .7))},immediateRender:false},${R2(t)});tl.fromTo('#${id}sr',{rotation:0},{rotation:45,duration:3,ease:'none',repeat:${Math.max(1, Math.ceil(dur / 3))},immediateRender:false},${R2(t)});`;
+          const PIECE = [`tl.to('#${id} .st-tnp0',{strokeDashoffset:0,duration:.7,ease:'power1.inOut',immediateRender:false},@);`, `tl.to('#${id}cv',{scaleY:1,duration:.5,ease:'back.out(1.8)',immediateRender:false},@);`,
+            `tl.fromTo('#${id}dr',{opacity:0},{opacity:1,duration:.3,immediateRender:false},@);`, `tl.fromTo('#${id}dm',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},@);`];
+          let pv = t + .3; const TS = S.map((s, i) => { const ti = Math.max(pv, tAt(s, t + .4 + i * 1.1)); pv = ti + .7; return ti; });
+          const done = new Set(); TS.forEach((ti, i) => { [0, 1, 2, 3].filter(j => lvl(j) === i && !done.has(j)).forEach((j, q) => { done.add(j); code += PIECE[j].replace('@', R2(ti + q * .25)); });
+            sfx.push({ t: ti, k: i ? 'thud' : 'scribble' });
+            if (S[i].text) { code += `tl.fromTo('#${id}x${i}',{opacity:0,y:14},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ti + .1)});`; const nx = S.findIndex((q, j) => j > i && q.text); if (nx >= 0) code += `tl.to('#${id}x${i}',{opacity:0,duration:.2,immediateRender:false},${R2(TS[nx] - .05)});`; } });
+          const tlv = b.leaveAt ? Math.max(pv, +R2(wordT(k, b.leaveAt, where))) : null;
+          if (tlv !== null) { code += `tl.to('#${id}tt',{scaleY:0,opacity:0,duration:.6,ease:'power2.in',immediateRender:false},${R2(tlv)});tl.to('#${id}bp',{opacity:1,duration:.2,immediateRender:false},${R2(tlv + .5)});`;
+            [[600, 440], [760, 410], [900, 422], [1040, 416], [1160, 402]].forEach(([x, y], i) => { code += `tl.to('#${id}bp',{x:${x},y:${y - 26},duration:.35,ease:'sine.inOut',immediateRender:false},${R2(tlv + .7 + i * .4)});tl.to('#${id}bp',{y:${y - 8},duration:.05,immediateRender:false},${R2(tlv + 1.05 + i * .4)});`; });
+            S.forEach((s, i) => { if (s.text) code += `tl.to('#${id}x${i}',{opacity:0,duration:.2,immediateRender:false},${R2(tlv)});`; });
+            if (b.leaveText) code += `tl.fromTo('#${id}xl',{opacity:0,y:14},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(tlv + 1.2)});`;
+            sfx.push({ t: tlv, k: 'swish' }, { t: tlv + .7, k: 'tap' }, { t: tlv + 2.8, k: 'chime' }); }
+          if (b.label) code += `tl.fromTo('#${id}lb',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (tlv ?? pv) + 3)});`;
+          out(); break; }
         case 'hide': (b.ids || []).forEach(n => { const tgt = (st.beats || []).find(x => x.id === n); if (!tgt) throw new Error(`${where}: no beat with id "${n}"`); code += `tl.to('[id^="${tgt._el}"]',{opacity:0,duration:.35,immediateRender:false},${t});`; }); break;
       }
     });
@@ -2772,7 +3027,54 @@ export function buildStories(list, ctx) {
     .st-drb{flex:none;width:58px;height:58px;border-radius:50%;background:#5b7398;color:#fffaf0;font:900 30px/58px Nunito;text-align:center}
     .st-drd{position:absolute;left:760px;top:180px;width:440px;box-sizing:border-box;padding:40px 26px 24px;background:#f6e3a6;border:4px solid #3a2e28;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 8px 0 rgba(58,46,40,.15)}
     .st-drd i{position:absolute;top:-24px;left:50%;transform:translateX(-50%);padding:4px 18px;border-radius:12px;background:#3a2e28;font:italic 800 28px Nunito;color:#fffaf0;white-space:nowrap}
-    .st-drd b{font:700 40px Caveat,cursive;color:#3a2e28;text-align:center;line-height:1.05}`;
+    .st-drd b{font:700 40px Caveat,cursive;color:#3a2e28;text-align:center;line-height:1.05}
+    .st-tv,.st-hk,.st-pi,.st-se,.st-dt,.st-ov,.st-cr,.st-tn{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .st-tv h3,.st-hk h3,.st-pi h3,.st-se h3,.st-dt h3,.st-ov h3,.st-cr h3,.st-tn h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
+    .st-tvw{position:relative;width:1300px;height:560px}
+    .st-tvt{position:absolute;left:0;top:20px;width:700px;height:440px;box-sizing:border-box;padding:34px;background:#6e4a34;border:6px solid #3a2e28;border-radius:34px;box-shadow:0 10px 0 rgba(58,46,40,.18)}
+    .st-tvt i{position:absolute;bottom:-40px;width:16px;height:40px;background:#3a2e28;transform:rotate(12deg)} .st-tvt i:first-of-type{left:140px;transform:rotate(-12deg)} .st-tvt i:last-of-type{right:140px}
+    .st-tvs{position:relative;width:100%;height:100%;background:#f6eddc;border:5px solid #3a2e28;border-radius:22px;overflow:hidden}
+    .st-tvc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+    .st-tvc b{font:800 44px Nunito;color:#3a2e28;text-align:center;max-width:560px;line-height:1.1}
+    .st-tvc u{position:absolute;left:18px;top:12px;text-decoration:none;font:900 26px Nunito;color:#c8553d;letter-spacing:2px}
+    .st-tvc s{position:absolute;right:22px;top:10px;text-decoration:none;font:900 64px Nunito;color:#4f7a4b}
+    .st-tvz{position:absolute;inset:0;width:100%;height:100%}
+    .st-tvh{position:absolute;left:840px;top:0;width:420px;height:340px;box-sizing:border-box;padding:12px 20px;border:4px dashed #b9a98e;border-radius:28px;display:flex;flex-direction:column;gap:4px;align-items:center}
+    .st-tvh em{font:italic 700 30px Nunito;color:#8a7a62;white-space:nowrap} .st-tvh b{font:800 40px Nunito;color:#3a2e28;white-space:nowrap;background:#fffaf0;padding:2px 18px;border-radius:12px;border:3px solid #c9b48e}
+    .st-tvr{position:absolute;left:995px;top:104px}
+    .st-tvp{position:absolute;left:920px;top:360px} .st-tvf{position:absolute;left:920px;top:440px;display:flex;flex-direction:column;align-items:center}
+    .st-tvf b{margin-top:-6px;font:700 46px Caveat,cursive;color:#2f4d7a;white-space:nowrap}
+    .st-hkw{position:relative;width:1300px;height:520px}
+    .st-hkb{position:absolute;top:10px;display:flex;flex-direction:column;align-items:center;padding:8px 22px;background:#f6d36a;border:4px solid #3a2e28;border-radius:18px 18px 18px 4px;box-shadow:0 6px 0 rgba(58,46,40,.15)}
+    .st-hkb b{font:900 44px Nunito;color:#c8553d;letter-spacing:2px;white-space:nowrap} .st-hkb span{font:800 26px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-hkm{position:absolute;left:660px;top:118px;padding:2px 16px;background:#fffaf0;border:3px solid #3a2e28;border-radius:10px;font:800 30px Nunito;color:#b8552a}
+    .st-hke{position:absolute;left:780px;top:440px;font:700 54px Caveat,cursive;color:#4f7a4b;white-space:nowrap}
+    .st-piw{position:relative;width:1300px;height:520px}
+    .st-pil{position:absolute;padding:6px 20px;background:#fffaf0;border:4px solid #3a2e28;border-radius:14px;font:800 34px Nunito;color:#3a2e28;white-space:nowrap;box-shadow:0 6px 0 rgba(58,46,40,.15)}
+    .st-pim{position:absolute;left:50%;top:470px;font:700 56px Caveat,cursive;color:#4f7a4b;white-space:nowrap}
+    .st-sew{position:relative;width:1300px;height:480px}
+    .st-set{position:absolute;padding:4px 18px;background:#fffaf0;border:4px solid #3a2e28;border-radius:12px;font:800 30px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-dtw{position:relative;width:1300px;height:470px}
+    .st-dtb{position:absolute;left:650px;top:390px;padding:4px 18px;background:#c8553d;border:4px solid #3a2e28;border-radius:10px;font:900 32px Nunito;color:#fffaf0;white-space:nowrap}
+    .st-dts{position:absolute;padding:6px 18px;background:#4f7a4b;border:4px solid #3a2e28;border-radius:10px;font:800 28px Nunito;color:#fffaf0;white-space:nowrap}
+    .st-dts::after{content:"➜";margin-left:10px}
+    .st-dtg{position:absolute;left:1240px;top:150px;transform:translateX(-50%);font:700 46px Caveat,cursive;color:#c8553d;white-space:nowrap}
+    .st-dtm{position:absolute;left:110px;top:372px;transform:translateX(-50%);font:700 44px Caveat,cursive;color:#b8552a;white-space:nowrap}
+    .st-dte{position:absolute;left:650px;top:410px;font:700 60px Caveat,cursive;color:#4f7a4b;white-space:nowrap}
+    .st-ovw{position:relative;width:1300px;height:500px}
+    .st-ovl{position:absolute;left:0;top:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+    .st-ovc{padding:4px 18px;background:#fffaf0;border:3px solid #c9b48e;border-radius:12px;font:800 32px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-ovi{position:absolute;left:0;top:0}
+    .st-ovp{position:absolute;left:980px;top:440px;font:700 52px Caveat,cursive;color:#5b7398;white-space:nowrap}
+    .st-ovd{position:absolute;left:370px;top:110px;padding:6px 26px;border:6px solid #4f7a4b;border-radius:14px;font:900 48px Nunito;color:#4f7a4b;white-space:nowrap;background:rgba(255,250,240,.85)}
+    .st-crw{position:relative;width:1300px;height:560px}
+    .st-crf{position:absolute;top:128px}
+    .st-crt{position:absolute;top:34px;padding:4px 16px;background:#fffaf0;border:3px solid #3a2e28;border-radius:12px;font:800 30px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-crm{position:absolute;left:900px;top:44px;transform:translateX(-50%);padding:4px 18px;background:#f6e3a6;border:3px solid #3a2e28;border-radius:12px;font:800 32px Nunito;color:#b8552a;white-space:nowrap}
+    .st-crn{position:absolute;left:600px;top:60px;width:10px;height:10px}
+    .st-crn span{position:absolute;left:0;top:0;font:900 54px Nunito;color:#5b7398}
+    .st-crn b{position:absolute;left:390px;top:30px;font:700 44px Caveat,cursive;color:#5b7398;white-space:nowrap}
+    .st-tn .st-tall{margin-top:-6px}`;
   return { html, css, js, sfx, wins };
 }
 function faceCode(C, face, t) {

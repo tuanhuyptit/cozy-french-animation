@@ -1,0 +1,536 @@
+[
+ {
+  "who": "mat",
+  "fr": "Répète la deuxième phrase,",
+  "en": "Repeat the second sentence,"
+ },
+ {
+  "who": "mat",
+  "fr": "« Je m'accommode de ce nouvel horaire ».",
+  "en": "\"Je m'accommode de ce nouvel horaire\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Quatrième mot, « sang-froid ».",
+  "en": "Fourth word, \"sang-froid\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Garder son sang-froid,",
+  "en": "Keeping your composure"
+ },
+ {
+  "who": "lea",
+  "fr": "c'est rester assez calme pour réfléchir",
+  "en": "means staying calm enough to think"
+ },
+ {
+  "who": "lea",
+  "fr": "et agir quand la situation se complique.",
+  "en": "and act when things get complicated."
+ },
+ {
+  "who": "mat",
+  "fr": "« Elle a gardé son sang-froid",
+  "en": "\"She kept her cool",
+  "illus": "travail",
+  "label": "l'entretien"
+ },
+ {
+  "who": "mat",
+  "fr": "pendant l'entretien. »",
+  "en": "during the interview.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Même quand on lui a posé une question inattendue.",
+  "en": "Even when she was asked an unexpected question."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah oui.",
+  "en": "Ah yes."
+ },
+ {
+  "who": "lea",
+  "fr": "Essaie « Je garde mon sang-froid ».",
+  "en": "Try \"Je garde mon sang-froid\"."
+ },
+ {
+  "who": "lea",
+  "fr": "On écrit « sang-froid »",
+  "en": "\"Sang-froid\" is written"
+ },
+ {
+  "who": "lea",
+  "fr": "avec un trait d'union.",
+  "en": "with a hyphen."
+ },
+ {
+  "who": "mat",
+  "fr": "Cinquième mot, « constructif ».",
+  "en": "Fifth word, \"constructif\".",
+  "board": {
+   "mode": "match",
+   "bg": "liege",
+   "pairs": [
+    [
+     "découragé",
+     "discouraged"
+    ],
+    [
+     "réticent",
+     "reluctant"
+    ],
+    [
+     "s'accommoder de",
+     "to make do with"
+    ],
+    [
+     "garder son sang-froid",
+     "to keep one's cool"
+    ],
+    [
+     "constructif",
+     "constructive"
+    ]
+   ],
+   "reveal": 7
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "Quelque chose de constructif aide à améliorer",
+  "en": "Something constructive helps improve"
+ },
+ {
+  "who": "mat",
+  "fr": "une situation ou à avancer.",
+  "en": "a situation or move forward."
+ },
+ {
+  "who": "lea",
+  "fr": "« J'ai reçu un retour constructif",
+  "en": "\"I got constructive feedback"
+ },
+ {
+  "who": "lea",
+  "fr": "sur mon entretien. »",
+  "en": "on my interview.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Au féminin, « une remarque constructive ».",
+  "en": "In the feminine, \"une remarque constructive\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, une remarque qui t'aide à avancer.",
+  "en": "Yes, a remark that helps you move forward."
+ },
+ {
+  "who": "mat",
+  "fr": "Répète « J'ai reçu un retour constructif ».",
+  "en": "Repeat \"J'ai reçu un retour constructif\".",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Maintenant, « Dis-le mieux ».",
+  "en": "Now, \"Dis-le mieux\"."
+ },
+ {
+  "who": "lea",
+  "fr": "On part d'une phrase simple et on te donne",
+  "en": "We start from a simple sentence and give you"
+ },
+ {
+  "who": "lea",
+  "fr": "une version que tu peux essayer",
+  "en": "a version you can try"
+ },
+ {
+  "who": "lea",
+  "fr": "dans une conversation.",
+  "en": "in a conversation."
+ },
+ {
+  "who": "mat",
+  "fr": "Première situation,",
+  "en": "First situation,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu as besoin de réfléchir.",
+  "en": "you need to think."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu peux dire « Attends » ou, si tu veux",
+  "en": "You can say \"Wait\" or, if you want"
+ },
+ {
+  "who": "mat",
+  "fr": "préciser que tu vas répondre,",
+  "en": "to make clear you're going to answer,"
+ },
+ {
+  "who": "mat",
+  "fr": "« Donne-moi une seconde ».",
+  "en": "\"Give me a second\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Par exemple, « Donne-moi une seconde,",
+  "en": "For example, \"Give me a second,"
+ },
+ {
+  "who": "lea",
+  "fr": "je cherche le mot ».",
+  "en": "I'm looking for the word\"."
+ },
+ {
+  "who": "lea",
+  "fr": "À toi de reprendre la phrase.",
+  "en": "Your turn to repeat the sentence."
+ },
+ {
+  "who": "mat",
+  "fr": "Deuxième situation,",
+  "en": "Second situation,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu as entendu le début",
+  "en": "you heard the beginning"
+ },
+ {
+  "who": "mat",
+  "fr": "mais la fin t'a échappé.",
+  "en": "but the end slipped past you."
+ },
+ {
+  "who": "mat",
+  "fr": "Au lieu de dire seulement",
+  "en": "Instead of just saying"
+ },
+ {
+  "who": "mat",
+  "fr": "« J'ai pas compris », essaie",
+  "en": "\"I didn't get it\", try"
+ },
+ {
+  "who": "mat",
+  "fr": "« Tu peux répéter la dernière partie ? »",
+  "en": "\"Can you repeat the last part?\""
+ },
+ {
+  "who": "lea",
+  "fr": "La dernière partie, oui.",
+  "en": "The last part, yes."
+ },
+ {
+  "who": "lea",
+  "fr": "« J'ai compris le début,",
+  "en": "\"I understood the beginning,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu peux répéter la dernière partie ? »",
+  "en": "can you repeat the last part?\""
+ },
+ {
+  "who": "lea",
+  "fr": "Répète cette question.",
+  "en": "Repeat that question."
+ },
+ {
+  "who": "mat",
+  "fr": "Troisième situation,",
+  "en": "Third situation,",
+  "board": {
+   "mode": "transform",
+   "bg": "craie",
+   "title": "Dis-le mieux",
+   "from": "*J'ai dit ça sans réfléchir.*",
+   "to": "*C'est sorti tout seul.*",
+   "fromTag": "simple",
+   "toTag": "naturel",
+   "label": "plus naturel",
+   "en": "It just came out.",
+   "changeAt": 2
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "« J'ai dit ça sans réfléchir »",
+  "en": "\"I said that without thinking\""
+ },
+ {
+  "who": "mat",
+  "fr": "devient « C'est sorti tout seul ».",
+  "en": "becomes \"It just came out\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Et « Ça s'est mal passé »",
+  "en": "And \"It went badly\""
+ },
+ {
+  "who": "mat",
+  "fr": "peut devenir « Ça a mal tourné »,",
+  "en": "can become \"It took a bad turn\","
+ },
+ {
+  "who": "mat",
+  "fr": "si une discussion a pris une mauvaise direction.",
+  "en": "if a discussion went in a bad direction."
+ },
+ {
+  "who": "lea",
+  "fr": "Je vois.",
+  "en": "I see."
+ },
+ {
+  "who": "lea",
+  "fr": "« J'ai parlé du prix devant tout le monde,",
+  "en": "\"I mentioned the price in front of everyone,"
+ },
+ {
+  "who": "lea",
+  "fr": "c'est sorti tout seul. »",
+  "en": "it just came out.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Ou « On discutait tranquillement,",
+  "en": "Or \"We were chatting calmly,"
+ },
+ {
+  "who": "lea",
+  "fr": "puis la conversation a mal tourné ».",
+  "en": "then the conversation took a bad turn\".",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Répète les deux petits bouts,",
+  "en": "Repeat the two little bits,"
+ },
+ {
+  "who": "mat",
+  "fr": "« C'est sorti tout seul »",
+  "en": "\"C'est sorti tout seul\""
+ },
+ {
+  "who": "mat",
+  "fr": "et « Ça a mal tourné ».",
+  "en": "and \"Ça a mal tourné\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Fais une pause entre les deux.",
+  "en": "Take a pause between the two."
+ },
+ {
+  "who": "lea",
+  "fr": "Quatrième situation,",
+  "en": "Fourth situation,",
+  "board": {
+   "mode": "idiom",
+   "bg": "liege",
+   "expr": "croiser les doigts",
+   "literal": "to cross the fingers",
+   "meaning": "to hope it goes well",
+   "ex": "Je croise les doigts pour ton entretien !",
+   "exEn": "Fingers crossed for your interview!",
+   "meaningAt": 3
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "une amie passe un examen",
+  "en": "a friend is taking an exam"
+ },
+ {
+  "who": "lea",
+  "fr": "et tu veux lui dire « Bonne chance ».",
+  "en": "and you want to tell her \"Good luck\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Essaie « Je croise les doigts pour toi ».",
+  "en": "Try \"I'm keeping my fingers crossed for you\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah oui. « Ton oral est à dix heures ?",
+  "en": "Ah yes. \"Your oral is at ten?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je croise les doigts pour toi. »",
+  "en": "I'm keeping my fingers crossed for you.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Répète « Je croise les doigts pour toi ».",
+  "en": "Repeat \"Je croise les doigts pour toi\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu peux l'envoyer par message aussi.",
+  "en": "You can send it by text too.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Cinquième situation,",
+  "en": "Fifth situation,"
+ },
+ {
+  "who": "mat",
+  "fr": "« Je vais essayer encore ».",
+  "en": "\"I'm going to try again\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Après un refus ou une occasion manquée,",
+  "en": "After a rejection or a missed opportunity,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu peux dire « Je retente ma chance ».",
+  "en": "you can say \"I'll try my luck again\"."
+ },
+ {
+  "who": "lea",
+  "fr": "« Je n'ai pas eu le poste cette fois.",
+  "en": "\"I didn't get the job this time."
+ },
+ {
+  "who": "lea",
+  "fr": "Je retente ma chance ailleurs. »",
+  "en": "I'll try my luck somewhere else.\""
+ },
+ {
+  "who": "mat",
+  "fr": "À toi, « Je retente ma chance ».",
+  "en": "Your turn, \"Je retente ma chance\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Et si tu le dis à quelqu'un cette semaine,",
+  "en": "And if you say it to someone this week,"
+ },
+ {
+  "who": "mat",
+  "fr": "on croise les doigts pour toi.",
+  "en": "we'll keep our fingers crossed for you."
+ },
+ {
+  "who": "lea",
+  "fr": "Avant de partir,",
+  "en": "Before you go,"
+ },
+ {
+  "who": "lea",
+  "fr": "quelle habitude de l'épisode",
+  "en": "which habit from the episode"
+ },
+ {
+  "who": "lea",
+  "fr": "aimerais-tu essayer cette semaine ?",
+  "en": "would you like to try this week?"
+ },
+ {
+  "who": "lea",
+  "fr": "Tu peux écrire « J'aimerais… »",
+  "en": "You can write \"I'd like to…\""
+ },
+ {
+  "who": "lea",
+  "fr": "et continuer avec tes propres mots.",
+  "en": "and carry on in your own words."
+ },
+ {
+  "who": "mat",
+  "fr": "Et si tu as remarqué un progrès dans ton français,",
+  "en": "And if you've noticed progress in your French,"
+ },
+ {
+  "who": "mat",
+  "fr": "laisse une petite pousse en commentaire.",
+  "en": "leave a little sprout in the comments."
+ },
+ {
+  "who": "mat",
+  "fr": "Peut-être que tu as osé demander de répéter,",
+  "en": "Maybe you dared to ask someone to repeat,"
+ },
+ {
+  "who": "mat",
+  "fr": "ou que tu as compris une plaisanterie",
+  "en": "or you understood a joke"
+ },
+ {
+  "who": "mat",
+  "fr": "avant même le sous-titre.",
+  "en": "before even reading the subtitle."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui, ça compte aussi.",
+  "en": "Yes, that counts too."
+ },
+ {
+  "who": "lea",
+  "fr": "Si tu as aimé passer ce moment avec nous,",
+  "en": "If you enjoyed spending this time with us,"
+ },
+ {
+  "who": "lea",
+  "fr": "mets un petit j'aime et abonne-toi",
+  "en": "give us a like and subscribe"
+ },
+ {
+  "who": "lea",
+  "fr": "à The Cozy French pour le prochain épisode.",
+  "en": "to The Cozy French for the next episode."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah, et s'il t'arrive de taper",
+  "en": "Oh, and if you ever happen to type"
+ },
+ {
+  "who": "mat",
+  "fr": "trois points d'exclamation,",
+  "en": "three exclamation marks,"
+ },
+ {
+  "who": "mat",
+  "fr": "prends la grande respiration que Léa a prise.",
+  "en": "take the deep breath Léa took."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu peux garder les trois si tu en as envie.",
+  "en": "You can keep all three if you like."
+ },
+ {
+  "who": "lea",
+  "fr": "Prends soin de ton français",
+  "en": "Take care of your French"
+ },
+ {
+  "who": "lea",
+  "fr": "et prends soin de ton cœur.",
+  "en": "and take care of your heart."
+ },
+ {
+  "who": "mat",
+  "fr": "À très bientôt, mon ami.",
+  "en": "See you very soon, my friend."
+ }
+]

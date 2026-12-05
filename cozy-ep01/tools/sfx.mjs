@@ -2,7 +2,7 @@
 // mixed into one track at the times build.mjs collects (boards, vocab cards, bubbles, recap).
 // Output: assets/sfx.wav → assets/sfx.mp3 (ffmpeg), placed under the voice as one <audio>.
 //
-// Kinds: pop · rise · tap · swish · paper · whoosh · thud · stamp · scribble · ding · buzz · tick · chime · card · dingdong · vibrate · flip · ring
+// Kinds: pop · rise · tap · swish · paper · whoosh · thud · stamp · scribble · ding · buzz · tick · chime · card · dingdong · vibrate · flip · ring · honk · click
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
@@ -49,6 +49,12 @@ const KINDS = {
       add(x, lp(b, 900), k * 0.2); } return norm(x, 0.28); },
   // phone ring: a short two-tone electronic trill (generic, not any brand's ringtone)
   ring: () => { const x = buf(0.62); for (let k = 0; k < 8; k++) add(x, glide(0.06, k % 2 ? 1180 : 940, k % 2 ? 1180 : 940, 0.004, 0.05), k * 0.07); return norm(lp(x, 5000), 0.2); },
+  // car horn: two short low square-ish blasts (generic, any car)
+  honk: () => { const x = buf(0.62); [[0, 0.2], [0.27, 0.28]].forEach(([o, l]) => { const b = buf(l);
+      for (let i = 0; i < b.length; i++) { const t = i / SR, e = Math.min(1, t / 0.01, (l - t) / 0.03); b[i] = e * (Math.sign(Math.sin(2 * Math.PI * 392 * t)) * 0.6 + Math.sign(Math.sin(2 * Math.PI * 494 * t)) * 0.4); }
+      add(x, lp(b, 1800), o); }); return norm(x, 0.24); },
+  // remote / switch click: tiny plastic click
+  click: () => norm(add(glide(0.03, 2400, 1800, 0.0005, 0.01), lp(noiseBurst(0.015, 0.0003, 0.004), 5000), 0, 0.5), 0.3),
   // card flip: quick air swish + light tap
   flip: () => norm(add(lp(hp(noiseBurst(0.12, 0.03, 0.05), 1500), 6000), glide(0.05, 700, 380, 0.001, 0.03), 0.07, 0.5), 0.3),
 };

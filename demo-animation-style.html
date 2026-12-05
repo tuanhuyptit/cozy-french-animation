@@ -118,7 +118,7 @@
    scene: cafe | salon | parc | cuisine | biblio | terrasse | chalet | boulangerie | train | quai
           marche | plage | atelier | lavande | bureau
           bistrot | verriere | peniche | toits | cinema | fleuriste | musee | disquaire | fromagerie | guinguette | laverie
-          creperie | cave | camping | piscine | potager | balcon | conservatoire | primeur | observatoire | cloitre
+          creperie | cave | camping | piscine | potager | balcon | conservatoire | primeur | observatoire | cloitre | phare
           đi dạo: promenade | ruelle | automne | corniche | village | jardin | canal | noel | vignoble | pluie | port
    lea:   pull | mariniere | trench | chemise | cardigan | pois | jean | lilas | foulard | doudoune | rose | tartan | torsade | vichy | fleurs | camel
    mat:   denim | hoodie | colroule | blazer | pull | carreaux | velours | polo | gilet | tablier | raye | chale | bomber | rouille | canard | jacquard
@@ -851,6 +851,7 @@ function walkAmb(tl){
   Q('.vapeur').forEach((v,i)=>tl.fromTo(v,{y:0,opacity:0},{y:-30,opacity:.75,duration:2,ease:'sine.out',repeat:rep(2)},i*.65));
   Q('.metro').forEach(m=>tl.fromTo(m,{rotation:-22},{rotation:22,svgOrigin:'442 318',duration:.5,yoyo:true,repeat:rep(.5),ease:'sine.inOut'},0));
   Q('.spin').forEach(r=>tl.fromTo(r,{rotation:0},{rotation:360,transformOrigin:'50% 50%',duration:1.8,ease:'none',repeat:rep(1.8)},0));
+  Q('.sweep').forEach(o=>tl.fromTo(o,{rotation:-30},{rotation:30,svgOrigin:o.dataset.o,duration:5,yoyo:true,repeat:rep(5),ease:'sine.inOut'},0));
   Q('.orbit').forEach(o=>{ const p=+o.dataset.p; tl.fromTo(o,{rotation:0},{rotation:360,svgOrigin:o.dataset.o,duration:p,ease:'none',repeat:rep(p)},0); });
   Q('.shoot').forEach((el,i)=>{ const s=gsap.timeline({repeat:rep(9),repeatDelay:8.1}); s.fromTo(el,{x:0,y:0,opacity:1},{x:-150,y:100,opacity:0,duration:.9,ease:'power1.in'}); s.set(el,{opacity:0}); tl.add(s,3+i*4); });
   if(document.querySelector('#leaves')) tl.fromTo('#leaves',{rotation:0},{rotation:2,transformOrigin:'50% 0%',duration:2.2,yoyo:true,repeat:rep(2.2),ease:'sine.inOut'},0);
@@ -2098,6 +2099,62 @@ const SCENES={
   <rect y="716" width="1920" height="364" fill="#d9c7a3"/>${range(17,i=>range(6,j=>`<rect x="${i*120+(j%2)*60-60+4}" y="${720+j*60+4}" width="112" height="52" rx="6" fill="${(i*7+j*3)%4?'#e4d4b2':'#cfbb94'}"/>`))}
   ${TABLE('#9a6a44','#7a5034')}</svg>`;},
   anim(tl){ sitAmb(tl); }},
+
+ phare:{label:'48. Phare (salle de veille)', html:()=>{
+   // lighthouse watch room on a stormy night, warm inside: curved whitewashed wall with a band of tall iron-framed windows on the storm —
+   // racing clouds (#clouds), rain streaks (.drop), dark sea with whitecaps (.wave), a little fishing boat with a lamp rocking (.boat),
+   // far coast lights (.star), the lighthouse beam sweeping the sky (class .sweep: rotation ±30° around data-o = svg pivot);
+   // inside: a Fresnel lens on a brass pedestal glowing behind the table (.glow), a ship's wheel + barometer + yellow oilskin on the left,
+   // a desk with the logbook « Journal de bord », an oil lamp (.cflame + .glow) and a sea chart on the right, spiral-stair rail, warm dust (.mote)
+   const WX=[120,420,720,1020,1320,1620], WW=280;
+   const storm=`<rect x="100" y="60" width="1720" height="460" fill="url(#phsky)"/>
+     <g id="clouds">${range(14,i=>`<ellipse cx="${100+i*170}" cy="${110+(i%3)*34}" rx="${rnd(120,180)}" ry="${rnd(34,50)}" fill="${pick(['#3a4766','#46557a','#334061'])}" opacity=".9"/>`)}</g>
+     <circle cx="1480" cy="150" r="34" fill="#dfe3d0" opacity=".55"/>
+     <path class="sweep" data-o="960 40" d="M960 40 L1900 160 L1900 330Z" fill="url(#phbeam)" opacity=".6"/>
+     <path d="M100 400 Q300 380 520 396 T980 392 T1460 398 T1820 390 V520 H100Z" fill="#1f3a4c"/>
+     <path d="M100 420 C400 410 600 430 900 418 C1200 408 1500 426 1820 414 V520 H100Z" fill="#244a5c"/>
+     ${range(22,i=>`<path class="wave" d="M${120+i*80} ${430+(i%4)*20} q20 -12 40 0" stroke="#d9eef2" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>`)}
+     <path d="M100 392 L260 360 L400 380 L520 392Z" fill="#162736"/>${range(5,i=>`<circle class="star" cx="${150+i*70}" cy="${382-(i%2)*8}" r="3" fill="#ffd98a"/>`)}
+     <g class="boat"><path d="M1120 452 h120 l-20 26 h-80Z" fill="#b8552a" stroke="#3a2e28" stroke-width="3"/><rect x="1166" y="420" width="34" height="32" fill="#efe2c4" stroke="#3a2e28" stroke-width="3"/><path d="M1180 420 V384" stroke="#3a2e28" stroke-width="4"/><circle cx="1183" cy="436" r="6" fill="#ffd98a"/><circle class="glow" cx="1183" cy="436" r="26" fill="url(#lg)" opacity=".6"/></g>
+     ${range(40,()=>`<path class="drop" d="M${rnd(110,1810)} ${rnd(40,200)} l-10 34" stroke="#b9d0e0" stroke-width="2.5" opacity=".55" stroke-linecap="round"/>`)}`;
+   const wall=`<path d="M0 0 H1920 V716 H0Z M100 60 H1820 V520 H100Z" fill="#ece4d2" fill-rule="evenodd"/>`;
+   const frames=`<rect x="100" y="60" width="1720" height="460" fill="none" stroke="#2f3a44" stroke-width="16"/>${WX.slice(1).map(x=>`<rect x="${x-9}" y="60" width="18" height="460" fill="#2f3a44"/>`).join('')}
+     <path d="M100 210 H1820" stroke="#2f3a44" stroke-width="8"/>${WX.map(x=>`<rect x="${x+8}" y="70" width="${WW-30}" height="8" fill="#fff" opacity=".12"/>`).join('')}
+     <rect x="84" y="512" width="1752" height="24" rx="6" fill="#c9b89a"/><rect x="84" y="532" width="1752" height="8" fill="#a8977a"/>
+     <path d="M0 0 Q960 70 1920 0 V24 Q960 94 0 24Z" fill="#d9cfb9"/>`;
+   const wains=`<rect y="560" width="1920" height="160" fill="#3f5a6e"/><rect y="552" width="1920" height="12" fill="#2f4656"/>${range(12,i=>`<rect x="${i*160+16}" y="580" width="128" height="122" rx="6" fill="none" stroke="#33495a" stroke-width="5"/>`)}`;
+   const lens=`<g><circle class="glow" cx="960" cy="420" r="260" fill="url(#lg)" opacity=".6"/>
+     <path d="M900 716 L920 600 H1000 L1020 716Z" fill="#a8823a"/><rect x="896" y="590" width="128" height="20" rx="6" fill="#c99a4a"/>
+     <path d="M960 270 C1050 270 1080 350 1080 430 C1080 520 1040 586 960 586 C880 586 840 520 840 430 C840 350 870 270 960 270Z" fill="#fff4cf" opacity=".9" stroke="#a8823a" stroke-width="8"/>
+     ${[310,350,390,430,470,510,550].map((y,i)=>{const w=[70,100,116,120,116,100,70][i];return `<path d="M${960-w} ${y} Q960 ${y+14} ${960+w} ${y}" stroke="#c99a4a" stroke-width="5" fill="none"/>`;}).join('')}
+     <ellipse cx="960" cy="430" rx="38" ry="46" fill="#ffe08a"/><ellipse cx="948" cy="414" rx="12" ry="16" fill="#fff" opacity=".8"/>
+     <path d="M930 270 Q960 246 990 270Z" fill="#a8823a"/><circle cx="960" cy="244" r="10" fill="#c99a4a"/></g>`;
+   const wheel=`<g transform="translate(300 330)"><circle r="96" fill="none" stroke="#7a4e36" stroke-width="18"/><circle r="72" fill="none" stroke="#9a6a44" stroke-width="6"/>
+     ${range(8,i=>{const a=i*Math.PI/4;return `<path d="M${Math.cos(a)*22} ${Math.sin(a)*22} L${Math.cos(a)*132} ${Math.sin(a)*132}" stroke="#7a4e36" stroke-width="12" stroke-linecap="round"/><circle cx="${Math.cos(a)*134}" cy="${Math.sin(a)*134}" r="11" fill="#9a6a44"/>`;})}
+     <circle r="26" fill="#c99a4a" stroke="#7a4e36" stroke-width="6"/></g>`;
+   const baro=`<g transform="translate(560 300)"><circle r="54" fill="#c99a4a"/><circle r="44" fill="#f6efe0"/>${range(11,i=>{const a=(200+i*14)*Math.PI/180;return `<path d="M${Math.cos(a)*36} ${Math.sin(a)*36} L${Math.cos(a)*42} ${Math.sin(a)*42}" stroke="#3a2e28" stroke-width="2"/>`;})}
+     <path d="M0 0 L-24 -28" stroke="#b8552a" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="#3a2e28"/><text y="30" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#3a2e28">TEMPÊTE</text></g>`;
+   const cire=`<g><path d="M120 560 v-20" stroke="#3a2e28" stroke-width="5"/><circle cx="120" cy="538" r="6" fill="#a8823a"/>
+     <path d="M120 552 C70 556 56 600 52 700 H190 C186 600 170 556 120 552Z" fill="#f2c230" stroke="#3a2e28" stroke-width="4"/><path d="M96 556 Q120 584 144 556" fill="#e0ad1c" stroke="#3a2e28" stroke-width="3"/><path d="M120 586 V690" stroke="#c99a10" stroke-width="4"/></g>`;
+   const rope=`<g transform="translate(260 690)">${[44,34,24].map(r=>`<ellipse rx="${r+16}" ry="${r/2.4}" fill="none" stroke="#c9a46a" stroke-width="9"/>`).join('')}</g>`;
+   const desk=`<g><rect x="1440" y="610" width="360" height="106" rx="6" fill="#6e4630"/><rect x="1430" y="600" width="380" height="16" rx="4" fill="#8a5a3c"/>
+     <g transform="translate(1500 580) rotate(-4)"><rect width="150" height="22" rx="3" fill="#7a2f3a"/><rect y="-6" width="150" height="8" fill="#efe2c4"/><text x="75" y="16" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="13" fill="#f3d27a">Journal de bord</text></g>
+     <g transform="translate(1720 590)"><circle class="glow" cy="-40" r="120" fill="url(#lg)" opacity=".55"/><ellipse cy="6" rx="34" ry="10" fill="#a8823a"/><path d="M-24 4 Q-28 -30 0 -36 Q28 -30 24 4Z" fill="#c99a4a"/>
+       <path d="M-16 -36 Q-22 -70 0 -86 Q22 -70 16 -36Z" fill="#fff4cf" opacity=".75" stroke="#a8823a" stroke-width="3"/><path class="cflame" d="M0 -44 C-7 -52 -4 -62 0 -70 C4 -62 7 -52 0 -44Z" fill="#f3a53a"/></g></g>`;
+   const chart=`<g transform="translate(1560 300)"><rect x="-150" y="-110" width="300" height="200" rx="6" fill="#6e4630"/><rect x="-138" y="-98" width="276" height="176" fill="#e9dfc4"/>
+     <path d="M-138 -20 C-80 -40 -60 20 0 0 C60 -20 80 30 138 10 V78 H-138Z" fill="#a9c8d8"/>${range(10,()=>`<circle cx="${rnd(-120,120)}" cy="${rnd(10,70)}" r="1.6" fill="#3a5a70"/>`)}
+     <path d="M-90 -60 l20 0 m-10 -10 v20" stroke="#b8552a" stroke-width="3"/><path d="M60 -70 L64 -56 L78 -56 L67 -48 L71 -34 L60 -42 L49 -34 L53 -48 L42 -56 L56 -56Z" fill="#c99a4a"/>
+     <text y="112" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="700" font-size="22" fill="#f3d27a">Carte marine</text></g>`;
+   const stair=`<g stroke="#2f3a44" stroke-width="6" fill="none"><path d="M1860 716 C1830 640 1900 600 1870 540"/>${range(5,i=>`<path d="M${1850+(i%2)*14} ${700-i*36} v-34"/>`)}</g>`;
+   return `<svg class="bg" viewBox="0 0 1920 1080"><defs>${lampGrad}${gradV('phsky','#1a2440','#4a5a7e')}
+   <linearGradient id="phbeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs>
+  ${storm}${wall}${frames}${wains}
+  ${wheel}${baro}${cire}${rope}${chart}${desk}${stair}${lens}
+  ${range(14,()=>`<circle class="mote" cx="${rnd(700,1240)}" cy="${rnd(360,640)}" r="${rnd(2,3.5)}" fill="#ffe9b8" opacity="0"/>`)}
+  <rect y="716" width="1920" height="364" fill="#6e4a34"/>${range(9,j=>`<path d="M0 ${740+j*40} H1920" stroke="#5a3a28" stroke-width="3"/>`)}${range(30,()=>`<path d="M${rnd(0,1900)} ${740+Math.floor(rnd(0,9))*40} v40" stroke="#5a3a28" stroke-width="3"/>`)}
+  <ellipse cx="960" cy="900" rx="760" ry="120" fill="#8a3a32" opacity=".55"/><ellipse cx="960" cy="900" rx="700" ry="100" fill="none" stroke="#c9a24a" stroke-width="5" opacity=".5"/>
+  ${TABLE('#4f6b7f','#3c5566')}</svg>`;},
+  anim(tl){ sitAmb(tl); tl.fromTo('#clouds',{x:0},{x:-400,duration:TOTAL,ease:'none'},0); }},
 
  /* ---------------- 5 cảnh đi bộ mới ---------------- */
  canal:{label:'25. Canal Saint-Martin (đi dạo)', walk:true, html:()=>{

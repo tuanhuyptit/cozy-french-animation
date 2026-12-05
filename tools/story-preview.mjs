@@ -4,7 +4,7 @@
 // Usage (repo root):
 //   node tools/story-preview.mjs [preset] [--snapshot] [--preview]
 //   --scene=<name> = draw the desk in another scene (try a new background)
-//   presets: pensees (pensées kit, ep35) · silence (silence kit, ep36) · sante (habitudes saines kit, ep34) · maison (maison kit, ep32) · intro (ep17 first 2 min, the "hook" density) · guitar (ep17 Mathieu's guitar story) · kit (feelings & games beats, ep26 kit) · day (a day of feelings beats, ep27 kit) · calm (calm kit beats, ep29) · gaze (regard des autres kit, ep30)
+//   presets: force (force mentale kit, ep37) · pensees (pensées kit, ep35) · silence (silence kit, ep36) · sante (habitudes saines kit, ep34) · maison (maison kit, ep32) · intro (ep17 first 2 min, the "hook" density) · guitar (ep17 Mathieu's guitar story) · kit (feelings & games beats, ep26 kit) · day (a day of feelings beats, ep27 kit) · calm (calm kit beats, ep29) · gaze (regard des autres kit, ep30)
 // Chunk numbers in the presets are the episode's own (as in its episode.json); the tool shifts them.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -148,6 +148,24 @@ const PRESETS = {
       { c: 31, do: 'hum', source: 'le frigo', stopAt: { c: 32 }, quiet: 'silence…', after: [{ text: 'la pluie', icon: 'pluie', c: 33 }, { text: 'une gorgée', icon: 'cafe', c: 34 }] } ] },
     { c: [37, 42], place: 'papier', beats: [
       { c: 37, do: 'draft', to: 'Dîner samedi 🧀', msgs: [{ who: 'Julien', text: 'Mathieu répond toujours après trois jours…' }], text: 'Pour information, j\'avais confirmé l\'heure la veille.', saveAt: { c: 40 }, reply: { who: 'Inès', text: 'Qui apporte le pain ?', c: 41 } } ] },
+  ], drop: [12, 24] },
+  force: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 5], place: 'papier', beats: [
+      { c: 1, do: 'remote', title: 'La télécommande', holder: 'un collègue', channels: [{ text: 'bonne journée', icon: 'soleil' }, { text: '« un peu brouillon »', icon: 'pluie', c: 2 }, { text: 'journée ratée', icon: 'x:e-sad', c: 3 }], takeAt: { c: 4 }, mine: { text: 'deux chiffres à légender', icon: 'travail' }, label: 'garde la télécommande' } ] },
+    { c: [8, 12], place: 'papier', beats: [
+      { c: 8, do: 'honk', title: 'Dans les bouchons', honks: ['il klaxonne', { text: 'je râle', c: 9 }, { text: 'encore !', c: 10 }], letAt: { c: 11 }, exit: 'ma marge de manœuvre' } ] },
+    { c: [15, 19], place: 'papier', beats: [
+      { c: 15, do: 'pie', title: 'Une seule pizza ?', slices: ['mon ami', { text: 'une collègue', c: 16 }, { text: 'ma cousine', c: 17 }], moreAt: { c: 18 }, moreText: 'il reste de la place à table' } ] },
+    { c: [22, 26], place: 'papier', beats: [
+      { c: 22, do: 'seats', title: 'Dire oui à tout', chairs: 6, guests: ['le canapé', { text: 'le dîner', c: 23 }, { text: 'les cartons', c: 23 }, { text: 'un café', c: 24 }], keepAt: { c: 25 }, keepText: 'moi', label: 'garde une chaise pour toi' } ] },
+    { c: [29, 33], place: 'papier', beats: [
+      { c: 29, do: 'detour', title: 'Un détour', goal: 'le poste', blockAt: { c: 30 }, block: 'refus', signs: [{ text: 'un retour', c: 31 }, { text: 'trois exemples', c: 32 }], endText: 'la route continue' } ] },
+    { c: [36, 40], place: 'papier', beats: [
+      { c: 36, do: 'oven', title: 'Le gâteau', items: [{ text: 'un manuel', icon: 'lecture' }, { text: 'une appli', icon: 'x:smartphone', c: 37 }, { text: 'un beau carnet', icon: 'k:carnet', c: 37 }], bakeAt: { c: 38 }, waitText: 'du temps au four…', doneAt: { c: 40 } } ] },
+    { c: [43, 47], place: 'papier', beats: [
+      { c: 43, do: 'steer', title: 'Qui tient le volant ?', riders: ['la tristesse', { text: 'la jalousie', face: 'x:e-angry', c: 44 }, { text: 'la frustration', face: 'x:e-tired', c: 45 }], song: { text: 'elle choisit une chanson', c: 46 }, label: 'les mains sur le volant' } ] },
+    { c: [50, 54], place: 'papier', beats: [
+      { c: 50, do: 'tent', title: 'Ne pas planter sa tente', steps: ['pourquoi moi ?', { text: 'toujours moi…', c: 51 }, { text: 'c\'est injuste', c: 52 }], leaveAt: { c: 53 }, leaveText: 'triste un après-midi, pas plus' } ] },
   ], drop: [12, 24] },
   // pensées kit (ep35): rewind (ressasser) + tabs (perdre / reprendre le fil) on ep35's own audio; film / inspect / triage are in cozy-ep35/work/stories.json
   pensees: { ep: 'cozy-ep35', c: [200, 302], stories: [{"c": [204, 216], "place": "papier", "tag": "Mathieu|repasser la scène", "beats": [{"c": 204, "w": "reprends", "do": "rewind", "quote": "Pas mal.", "who": "— ma sœur", "stress": "Pas", "replays": [{"stress": "Pas", "c": 205, "w": "scène"}, {"c": 206, "w": "changé"}, {"stress": "mal", "c": 208, "w": "ton"}], "question": "Est-ce que je peux sortir le pain cinq minutes plus tôt ?", "stopAt": {"c": 211, "w": "noter"}}]}, {"c": [280, 300], "place": "papier", "tag": "Mathieu|mercredi", "beats": [{"c": 280, "w": "mail", "do": "tabs", "y": 440, "tabs": [{"text": "un mail pour l'association", "short": "Nouveau mail", "icon": "x:mail", "c": 280, "w": "mail"}, {"text": "le nom de la salle ?", "short": "salle", "icon": "x:question", "c": 283, "w": "chercher"}, {"text": "un article sur les loutres", "short": "Les loutres", "icon": "nature", "c": 286, "w": "loutres"}, {"text": "Mais… qu'est-ce que je fais là ?", "short": "???", "icon": "x:e-wow", "c": 290, "w": "adresse"}], "note": {"text": "Finir le mail sur la salle", "c": 294, "w": "Finir"}, "backAt": {"c": 300, "w": "reprendre"}, "backText": "on reprend le fil ✓"}]}] },
