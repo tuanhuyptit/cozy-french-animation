@@ -1,0 +1,940 @@
+[
+ {
+  "c": [
+   0,
+   7
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 0,
+    "w": "Le",
+    "do": "bank",
+    "x": 380,
+    "y": 420,
+    "title": "Le jour de paie",
+    "balance": 240,
+    "steps": [
+     {
+      "text": "Salaire",
+      "amount": 1850,
+      "icon": "argent",
+      "c": 0,
+      "w": "tomber"
+     },
+     {
+      "text": "Virement → livret A",
+      "amount": -300,
+      "icon": "k:tirelire",
+      "c": 5,
+      "w": "virement"
+     }
+    ]
+   },
+   {
+    "c": 2,
+    "w": "faites",
+    "do": "write",
+    "text": "Les 5 premières minutes ?",
+    "x": 1420,
+    "y": 400,
+    "size": 66,
+    "color": "#2f4d7a"
+   },
+   {
+    "c": 4,
+    "w": "Première",
+    "do": "stamp",
+    "text": "Option 1",
+    "x": 1420,
+    "y": 600
+   }
+  ]
+ },
+ {
+  "c": [
+   11,
+   15
+  ],
+  "place": "carte",
+  "beats": [
+   {
+    "c": 11,
+    "w": "Troisième",
+    "do": "map",
+    "x": 620,
+    "y": 420,
+    "pins": [
+     {
+      "city": "Marseille",
+      "label": "aller-retour",
+      "c": 12,
+      "w": "Marseille"
+     }
+    ]
+   },
+   {
+    "c": 13,
+    "w": "congé",
+    "do": "stamp",
+    "text": "0 jour de congé",
+    "x": 1400,
+    "y": 380,
+    "color": "#c8553d"
+   },
+   {
+    "c": 14,
+    "w": "choisi",
+    "do": "write",
+    "text": "… mais la place est choisie !",
+    "x": 1400,
+    "y": 600,
+    "size": 58,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   17,
+   19
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 17,
+    "w": "vous",
+    "do": "list",
+    "title": "Option 4",
+    "x": 620,
+    "y": 420,
+    "items": [
+     {
+      "text": "le loyer",
+      "c": 17,
+      "w": "loyer"
+     },
+     {
+      "text": "une raclette pour deux",
+      "icon": "repas",
+      "c": 18,
+      "w": "raclette"
+     }
+    ]
+   },
+   {
+    "c": 19,
+    "w": "seul",
+    "do": "stamp",
+    "text": "seul !",
+    "x": 1400,
+    "y": 420,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   26,
+   28
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 26,
+    "w": "Bonjour",
+    "do": "title",
+    "text": "The Cozy French",
+    "sub": "Mettre de côté ou profiter ?",
+    "y": 290,
+    "mark": "Cozy"
+   },
+   {
+    "c": 28,
+    "w": "Mathieu",
+    "do": "write",
+    "text": "Léa & Mathieu",
+    "x": 960,
+    "y": 620,
+    "size": 110,
+    "color": "#b8552a"
+   }
+  ]
+ },
+ {
+  "c": [
+   37,
+   39
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 37,
+    "w": "Je",
+    "do": "icons",
+    "y": 400,
+    "items": [
+     {
+      "icon": "k:clef",
+      "label": "une clé",
+      "c": 37,
+      "w": "clé"
+     },
+     {
+      "icon": "x:smartphone",
+      "label": "une vidéo",
+      "c": 38,
+      "w": "vidéo"
+     },
+     {
+      "icon": "k:vis",
+      "label": "une vis… perdue",
+      "c": 39,
+      "w": "vis"
+     }
+    ]
+   },
+   {
+    "c": 39,
+    "w": "Quatre",
+    "do": "stamp",
+    "text": "4 minutes",
+    "x": 960,
+    "y": 660
+   }
+  ]
+ },
+ {
+  "c": [
+   43,
+   47
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 43,
+    "w": "On",
+    "do": "tug",
+    "title": "Un peu partagée",
+    "left": {
+     "label": "la sortie samedi",
+     "icon": "amis"
+    },
+    "right": {
+     "label": "mon budget",
+     "icon": "argent"
+    },
+    "steps": [
+     {
+      "v": -0.7,
+      "c": 44,
+      "w": "envie"
+     },
+     {
+      "v": 0.2,
+      "c": 45,
+      "w": "agenda"
+     },
+     {
+      "v": 0.8,
+      "c": 46,
+      "w": "budget"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   50,
+   54
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 50,
+    "w": "On",
+    "do": "vs",
+    "left": {
+     "icon": "k:tirelire",
+     "label": "mettre de côté"
+    },
+    "right": {
+     "icon": "soleil",
+     "label": "profiter maintenant"
+    },
+    "mid": "ou"
+   },
+   {
+    "c": 53,
+    "w": "culpabiliser",
+    "do": "stamp",
+    "text": "culpabiliser ×2",
+    "x": 960,
+    "y": 660,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   92,
+   104
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 92,
+    "w": "Le",
+    "do": "advisors",
+    "y": 410,
+    "title": "Le jour de paie, dans ma tête",
+    "lines": [
+     {
+      "side": "l",
+      "text": "« Pense aux factures. »",
+      "c": 95,
+      "w": "factures"
+     },
+     {
+      "side": "r",
+      "text": "« Tu as travaillé tout le mois ! »",
+      "c": 97,
+      "w": "travaillé"
+     },
+     {
+      "side": "r",
+      "text": "« On fête ça ? »",
+      "c": 98,
+      "w": "fêter"
+     },
+     {
+      "side": "l",
+      "text": "un tableau gris…",
+      "c": 102,
+      "w": "tableau"
+     },
+     {
+      "side": "r",
+      "text": "une terrasse + des invités",
+      "c": 103,
+      "w": "terrasse"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   112,
+   122
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 112,
+    "w": "J'ai",
+    "do": "cart",
+    "y": 410,
+    "title": "Juste vérifier une date…",
+    "total": false,
+    "items": [
+     {
+      "text": "un plaid à carreaux",
+      "icon": "k:couverture",
+      "c": 114,
+      "w": "plaid"
+     }
+    ],
+    "buyAt": {
+     "c": 121,
+     "w": "livraison"
+    },
+    "doneText": "Commandé en 3 min !"
+   }
+  ]
+ },
+ {
+  "c": [
+   135,
+   140
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 135,
+    "w": "Le",
+    "do": "handoff",
+    "y": 440,
+    "title": "« Tu verras avec lui »",
+    "item": {
+     "icon": "k:recu",
+     "label": "le relevé"
+    },
+    "from": {
+     "label": "ce soir"
+    },
+    "to": {
+     "label": "la semaine prochaine"
+    },
+    "handAt": {
+     "c": 138,
+     "w": "relevé"
+    },
+    "thanks": false
+   },
+   {
+    "c": 140,
+    "w": "toxique",
+    "do": "stamp",
+    "text": "un peu toxique",
+    "x": 960,
+    "y": 690,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   169,
+   174
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 169,
+    "w": "J'ai",
+    "do": "flow",
+    "y": 480,
+    "items": [
+     {
+      "text": "un robot pâtissier",
+      "icon": "k:bol",
+      "c": 169,
+      "w": "robot"
+     },
+     {
+      "text": "ne plus pétrir",
+      "icon": "x:clock",
+      "c": 171,
+      "w": "pétrir"
+     },
+     {
+      "text": "un dimanche entier",
+      "icon": "x:calendar",
+      "c": 172,
+      "w": "dimanche"
+     }
+    ]
+   },
+   {
+    "c": 174,
+    "w": "gagné",
+    "do": "stamp",
+    "text": "du temps gagné ?",
+    "x": 960,
+    "y": 700,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   189,
+   200
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 189,
+    "w": "côté",
+    "do": "cushion",
+    "y": 400,
+    "title": "Trois imprévus, une semaine",
+    "cushion": "un peu d'argent de côté",
+    "items": [
+     {
+      "text": "la roue arrière",
+      "icon": "k:velo",
+      "c": 191,
+      "w": "roue"
+     },
+     {
+      "text": "le lave-linge",
+      "icon": "k:lavelinge",
+      "c": 194,
+      "w": "lave-linge"
+     },
+     {
+      "text": "une facture",
+      "icon": "k:recu",
+      "c": 196,
+      "w": "payée"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   239,
+   242
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 239,
+    "w": "Si",
+    "do": "jars",
+    "y": 410,
+    "title": "À quoi ça sert ?",
+    "jars": [
+     {
+      "name": "de côté",
+      "start": 15
+     },
+     {
+      "name": "le lave-linge",
+      "start": 10,
+      "color": "#5b7398"
+     }
+    ],
+    "drops": [
+     {
+      "jar": 0,
+      "text": "+ quelque chose",
+      "fill": 40,
+      "c": 239,
+      "w": "côté"
+     },
+     {
+      "jar": 0,
+      "text": "à quoi ça sert ?",
+      "fill": 55,
+      "c": 240,
+      "w": "sert"
+     },
+     {
+      "jar": 1,
+      "text": "voilà !",
+      "fill": 80,
+      "c": 242,
+      "w": "lave-linge"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   246,
+   258
+  ],
+  "place": "carte",
+  "beats": [
+   {
+    "c": 246,
+    "w": "Une",
+    "do": "map",
+    "x": 560,
+    "y": 420,
+    "pins": [
+     {
+      "city": "Arles",
+      "label": "Arles",
+      "c": 247,
+      "w": "Arles"
+     }
+    ]
+   },
+   {
+    "c": 250,
+    "w": "J'avais",
+    "do": "list",
+    "title": "Deux jours à Arles",
+    "x": 1380,
+    "y": 340,
+    "items": [
+     {
+      "text": "une librairie",
+      "icon": "lecture",
+      "c": 250,
+      "w": "librairie"
+     },
+     {
+      "text": "je peux me le permettre",
+      "c": 252,
+      "w": "permettre"
+     },
+     {
+      "text": "une chambre simple",
+      "c": 255,
+      "w": "chambre"
+     },
+     {
+      "text": "une visite guidée",
+      "c": 256,
+      "w": "visite"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   267,
+   272
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 267,
+    "w": "Ça",
+    "do": "icons",
+    "y": 470,
+    "items": [
+     {
+      "icon": "pluie",
+      "label": "la pluie",
+      "c": 268,
+      "w": "pluie"
+     },
+     {
+      "icon": "x:home",
+      "label": "une porte cochère",
+      "c": 269,
+      "w": "porte"
+     },
+     {
+      "icon": "x:e-happy",
+      "label": "deux chaises prêtées",
+      "c": 271,
+      "w": "chaises"
+     }
+    ]
+   },
+   {
+    "c": 272,
+    "w": "Six",
+    "do": "write",
+    "text": "six mois après…",
+    "x": 960,
+    "y": 700,
+    "size": 70,
+    "color": "#b8552a"
+   }
+  ]
+ },
+ {
+  "c": [
+   292,
+   305
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 292,
+    "w": "quand",
+    "do": "advisors",
+    "y": 410,
+    "title": "Trois semaines… puis la quatrième",
+    "lines": [
+     {
+      "side": "l",
+      "text": "« Pas de cinéma. »",
+      "c": 293,
+      "w": "cinéma"
+     },
+     {
+      "side": "l",
+      "text": "« Pas de sortie. »",
+      "c": 294,
+      "w": "sortie"
+     },
+     {
+      "side": "l",
+      "text": "« Pas même le marché. »",
+      "c": 295,
+      "w": "marché"
+     },
+     {
+      "side": "r",
+      "text": "deux places pour un spectacle",
+      "c": 298,
+      "w": "spectacle"
+     },
+     {
+      "side": "r",
+      "text": "le brunch",
+      "c": 299,
+      "w": "brunch"
+     },
+     {
+      "side": "r",
+      "text": "une boîte de jeux",
+      "c": 300,
+      "w": "boîte"
+     }
+    ],
+    "winAt": {
+     "c": 304,
+     "w": "bureau"
+    },
+    "win": "r",
+    "winText": "mot de passe changé"
+   }
+  ]
+ },
+ {
+  "c": [
+   329,
+   335
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 329,
+    "w": "peser",
+    "do": "balance",
+    "y": 400,
+    "title": "Peser le pour et le contre",
+    "items": [
+     {
+      "side": "l",
+      "text": "recevoir quatre personnes",
+      "c": 332,
+      "w": "recevoir"
+     },
+     {
+      "side": "r",
+      "text": "ranger la table",
+      "c": 333,
+      "w": "ranger"
+     },
+     {
+      "side": "r",
+      "text": "un autre projet",
+      "c": 334,
+      "w": "projet"
+     },
+     {
+      "side": "r",
+      "text": "le cours de dessin",
+      "c": 335,
+      "w": "dessin"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   355,
+   365
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 355,
+    "w": "premier",
+    "do": "cart",
+    "y": 410,
+    "title": "Les petites dépenses voyagent en groupe",
+    "total": false,
+    "add": "Ajouter",
+    "items": [
+     {
+      "text": "des mots fléchés",
+      "price": 2,
+      "icon": "k:carnet",
+      "c": 356,
+      "w": "carnet"
+     },
+     {
+      "text": "un magazine",
+      "icon": "lecture",
+      "c": 360,
+      "w": "magazine"
+     },
+     {
+      "text": "un jus",
+      "icon": "k:verre",
+      "c": 361,
+      "w": "jus"
+     },
+     {
+      "text": "un jeu",
+      "icon": "x:smartphone",
+      "c": 362,
+      "w": "regarderais"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   410,
+   416
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 410,
+    "w": "Ce",
+    "do": "write",
+    "text": "respirer maintenant… et après",
+    "x": 960,
+    "y": 230,
+    "size": 72,
+    "color": "#2f4d7a"
+   },
+   {
+    "c": 413,
+    "w": "Parfois",
+    "do": "vs",
+    "y": 520,
+    "left": {
+     "icon": "k:tirelire",
+     "label": "de l'argent pour un imprévu"
+    },
+    "right": {
+     "icon": "k:train",
+     "label": "le train pour voir une amie"
+    },
+    "mid": "ou"
+   }
+  ]
+ },
+ {
+  "c": [
+   418,
+   422
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 418,
+    "w": "Ça",
+    "do": "advisors",
+    "y": 410,
+    "title": "Mes deux collègues",
+    "lines": [
+     {
+      "side": "l",
+      "text": "protéger l'avenir",
+      "c": 418,
+      "w": "expliquer"
+     },
+     {
+      "side": "r",
+      "text": "sans abandonner le présent",
+      "c": 419,
+      "w": "tête"
+     }
+    ],
+    "bothAt": {
+     "c": 422,
+     "w": "asseoir"
+    },
+    "bothText": "à la même table"
+   }
+  ]
+ },
+ {
+  "c": [
+   470,
+   476
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 470,
+    "w": "C'est",
+    "do": "cushion",
+    "y": 400,
+    "title": "Un matelas de sécurité",
+    "cushion": "une épargne de précaution",
+    "items": [
+     {
+      "text": "des lunettes cassées",
+      "icon": "k:lunettes",
+      "c": 473,
+      "w": "lunettes"
+     },
+     {
+      "text": "la franchise de l'assurance",
+      "icon": "k:recu",
+      "c": 474,
+      "w": "franchise"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   543,
+   547
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 543,
+    "w": "Si",
+    "do": "vs",
+    "left": {
+     "icon": "k:casserole",
+     "label": "repeindre la cuisine"
+    },
+    "right": {
+     "icon": "k:photo",
+     "label": "l'atelier photo"
+    },
+    "mid": "≠"
+   },
+   {
+    "c": 547,
+    "w": "coût",
+    "do": "stamp",
+    "text": "le coût d'opportunité",
+    "x": 960,
+    "y": 680
+   }
+  ]
+ },
+ {
+  "c": [
+   588,
+   591
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 588,
+    "w": "Tu",
+    "do": "handoff",
+    "y": 420,
+    "title": "Pour une fois…",
+    "item": {
+     "icon": "repas",
+     "label": "la raclette"
+    },
+    "from": {
+     "label": "aujourd'hui"
+    },
+    "to": {
+     "label": "demain"
+    },
+    "handAt": {
+     "c": 590,
+     "w": "prévu"
+    },
+    "thanksAt": {
+     "c": 591,
+     "w": "demain"
+    }
+   }
+  ]
+ }
+]

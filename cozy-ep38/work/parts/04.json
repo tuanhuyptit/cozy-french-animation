@@ -1,0 +1,557 @@
+[
+ {
+  "who": "mat",
+  "fr": "et j'achète une boîte de jeux",
+  "en": "and I buy a board game box"
+ },
+ {
+  "who": "mat",
+  "fr": "pour les gens qui viennent boire un verre.",
+  "en": "for the people who come over for a drink."
+ },
+ {
+  "who": "mat",
+  "fr": "Tout le même samedi.",
+  "en": "All on the same Saturday."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah. Le samedi, l'organisateur de fêtes",
+  "en": "Ah. On Saturday, the party planner"
+ },
+ {
+  "who": "lea",
+  "fr": "a repris le bureau du comptable",
+  "en": "took over the accountant's office"
+ },
+ {
+  "who": "lea",
+  "fr": "et changé le mot de passe.",
+  "en": "and changed the password."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Maintenant, si je peux garder",
+  "en": "Yes. Now, if I can keep"
+ },
+ {
+  "who": "mat",
+  "fr": "une petite sortie que j'attends dans le mois,",
+  "en": "one little outing I look forward to each month,"
+ },
+ {
+  "who": "mat",
+  "fr": "je trouve ça plus facile",
+  "en": "I find it easier"
+ },
+ {
+  "who": "mat",
+  "fr": "de laisser passer les autres.",
+  "en": "to let the others go."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu veux qu'on essaie avec un achat précis ?",
+  "en": "Shall we try with a specific purchase?",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai une annonce pour une table pliante.",
+  "en": "I have a listing for a folding table."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu vas voir à quel point",
+  "en": "You'll see just how"
+ },
+ {
+  "who": "mat",
+  "fr": "je sais être raisonnable.",
+  "en": "sensible I can be."
+ },
+ {
+  "who": "lea",
+  "fr": "D'abord, on fait une pause.",
+  "en": "First, we take a break.",
+  "board": {
+   "mode": "steps",
+   "bg": "carnet",
+   "title": "Avant d'acheter",
+   "items": [
+    {
+     "text": "faire une pause",
+     "at": 0
+    },
+    {
+     "text": "« À quoi ce choix va servir ? »",
+     "at": 7
+    },
+    {
+     "text": "« Qu'est-ce que ça me permet ? »",
+     "at": 9
+    },
+    {
+     "text": "« Pourquoi j'y pense maintenant ? »",
+     "at": 10
+    }
+   ]
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "Tu peux fermer l'annonce",
+  "en": "You can close the listing"
+ },
+ {
+  "who": "lea",
+  "fr": "sans fermer toute la conversation.",
+  "en": "without closing the whole conversation."
+ },
+ {
+  "who": "mat",
+  "fr": "D'accord. Je la ferme",
+  "en": "OK. I close it"
+ },
+ {
+  "who": "mat",
+  "fr": "avec la dignité d'un homme",
+  "en": "with the dignity of a man",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "qui connaît déjà les dimensions par cœur.",
+  "en": "who already knows its size by heart."
+ },
+ {
+  "who": "lea",
+  "fr": "Ensuite, je me demande :",
+  "en": "Then I ask myself:"
+ },
+ {
+  "who": "lea",
+  "fr": "« À quoi est-ce que ce choix",
+  "en": "\"What will this choice"
+ },
+ {
+  "who": "lea",
+  "fr": "va servir dans ma vie ? »",
+  "en": "be for in my life?\""
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce que ça me permet de faire ?",
+  "en": "What does it let me do?"
+ },
+ {
+  "who": "lea",
+  "fr": "Pourquoi j'y pense maintenant ?",
+  "en": "Why am I thinking about it now?",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Dans mon cas, je voudrais inviter plus de monde.",
+  "en": "In my case, I'd like to invite more people."
+ },
+ {
+  "who": "mat",
+  "fr": "Chez moi, on peut dîner à trois.",
+  "en": "At my place, three can have dinner.",
+  "illus": "repas",
+  "label": "dîner"
+ },
+ {
+  "who": "mat",
+  "fr": "À quatre, il faut que quelqu'un",
+  "en": "With four, someone has to put"
+ },
+ {
+  "who": "mat",
+  "fr": "pose son assiette sur le rebord de la fenêtre.",
+  "en": "their plate on the windowsill."
+ },
+ {
+  "who": "lea",
+  "fr": "On peut peser le pour et le contre.",
+  "en": "We can weigh up the pros and cons."
+ },
+ {
+  "who": "mat",
+  "fr": "Regarder ce qui me plaît",
+  "en": "Look at what I like"
+ },
+ {
+  "who": "mat",
+  "fr": "et ce qui risque de me gêner avant de décider ?",
+  "en": "and what might bother me before deciding?"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. Pour : tu peux recevoir quatre personnes.",
+  "en": "Yes. Pro: you can have four people over."
+ },
+ {
+  "who": "lea",
+  "fr": "Contre : il faut trouver où ranger la table.",
+  "en": "Con: you need to find space for the table."
+ },
+ {
+  "who": "lea",
+  "fr": "Et tu as déjà un budget pour un autre projet.",
+  "en": "And you already have a budget for another project."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, le cours de dessin du samedi.",
+  "en": "Yes, the Saturday drawing class."
+ },
+ {
+  "who": "mat",
+  "fr": "Si j'achète la table ce mois-ci,",
+  "en": "If I buy the table this month,"
+ },
+ {
+  "who": "mat",
+  "fr": "je risque de devoir attendre la prochaine session.",
+  "en": "I may have to wait for the next session."
+ },
+ {
+  "who": "lea",
+  "fr": "Ce que tu laisses de côté",
+  "en": "What you're leaving aside",
+  "board": {
+   "mode": "truefalse",
+   "bg": "craie",
+   "q": "Le coût d'opportunité, c'est le prix de la table.",
+   "answer": false,
+   "reveal": 3,
+   "explain": "C'est le cours de dessin auquel on renonce."
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "en choisissant la table,",
+  "en": "by choosing the table"
+ },
+ {
+  "who": "lea",
+  "fr": "c'est [le coût d'opportunité.]",
+  "en": "is the opportunity cost."
+ },
+ {
+  "who": "mat",
+  "fr": "Attends. C'est la possibilité",
+  "en": "Hang on. It's the option",
+  "emote": "surpris"
+ },
+ {
+  "who": "mat",
+  "fr": "à laquelle je renonce,",
+  "en": "I'm giving up,"
+ },
+ {
+  "who": "mat",
+  "fr": "ici le cours qui commence samedi ?",
+  "en": "here the class that starts on Saturday?"
+ },
+ {
+  "who": "lea",
+  "fr": "Exactement. Et la même question marche",
+  "en": "Exactly. And the same question works"
+ },
+ {
+  "who": "lea",
+  "fr": "dans l'autre sens.",
+  "en": "the other way round."
+ },
+ {
+  "who": "lea",
+  "fr": "Si tu prends le cours,",
+  "en": "If you take the class,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu gardes ta petite table encore un moment.",
+  "en": "you keep your little table a while longer.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Je peux aussi emprunter une table",
+  "en": "I could also borrow a table"
+ },
+ {
+  "who": "mat",
+  "fr": "pour un dîner. J'avais oublié cette option",
+  "en": "for one dinner. I'd forgotten that option"
+ },
+ {
+  "who": "mat",
+  "fr": "pendant que je regardais les photos.",
+  "en": "while I was looking at the photos."
+ },
+ {
+  "who": "lea",
+  "fr": "Voilà ce que la pause t'a rendu.",
+  "en": "That's what the pause gave you back."
+ },
+ {
+  "who": "lea",
+  "fr": "Le temps de voir",
+  "en": "The time to see"
+ },
+ {
+  "who": "lea",
+  "fr": "s'il y avait une troisième réponse.",
+  "en": "whether there was a third answer."
+ },
+ {
+  "who": "mat",
+  "fr": "Allez, trois cas rapides.",
+  "en": "Right, three quick cases."
+ },
+ {
+  "who": "mat",
+  "fr": "Le premier : deux euros",
+  "en": "The first: two euros"
+ },
+ {
+  "who": "mat",
+  "fr": "pour un carnet de mots fléchés à la gare.",
+  "en": "for an arrow-word puzzle book at the station."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça passe ?",
+  "en": "Is that OK?"
+ },
+ {
+  "who": "lea",
+  "fr": "Ça dépend. Si tu le fais avec plaisir",
+  "en": "It depends. If you enjoy doing it"
+ },
+ {
+  "who": "lea",
+  "fr": "dans le train, je comprends.",
+  "en": "on the train, I get it."
+ },
+ {
+  "who": "lea",
+  "fr": "Si à chaque trajet il y a aussi un magazine,",
+  "en": "If every journey there's also a magazine,"
+ },
+ {
+  "who": "lea",
+  "fr": "un jus et un jeu sur ton téléphone,",
+  "en": "a juice and a game on your phone,"
+ },
+ {
+  "who": "lea",
+  "fr": "je regarderais l'ensemble.",
+  "en": "I'd look at the whole picture."
+ },
+ {
+  "who": "mat",
+  "fr": "Les petites dépenses voyagent en groupe.",
+  "en": "Small expenses travel in groups."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu en invites une,",
+  "en": "You invite one,"
+ },
+ {
+  "who": "mat",
+  "fr": "elle monte dans le train avec trois copines.",
+  "en": "she gets on the train with three friends."
+ },
+ {
+  "who": "lea",
+  "fr": "Et le billet finit par coûter",
+  "en": "And the ticket ends up costing"
+ },
+ {
+  "who": "lea",
+  "fr": "plus cher que prévu. Suivant ?",
+  "en": "more than planned. Next?"
+ },
+ {
+  "who": "mat",
+  "fr": "Deuxième cas : une liseuse neuve",
+  "en": "Second case: a new e-reader",
+  "illus": "lecture",
+  "label": "une liseuse"
+ },
+ {
+  "who": "mat",
+  "fr": "alors que la mienne fonctionne encore.",
+  "en": "when mine still works."
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce qui changerait ?",
+  "en": "What would change?"
+ },
+ {
+  "who": "lea",
+  "fr": "Si tes yeux se fatiguent",
+  "en": "If your eyes get tired"
+ },
+ {
+  "who": "lea",
+  "fr": "et que le nouvel écran t'aide à lire,",
+  "en": "and the new screen helps you read,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu as une raison à examiner.",
+  "en": "you have a reason to look at."
+ },
+ {
+  "who": "lea",
+  "fr": "Si tu as surtout envie d'un colis,",
+  "en": "If you mostly fancy a parcel,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu peux attendre avant de décider.",
+  "en": "you can wait before deciding."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah oui. La dernière fois",
+  "en": "Ah yes. The last time",
+  "emote": "idee"
+ },
+ {
+  "who": "mat",
+  "fr": "que j'ai voulu une nouvelle liseuse,",
+  "en": "I wanted a new e-reader,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'avais surtout fini mon roman.",
+  "en": "I'd mostly just finished my novel."
+ },
+ {
+  "who": "mat",
+  "fr": "Il m'en fallait un autre.",
+  "en": "I needed another one."
+ },
+ {
+  "who": "lea",
+  "fr": "Et le troisième cas ?",
+  "en": "And the third case?"
+ },
+ {
+  "who": "mat",
+  "fr": "Un atelier de langue qui coûte plus que prévu.",
+  "en": "A language workshop that costs more than planned.",
+  "illus": "etudes",
+  "label": "un atelier de langue"
+ },
+ {
+  "who": "mat",
+  "fr": "Tu hésites.",
+  "en": "You hesitate."
+ },
+ {
+  "who": "lea",
+  "fr": "Je regarderais ce que je veux en tirer.",
+  "en": "I'd look at what I want to get out of it."
+ },
+ {
+  "who": "lea",
+  "fr": "Si je cherche des échanges réguliers",
+  "en": "If I'm after regular conversations"
+ },
+ {
+  "who": "lea",
+  "fr": "et que les horaires me conviennent,",
+  "en": "and the times suit me,"
+ },
+ {
+  "who": "lea",
+  "fr": "il peut avoir de la valeur pour moi.",
+  "en": "it can be worth it to me."
+ },
+ {
+  "who": "lea",
+  "fr": "On parle depuis un moment",
+  "en": "We've been talking for a while"
+ },
+ {
+  "who": "lea",
+  "fr": "de choisir entre un cours,",
+  "en": "about choosing between a class,"
+ },
+ {
+  "who": "lea",
+  "fr": "une sortie et un achat.",
+  "en": "an outing and a purchase."
+ },
+ {
+  "who": "lea",
+  "fr": "Tout le monde n'a pas cette marge.",
+  "en": "Not everyone has that margin."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Quand on essaie",
+  "en": "Yes. When you're trying",
+  "board": {
+   "mode": "idiom",
+   "bg": "liege",
+   "expr": "joindre les deux bouts",
+   "literal": "to join the two ends",
+   "meaning": "to make ends meet",
+   "ex": "Ce mois-ci, on a du mal à joindre les deux bouts.",
+   "exEn": "This month, we're struggling to make ends meet.",
+   "meaningAt": 4
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "de [joindre les deux bouts,]",
+  "en": "to make ends meet,"
+ },
+ {
+  "who": "mat",
+  "fr": "le choix peut être de payer le chauffage",
+  "en": "the choice can be paying for heating"
+ },
+ {
+  "who": "mat",
+  "fr": "cette semaine ou d'attendre le prochain virement.",
+  "en": "this week or waiting for the next payment."
+ },
+ {
+  "who": "lea",
+  "fr": "« Joindre les deux bouts », c'est réussir",
+  "en": "\"Making ends meet\" means managing"
+ },
+ {
+  "who": "lea",
+  "fr": "à couvrir les dépenses de base avec ce qu'on a ?",
+  "en": "to cover basic costs with what you have?"
+ },
+ {
+  "who": "mat",
+  "fr": "Exactement. Le loyer, les courses, les trajets.",
+  "en": "Exactly. Rent, groceries, travel."
+ },
+ {
+  "who": "mat",
+  "fr": "Et parfois, quand on a fini de tout compter,",
+  "en": "And sometimes, once you've counted everything,"
+ },
+ {
+  "who": "mat",
+  "fr": "il reste très peu ou rien.",
+  "en": "there's very little or nothing left.",
+  "boardEnd": true,
+  "emote": "triste"
+ }
+]

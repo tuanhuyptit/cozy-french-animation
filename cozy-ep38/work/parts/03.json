@@ -1,0 +1,580 @@
+[
+ {
+  "who": "mat",
+  "fr": "pour trois imprévus ? »",
+  "en": "for three surprises?\""
+ },
+ {
+  "who": "mat",
+  "fr": "J'aurais proposé le mois suivant.",
+  "en": "I'd have suggested the following month.",
+  "emote": "rire",
+  "react": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Tu avais [un matelas de sécurité ?]",
+  "en": "Did you have a safety cushion?",
+  "board": {
+   "mode": "word",
+   "bg": "carnet",
+   "note": "= une épargne de précaution",
+   "icon": "argent"
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "Un matelas de sécurité,",
+  "en": "A safety cushion,"
+ },
+ {
+  "who": "mat",
+  "fr": "c'est l'argent qu'on garde à part",
+  "en": "that's money you keep aside"
+ },
+ {
+  "who": "mat",
+  "fr": "pour ce genre de surprise ?",
+  "en": "for this kind of surprise?"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. On parle aussi d'épargne de précaution.",
+  "en": "Yes. People also say \"emergency savings\"."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est une réserve pour les jours",
+  "en": "It's a reserve for the days"
+ },
+ {
+  "who": "lea",
+  "fr": "où une dépense arrive sans prévenir.",
+  "en": "when an expense turns up without warning.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "J'en avais un peu.",
+  "en": "I had a bit."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça n'a pas fait disparaître les problèmes.",
+  "en": "It didn't make the problems disappear."
+ },
+ {
+  "who": "mat",
+  "fr": "Mais j'ai pu demander [un devis] sans me demander",
+  "en": "But I could ask for a quote without wondering"
+ },
+ {
+  "who": "mat",
+  "fr": "en même temps si je pouvais faire les courses.",
+  "en": "at the same time if I could buy groceries."
+ },
+ {
+  "who": "lea",
+  "fr": "Un peu d'oxygène, en somme.",
+  "en": "A bit of oxygen, in short."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. J'ai encore dû réfléchir,",
+  "en": "Yes. I still had to think,"
+ },
+ {
+  "who": "mat",
+  "fr": "mais une chose à la fois.",
+  "en": "but one thing at a time."
+ },
+ {
+  "who": "mat",
+  "fr": "Le prix de la réparation,",
+  "en": "The price of the repair,"
+ },
+ {
+  "who": "mat",
+  "fr": "puis ce que je pouvais faire du reste.",
+  "en": "then what I could do with the rest."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est ce que j'aime dans l'idée",
+  "en": "That's what I like in the idea"
+ },
+ {
+  "who": "lea",
+  "fr": "de mettre de côté pour [les coups durs.]",
+  "en": "of putting money aside for hard times."
+ },
+ {
+  "who": "lea",
+  "fr": "Quand on en a la possibilité,",
+  "en": "When you have the option,"
+ },
+ {
+  "who": "lea",
+  "fr": "on se donne un peu de tranquillité d'esprit.",
+  "en": "you give yourself some peace of mind."
+ },
+ {
+  "who": "mat",
+  "fr": "Et [« vivre selon ses moyens »,]",
+  "en": "And \"living within your means\","
+ },
+ {
+  "who": "mat",
+  "fr": "tu l'entends comment ?",
+  "en": "how do you hear it?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je pense tout de suite à quelqu'un",
+  "en": "I immediately think of someone"
+ },
+ {
+  "who": "mat",
+  "fr": "qui me dit de rendre mon robot.",
+  "en": "telling me to return my mixer.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "C'est organiser ses dépenses en fonction",
+  "en": "It's organising your spending according"
+ },
+ {
+  "who": "lea",
+  "fr": "de ce qu'on peut réellement payer.",
+  "en": "to what you can actually pay.",
+  "illus": "argent",
+  "label": "payer"
+ },
+ {
+  "who": "lea",
+  "fr": "Ce que fait quelqu'un d'autre avec le même objet",
+  "en": "What someone else does with the same item"
+ },
+ {
+  "who": "lea",
+  "fr": "ne te dit rien sur ce que toi,",
+  "en": "tells you nothing about what you"
+ },
+ {
+  "who": "lea",
+  "fr": "tu peux te permettre.",
+  "en": "can afford."
+ },
+ {
+  "who": "mat",
+  "fr": "Je regarde une vidéo",
+  "en": "I watch a video",
+  "board": {
+   "mode": "compare",
+   "bg": "craie",
+   "title": "« petit week-end tout simple »",
+   "left": {
+    "head": "dans la vidéo",
+    "sub": "30 secondes plus tard…",
+    "items": [
+     {
+      "text": "une maison",
+      "at": 3
+     },
+     {
+      "text": "une piscine",
+      "at": 3
+     }
+    ]
+   },
+   "right": {
+    "head": "chez toi",
+    "sub": "selon tes moyens",
+    "items": [
+     {
+      "text": "un pique-nique",
+      "at": 5
+     },
+     {
+      "text": "au parc",
+      "at": 5
+     }
+    ]
+   }
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "qui dit « petit week-end tout simple »",
+  "en": "that says \"simple little weekend\""
+ },
+ {
+  "who": "mat",
+  "fr": "et, au bout de trente secondes,",
+  "en": "and, after thirty seconds,"
+ },
+ {
+  "who": "mat",
+  "fr": "les gens ont loué une maison avec une piscine.",
+  "en": "they've rented a house with a pool."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. Si chez toi un petit week-end,",
+  "en": "Yes. If for you a little weekend"
+ },
+ {
+  "who": "lea",
+  "fr": "c'est un pique-nique au parc,",
+  "en": "is a picnic in the park,"
+ },
+ {
+  "who": "lea",
+  "fr": "les deux mots te vont très bien aussi.",
+  "en": "those two words suit you just fine.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Et je retiens le côté tranquille.",
+  "en": "And I'll keep the peace-of-mind side."
+ },
+ {
+  "who": "mat",
+  "fr": "Si je peux mettre quelque chose de côté,",
+  "en": "If I can put something aside,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'aime savoir à quoi ça sert.",
+  "en": "I like knowing what it's for."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça ressemble moins à une punition",
+  "en": "It feels less like a punishment"
+ },
+ {
+  "who": "mat",
+  "fr": "quand je me rappelle le lave-linge.",
+  "en": "when I remember the washing machine."
+ },
+ {
+  "who": "lea",
+  "fr": "En même temps,",
+  "en": "At the same time,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai passé des mois à dire « plus tard »",
+  "en": "I spent months saying \"later\""
+ },
+ {
+  "who": "lea",
+  "fr": "à des choses que j'aurais pu faire.",
+  "en": "to things I could have done."
+ },
+ {
+  "who": "lea",
+  "fr": "Une amie m'a proposé deux jours",
+  "en": "A friend suggested two days"
+ },
+ {
+  "who": "lea",
+  "fr": "à Arles, hors saison.",
+  "en": "in Arles, off-season."
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai failli annuler.",
+  "en": "I almost cancelled."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu avais déjà préparé le voyage ?",
+  "en": "Had you already planned the trip?"
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais même repéré une librairie.",
+  "en": "I'd even spotted a bookshop."
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai regardé mes dépenses prévues et le trajet,",
+  "en": "I looked at my planned costs and the journey,"
+ },
+ {
+  "who": "lea",
+  "fr": "et je pouvais me le permettre.",
+  "en": "and I could afford it."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais j'entendais encore « sois raisonnable ».",
+  "en": "But I could still hear \"be sensible\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Et tu as fini par y aller ?",
+  "en": "And did you go in the end?"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. On a pris une chambre simple.",
+  "en": "Yes. We took a simple room."
+ },
+ {
+  "who": "lea",
+  "fr": "Je me suis offert une visite guidée",
+  "en": "I treated myself to a guided tour"
+ },
+ {
+  "who": "lea",
+  "fr": "parce que j'avais envie",
+  "en": "because I wanted"
+ },
+ {
+  "who": "lea",
+  "fr": "d'entendre les histoires du quartier.",
+  "en": "to hear the stories of the neighbourhood."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah, tu t'es fait plaisir sur la visite.",
+  "en": "Ah, you treated yourself to the tour.",
+  "emote": "idee"
+ },
+ {
+  "who": "mat",
+  "fr": "Quand tu dis ça, c'est que tu as choisi",
+  "en": "When you say that, it means you chose"
+ },
+ {
+  "who": "mat",
+  "fr": "de dépenser un peu plus que d'habitude",
+  "en": "to spend a bit more than usual"
+ },
+ {
+  "who": "mat",
+  "fr": "pour quelque chose qui comptait ?",
+  "en": "on something that mattered?"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. J'aurais pu juste me promener.",
+  "en": "Yes. I could have just walked around."
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais envie de faire cette visite",
+  "en": "I wanted to do that tour"
+ },
+ {
+  "who": "lea",
+  "fr": "et j'ai choisi cette dépense.",
+  "en": "and I chose that expense."
+ },
+ {
+  "who": "lea",
+  "fr": "Sans ajouter cinq autres choses au programme.",
+  "en": "Without adding five other things."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça a donné quoi ?",
+  "en": "How did it go?"
+ },
+ {
+  "who": "lea",
+  "fr": "On [s'est abritées] de la pluie",
+  "en": "We sheltered from the rain"
+ },
+ {
+  "who": "lea",
+  "fr": "sous une porte cochère.",
+  "en": "under a carriage gateway."
+ },
+ {
+  "who": "lea",
+  "fr": "Le guide connaissait le prénom de la dame",
+  "en": "The guide knew the lady's first name,"
+ },
+ {
+  "who": "lea",
+  "fr": "qui nous a prêté deux chaises.",
+  "en": "the one who lent us two chairs."
+ },
+ {
+  "who": "lea",
+  "fr": "Six mois après, je racontais encore les chaises.",
+  "en": "Six months later, I was still telling it."
+ },
+ {
+  "who": "mat",
+  "fr": "Six mois pour deux chaises.",
+  "en": "Six months for two chairs.",
+  "emote": "surpris",
+  "react": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Je t'en parle encore aujourd'hui.",
+  "en": "I'm still telling you today."
+ },
+ {
+  "who": "mat",
+  "fr": "Quand il te reste un peu de marge",
+  "en": "When you have a bit of margin left",
+  "board": {
+   "mode": "mindmap",
+   "bg": "liege",
+   "word": "les dépenses plaisir",
+   "icon": "soleil",
+   "items": [
+    {
+     "text": "le loisir",
+     "at": 5
+    },
+    {
+     "text": "le confort",
+     "at": 5
+    },
+    {
+     "text": "une sortie",
+     "at": 6
+    },
+    {
+     "text": "un atelier",
+     "at": 6
+    },
+    {
+     "text": "« facultatives »",
+     "at": 8
+    }
+   ]
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "après l'essentiel, c'est le genre de choix",
+  "en": "after the essentials, it's the kind of choice"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'on range dans [les dépenses plaisir.]",
+  "en": "we file under \"fun spending\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Dépenses plaisir, ça veut dire tout",
+  "en": "Fun spending means everything"
+ },
+ {
+  "who": "lea",
+  "fr": "ce qu'on peut choisir de faire",
+  "en": "we can choose to do"
+ },
+ {
+  "who": "lea",
+  "fr": "pour le loisir ou le confort,",
+  "en": "for leisure or comfort,"
+ },
+ {
+  "who": "lea",
+  "fr": "comme une sortie ou un atelier ?",
+  "en": "like an outing or a workshop?"
+ },
+ {
+  "who": "mat",
+  "fr": "Voilà.",
+  "en": "That's it."
+ },
+ {
+  "who": "mat",
+  "fr": "On dit aussi « dépenses facultatives ».",
+  "en": "People also say \"optional spending\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, je dis « dépenses plaisir »",
+  "en": "I say \"fun spending\""
+ },
+ {
+  "who": "mat",
+  "fr": "quand je parle des sorties que je choisis,",
+  "en": "when I talk about outings I choose,"
+ },
+ {
+  "who": "mat",
+  "fr": "une fois les dépenses de base couvertes.",
+  "en": "once the basic costs are covered."
+ },
+ {
+  "who": "lea",
+  "fr": "Et quelque chose de facultatif",
+  "en": "And something optional"
+ },
+ {
+  "who": "lea",
+  "fr": "peut avoir de la valeur.",
+  "en": "can have value."
+ },
+ {
+  "who": "lea",
+  "fr": "Ce week-end-là, ce qui m'a fait du bien,",
+  "en": "That weekend, what did me good"
+ },
+ {
+  "who": "lea",
+  "fr": "c'était de voir mon amie sans regarder l'heure.",
+  "en": "was seeing my friend without checking the time.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Chez moi, ça se complique",
+  "en": "For me, it gets complicated"
+ },
+ {
+  "who": "mat",
+  "fr": "quand je passe trois semaines à dire non à tout.",
+  "en": "when I spend three weeks saying no to everything."
+ },
+ {
+  "who": "mat",
+  "fr": "Pas de cinéma.",
+  "en": "No cinema."
+ },
+ {
+  "who": "mat",
+  "fr": "Pas de sortie.",
+  "en": "No going out."
+ },
+ {
+  "who": "mat",
+  "fr": "Pas même un dimanche au marché,",
+  "en": "Not even a Sunday at the market,"
+ },
+ {
+  "who": "mat",
+  "fr": "au cas où je verrais quelque chose.",
+  "en": "in case I see something."
+ },
+ {
+  "who": "lea",
+  "fr": "Et la quatrième semaine ?",
+  "en": "And the fourth week?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je prends deux places pour un spectacle,",
+  "en": "I get two tickets for a show,"
+ },
+ {
+  "who": "mat",
+  "fr": "je vais au brunch",
+  "en": "I go to brunch"
+ }
+]

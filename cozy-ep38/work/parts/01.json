@@ -1,0 +1,514 @@
+[
+ {
+  "who": "lea",
+  "fr": "Le salaire vient de tomber.",
+  "en": "Payday just hit."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous avez l'appli de votre banque ouverte.",
+  "en": "You've got your banking app open."
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce que vous faites",
+  "en": "What do you do"
+ },
+ {
+  "who": "lea",
+  "fr": "dans les cinq premières minutes ?",
+  "en": "in the first five minutes?"
+ },
+ {
+  "who": "mat",
+  "fr": "Première option :",
+  "en": "Option one:"
+ },
+ {
+  "who": "mat",
+  "fr": "vous faites un [virement] vers votre livret A",
+  "en": "you make a transfer to your savings account"
+ },
+ {
+  "who": "mat",
+  "fr": "avant même de dire bonjour",
+  "en": "before you've even said hello"
+ },
+ {
+  "who": "mat",
+  "fr": "à qui que ce soit.",
+  "en": "to anyone."
+ },
+ {
+  "who": "lea",
+  "fr": "Deuxième option :",
+  "en": "Option two:"
+ },
+ {
+  "who": "lea",
+  "fr": "vous rouvrez l'annonce du robot pâtissier",
+  "en": "you reopen the listing for the stand mixer"
+ },
+ {
+  "who": "lea",
+  "fr": "que vous regardez depuis mardi.",
+  "en": "you've been looking at since Tuesday."
+ },
+ {
+  "who": "mat",
+  "fr": "Troisième option :",
+  "en": "Option three:"
+ },
+ {
+  "who": "mat",
+  "fr": "vous cherchez un aller-retour pour Marseille.",
+  "en": "you look up a return ticket to Marseille."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous n'avez posé aucun jour de congé,",
+  "en": "You haven't booked a single day off,"
+ },
+ {
+  "who": "mat",
+  "fr": "mais vous avez déjà choisi votre place",
+  "en": "but you've already picked your seat"
+ },
+ {
+  "who": "mat",
+  "fr": "dans le train.",
+  "en": "on the train."
+ },
+ {
+  "who": "lea",
+  "fr": "Quatrième option :",
+  "en": "Option four:"
+ },
+ {
+  "who": "lea",
+  "fr": "vous vérifiez que le loyer est bien prévu.",
+  "en": "you check the rent is all set."
+ },
+ {
+  "who": "lea",
+  "fr": "Puis vous commandez une raclette pour deux.",
+  "en": "Then you order a raclette for two."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous êtes seul.",
+  "en": "You're on your own."
+ },
+ {
+  "who": "mat",
+  "fr": "Attends. Une raclette pour deux,",
+  "en": "Hang on. A raclette for two",
+  "emote": "surpris"
+ },
+ {
+  "who": "mat",
+  "fr": "ça peut aussi être une raclette",
+  "en": "can also be a raclette"
+ },
+ {
+  "who": "mat",
+  "fr": "pour ce soir et demain.",
+  "en": "for tonight and tomorrow."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu l'as vraiment mangée en deux fois ?",
+  "en": "Did you really eat it in two goes?",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Je prends ce silence pour une réponse.",
+  "en": "I'll take that silence as a yes."
+ },
+ {
+  "who": "mat",
+  "fr": "Disons que j'avais [prévu large.]",
+  "en": "Let's say I planned generously."
+ },
+ {
+  "who": "lea",
+  "fr": "Bonjour et bienvenue sur The Cozy French.",
+  "en": "Hello and welcome to The Cozy French."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, c'est Léa.",
+  "en": "I'm Léa."
+ },
+ {
+  "who": "mat",
+  "fr": "Et moi, c'est Mathieu.",
+  "en": "And I'm Mathieu."
+ },
+ {
+  "who": "mat",
+  "fr": "Ici, on parle français à partir",
+  "en": "Here, we speak French starting"
+ },
+ {
+  "who": "mat",
+  "fr": "de choses qu'on vit vraiment.",
+  "en": "from things we really live through."
+ },
+ {
+  "who": "mat",
+  "fr": "Aujourd'hui, certaines d'entre elles sont encore",
+  "en": "Today, some of them are still"
+ },
+ {
+  "who": "mat",
+  "fr": "dans mon frigo.",
+  "en": "in my fridge."
+ },
+ {
+  "who": "lea",
+  "fr": "Comment tu vas, au fait ?",
+  "en": "How are you, by the way?"
+ },
+ {
+  "who": "mat",
+  "fr": "Soulagé. J'ai payé une réparation",
+  "en": "Relieved. I paid for a repair"
+ },
+ {
+  "who": "mat",
+  "fr": "que je repoussais.",
+  "en": "I'd been putting off."
+ },
+ {
+  "who": "mat",
+  "fr": "Et un peu vexé.",
+  "en": "And a bit hurt.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "Je pensais pouvoir la faire avec une clé",
+  "en": "I thought I could do it with a spanner"
+ },
+ {
+  "who": "mat",
+  "fr": "et une vidéo.",
+  "en": "and a video."
+ },
+ {
+  "who": "mat",
+  "fr": "Quatre minutes plus tard, j'avais perdu une vis.",
+  "en": "Four minutes later, I'd lost a screw."
+ },
+ {
+  "who": "mat",
+  "fr": "Et toi ?",
+  "en": "And you?"
+ },
+ {
+  "who": "lea",
+  "fr": "Contente d'être là.",
+  "en": "Happy to be here."
+ },
+ {
+  "who": "lea",
+  "fr": "Un peu partagée aussi.",
+  "en": "A bit torn, too."
+ },
+ {
+  "who": "lea",
+  "fr": "On m'a proposé une sortie samedi",
+  "en": "I've been invited out on Saturday"
+ },
+ {
+  "who": "lea",
+  "fr": "et j'ai envie d'y aller.",
+  "en": "and I want to go."
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai ouvert mon agenda trois fois,",
+  "en": "I opened my calendar three times,"
+ },
+ {
+  "who": "lea",
+  "fr": "alors que c'est mon budget",
+  "en": "when it was my budget"
+ },
+ {
+  "who": "lea",
+  "fr": "que je voulais regarder.",
+  "en": "I wanted to look at."
+ },
+ {
+  "who": "mat",
+  "fr": "Ton agenda ne [prend pas la carte,] lui.",
+  "en": "Your calendar doesn't take cards.",
+  "react": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Et c'est notre sujet.",
+  "en": "And that's our topic."
+ },
+ {
+  "who": "lea",
+  "fr": "On met de côté ou on profite maintenant ?",
+  "en": "Do we save or enjoy it now?"
+ },
+ {
+  "who": "lea",
+  "fr": "On veut être tranquille plus tard.",
+  "en": "We want peace of mind later."
+ },
+ {
+  "who": "lea",
+  "fr": "On veut être libre aujourd'hui.",
+  "en": "We want to be free today."
+ },
+ {
+  "who": "lea",
+  "fr": "Et parfois, on arrive à culpabiliser",
+  "en": "And sometimes we manage to feel guilty"
+ },
+ {
+  "who": "lea",
+  "fr": "dans les deux cas.",
+  "en": "either way."
+ },
+ {
+  "who": "mat",
+  "fr": "On va parler des choix,",
+  "en": "We'll talk about choices,"
+ },
+ {
+  "who": "mat",
+  "fr": "des habitudes et de ce qu'on ressent",
+  "en": "habits and how we feel"
+ },
+ {
+  "who": "mat",
+  "fr": "quand on sort la carte.",
+  "en": "when the card comes out."
+ },
+ {
+  "who": "mat",
+  "fr": "Il y aura des mots",
+  "en": "There'll be words"
+ },
+ {
+  "who": "mat",
+  "fr": "pour en parler avec vos amis,",
+  "en": "to talk about it with your friends,"
+ },
+ {
+  "who": "mat",
+  "fr": "ou pour mieux comprendre vos propres raisons.",
+  "en": "or to better understand your own reasons."
+ },
+ {
+  "who": "mat",
+  "fr": "Cet épisode est au niveau B2.",
+  "en": "This episode is level B2.",
+  "illus": "etudes",
+  "label": "le niveau B2"
+ },
+ {
+  "who": "mat",
+  "fr": "Si vous êtes autour du B1,",
+  "en": "If you're around B1,"
+ },
+ {
+  "who": "mat",
+  "fr": "vous pouvez suivre les histoires aussi.",
+  "en": "you can follow the stories too."
+ },
+ {
+  "who": "mat",
+  "fr": "Quand un mot compte,",
+  "en": "When a word matters,"
+ },
+ {
+  "who": "mat",
+  "fr": "on prend le temps d'en parler ensemble.",
+  "en": "we take the time to talk about it."
+ },
+ {
+  "who": "lea",
+  "fr": "Et à la fin,",
+  "en": "And at the end,"
+ },
+ {
+  "who": "lea",
+  "fr": "on fera un tour des mots assez complet.",
+  "en": "we'll do a fairly full word review."
+ },
+ {
+  "who": "lea",
+  "fr": "Dix expressions, des exemples et un moment",
+  "en": "Ten expressions, examples and a moment"
+ },
+ {
+  "who": "lea",
+  "fr": "pour les redire à voix haute.",
+  "en": "to say them out loud."
+ },
+ {
+  "who": "mat",
+  "fr": "Si ces conversations vous aident,",
+  "en": "If these conversations help you,"
+ },
+ {
+  "who": "mat",
+  "fr": "un pouce, un abonnement ou un partage",
+  "en": "a like, a subscription or a share"
+ },
+ {
+  "who": "mat",
+  "fr": "permet à d'autres personnes de nous trouver.",
+  "en": "helps other people find us."
+ },
+ {
+  "who": "mat",
+  "fr": "Merci à ceux qui envoient déjà",
+  "en": "Thank you to those who already send"
+ },
+ {
+  "who": "mat",
+  "fr": "leurs épisodes préférés à leurs proches.",
+  "en": "their favourite episodes to loved ones."
+ },
+ {
+  "who": "lea",
+  "fr": "Et merci pour vos commentaires.",
+  "en": "And thank you for your comments.",
+  "illus": "telephone",
+  "label": "vos commentaires"
+ },
+ {
+  "who": "lea",
+  "fr": "On les lit.",
+  "en": "We read them."
+ },
+ {
+  "who": "lea",
+  "fr": "Pour aujourd'hui, on a deux questions.",
+  "en": "Today, we have two questions."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous êtes plutôt économes,",
+  "en": "Are you more of a saver,"
+ },
+ {
+  "who": "lea",
+  "fr": "plutôt dépensiers ou entre les deux ?",
+  "en": "more of a spender, or in between?",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "Et quelle est la chose",
+  "en": "And what is the one thing"
+ },
+ {
+  "who": "mat",
+  "fr": "pour laquelle vous ne regrettez jamais",
+  "en": "you never regret"
+ },
+ {
+  "who": "mat",
+  "fr": "d'avoir dépensé de l'argent ?",
+  "en": "spending money on?"
+ },
+ {
+  "who": "mat",
+  "fr": "Chez moi, c'est le billet",
+  "en": "For me, it's the ticket"
+ },
+ {
+  "who": "mat",
+  "fr": "de train pour aller voir ma sœur.",
+  "en": "for the train to go and see my sister.",
+  "illus": "voyage",
+  "label": "le billet de train"
+ },
+ {
+  "who": "lea",
+  "fr": "Chez moi, c'est un atelier",
+  "en": "For me, it's a workshop"
+ },
+ {
+  "who": "lea",
+  "fr": "où j'apprends quelque chose avec mes mains.",
+  "en": "where I learn something with my hands."
+ },
+ {
+  "who": "lea",
+  "fr": "Même si je repars avec un bol qui penche.",
+  "en": "Even if I leave with a wonky bowl.",
+  "react": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "On accepte aussi « dépensier,",
+  "en": "We'll also accept \"spender,"
+ },
+ {
+  "who": "mat",
+  "fr": "en cours de réflexion ».",
+  "en": "still thinking it over\"."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est une réponse",
+  "en": "That's an answer"
+ },
+ {
+  "who": "mat",
+  "fr": "que je pourrais écrire certains mois.",
+  "en": "I could write some months."
+ },
+ {
+  "who": "mat",
+  "fr": "Le jour où je suis payé,",
+  "en": "On the day I get paid,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'ai deux personnes dans la tête.",
+  "en": "I have two people in my head."
+ },
+ {
+  "who": "mat",
+  "fr": "Le comptable et l'organisateur de fêtes.",
+  "en": "The accountant and the party planner."
+ },
+ {
+  "who": "lea",
+  "fr": "Le comptable dit « pense aux factures ».",
+  "en": "The accountant says \"think of the bills\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce que dit l'organisateur ?",
+  "en": "What does the party planner say?"
+ },
+ {
+  "who": "mat",
+  "fr": "« Tu as travaillé tout le mois.",
+  "en": "\"You worked all month."
+ },
+ {
+  "who": "mat",
+  "fr": "Est-ce qu'on va vraiment fêter ça",
+  "en": "Are we really going to celebrate"
+ },
+ {
+  "who": "mat",
+  "fr": "avec une facture ? »",
+  "en": "with a bill?\""
+ }
+]

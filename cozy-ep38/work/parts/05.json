@@ -1,0 +1,519 @@
+[
+ {
+  "who": "lea",
+  "fr": "Dans ces moments, dépenser un peu",
+  "en": "In those moments, spending a little"
+ },
+ {
+  "who": "lea",
+  "fr": "pour un plaisir peut compter beaucoup.",
+  "en": "on a treat can mean a lot."
+ },
+ {
+  "who": "lea",
+  "fr": "Et certains mois,",
+  "en": "And some months,"
+ },
+ {
+  "who": "lea",
+  "fr": "on ne peut rien mettre de côté,",
+  "en": "you can't put anything aside,"
+ },
+ {
+  "who": "lea",
+  "fr": "même quand on suit ses dépenses de près.",
+  "en": "even when you track your spending closely."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Le dilemme n'a pas le même poids",
+  "en": "Yes. The dilemma doesn't weigh the same"
+ },
+ {
+  "who": "mat",
+  "fr": "pour tout le monde.",
+  "en": "for everyone."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous connaissez votre situation",
+  "en": "You know your situation"
+ },
+ {
+  "who": "mat",
+  "fr": "mieux que quelqu'un qui vous regarde",
+  "en": "better than someone watching you"
+ },
+ {
+  "who": "mat",
+  "fr": "acheter quelque chose.",
+  "en": "buy something."
+ },
+ {
+  "who": "lea",
+  "fr": "Ce qui m'intéresse, c'est de savoir",
+  "en": "What interests me is knowing"
+ },
+ {
+  "who": "lea",
+  "fr": "quel choix me laisse respirer",
+  "en": "which choice lets me breathe"
+ },
+ {
+  "who": "lea",
+  "fr": "maintenant et après.",
+  "en": "now and later."
+ },
+ {
+  "who": "lea",
+  "fr": "Parfois, c'est garder de l'argent",
+  "en": "Sometimes, it's keeping money"
+ },
+ {
+  "who": "lea",
+  "fr": "pour un imprévu.",
+  "en": "for a surprise expense."
+ },
+ {
+  "who": "lea",
+  "fr": "Parfois, c'est prendre le train",
+  "en": "Sometimes, it's taking the train"
+ },
+ {
+  "who": "lea",
+  "fr": "pour voir une amie.",
+  "en": "to see a friend."
+ },
+ {
+  "who": "mat",
+  "fr": "Protéger l'avenir sans abandonner le présent.",
+  "en": "Protect the future without giving up the present."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça, je peux l'expliquer à mes deux collègues",
+  "en": "That, I can explain to my two colleagues"
+ },
+ {
+  "who": "mat",
+  "fr": "à l'intérieur de ma tête.",
+  "en": "inside my head."
+ },
+ {
+  "who": "lea",
+  "fr": "Pour une fois, le comptable",
+  "en": "For once, the accountant"
+ },
+ {
+  "who": "lea",
+  "fr": "et l'organisateur de fêtes",
+  "en": "and the party planner"
+ },
+ {
+  "who": "lea",
+  "fr": "peuvent s'asseoir à la même table.",
+  "en": "can sit at the same table."
+ },
+ {
+  "who": "mat",
+  "fr": "Même si elle est petite.",
+  "en": "Even if it's a small one.",
+  "emote": "rire",
+  "react": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "On passe au tour des mots.",
+  "en": "Let's move on to the word review."
+ },
+ {
+  "who": "lea",
+  "fr": "On va ralentir un peu.",
+  "en": "We'll slow down a little."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous pouvez écouter les deux exemples,",
+  "en": "You can listen to the two examples,"
+ },
+ {
+  "who": "lea",
+  "fr": "puis répéter l'expression qui vous intéresse.",
+  "en": "then repeat the expression you like."
+ },
+ {
+  "who": "mat",
+  "fr": "Première expression : « un achat impulsif ».",
+  "en": "First expression: \"an impulse buy\"."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est un achat que vous n'aviez pas prévu",
+  "en": "It's a purchase you hadn't planned"
+ },
+ {
+  "who": "mat",
+  "fr": "et que vous faites sur le coup.",
+  "en": "and that you make on the spot."
+ },
+ {
+  "who": "lea",
+  "fr": "« J'étais venue rendre un livre.",
+  "en": "\"I'd come to return a book."
+ },
+ {
+  "who": "lea",
+  "fr": "Le carnet près de la caisse a été",
+  "en": "The notebook by the till was"
+ },
+ {
+  "who": "lea",
+  "fr": "un achat impulsif. »",
+  "en": "an impulse buy.\""
+ },
+ {
+  "who": "mat",
+  "fr": "« Quand je fais mes courses en ayant faim,",
+  "en": "\"When I go shopping hungry,"
+ },
+ {
+  "who": "mat",
+  "fr": "je fais plus facilement des achats impulsifs. »",
+  "en": "I make impulse buys more easily.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Répétez : « Un achat impulsif. »",
+  "en": "Repeat: \"An impulse buy.\"",
+  "board": {
+   "mode": "fill",
+   "bg": "carnet",
+   "sentence": "J'ai acheté ça sur un ___ de tête.",
+   "answer": "coup",
+   "hint": "sur un coup de tête",
+   "en": "I bought it on a whim.",
+   "reveal": 3
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "Et si vous racontez une histoire à un ami,",
+  "en": "And if you're telling a friend a story,"
+ },
+ {
+  "who": "lea",
+  "fr": "vous pouvez dire",
+  "en": "you can say"
+ },
+ {
+  "who": "lea",
+  "fr": "« j'ai acheté ça sur un coup de tête ».",
+  "en": "\"I bought it on a whim\".",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Maintenant, « la gratification différée ».",
+  "en": "Now, \"delayed gratification\"."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est accepter de remettre un plaisir",
+  "en": "It's agreeing to put a pleasure off"
+ },
+ {
+  "who": "mat",
+  "fr": "à plus tard pour obtenir quelque chose",
+  "en": "until later to get something"
+ },
+ {
+  "who": "mat",
+  "fr": "qui compte davantage pour vous.",
+  "en": "that matters more to you."
+ },
+ {
+  "who": "lea",
+  "fr": "« Je laisse passer la fête foraine cette fois.",
+  "en": "\"I'm skipping the funfair this time."
+ },
+ {
+  "who": "lea",
+  "fr": "Je préfère garder de quoi aller",
+  "en": "I'd rather keep enough to go"
+ },
+ {
+  "who": "lea",
+  "fr": "au concert en juin.",
+  "en": "to the concert in June.",
+  "illus": "musique",
+  "label": "au concert"
+ },
+ {
+  "who": "lea",
+  "fr": "C'est un exemple de gratification différée. »",
+  "en": "That's an example of delayed gratification.\""
+ },
+ {
+  "who": "mat",
+  "fr": "« Je garde mon dimanche matin pour répéter.",
+  "en": "\"I keep my Sunday morning to practise."
+ },
+ {
+  "who": "mat",
+  "fr": "Le plaisir de jouer le morceau en entier",
+  "en": "The joy of playing the whole piece"
+ },
+ {
+  "who": "mat",
+  "fr": "viendra plus tard.",
+  "en": "will come later."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est aussi de la gratification différée. »",
+  "en": "That's delayed gratification too.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Répétez : « La gratification différée. »",
+  "en": "Repeat: \"Delayed gratification.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Dans une conversation, on peut dire",
+  "en": "In a conversation, you can say"
+ },
+ {
+  "who": "lea",
+  "fr": "plus simplement « je préfère attendre ».",
+  "en": "more simply \"I'd rather wait\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Troisième expression :",
+  "en": "Third expression:"
+ },
+ {
+  "who": "mat",
+  "fr": "« justifier une dépense ».",
+  "en": "\"to justify an expense\"."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est expliquer pourquoi on juge",
+  "en": "It's explaining why you think"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'une dépense a du sens.",
+  "en": "an expense makes sense."
+ },
+ {
+  "who": "lea",
+  "fr": "« Je peux justifier la location du fourgon.",
+  "en": "\"I can justify renting the van."
+ },
+ {
+  "who": "lea",
+  "fr": "On doit déplacer cinq meubles samedi. »",
+  "en": "We have to move five pieces of furniture.\""
+ },
+ {
+  "who": "mat",
+  "fr": "« J'ai essayé de justifier l'achat",
+  "en": "\"I tried to justify buying"
+ },
+ {
+  "who": "mat",
+  "fr": "de cette énorme boîte de feutres.",
+  "en": "this huge box of felt-tip pens."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai commencé par dire",
+  "en": "I started by saying"
+ },
+ {
+  "who": "mat",
+  "fr": "que j'allais écrire plus souvent à la main. »",
+  "en": "I'd write by hand more often.\"",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Répétez : « Justifier une dépense. »",
+  "en": "Repeat: \"Justify an expense.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Remarquez qu'on peut avoir",
+  "en": "Notice you can have the reason"
+ },
+ {
+  "who": "lea",
+  "fr": "la raison avant l'achat,",
+  "en": "before the purchase,"
+ },
+ {
+  "who": "lea",
+  "fr": "ou se mettre à la chercher après.",
+  "en": "or start looking for it afterwards."
+ },
+ {
+  "who": "mat",
+  "fr": "Ensuite, « un matelas de sécurité ».",
+  "en": "Next, \"a safety cushion\"."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est une réserve d'argent qui peut aider",
+  "en": "It's a reserve of money that can help"
+ },
+ {
+  "who": "mat",
+  "fr": "quand une dépense imprévue arrive.",
+  "en": "when an unexpected expense comes up."
+ },
+ {
+  "who": "lea",
+  "fr": "« Son matelas de sécurité lui a permis",
+  "en": "\"Her safety cushion let her"
+ },
+ {
+  "who": "lea",
+  "fr": "de remplacer ses lunettes cassées. »",
+  "en": "replace her broken glasses.\""
+ },
+ {
+  "who": "mat",
+  "fr": "« Quand il a fallu payer la franchise",
+  "en": "\"When I had to pay the excess"
+ },
+ {
+  "who": "mat",
+  "fr": "de l'assurance, j'ai utilisé une partie",
+  "en": "on my insurance, I used part"
+ },
+ {
+  "who": "mat",
+  "fr": "de mon épargne de précaution. »",
+  "en": "of my emergency savings.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Répétez : « Un matelas de sécurité. »",
+  "en": "Repeat: \"A safety cushion.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Ou « une épargne de précaution ».",
+  "en": "Or \"emergency savings\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Cinquième expression :",
+  "en": "Fifth expression:"
+ },
+ {
+  "who": "mat",
+  "fr": "« les dépenses plaisir ».",
+  "en": "\"fun spending\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Ce sont les dépenses qu'on choisit",
+  "en": "It's the spending we choose"
+ },
+ {
+  "who": "mat",
+  "fr": "pour le loisir ou le confort,",
+  "en": "for leisure or comfort,"
+ },
+ {
+  "who": "mat",
+  "fr": "quand on a de la marge.",
+  "en": "when we have some margin."
+ },
+ {
+  "who": "lea",
+  "fr": "« Cette semaine, mes dépenses plaisir,",
+  "en": "\"This week, my fun spending"
+ },
+ {
+  "who": "lea",
+  "fr": "c'est surtout une entrée à la patinoire",
+  "en": "is mostly an ice rink ticket",
+  "illus": "sport",
+  "label": "la patinoire"
+ },
+ {
+  "who": "lea",
+  "fr": "et un magazine. »",
+  "en": "and a magazine.\""
+ },
+ {
+  "who": "mat",
+  "fr": "« Je garde un peu de place",
+  "en": "\"I keep a bit of room"
+ },
+ {
+  "who": "mat",
+  "fr": "pour mes dépenses plaisir.",
+  "en": "for my fun spending."
+ },
+ {
+  "who": "mat",
+  "fr": "J'aime aller au théâtre de temps en temps. »",
+  "en": "I like going to the theatre now and then.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Répétez : « Les dépenses plaisir. »",
+  "en": "Repeat: \"Fun spending.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Dans un tableau de budget,",
+  "en": "In a budget spreadsheet,"
+ },
+ {
+  "who": "lea",
+  "fr": "on peut aussi lire « dépenses facultatives ».",
+  "en": "you may also read \"optional spending\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Puis « vivre selon ses moyens ».",
+  "en": "Then \"to live within your means\"."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est adapter ce qu'on dépense",
+  "en": "It's matching what you spend"
+ },
+ {
+  "who": "mat",
+  "fr": "aux ressources dont on dispose réellement.",
+  "en": "to the resources you really have."
+ },
+ {
+  "who": "lea",
+  "fr": "« Pour vivre selon ses moyens,",
+  "en": "\"To live within her means,"
+ },
+ {
+  "who": "lea",
+  "fr": "elle a choisi une formule de vacances",
+  "en": "she chose a holiday package"
+ },
+ {
+  "who": "lea",
+  "fr": "qui lui laissait de quoi payer",
+  "en": "that left her enough to pay"
+ },
+ {
+  "who": "lea",
+  "fr": "ses charges en rentrant. »",
+  "en": "her bills when she got back.\""
+ }
+]

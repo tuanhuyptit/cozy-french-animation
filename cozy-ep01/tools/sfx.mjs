@@ -57,6 +57,8 @@ const KINDS = {
   click: () => norm(add(glide(0.03, 2400, 1800, 0.0005, 0.01), lp(noiseBurst(0.015, 0.0003, 0.004), 5000), 0, 0.5), 0.3),
   // card flip: quick air swish + light tap
   flip: () => norm(add(lp(hp(noiseBurst(0.12, 0.03, 0.05), 1500), 6000), glide(0.05, 700, 380, 0.001, 0.03), 0.07, 0.5), 0.3),
+  // coin dropping into a jar / till: two bright metallic pings (generic, synthesized)
+  coin: () => norm(add(bell(0.5, 2637, 0.25), bell(0.6, 3136, 0.3), 0.07, 0.8), 0.26),
 };
 
 // events: [{ t, k }] (seconds, kind). Same-kind events closer than 70 ms are merged; at most 3 sounds start within 120 ms.

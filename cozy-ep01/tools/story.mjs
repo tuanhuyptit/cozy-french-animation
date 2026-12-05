@@ -123,6 +123,10 @@ export const KICON = {
   agenda: `<rect x="-28" y="-30" width="56" height="64" rx="5" fill="#b8552a"/><rect x="-22" y="-24" width="46" height="52" rx="2" fill="#fffaf0"/><path d="M-14 -12 H16 M-14 0 H16 M-14 12 H6" stroke="#c9b48e" stroke-width="3"/><path d="M-34 -18 H-24 M-34 -2 H-24 M-34 14 H-24" stroke="#3a2e28" stroke-width="4"/>`,
   fromage: `<ellipse cx="0" cy="18" rx="36" ry="10" fill="#cfe2ea"/><path d="M-26 12 L6 -16 L22 12Z" fill="#f3c96b"/><path d="M6 -16 L22 12 L28 6 L14 -20Z" fill="#e2a53f"/><circle cx="-4" cy="4" r="3" fill="#e2a53f"/><circle cx="10" cy="-2" r="2.5" fill="#e2a53f"/>`,
   balle: `<circle r="28" fill="#e8907e"/><path d="M-20 -20 C-6 -6 -6 6 -20 20 M20 -20 C6 -6 6 6 20 20" stroke="#fffaf0" stroke-width="4" fill="none"/>`,
+  velo: `<circle cx="-22" cy="12" r="16" fill="none" stroke="#3a2e28" stroke-width="5"/><circle cx="22" cy="12" r="16" fill="none" stroke="#3a2e28" stroke-width="5"/><path d="M-22 12 L-6 -12 H16 L22 12 M-6 -12 L4 12 L16 -12 M-10 -20 H0 M16 -12 L12 -22 H22" stroke="#b8552a" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`,
+  lavelinge: `<rect x="-30" y="-36" width="60" height="72" rx="8" fill="#eef3f5"/><path d="M-30 -20 H30" stroke="#3a2e28" stroke-width="3"/><circle cx="-18" cy="-28" r="3.5" fill="#b8552a"/><rect x="0" y="-31" width="20" height="6" rx="3" fill="#8fb3c9"/><circle cx="0" cy="10" r="19" fill="#5b7398"/><circle cx="0" cy="10" r="13" fill="#8fb3c9"/><path d="M-9 14 C-3 6 3 18 9 10" stroke="#fffaf0" stroke-width="3" fill="none"/>`,
+  tirelire: `<ellipse cx="-2" cy="4" rx="32" ry="24" fill="#e8a2a0"/><circle cx="26" cy="2" r="10" fill="#e8a2a0"/><circle cx="29" cy="2" r="2" fill="#3a2e28"/><path d="M-14 -18 L-8 -28 L-2 -18Z" fill="#d98886"/><path d="M-12 -14 H8" stroke="#3a2e28" stroke-width="3" stroke-linecap="round"/><path d="M-20 26 V34 M14 26 V34" stroke="#d98886" stroke-width="7" stroke-linecap="round"/><circle cx="8" cy="-4" r="3" fill="#3a2e28"/>`,
+  billet: `<rect x="-36" y="-20" width="72" height="40" rx="5" fill="#a8c79a"/><rect x="-30" y="-14" width="60" height="28" rx="3" fill="none" stroke="#6f8e6b" stroke-width="2"/><circle cx="0" cy="0" r="10" fill="#d6e8cc"/><path d="M-3 -5 C-8 -5 -8 5 -3 5 M-9 -1 H1 M-9 2 H1" stroke="#4f7a4b" stroke-width="2.5" fill="none"/>`,
   recu: `<path d="M-22 -32 H22 V30 L16 26 L10 32 L4 26 L-2 32 L-8 26 L-14 32 L-22 26Z" fill="#e9dfc8"/><path d="M-14 -20 H14 M-14 -10 H8 M-14 0 H14 M-14 12 H4" stroke="#8a847c" stroke-width="3"/>`,
 };
 // tween code that draws every traced drawing inside sel (only the parts present, so GSAP never warns about empty targets)
@@ -283,7 +287,7 @@ const FR = [[2.4, 51.05], [4.2, 50.1], [5.8, 49.5], [8.2, 49.0], [7.6, 47.6], [6
 export const CITIES = {
   Paris: [2.35, 48.86], Lyon: [4.84, 45.76], Marseille: [5.37, 43.3], Bordeaux: [-0.58, 44.84], Lille: [3.06, 50.63], Strasbourg: [7.75, 48.58], Nantes: [-1.55, 47.22],
   Nice: [7.27, 43.7], Toulouse: [1.44, 43.6], Rennes: [-1.68, 48.11], Brest: [-4.49, 48.39], Montpellier: [3.88, 43.61], Grenoble: [5.72, 45.19], Annecy: [6.13, 45.9],
-  Avignon: [4.8, 43.95], Caen: [-0.37, 49.18], Biarritz: [-1.56, 43.48], 'Mont-Saint-Michel': [-1.51, 48.64], Tours: [0.69, 47.39], Dijon: [5.04, 47.32], Reims: [4.03, 49.26],
+  Avignon: [4.8, 43.95], Arles: [4.63, 43.68], Caen: [-0.37, 49.18], Biarritz: [-1.56, 43.48], 'Mont-Saint-Michel': [-1.51, 48.64], Tours: [0.69, 47.39], Dijon: [5.04, 47.32], Reims: [4.03, 49.26],
   Chamonix: [6.87, 45.92], 'La Rochelle': [-1.15, 46.16], Ajaccio: [8.74, 41.93], Bastia: [9.45, 42.7], Provence: [5.45, 43.75], Bretagne: [-2.8, 48.2], Normandie: [0.0, 49.2], Alsace: [7.4, 48.3],
 };
 const FR_PATH = 'M' + FR.map(([a, b]) => `${MX(a).toFixed(0)} ${MY(b).toFixed(0)}`).join(' L') + 'Z';
@@ -390,7 +394,7 @@ const CORSE = `M${MX(9.4).toFixed(0)} ${MY(43.0).toFixed(0)} L${MX(9.55).toFixed
 //         growth {steps: [{text?, c?, w?}] (2–8), flat?, stepText?: "+1 %", end?, title?, label?} 1 % better: dashed flat line vs. a curve climbing a little at each step (+1 % pops), end badge
 //         sprout {steps: [{text?, c?, w?}] (1–4), flower?, title?, label?} watering can tips at each step, drops fall, the plant grows one stage; the last step flowers
 //         focus {items: [{text, icon?, keep?: true, c?, w?}] (2–7, 1–3 keep), sortAt?: {c,w}, keepTitle?, laterTitle?, title?, label?} scattered jittering to-dos; sortAt = kept ones slide into "Cette semaine", the rest drop into "Pas maintenant"
-//         handoff {item: {icon, label?}, from?: {label}, to?: {label}, handAt?: {c,w}, thanksAt?: {c,w}, thanks?, title?, label?} evening panel → morning panel: the object travels across on a dotted arc, a heart + "merci !"
+//         handoff {item: {icon, label?}, from?: {label}, to?: {label}, handAt?: {c,w}, thanksAt?: {c,w}, thanks?: text | false, title?, label?} evening panel → morning panel: the object travels across on a dotted arc, a heart + "merci !"
 // habitudes saines kit (2026-12-02, ep34):
 //         route {stops: [{label, icon?, c?, w?}] (2–4), home?, crossAt?: {c,w}, crossText?, short?: {label, icon?, at?: [x,y], c?, w?}, title?, label?} little neighbourhood map: the big loop drawn stop by stop; crossAt = it greys out (+ stamp); short = a tiny green route a dot keeps walking
 //         lids {boxes?: n | [{sticker?, color?, fill?: false}] (1–8), tries: [{box?, fit: true|"big"|"small", text?, c?, w?}], title?, label?} containers + lids: fit = clicks shut ✓ ding; otherwise lands askew, wobbles, falls off ✗ buzz
@@ -426,6 +430,17 @@ const CORSE = `M${MX(9.4).toFixed(0)} ${MY(43.0).toFixed(0)} L${MX(9.55).toFixed
 //         oven {items: [text | {text, icon?, c?, w?}] (1–4), bakeAt?: {c,w}, waitText?, doneAt?: {c,w}, doneText?: "C'est prêt !", title?, label?} ingredients drop in a bowl; bake = bowl into the oven, glow, timer, cake rises; done = ding + steaming cake + stamp
 //         steer {riders: [text | {text, face?: "x:e-…", c?, w?}] (1–3), driver?: "moi", song?: text | {text, c?, w?}, title?, label?} side view of a car driving: emotions climb into the back seats; song = notes out of the window; I keep the wheel
 //         tent {steps: [text | {text, c?, w?}] (1–4), home?: "chez moi", leaveAt?: {c,w}, leaveText?, title?, label?} grey rain cloud: each thought builds the tent (poles → canvas → door → doormat); leaveAt = it folds, my bag walks the path to the sun
+// argent kit (2026-12-05, ep38 — save money or enjoy now):
+//         bank {balance?, currency?: "€", bank?, balanceLabel?, steps: [text | {text, amount?, mark?, icon?, c?, w?}] (1–5), title?, label?} banking app: rows slide in, the balance counts to its new value (green in / red out)
+//         advisors {left?: {name, icon?}, right?: {name, icon?}, lines: [{side: "l"|"r", text, c?, w?}] (1–6), winAt?: {c,w}, win?: "l"|"r", winText?, bothAt?: {c,w}, bothText?, title?, label?}
+//               two inner voices as objects (calculator "le comptable" vs balloons "l'organisateur de fêtes"): bubbles; winAt = winner takes the middle + stamp; bothAt = both at one small table
+//         cart {items: [text | {text, price?, icon?, c?, w?}] (1–4), add?, buyAt?: {c,w}, buyText?, doneText?, delivery?: text | {text, icon?, c?, w?}, currency?, totalLabel?, total?: false, title?, label?}
+//               online shop: product card → "Ajouter au panier" → item flies into the basket, badge + total climb; buyAt = Commander + stamp; delivery = parcel slides in
+//         cushion {items: [text | {text, icon?, c?, w?}] (1–4), cushion?: "matelas de sécurité", calm?: text | {text, c?, w?}, title?, label?} surprises fall and land softly on a mattress (it squashes, they bounce)
+//         jars {jars: [name | {name, color?, start? 0–100}] (2–4), drops: [{jar, text?, fill? 0–100, c?, w?}] (1–8), title?, label?} budget jars: a coin falls in, the gold level rises, "+ text" pops above
+//         balance {left?: "pour", right?: "contre", items: [{side: "l"|"r", text, kg? 1, c?, w?}] (≤ 3 per pan), third?: text | {text, icon?, c?, w?}, title?, label?}
+//               pros/cons scale: tags drop into the pans, the beam tilts; third = the scale dims, a third option pops in the middle ✓
+//         Icons "k:" new: velo lavelinge tirelire billet
 // Icons everywhere: demo ILLUS names · "b:<books icon>" · "x:<drawing>" from data/excalidraw/names.json (emoji faces e-*,
 //         objects: laptop smartphone clock calendar mail home basket alarm bell pencil letter parcel microphone headphones flag target…) · or a character.
 // Every drawing is traced (drawn on) when it appears; boxes have rough.js sketchy frames and "boil" (re-pose by ~1 px every 0.1 s).
@@ -444,7 +459,8 @@ export const BEATS = ['face', 'hold', 'drop', 'bob', 'work', 'walk', 'droop', 'b
   'route', 'lids', 'thread', 'fallback', 'unplug', 'buffer',
   'film', 'inspect', 'tabs', 'rewind', 'triage',
   'gap', 'shield', 'fire', 'seedling', 'hum', 'draft',
-  'remote', 'honk', 'pie', 'seats', 'detour', 'oven', 'steer', 'tent'];
+  'remote', 'honk', 'pie', 'seats', 'detour', 'oven', 'steer', 'tent',
+  'bank', 'advisors', 'cart', 'cushion', 'jars', 'balance'];
 
 
 // ctx: { chunks, ILLUS, OUT_LEA, OUT_MAT, lea, mat }
@@ -1696,14 +1712,14 @@ export function buildStories(list, ctx) {
             <g id="${id}hr" opacity="0"><path d="M1180 250 C1180 220 1220 214 1232 240 C1244 214 1284 220 1284 250 C1284 280 1232 310 1232 310 C1232 310 1180 280 1180 250Z" fill="#e8574b" stroke="#3a2e28" stroke-width="5"/></g></g></svg>
             <b class="st-hoft" style="left:290px;color:#f6e3a6">${esc(F.label ?? 'le soir')}</b><b class="st-hoft" style="left:1110px;color:#b8552a">${esc(T2.label ?? 'le matin')}</b>
             <div class="st-hoi" id="${id}i" style="left:300px;top:300px">${iconSVG(ILLUS, b.item.icon, 170)}${b.item.label ? `<b>${esc(b.item.label)}</b>` : ''}</div>
-            <div class="st-hok" id="${id}k">${esc(b.thanks ?? 'merci !')}</div></div>${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
+            <div class="st-hok" id="${id}k">${b.thanks === false ? '' : esc(b.thanks ?? 'merci !')}</div></div>${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
           usesCaveat = true;
           popIn(); code += `tl.set('#${id}i',{xPercent:-50,yPercent:-50},0);tl.set('#${id}k',{opacity:0},0);tl.set('#${id}hr',{svgOrigin:'1232 260'},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
           code += drawCode(`#${id}i`, t + .2, iconSVG(ILLUS, b.item.icon, 170));
           const kf = []; for (let q = 1; q <= 10; q++) { const u = q / 10, x = (1 - u) * (1 - u) * 300 + 2 * u * (1 - u) * 700 + u * u * 1100, y = (1 - u) * (1 - u) * 300 + 2 * u * (1 - u) * -40 + u * u * 300; kf.push(`{x:${R2(x - 300)},y:${R2(y - 300)},duration:.08}`); }
           code += `tl.to('#${id}tr',{opacity:1,duration:.3,immediateRender:false},${R2(th)});tl.to('#${id}i',{keyframes:[${kf.join(',')}],ease:'none',immediateRender:false},${R2(th + .1)});`
-            + `tl.fromTo('#${id}hr',{opacity:0,scale:.2},{opacity:1,scale:1,duration:.4,ease:'back.out(3)',immediateRender:false},${R2(tk)});tl.fromTo('#${id}k',{opacity:0,y:14},{opacity:1,y:0,duration:.35,immediateRender:false},${R2(tk + .15)});`;
-          sfx.push({ t: t + .2, k: 'scribble' }, { t: th + .1, k: 'whoosh' }, { t: th + .95, k: 'tap' }, { t: tk, k: 'chime' });
+            + (b.thanks === false ? '' : `tl.fromTo('#${id}hr',{opacity:0,scale:.2},{opacity:1,scale:1,duration:.4,ease:'back.out(3)',immediateRender:false},${R2(tk)});tl.fromTo('#${id}k',{opacity:0,y:14},{opacity:1,y:0,duration:.35,immediateRender:false},${R2(tk + .15)});`);
+          sfx.push({ t: t + .2, k: 'scribble' }, { t: th + .1, k: 'whoosh' }, { t: th + .95, k: 'tap' }); if (b.thanks !== false) sfx.push({ t: tk, k: 'chime' });
           if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : tk + .8)});`;
           out(); break; }
         // ---------- habitudes saines kit (2026-12-02, ep34) ----------
@@ -2371,6 +2387,172 @@ export function buildStories(list, ctx) {
             code += drawCode(`#${id}d`, tsv + .55, iconSVG(ILLUS, 'k:mot', 90)); sfx.push({ t: tsv, k: 'paper' }, { t: tsv + .5, k: 'pop' }); }
           if (RP) { const tr = Math.max((tsv ?? ty + typeD) + .8, tAt(RP, (tsv ?? ty + typeD) + 1.4)); code += `tl.fromTo('#${id}r',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tr)});`; sfx.push({ t: tr, k: 'ding' }); pv = tr; }
           if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : Math.max(pv, tsv ?? 0) + 1.2)});`;
+          out(); break; }
+        // ---------- argent kit (2026-12-05, ep38 — save money or enjoy now) ----------
+        // bank: a banking app on a phone — big balance on top; steps (1–5) = rows slide into the list (icon, text, +/− amount or a mark);
+        // each amount makes the balance count to its new value (green flash for money in, red for money out) + coin / tap
+        case 'bank': { const S = (b.steps || []).map(x => typeof x === 'string' ? { text: x } : x); if (!S.length || S.length > 5) throw new Error(`${where}: bank needs 1–5 steps`);
+          const cur = b.currency ?? '€', NF = v => (v < 0 ? '−' : '') + String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + cur;
+          let bal = b.balance ?? 0;
+          box(`<div class="st-bk">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-bkp"><div class="st-bkh"><em>${esc(b.bank ?? 'Mon compte')}</em><small>${esc(b.balanceLabel ?? 'Solde')}</small><b id="${id}v">${esc(NF(bal))}</b></div>
+            <div class="st-bkl">${S.map((s, i) => `<div class="st-bkr" id="${id}r${i}"><span>${s.icon ? iconSVG(ILLUS, s.icon, 96) : '•'}</span><b>${esc(s.text)}</b>${s.amount !== undefined ? `<i class="${s.amount >= 0 ? 'p' : 'm'}">${s.amount >= 0 ? '+' : '−'}${esc(NF(Math.abs(s.amount)))}</i>` : s.mark ? `<i class="p">${esc(s.mark)}</i>` : ''}</div>`).join('')}</div></div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-bkr',{opacity:0},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .4; const TS = S.map((s, i) => { const ti = Math.max(pv, tAt(s, t + .5 + i * 1.2)); pv = ti + .5; return ti; });
+          TS.forEach((ti, i) => { const s = S[i];
+            code += `tl.fromTo('#${id}r${i}',{opacity:0,x:-40},{opacity:1,x:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(ti)});`;
+            if (s.icon) code += drawCode(`#${id}r${i}`, ti + .1, iconSVG(ILLUS, s.icon, 96), .6);
+            if (s.amount) { const nb = bal + s.amount;
+              code += `(function(){const el=document.getElementById('${id}v'),o={v:${bal}},f=v=>(v<0?'−':'')+String(Math.round(Math.abs(v))).replace(/\\B(?=(\\d{3})+(?!\\d))/g,' ')+' ${esc(cur)}';tl.fromTo(o,{v:${bal}},{v:${nb},duration:.8,ease:'power2.out',immediateRender:false,onUpdate:()=>{el.textContent=f(o.v);}},${R2(ti + .25)});})();`
+                + `tl.fromTo('#${id}v',{color:'#3a2e28'},{color:'${s.amount > 0 ? '#4f7a4b' : '#c8553d'}',duration:.15,yoyo:true,repeat:1,repeatDelay:.6,immediateRender:false},${R2(ti + .25)});`;
+              bal = nb; sfx.push({ t: ti + .25, k: s.amount > 0 ? 'coin' : 'tap' }); }
+            sfx.push({ t: ti, k: 'pop' }); });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + 1)});`;
+          out(); break; }
+        // advisors: two inner voices as objects — a grey calculator ("le comptable", left) and party balloons ("l'organisateur de fêtes", right);
+        // lines (1–6) = speech bubbles under the speaking side (it bobs; the other side's bubble dims); winAt = the winner (`win`, default r) grows to the middle,
+        // the loser tilts away + winText stamp; bothAt = both come back to sit at one small table (bothText) — reconcile
+        case 'advisors': { const L = (b.lines || []).map(x => typeof x === 'string' ? { text: x } : x); if (!L.length || L.length > 6) throw new Error(`${where}: advisors needs 1–6 lines`);
+          const LS = { name: 'le comptable', ...(b.left || {}) }, RS = { name: 'l\'organisateur de fêtes', ...(b.right || {}) };
+          const calc = `<svg viewBox="0 0 200 220" width="200" height="220"><g filter="${P}"><rect x="30" y="10" width="140" height="200" rx="18" fill="#9aa0a8" stroke="#3a2e28" stroke-width="6"/><rect x="48" y="28" width="104" height="44" rx="6" fill="#dfe9d8" stroke="#3a2e28" stroke-width="4"/><text x="142" y="62" text-anchor="end" font-family="Nunito" font-weight="900" font-size="28" fill="#3a2e28">0,00</text>${[0, 1, 2, 3].map(r => [0, 1, 2].map(c => `<rect x="${50 + c * 36}" y="${88 + r * 30}" width="28" height="22" rx="5" fill="${r === 3 && c === 2 ? '#c8553d' : '#efe6d6'}"/>`).join('')).join('')}</g></svg>`;
+          const party = `<svg viewBox="0 0 200 220" width="200" height="220"><g filter="${P}"><path d="M62 124 C74 160 96 184 100 214 M138 118 C126 156 106 184 100 214 M100 100 V214" stroke="#3a2e28" stroke-width="3" fill="none"/><ellipse cx="62" cy="76" rx="40" ry="50" fill="#e8907e" stroke="#3a2e28" stroke-width="5"/><ellipse cx="138" cy="70" rx="40" ry="50" fill="#f3c96b" stroke="#3a2e28" stroke-width="5"/><ellipse cx="100" cy="52" rx="40" ry="50" fill="#8fb3c9" stroke="#3a2e28" stroke-width="5"/><path d="M46 62 Q50 46 62 42 M84 38 Q88 22 100 18" stroke="#fffaf0" stroke-width="6" fill="none" stroke-linecap="round"/></g>${[[16, 30, '#c8553d'], [182, 140, '#4f7a4b'], [24, 170, '#5b7398'], [178, 22, '#b8552a']].map(([x, y, c]) => `<rect x="${x}" y="${y}" width="12" height="12" fill="${c}" transform="rotate(30 ${x + 6} ${y + 6})"/>`).join('')}</svg>`;
+          const card = (s, cl, art) => `<div class="st-avk ${cl}" id="${id}${cl}">${s.icon ? iconSVG(ILLUS, s.icon, 240) : art}<b>${esc(s.name)}</b></div>`;
+          box(`<div class="st-av">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-avw">${card(LS, 'l', calc)}${card(RS, 'r', party)}
+            <svg class="st-avt" id="${id}t" viewBox="0 0 440 130" width="440" height="130"><g filter="${P}"><rect x="10" y="20" width="420" height="26" rx="10" fill="#b07a4e" stroke="#3a2e28" stroke-width="5"/><path d="M70 46 V124 M370 46 V124" stroke="#3a2e28" stroke-width="8"/></g></svg>
+            ${L.map((l, i) => `<div class="st-avb ${l.side === 'l' ? 'l' : 'r'}" id="${id}b${i}">${esc(l.text)}</div>`).join('')}
+            ${b.winText ? `<div class="st-avs" id="${id}s">${esc(b.winText)}</div>` : ''}${b.bothText ? `<div class="st-avj" id="${id}j">${esc(b.bothText)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}lb">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          if (b.bothText) usesCaveat = true;
+          popIn(); code += `tl.set('#${id} .st-avb',{opacity:0,xPercent:-50},0);tl.set('#${id}t',{opacity:0},0);` + (b.winText ? `tl.set('#${id}s',{opacity:0,xPercent:-50},0);` : '') + (b.bothText ? `tl.set('#${id}j',{opacity:0,xPercent:-50},0);` : '') + (b.label ? `tl.set('#${id}lb',{opacity:0},0);` : '');
+          let pv = t + .4; const TL = L.map((l, i) => { const ti = Math.max(pv, tAt(l, t + .5 + i * 1.4)); pv = ti + .5; return ti; });
+          const last = {};
+          TL.forEach((ti, i) => { const sd = L[i].side === 'l' ? 'l' : 'r', os = sd === 'l' ? 'r' : 'l';
+            if (last[sd] !== undefined) code += `tl.to('#${id}b${last[sd]}',{opacity:0,duration:.2,immediateRender:false},${R2(ti)});`;
+            if (last[os] !== undefined) code += `tl.to('#${id}b${last[os]}',{opacity:.4,duration:.25,immediateRender:false},${R2(ti)});`;
+            code += `tl.fromTo('#${id}b${i}',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.35,ease:'back.out(2.4)',immediateRender:false},${R2(ti)});tl.fromTo('#${id}${sd}',{y:0},{y:-16,duration:.14,yoyo:true,repeat:3,ease:'sine.inOut',immediateRender:false},${R2(ti)});`;
+            last[sd] = i; sfx.push({ t: ti, k: 'pop' }); });
+          const tw = b.winAt ? Math.max(pv + .2, +R2(wordT(k, b.winAt, where))) : null;
+          if (tw !== null) { const W = b.win === 'l' ? 'l' : 'r', Lo = W === 'l' ? 'r' : 'l', dx = W === 'l' ? 210 : -210;
+            code += `tl.to('#${id} .st-avb',{opacity:0,duration:.25,immediateRender:false},${R2(tw)});tl.to('#${id}${W}',{x:${dx},scale:1.25,duration:.6,ease:'back.out(1.6)',immediateRender:false},${R2(tw)});`
+              + `tl.to('#${id}${Lo}',{x:${R2(dx * .45)},y:70,rotation:${W === 'l' ? 14 : -14},opacity:.35,scale:.8,duration:.6,ease:'power2.out',immediateRender:false},${R2(tw)});`;
+            if (b.winText) code += `tl.fromTo('#${id}s',{opacity:0,scale:2.2,rotation:-8},{opacity:1,scale:1,rotation:-4,duration:.3,ease:'power3.in',immediateRender:false},${R2(tw + .7)});`;
+            sfx.push({ t: tw, k: 'whoosh' }); if (b.winText) sfx.push({ t: tw + 1, k: 'stamp' }); }
+          const tb = b.bothAt ? Math.max((tw ?? pv) + .4, +R2(wordT(k, b.bothAt, where))) : null;
+          if (tb !== null) { code += `tl.to('#${id} .st-avb',{opacity:0,duration:.25,immediateRender:false},${R2(tb)});` + (b.winText ? `tl.to('#${id}s',{opacity:0,duration:.25,immediateRender:false},${R2(tb)});` : '')
+              + `tl.to('#${id}l',{x:150,y:0,rotation:0,scale:.9,opacity:1,duration:.7,ease:'power2.inOut',immediateRender:false},${R2(tb)});tl.to('#${id}r',{x:-150,y:0,rotation:0,scale:.9,opacity:1,duration:.7,ease:'power2.inOut',immediateRender:false},${R2(tb)});`
+              + `tl.fromTo('#${id}t',{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tb + .5)});`;
+            if (b.bothText) code += `tl.fromTo('#${id}j',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tb + 1)});`;
+            sfx.push({ t: tb, k: 'swish' }, { t: tb + .5, k: 'thud' }, { t: tb + 1, k: 'chime' }); }
+          if (b.label) code += `tl.fromTo('#${id}lb',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (tb ?? tw ?? pv) + 1.4)});`;
+          out(); break; }
+        // cart: online shopping — a product card (left) shows each item (icon, name, price) and its "Ajouter au panier" button is pressed; the item flies into the basket (right),
+        // count badge + total climb; buyAt = "Commander" pressed + doneText stamp; delivery = parcel slides in with its text ("livraison dans 4 jours")
+        case 'cart': { const IT = (b.items || []).map(x => typeof x === 'string' ? { text: x } : x); if (!IT.length || IT.length > 4) throw new Error(`${where}: cart needs 1–4 items`);
+          const cur = b.currency ?? '€', dec = IT.some(x => x.price % 1) ? 2 : 0, FM = v => v.toFixed(dec).replace('.', ',') + ' ' + cur;
+          const DV = b.delivery ? (typeof b.delivery === 'string' ? { text: b.delivery } : b.delivery) : null;
+          const LX = IT.map((_, i) => 830 + (i - (IT.length - 1) / 2) * 92 + 110);
+          box(`<div class="st-kt">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-ktw"><div class="st-ktp">${IT.map((x, i) => `<div class="st-kti" id="${id}p${i}">${x.icon ? iconSVG(ILLUS, x.icon, 260) : ''}<b>${esc(x.text)}</b>${x.price !== undefined ? `<i>${esc(FM(x.price))}</i>` : ''}<span id="${id}a${i}">${esc(b.add ?? 'Ajouter au panier')}</span></div>`).join('')}</div>
+            <svg class="st-ktb" viewBox="0 0 400 260" width="400" height="260"><g filter="${P}"><path d="M110 70 C110 -10 290 -10 290 70" stroke="#6b4a36" stroke-width="10" fill="none"/><path d="M20 70 H380 L340 250 H60Z" fill="#c9a77c" stroke="#3a2e28" stroke-width="6" stroke-linejoin="round"/><path d="M40 120 H360 M52 180 H348 M140 70 L150 250 M200 70 V250 M260 70 L250 250" stroke="#a8875f" stroke-width="5"/></g></svg>
+            ${IT.map((x, i) => `<div class="st-ktm" id="${id}m${i}" style="left:${R2(LX[i])}px">${x.icon ? iconSVG(ILLUS, x.icon, 120) : `<b>${esc(x.text)}</b>`}</div>`).join('')}
+            <div class="st-ktn">${IT.map((_, i) => `<b id="${id}n${i}">${i + 1}</b>`).join('')}</div>${b.total === false ? '' : `<div class="st-ktt">${esc(b.totalLabel ?? 'Total')} : <b id="${id}v">${esc(FM(0))}</b></div>`}
+            ${b.buyAt ? `<div class="st-ktc" id="${id}bb">${esc(b.buyText ?? 'Commander')}</div><div class="st-kto" id="${id}ok">${esc(b.doneText ?? 'Commandé !')}</div>` : ''}
+            ${DV ? `<div class="st-ktd" id="${id}dv">${iconSVG(ILLUS, DV.icon ?? 'k:carton', 110)}<b>${esc(DV.text)}</b></div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-kti',{opacity:0},0);tl.set('#${id} .st-ktm',{opacity:0,xPercent:-50},0);tl.set('#${id} .st-ktn b',{opacity:0},0);` + (b.buyAt ? `tl.set('#${id}ok',{opacity:0,xPercent:-50},0);` : '') + (DV ? `tl.set('#${id}dv',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .3, tot = 0; const TI = IT.map((x, i) => { const ti = Math.max(pv, tAt(x, t + .4 + i * 1.6)); pv = ti + 1.4; return ti; });
+          TI.forEach((ti, i) => { const x = IT[i];
+            code += (i ? `tl.to('#${id}p${i - 1}',{opacity:0,duration:.2,immediateRender:false},${R2(ti)});` : '') + `tl.fromTo('#${id}p${i}',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(ti)});`;
+            if (x.icon) code += drawCode(`#${id}p${i}`, ti + .1, iconSVG(ILLUS, x.icon, 260), .6);
+            code += `tl.fromTo('#${id}a${i}',{scale:1},{scale:.88,duration:.1,yoyo:true,repeat:1,immediateRender:false},${R2(ti + .6)});`
+              + `tl.fromTo('#${id}m${i}',{opacity:0,x:${R2(290 - LX[i])},y:40,scale:1.8},{opacity:1,x:0,y:0,scale:1,duration:.7,ease:'power2.inOut',immediateRender:false},${R2(ti + .75)});`
+              + (i ? `tl.set('#${id}n${i - 1}',{opacity:0},${R2(ti + 1.45)});` : '') + `tl.fromTo('#${id}n${i}',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},${R2(ti + 1.45)});`;
+            if (x.price && b.total !== false) { const nt = tot + x.price;
+              code += `(function(){const el=document.getElementById('${id}v'),o={v:${tot}};tl.fromTo(o,{v:${tot}},{v:${nt},duration:.6,ease:'power2.out',immediateRender:false,onUpdate:()=>{el.textContent=o.v.toFixed(${dec}).replace('.',',')+' ${esc(cur)}';}},${R2(ti + 1.45)});})();`;
+              tot = nt; }
+            sfx.push({ t: ti, k: 'pop' }, { t: ti + .6, k: 'click' }, { t: ti + .75, k: 'whoosh' }, { t: ti + 1.45, k: 'coin' }); });
+          let tby = null;
+          if (b.buyAt) { tby = Math.max(pv, +R2(wordT(k, b.buyAt, where)));
+            code += `tl.fromTo('#${id}bb',{scale:1},{scale:.86,duration:.1,yoyo:true,repeat:1,immediateRender:false},${R2(tby)});tl.to('#${id}bb',{opacity:.45,duration:.3,immediateRender:false},${R2(tby + .25)});`
+              + `tl.fromTo('#${id}ok',{opacity:0,scale:2.2,rotation:-10},{opacity:1,scale:1,rotation:-5,duration:.3,ease:'power3.in',immediateRender:false},${R2(tby + .3)});`;
+            sfx.push({ t: tby, k: 'click' }, { t: tby + .6, k: 'stamp' }); }
+          if (DV) { const td = Math.max((tby ?? pv) + .9, tAt(DV, (tby ?? pv) + 1.2));
+            code += `tl.fromTo('#${id}dv',{opacity:0,x:120},{opacity:1,x:0,duration:.6,ease:'power2.out',immediateRender:false},${R2(td)});` + drawCode(`#${id}dv`, td + .1, iconSVG(ILLUS, DV.icon ?? 'k:carton', 110), .6);
+            sfx.push({ t: td, k: 'swish' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (tby ?? pv) + 2)});`;
+          out(); break; }
+        // cushion: "un matelas de sécurité" — a striped mattress on the floor (cushion = its tag); items (1–4) = surprises fall from the top one by one,
+        // land softly (the mattress squashes, the item bounces) and get their tag; calm = a handwritten line under the mattress
+        case 'cushion': { const IT = (b.items || []).map(x => typeof x === 'string' ? { text: x } : x); if (!IT.length || IT.length > 4) throw new Error(`${where}: cushion needs 1–4 items`);
+          const CM = b.calm ? (typeof b.calm === 'string' ? { text: b.calm } : b.calm) : null, XS = IT.map((_, i) => R2(650 + (i - (IT.length - 1) / 2) * 300));
+          box(`<div class="st-mz">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-mzw"><svg viewBox="0 0 1300 520" width="1300" height="520"><g filter="${P}">
+            <path d="M80 470 H1220" stroke="#3a2e28" stroke-width="5"/><g id="${id}mt"><rect x="230" y="350" width="840" height="116" rx="40" fill="#8fb3c9" stroke="#3a2e28" stroke-width="6"/>
+            ${Array.from({ length: 9 }, (_, i) => `<path d="M${300 + i * 88} 356 V460" stroke="#cfe2ea" stroke-width="16"/>`).join('')}${Array.from({ length: 6 }, (_, i) => `<circle cx="${340 + i * 125}" cy="408" r="6" fill="#5b7398"/>`).join('')}</g></g></svg>
+            <div class="st-mzt">${esc(b.cushion ?? 'matelas de sécurité')}</div>
+            ${IT.map((x, i) => `<div class="st-mzi" id="${id}i${i}" style="left:${XS[i]}px"><b id="${id}g${i}">${esc(x.text)}</b>${iconSVG(ILLUS, x.icon ?? 'k:recu', 300)}</div>`).join('')}
+            ${CM ? `<div class="st-mzc" id="${id}c">${esc(CM.text)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          if (CM) usesCaveat = true;
+          popIn(); code += `tl.set('#${id}mt',{svgOrigin:'650 466'},0);tl.set('#${id} .st-mzi',{opacity:0,xPercent:-50},0);tl.set('#${id} .st-mzi b',{opacity:0},0);` + (CM ? `tl.set('#${id}c',{opacity:0,xPercent:-50},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .4; const TI = IT.map((x, i) => { const ti = Math.max(pv, tAt(x, t + .5 + i * 1.2)); pv = ti + .7; return ti; });
+          TI.forEach((ti, i) => { const x = IT[i];
+            code += `tl.set('#${id}i${i}',{opacity:1},${R2(ti)});tl.fromTo('#${id}i${i}',{y:-520,rotation:${i % 2 ? 14 : -14}},{y:0,rotation:${i % 2 ? 4 : -4},duration:.5,ease:'power2.in',immediateRender:false},${R2(ti)});`
+              + drawCode(`#${id}i${i}`, ti, iconSVG(ILLUS, x.icon ?? 'k:recu', 300), .5)
+              + `tl.fromTo('#${id}mt',{scaleY:1,scaleX:1},{scaleY:.8,scaleX:1.03,duration:.12,yoyo:true,repeat:1,ease:'sine.out',immediateRender:false},${R2(ti + .5)});`
+              + `tl.fromTo('#${id}i${i}',{y:0},{y:-46,duration:.2,yoyo:true,repeat:1,ease:'power1.out',immediateRender:false},${R2(ti + .5)});`
+              + `tl.fromTo('#${id}g${i}',{opacity:0,y:10},{opacity:1,y:0,duration:.3,ease:'back.out(2)',immediateRender:false},${R2(ti + .8)});`;
+            sfx.push({ t: ti, k: 'whoosh' }, { t: ti + .5, k: 'thud' }); });
+          if (CM) { const tc = Math.max(pv + .3, tAt(CM, pv + .6)); code += `tl.fromTo('#${id}c',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tc)});`; sfx.push({ t: tc, k: 'chime' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + 1.4)});`;
+          out(); break; }
+        // jars: budget jars — jars (2–4: {name, color?}) on a shelf; drops (1–8: {jar, text?, fill 0–100, c?, w?}) = a coin falls into that jar, its gold level rises to `fill` %,
+        // the text ("+ le loyer") pops above the jar (replaces that jar's previous one)
+        case 'jars': { const J = (b.jars || []).map(x => typeof x === 'string' ? { name: x } : x), D = b.drops || []; if (J.length < 2 || J.length > 4 || !D.length || D.length > 8) throw new Error(`${where}: jars needs 2–4 jars and 1–8 drops`);
+          const COL = ['#b8552a', '#5b7398', '#4f7a4b', '#c9a24a'], JX = J.map((_, i) => R2(650 + (i - (J.length - 1) / 2) * (J.length > 3 ? 320 : 400)));
+          const jar = (j, i) => `<div class="st-jaj" style="left:${JX[i]}px"><svg viewBox="0 0 220 270" width="300" height="368"><g filter="${P}"><rect x="40" y="34" width="140" height="28" rx="8" fill="${j.color ?? COL[i]}" stroke="#3a2e28" stroke-width="5"/>
+              <rect x="34" y="70" width="152" height="176" rx="18" fill="#f3c96b" id="${id}f${i}"/><g opacity=".5">${[0, 1, 2, 3, 4].map(r => `<path d="M48 ${226 - r * 34} H172" stroke="#e2a53f" stroke-width="6" stroke-dasharray="22 8"/>`).join('')}</g>
+              <rect x="24" y="60" width="172" height="196" rx="28" fill="rgba(207,226,234,.35)" stroke="#3a2e28" stroke-width="6"/><path d="M46 90 V200" stroke="#fffaf0" stroke-width="8" stroke-linecap="round" opacity=".8"/></g>
+              <g id="${id}c${i}"><circle cx="110" cy="-60" r="22" fill="#f3c96b" stroke="#3a2e28" stroke-width="5"/><text x="110" y="-51" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="24" fill="#b8552a">€</text></g></svg><b>${esc(j.name)}</b></div>`;
+          box(`<div class="st-ja">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-jaw">${J.map(jar).join('')}${D.map((x, i) => x.text ? `<div class="st-jad" id="${id}d${i}" style="left:${JX[x.jar ?? 0]}px">${esc(x.text)}</div>` : '').join('')}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          usesCaveat = true;
+          popIn(); code += `tl.set('#${id} .st-jad',{opacity:0,xPercent:-50},0);` + J.map((_, i) => `tl.set('#${id}f${i}',{svgOrigin:'110 246',scaleY:${R2((J[i].start ?? 0) / 100) || 0.001}},0);tl.set('#${id}c${i}',{opacity:0},0);`).join('') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          const lvl = J.map(j => (j.start ?? 0) / 100 || 0.001), lastD = {};
+          let pv = t + .4; const TD = D.map((x, i) => { const ti = Math.max(pv, tAt(x, t + .5 + i * 1)); pv = ti + .6; return ti; });
+          TD.forEach((ti, i) => { const x = D[i], j = x.jar ?? 0; if (!J[j]) throw new Error(`${where}: drop ${i} jar ${j} does not exist`);
+            const nl = Math.max(0.001, Math.min(1, (x.fill ?? Math.round(lvl[j] * 100 + 25)) / 100));
+            code += `tl.set('#${id}c${j}',{opacity:1},${R2(ti)});tl.fromTo('#${id}c${j}',{y:0},{y:200,duration:.45,ease:'power2.in',immediateRender:false},${R2(ti)});tl.to('#${id}c${j}',{opacity:0,duration:.1,immediateRender:false},${R2(ti + .45)});`
+              + `tl.fromTo('#${id}f${j}',{scaleY:${R2(lvl[j]) || 0.001}},{scaleY:${R2(nl)},duration:.5,ease:'back.out(1.6)',immediateRender:false},${R2(ti + .45)});`;
+            if (x.text) { if (lastD[j] !== undefined) code += `tl.to('#${id}d${lastD[j]}',{opacity:0,duration:.2,immediateRender:false},${R2(ti)});`;
+              code += `tl.fromTo('#${id}d${i}',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(ti + .5)});`; lastD[j] = i; }
+            lvl[j] = nl; sfx.push({ t: ti + .45, k: 'coin' }); });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + 1)});`;
+          out(); break; }
+        // balance: weighing pros and cons — a scale; items (1–6: {side: 'l'|'r', text, kg? 1, c?, w?}) = tags drop into the left ("pour") or right ("contre") pan, the beam tilts
+        // toward the heavier side; third = the scale dims and a third option card pops in the middle ✓ (an answer you had forgotten)
+        case 'balance': { const IT = (b.items || []).map(x => typeof x === 'string' ? { text: x } : x); if (!IT.length || IT.length > 6) throw new Error(`${where}: balance needs 1–6 items`);
+          if (IT.filter(x => x.side === 'l').length > 3 || IT.filter(x => x.side !== 'l').length > 3) throw new Error(`${where}: balance takes up to 3 items per pan`);
+          const TH = b.third ? (typeof b.third === 'string' ? { text: b.third } : b.third) : null, ARM = 400;
+          const pan = (cl, head) => `<div class="st-bzp ${cl}" id="${id}p${cl}"><svg viewBox="0 0 320 200" width="320" height="200"><g filter="${P}"><path d="M160 4 L30 170 M160 4 L290 170" stroke="#6b4a36" stroke-width="4"/><path d="M14 168 H306 Q296 200 160 200 Q24 200 14 168Z" fill="#c9a24a" stroke="#3a2e28" stroke-width="5"/><circle cx="160" cy="6" r="8" fill="#6b4a36"/></g></svg>
+            <div class="st-bzs" id="${id}s${cl}">${IT.map((x, i) => (x.side === 'l') === (cl === 'l') ? `<b id="${id}i${i}">${esc(x.text)}</b>` : '').join('')}</div><em>${esc(head)}</em></div>`;
+          box(`<div class="st-bz">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-bzw"><svg class="st-bzf" viewBox="0 0 1300 540" width="1300" height="540"><g filter="${P}">
+            <path d="M650 120 V500 M560 512 H740" stroke="#6b4a36" stroke-width="16" stroke-linecap="round"/><path d="M590 500 Q650 470 710 500Z" fill="#6b4a36"/>
+            <g id="${id}bm"><path d="M${650 - ARM} 120 H${650 + ARM}" stroke="#8a6a44" stroke-width="14" stroke-linecap="round"/><circle cx="650" cy="120" r="18" fill="#c9a24a" stroke="#3a2e28" stroke-width="5"/></g></g></svg>
+            ${pan('l', b.left ?? 'pour')}${pan('r', b.right ?? 'contre')}
+            ${TH ? `<div class="st-bzt" id="${id}t">${TH.icon ? iconSVG(ILLUS, TH.icon, 150) : ''}<b>${esc(TH.text)}</b><s>✓</s></div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}bm',{svgOrigin:'650 120'},0);tl.set('#${id} .st-bzs b',{opacity:0},0);` + (TH ? `tl.set('#${id}t',{opacity:0,xPercent:-50},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .4, wl = 0, wr = 0, ang = 0; const TI = IT.map((x, i) => { const ti = Math.max(pv, tAt(x, t + .5 + i * 1.2)); pv = ti + .6; return ti; });
+          TI.forEach((ti, i) => { const x = IT[i]; if (x.side === 'l') wl += x.kg ?? 1; else wr += x.kg ?? 1;
+            const na = Math.max(-12, Math.min(12, (wr - wl) * 5)), dy = a => R2(Math.sin(a * Math.PI / 180) * ARM);
+            code += `tl.fromTo('#${id}i${i}',{opacity:0,y:-160},{opacity:1,y:0,duration:.4,ease:'power2.in',immediateRender:false},${R2(ti)});`
+              + `tl.fromTo('#${id}bm',{rotation:${ang}},{rotation:${na},duration:.7,ease:'back.out(1.8)',immediateRender:false},${R2(ti + .4)});`
+              + `tl.fromTo('#${id}pl',{y:${dy(-ang)}},{y:${dy(-na)},duration:.7,ease:'back.out(1.8)',immediateRender:false},${R2(ti + .4)});tl.fromTo('#${id}pr',{y:${dy(ang)}},{y:${dy(na)},duration:.7,ease:'back.out(1.8)',immediateRender:false},${R2(ti + .4)});`;
+            ang = na; sfx.push({ t: ti + .4, k: 'thud' }); });
+          if (TH) { const tt = Math.max(pv + .3, tAt(TH, pv + .8));
+            code += `tl.to(['#${id} .st-bzf','#${id}pl','#${id}pr'],{opacity:.3,duration:.4,immediateRender:false},${R2(tt)});tl.fromTo('#${id}t',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.45,ease:'back.out(2.2)',immediateRender:false},${R2(tt + .2)});`;
+            if (TH.icon) code += drawCode(`#${id}t`, tt + .3, iconSVG(ILLUS, TH.icon, 150), .6);
+            sfx.push({ t: tt + .2, k: 'pop' }, { t: tt + .6, k: 'ding' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + 1.4)});`;
           out(); break; }
         // ---------- force mentale kit (2026-12-04, ep37) ----------
         // remote: who holds the remote of my mood — a TV (left) shows the current "channel" (icon + text); the remote rests in the holder's card (right, holder = name);
@@ -3074,7 +3256,60 @@ export function buildStories(list, ctx) {
     .st-crn{position:absolute;left:600px;top:60px;width:10px;height:10px}
     .st-crn span{position:absolute;left:0;top:0;font:900 54px Nunito;color:#5b7398}
     .st-crn b{position:absolute;left:390px;top:30px;font:700 44px Caveat,cursive;color:#5b7398;white-space:nowrap}
-    .st-tn .st-tall{margin-top:-6px}`;
+    .st-tn .st-tall{margin-top:-6px}
+    .st-bk,.st-av,.st-kt,.st-mz,.st-ja,.st-bz{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .st-bk h3,.st-av h3,.st-kt h3,.st-mz h3,.st-ja h3,.st-bz h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
+    .st-bkp{width:600px;box-sizing:border-box;padding:20px 26px 26px;background:#fffaf0;border:6px solid #3a2e28;border-radius:46px;box-shadow:0 10px 0 rgba(58,46,40,.18)}
+    .st-bkh{display:flex;flex-direction:column;align-items:center;padding:4px 0 14px;border-bottom:3px dashed #d0c3a8;margin-bottom:12px}
+    .st-bkh em{font:italic 800 28px Nunito;color:#8a7a62} .st-bkh small{font:800 22px Nunito;color:#8a7a62;text-transform:uppercase;letter-spacing:3px}
+    .st-bkh b{font:900 78px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-bkl{display:flex;flex-direction:column;gap:8px;min-height:60px}
+    .st-bkr{display:flex;align-items:center;gap:12px;padding:4px 14px 4px 6px;border-radius:16px;background:#f6eddc}
+    .st-bkr span{flex:none;width:66px;height:66px;display:flex;align-items:center;justify-content:center;font:900 40px Nunito;color:#b8552a}
+    .st-bkr span svg{max-width:66px;max-height:62px}
+    .st-bkr b{flex:1;font:800 29px Nunito;color:#3a2e28;line-height:1.1}
+    .st-bkr i{font-style:normal;font:900 31px Nunito;white-space:nowrap} .st-bkr i.p{color:#4f7a4b} .st-bkr i.m{color:#c8553d}
+    .st-avw{position:relative;width:1300px;height:500px}
+    .st-avk{position:absolute;top:0;width:420px;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2} .st-avk.l{left:110px} .st-avk.r{left:770px}
+    .st-avk b{padding:4px 18px;background:#fffaf0;border:3px solid #3a2e28;border-radius:12px;font:800 32px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-avt{position:absolute;left:430px;top:230px;z-index:1}
+    .st-avb{position:absolute;top:300px;max-width:560px;padding:12px 26px;background:#fffaf0;border:4px solid #3a2e28;border-radius:24px;font:800 36px Nunito;color:#3a2e28;text-align:center;line-height:1.15;box-shadow:0 6px 0 rgba(58,46,40,.15);z-index:3}
+    .st-avb.l{left:320px;border-color:#6b6f78;border-radius:6px 24px 24px 24px} .st-avb.r{left:980px;background:#fff3d6;border-radius:24px 6px 24px 24px}
+    .st-avs{position:absolute;left:650px;top:330px;padding:6px 26px;border:6px solid #c8553d;border-radius:14px;font:900 46px Nunito;color:#c8553d;white-space:nowrap;background:rgba(255,250,240,.9);z-index:4}
+    .st-avj{position:absolute;left:650px;top:400px;font:700 60px Caveat,cursive;color:#4f7a4b;white-space:nowrap;z-index:4}
+    .st-ktw{position:relative;width:1300px;height:520px}
+    .st-ktp{position:absolute;left:40px;top:10px;width:500px;height:470px;background:#fffaf0;border:5px solid #3a2e28;border-radius:26px;box-shadow:0 8px 0 rgba(58,46,40,.15)}
+    .st-kti{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px}
+    .st-kti b{font:800 40px Nunito;color:#3a2e28;text-align:center;line-height:1.1} .st-kti i{font:900 44px Nunito;font-style:normal;color:#b8552a}
+    .st-kti span{margin-top:6px;padding:8px 26px;background:#4f7a4b;border:4px solid #3a2e28;border-radius:40px;font:800 28px Nunito;color:#fffaf0;white-space:nowrap}
+    .st-ktb{position:absolute;left:740px;top:120px}
+    .st-ktm{position:absolute;top:96px;display:flex;align-items:center;justify-content:center} .st-ktm svg{max-height:96px}
+    .st-ktm b{padding:4px 12px;background:#fffaf0;border:3px solid #3a2e28;border-radius:10px;font:800 24px Nunito;white-space:nowrap}
+    .st-ktn{position:absolute;left:1100px;top:110px;width:70px;height:70px;border-radius:50%;background:#c8553d;border:4px solid #3a2e28}
+    .st-ktn b{position:absolute;inset:0;font:900 38px/62px Nunito;color:#fffaf0;text-align:center}
+    .st-ktt{position:absolute;left:940px;top:392px;transform:translateX(-50%);font:800 36px Nunito;color:#3a2e28;white-space:nowrap} .st-ktt b{color:#b8552a}
+    .st-ktc{position:absolute;left:840px;top:446px;padding:6px 30px;background:#f3c96b;border:4px solid #3a2e28;border-radius:40px;font:900 32px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-kto{position:absolute;left:940px;top:220px;padding:6px 26px;border:6px solid #4f7a4b;border-radius:14px;font:900 48px Nunito;color:#4f7a4b;white-space:nowrap;background:rgba(255,250,240,.9)}
+    .st-ktd{position:absolute;left:600px;top:440px;display:flex;align-items:center;gap:10px;padding:4px 18px 4px 6px;background:#fffaf0;border:4px solid #3a2e28;border-radius:16px}
+    .st-ktd svg{max-height:70px} .st-ktd b{font:800 28px Nunito;color:#5b7398;white-space:nowrap}
+    .st-mzw{position:relative;width:1300px;height:540px}
+    .st-mzt{position:absolute;left:650px;top:380px;transform:translateX(-50%);padding:2px 18px;background:#fffaf0;border:3px solid #3a2e28;border-radius:12px;font:800 34px Nunito;color:#5b7398;white-space:nowrap}
+    .st-mzi{position:absolute;top:60px;height:290px;width:290px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+    .st-mzi b{padding:4px 14px;background:#f6e3a6;border:3px solid #3a2e28;border-radius:12px;font:800 30px Nunito;color:#3a2e28;text-align:center;line-height:1.1;max-width:280px}
+    .st-mzi svg{max-height:190px}
+    .st-mzc{position:absolute;left:650px;top:478px;font:700 54px Caveat,cursive;color:#4f7a4b;white-space:nowrap}
+    .st-jaw{position:relative;width:1300px;height:560px}
+    .st-jaj{position:absolute;top:110px;width:340px;margin-left:-170px;display:flex;flex-direction:column;align-items:center;gap:2px} .st-jaj svg{overflow:visible}
+    .st-jaj b{padding:2px 16px;background:#fffaf0;border:3px solid #3a2e28;border-radius:12px;font:800 30px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-jad{position:absolute;top:10px;font:700 54px Caveat,cursive;color:#b8552a;white-space:nowrap}
+    .st-bzw{position:relative;width:1300px;height:560px}
+    .st-bzf{position:absolute;left:0;top:0}
+    .st-bzp{position:absolute;top:114px;width:320px;display:flex;flex-direction:column;align-items:center} .st-bzp.l{left:90px} .st-bzp.r{left:890px}
+    .st-bzp em{margin-top:6px;font:900 34px Nunito;font-style:normal;text-transform:uppercase;letter-spacing:3px} .st-bzp.l em{color:#4f7a4b} .st-bzp.r em{color:#c8553d}
+    .st-bzs{position:absolute;bottom:72px;left:0;right:0;display:flex;flex-direction:column-reverse;align-items:center;gap:6px}
+    .st-bzs b{padding:4px 14px;background:#fffaf0;border:3px solid #3a2e28;border-radius:10px;font:800 26px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-bzt{position:absolute;left:650px;top:250px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 30px;background:#fffaf0;border:5px solid #4f7a4b;border-radius:20px;box-shadow:0 8px 0 rgba(58,46,40,.15)}
+    .st-bzt b{font:800 38px Nunito;color:#3a2e28;white-space:nowrap} .st-bzt s{position:absolute;right:-24px;top:-30px;text-decoration:none;font:900 64px Nunito;color:#4f7a4b}`;
   return { html, css, js, sfx, wins };
 }
 function faceCode(C, face, t) {
