@@ -1,0 +1,529 @@
+[
+ {
+  "who": "mat",
+  "fr": "Mais à l'école, on nous apprend l'inverse, non ?",
+  "en": "But at school, we're taught the opposite, no?"
+ },
+ {
+  "who": "mat",
+  "fr": "Une erreur, c'est une mauvaise note.",
+  "en": "A mistake means a bad mark."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui, et c'est là que ça devient intéressant.",
+  "en": "Yes, and that's where it gets interesting."
+ },
+ {
+  "who": "lea",
+  "fr": "À l'école, on a peur de l'erreur.",
+  "en": "At school, we're afraid of mistakes."
+ },
+ {
+  "who": "lea",
+  "fr": "Dans la vie, l'erreur peut être une information.",
+  "en": "In life, a mistake can be information."
+ },
+ {
+  "who": "mat",
+  "fr": "Une information ? Comment ça ?",
+  "en": "Information? What do you mean?",
+  "emote": "question"
+ },
+ {
+  "who": "lea",
+  "fr": "Par exemple, si tu rates une recette, tu sais",
+  "en": "For example, if you mess up a recipe, you know"
+ },
+ {
+  "who": "lea",
+  "fr": "ce qu'il ne faut pas faire la prochaine fois.",
+  "en": "what not to do next time."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu as appris quelque chose de concret.",
+  "en": "You've learned something concrete."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah oui, je vois.",
+  "en": "Ah yes, I see."
+ },
+ {
+  "who": "mat",
+  "fr": "Ma soupe trop salée m'a appris",
+  "en": "My too-salty soup taught me"
+ },
+ {
+  "who": "mat",
+  "fr": "à goûter avant d'ajouter du sel.",
+  "en": "to taste before adding salt."
+ },
+ {
+  "who": "lea",
+  "fr": "Voilà. Et en français, c'est pareil.",
+  "en": "Exactly. And in French, it's the same."
+ },
+ {
+  "who": "lea",
+  "fr": "Si tu fais une faute de grammaire,",
+  "en": "If you make a grammar mistake,",
+  "illus": "etudes",
+  "label": "la grammaire"
+ },
+ {
+  "who": "lea",
+  "fr": "ce n'est pas la fin du monde.",
+  "en": "it's not the end of the world."
+ },
+ {
+  "who": "mat",
+  "fr": "Franchement, ça m'arrive aussi.",
+  "en": "Honestly, it happens to me too."
+ },
+ {
+  "who": "mat",
+  "fr": "Je confonds encore des mots, parfois.",
+  "en": "I still mix up words sometimes."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi aussi.",
+  "en": "Me too.",
+  "emote": "coeur"
+ },
+ {
+  "who": "lea",
+  "fr": "Et pourtant, on continue à parler,",
+  "en": "And yet, we keep on speaking,"
+ },
+ {
+  "who": "lea",
+  "fr": "à essayer, à apprendre.",
+  "en": "trying, learning."
+ },
+ {
+  "who": "mat",
+  "fr": "Donc, première idée :",
+  "en": "So, first idea:"
+ },
+ {
+  "who": "mat",
+  "fr": "l'erreur n'est pas un échec, c'est une étape.",
+  "en": "a mistake isn't a failure, it's a step."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui, on peut dire [« apprendre de ses erreurs ».]",
+  "en": "Yes, we can say \"learn from your mistakes\"."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est une expression très française, très utile.",
+  "en": "It's a very French, very useful expression."
+ },
+ {
+  "who": "mat",
+  "fr": "Apprendre de ses erreurs. J'aime bien.",
+  "en": "Learning from your mistakes. I like it."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça change tout, comme façon de voir les choses.",
+  "en": "It changes everything, as a way of seeing things."
+ },
+ {
+  "who": "lea",
+  "fr": "Et toi, tu as un exemple avec le français ?",
+  "en": "And you, do you have an example with French?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, avec la prononciation.",
+  "en": "Yes, with pronunciation."
+ },
+ {
+  "who": "mat",
+  "fr": "Pendant longtemps, je n'osais pas parler anglais",
+  "en": "For a long time, I didn't dare speak English",
+  "illus": "voyage",
+  "label": "parler anglais"
+ },
+ {
+  "who": "mat",
+  "fr": "parce que j'avais un accent français très fort.",
+  "en": "because I had a very strong French accent."
+ },
+ {
+  "who": "lea",
+  "fr": "Et qu'est-ce qui a changé ?",
+  "en": "And what changed?",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai compris que les gens [s'en moquaient,] en fait.",
+  "en": "I understood that people didn't care, actually."
+ },
+ {
+  "who": "mat",
+  "fr": "Ils voulaient juste comprendre ce que je disais.",
+  "en": "They just wanted to understand what I was saying."
+ },
+ {
+  "who": "mat",
+  "fr": "Mon accent n'était pas un problème.",
+  "en": "My accent wasn't a problem."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu as pris du recul, en fait.",
+  "en": "You stepped back, actually."
+ },
+ {
+  "who": "mat",
+  "fr": "Prendre du recul ?",
+  "en": "\"Prendre du recul\"?",
+  "board": {
+   "mode": "idiom",
+   "bg": "carnet",
+   "expr": "prendre du recul",
+   "literal": "to take some backing-up",
+   "meaning": "to step back and see things more clearly",
+   "icon": "nature",
+   "ex": "Avant de répondre, je prends un peu de recul.",
+   "exEn": "Before answering, I step back a little.",
+   "meaningAt": 2
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "Ça veut dire quoi, exactement ?",
+  "en": "What does that mean, exactly?"
+ },
+ {
+  "who": "lea",
+  "fr": "Ça veut dire s'éloigner un peu d'une situation",
+  "en": "It means distancing yourself a bit from a situation"
+ },
+ {
+  "who": "lea",
+  "fr": "pour mieux la comprendre.",
+  "en": "to understand it better."
+ },
+ {
+  "who": "lea",
+  "fr": "Comme quand tu arrêtes",
+  "en": "Like when you stop"
+ },
+ {
+  "who": "lea",
+  "fr": "de regarder un problème de trop près.",
+  "en": "looking at a problem too closely.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Ah oui. J'ai arrêté de me dire « je parle mal »,",
+  "en": "Ah yes. I stopped telling myself \"I speak badly\",",
+  "emote": "idee"
+ },
+ {
+  "who": "mat",
+  "fr": "et je me suis dit « je parle,",
+  "en": "and I told myself \"I speak,"
+ },
+ {
+  "who": "mat",
+  "fr": "et je m'améliore petit à petit ».",
+  "en": "and I'm improving little by little\"."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est une énorme différence, tu ne trouves pas ?",
+  "en": "That's a huge difference, don't you think?"
+ },
+ {
+  "who": "mat",
+  "fr": "Si. Mais il y a un autre problème :",
+  "en": "It is. But there's another problem:"
+ },
+ {
+  "who": "mat",
+  "fr": "on se compare tout le temps aux autres.",
+  "en": "we compare ourselves to others all the time."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, ça, c'est un grand sujet.",
+  "en": "Ah, that's a big topic."
+ },
+ {
+  "who": "lea",
+  "fr": "Se comparer aux autres.",
+  "en": "Comparing yourself to others."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Sur les réseaux,",
+  "en": "Yes. On social media,",
+  "illus": "telephone",
+  "label": "les réseaux"
+ },
+ {
+  "who": "mat",
+  "fr": "au travail, en cours de français.",
+  "en": "at work, in French class."
+ },
+ {
+  "who": "mat",
+  "fr": "On voit quelqu'un qui parle parfaitement",
+  "en": "We see someone who speaks perfectly"
+ },
+ {
+  "who": "mat",
+  "fr": "et on se dit qu'on est nul.",
+  "en": "and we tell ourselves we're useless.",
+  "emote": "triste"
+ },
+ {
+  "who": "lea",
+  "fr": "Et là, on se met la pression.",
+  "en": "And then we put pressure on ourselves."
+ },
+ {
+  "who": "lea",
+  "fr": "Se mettre la pression,",
+  "en": "\"Se mettre la pression\""
+ },
+ {
+  "who": "lea",
+  "fr": "ça veut dire se stresser soi-même,",
+  "en": "means stressing yourself out,"
+ },
+ {
+  "who": "lea",
+  "fr": "se demander trop.",
+  "en": "asking too much of yourself."
+ },
+ {
+  "who": "mat",
+  "fr": "Exactement. Je me mets la pression",
+  "en": "Exactly. I put pressure on myself"
+ },
+ {
+  "who": "mat",
+  "fr": "quand je vois un ami qui a appris le français",
+  "en": "when I see a friend who learned French"
+ },
+ {
+  "who": "mat",
+  "fr": "en un an et qui parle déjà très bien.",
+  "en": "in one year and already speaks very well."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais tu ne connais pas son histoire.",
+  "en": "But you don't know his story."
+ },
+ {
+  "who": "lea",
+  "fr": "Peut-être qu'il a vécu en France,",
+  "en": "Maybe he lived in France,"
+ },
+ {
+  "who": "lea",
+  "fr": "peut-être qu'il étudie cinq heures par jour.",
+  "en": "maybe he studies five hours a day."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est vrai.",
+  "en": "That's true."
+ },
+ {
+  "who": "mat",
+  "fr": "On compare notre début",
+  "en": "We compare our beginning"
+ },
+ {
+  "who": "mat",
+  "fr": "avec le milieu de quelqu'un d'autre.",
+  "en": "with someone else's middle.",
+  "emote": "idee"
+ },
+ {
+  "who": "lea",
+  "fr": "C'est une belle image, ça.",
+  "en": "That's a lovely image."
+ },
+ {
+  "who": "lea",
+  "fr": "On ne voit que le résultat, pas le chemin.",
+  "en": "We only see the result, not the path."
+ },
+ {
+  "who": "mat",
+  "fr": "Et du coup, on se sent [à la traîne.]",
+  "en": "And so, we feel left behind."
+ },
+ {
+  "who": "mat",
+  "fr": "Être à la hauteur,",
+  "en": "\"Être à la hauteur\","
+ },
+ {
+  "who": "mat",
+  "fr": "c'est une expression difficile, non ?",
+  "en": "that's a difficult expression, isn't it?"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. Être à la hauteur,",
+  "en": "Yes. \"Être à la hauteur\""
+ },
+ {
+  "who": "lea",
+  "fr": "ça veut dire être assez bon pour une situation.",
+  "en": "means being good enough for a situation."
+ },
+ {
+  "who": "lea",
+  "fr": "Et souvent, on a peur",
+  "en": "And often, we're afraid"
+ },
+ {
+  "who": "lea",
+  "fr": "de ne pas être à la hauteur.",
+  "en": "of not being good enough."
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, j'avais peur de ne pas être à la hauteur",
+  "en": "I was afraid of not being up to it"
+ },
+ {
+  "who": "mat",
+  "fr": "quand j'ai commencé ce podcast.",
+  "en": "when I started this podcast."
+ },
+ {
+  "who": "lea",
+  "fr": "Vraiment ?",
+  "en": "Really?",
+  "emote": "surpris"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Je me disais :",
+  "en": "Yes. I used to tell myself:"
+ },
+ {
+  "who": "mat",
+  "fr": "« Léa parle très bien,",
+  "en": "\"Léa speaks very well,"
+ },
+ {
+  "who": "mat",
+  "fr": "elle explique très bien, et moi ? »",
+  "en": "she explains very well, and me?\"",
+  "emote": "gene"
+ },
+ {
+  "who": "lea",
+  "fr": "Et pourtant, tu es là,",
+  "en": "And yet, here you are,"
+ },
+ {
+  "who": "lea",
+  "fr": "et les auditeurs t'aiment beaucoup.",
+  "en": "and the listeners love you."
+ },
+ {
+  "who": "mat",
+  "fr": "Merci, c'est gentil.",
+  "en": "Thanks, that's kind."
+ },
+ {
+  "who": "mat",
+  "fr": "Mais j'ai dû changer ma façon de me comparer.",
+  "en": "But I had to change the way I compare myself."
+ },
+ {
+  "who": "lea",
+  "fr": "Comment ?",
+  "en": "How?"
+ },
+ {
+  "who": "mat",
+  "fr": "Au lieu de me comparer à toi,",
+  "en": "Instead of comparing myself to you,"
+ },
+ {
+  "who": "mat",
+  "fr": "je me compare à moi, il y a un an.",
+  "en": "I compare myself to me, a year ago."
+ },
+ {
+  "who": "mat",
+  "fr": "Est-ce que je parle mieux qu'avant ?",
+  "en": "Do I speak better than before?"
+ },
+ {
+  "who": "mat",
+  "fr": "Est-ce que je suis plus à l'aise ?",
+  "en": "Am I more at ease?"
+ },
+ {
+  "who": "lea",
+  "fr": "Ça, c'est une idée très importante.",
+  "en": "That's a very important idea."
+ },
+ {
+  "who": "lea",
+  "fr": "Se comparer à soi-même,",
+  "en": "Comparing yourself to yourself,"
+ },
+ {
+  "who": "lea",
+  "fr": "hier, pas aux autres, aujourd'hui.",
+  "en": "yesterday, not to others, today."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, parce que sinon, on n'avance jamais.",
+  "en": "Yes, because otherwise, we never move forward."
+ },
+ {
+  "who": "mat",
+  "fr": "On [reste bloqué.]",
+  "en": "We stay stuck."
+ },
+ {
+  "who": "lea",
+  "fr": "Et il y a un petit mot",
+  "en": "And there's a little word"
+ },
+ {
+  "who": "lea",
+  "fr": "qui peut tout changer.",
+  "en": "that can change everything."
+ },
+ {
+  "who": "lea",
+  "fr": "Un tout petit mot.",
+  "en": "A tiny little word."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah bon ? Lequel ?",
+  "en": "Really? Which one?",
+  "emote": "surpris"
+ },
+ {
+  "who": "lea",
+  "fr": "Le mot « encore ».",
+  "en": "The word \"encore\", \"yet\"."
+ }
+]

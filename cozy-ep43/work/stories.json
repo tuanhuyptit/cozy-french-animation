@@ -1,0 +1,716 @@
+[
+ {
+  "c": [
+   0,
+   8
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 0,
+    "w": "Mathieu,",
+    "do": "write",
+    "text": "né doué… ou pas ?",
+    "x": 960,
+    "y": 190,
+    "size": 84,
+    "color": "#b8552a"
+   },
+   {
+    "c": 5,
+    "w": "piano",
+    "do": "draw",
+    "icon": "musique",
+    "x": 560,
+    "y": 450,
+    "label": "jouer du piano"
+   },
+   {
+    "c": 5,
+    "w": "facile.",
+    "do": "stamp",
+    "text": "si facile !",
+    "x": 560,
+    "y": 660,
+    "color": "#4f7a4b"
+   },
+   {
+    "c": 7,
+    "w": "talent.",
+    "do": "note",
+    "text": "je n'ai pas ce talent…",
+    "x": 1360,
+    "y": 420,
+    "rot": 3
+   },
+   {
+    "c": 8,
+    "w": "tard",
+    "do": "stamp",
+    "text": "trop tard ?",
+    "x": 1360,
+    "y": 640,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   17,
+   19
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 17,
+    "w": "Hmm,",
+    "do": "title",
+    "text": "« pas doué pour ça »",
+    "y": 200,
+    "mark": "doué"
+   },
+   {
+    "c": 18,
+    "w": "dessin,",
+    "do": "icons",
+    "y": 470,
+    "items": [
+     {
+      "icon": "x:pencil",
+      "label": "le dessin",
+      "c": 18,
+      "w": "dessin,"
+     },
+     {
+      "icon": "sport",
+      "label": "le sport",
+      "c": 19,
+      "w": "sport,"
+     },
+     {
+      "icon": "etudes",
+      "label": "les langues",
+      "c": 19,
+      "w": "langues"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   27,
+   36
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 27,
+    "w": "Aujourd'hui,",
+    "do": "title",
+    "text": "Un état d'esprit qui grandit",
+    "y": 190,
+    "mark": "grandit"
+   },
+   {
+    "c": 29,
+    "w": "d'apprendre",
+    "do": "icons",
+    "y": 450,
+    "items": [
+     {
+      "icon": "lecture",
+      "label": "apprendre",
+      "c": 29,
+      "w": "d'apprendre"
+     },
+     {
+      "icon": "x:e-happy",
+      "label": "vivre",
+      "c": 29,
+      "w": "vivre."
+     },
+     {
+      "icon": "etudes",
+      "label": "B1 – B2",
+      "c": 31,
+      "w": "B1"
+     },
+     {
+      "icon": "x:e-star",
+      "label": "réfléchir",
+      "c": 32,
+      "w": "réfléchir"
+     }
+    ]
+   },
+   {
+    "c": 35,
+    "w": "growth",
+    "do": "stamp",
+    "text": "« growth mindset »",
+    "x": 960,
+    "y": 670,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   44,
+   47
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 44,
+    "w": "Alors",
+    "do": "list",
+    "title": "Au programme",
+    "items": [
+     {
+      "text": "des exemples de tous les jours",
+      "icon": "x:home",
+      "c": 45,
+      "w": "vie"
+     },
+     {
+      "text": "des petites histoires",
+      "icon": "lecture",
+      "c": 46,
+      "w": "histoires,"
+     },
+     {
+      "text": "des mots utiles",
+      "icon": "x:pencil",
+      "c": 47,
+      "w": "mots"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   54,
+   63
+  ],
+  "place": "papier",
+  "tag": "Souvenir|Mathieu en cuisine",
+  "beats": [
+   {
+    "c": 54,
+    "w": "Pendant",
+    "do": "write",
+    "text": "je ne sais pas cuisiner…",
+    "x": 960,
+    "y": 190,
+    "size": 76,
+    "color": "#2f4d7a"
+   },
+   {
+    "c": 57,
+    "w": "cuisiner,",
+    "do": "draw",
+    "icon": "repas",
+    "x": 520,
+    "y": 440,
+    "label": "cuisiner"
+   },
+   {
+    "c": 59,
+    "w": "brûlais",
+    "do": "stamp",
+    "text": "tout brûlé !",
+    "x": 520,
+    "y": 650,
+    "color": "#c8553d"
+   },
+   {
+    "c": 61,
+    "w": "pâtes.",
+    "do": "note",
+    "text": "même des pâtes",
+    "x": 1380,
+    "y": 400,
+    "rot": -3
+   },
+   {
+    "c": 63,
+    "w": "collées.",
+    "do": "stamp",
+    "text": "toutes collées",
+    "x": 1380,
+    "y": 620,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   106,
+   111
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 106,
+    "w": "Par",
+    "do": "lesson",
+    "title": "L'erreur, une information",
+    "items": [
+     {
+      "err": "une recette ratée",
+      "learn": "ce qu'il ne faut pas faire",
+      "c": 106,
+      "w": "rates",
+      "flipAt": {
+       "c": 107,
+       "w": "prochaine"
+      }
+     },
+     {
+      "err": "une soupe trop salée",
+      "learn": "goûter avant d'ajouter du sel",
+      "icon": "repas",
+      "c": 110,
+      "w": "soupe",
+      "flipAt": {
+       "c": 111,
+       "w": "goûter"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   160,
+   167
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 160,
+    "w": "Mais",
+    "do": "iceberg",
+    "title": "Le résultat… et le chemin",
+    "tip": "il parle déjà très bien",
+    "diveAt": {
+     "c": 160,
+     "w": "histoire."
+    },
+    "under": "son histoire",
+    "items": [
+     {
+      "text": "il a vécu en France",
+      "c": 161,
+      "w": "vécu"
+     },
+     {
+      "text": "cinq heures par jour",
+      "c": 162,
+      "w": "cinq"
+     },
+     {
+      "text": "le milieu du chemin",
+      "c": 165,
+      "w": "milieu"
+     },
+     {
+      "text": "pas le début !",
+      "c": 165,
+      "w": "quelqu'un"
+     }
+    ],
+    "label": "on ne voit que le résultat",
+    "labelAt": {
+     "c": 167,
+     "w": "résultat,"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   186,
+   192
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 186,
+    "w": "Au",
+    "do": "toise",
+    "title": "Me comparer à moi",
+    "others": "Léa parle très bien",
+    "othersHead": "me comparer à toi",
+    "crossAt": {
+     "c": 186,
+     "w": "toi,"
+    },
+    "marks": [
+     {
+      "text": "moi, il y a un an",
+      "c": 187,
+      "w": "an."
+     },
+     {
+      "text": "je parle mieux ?",
+      "c": 188,
+      "w": "mieux"
+     },
+     {
+      "text": "plus à l'aise ?",
+      "c": 189,
+      "w": "aise"
+     }
+    ],
+    "gainText": "hier, pas les autres",
+    "gainAt": {
+     "c": 192,
+     "w": "hier,"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   199,
+   213
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 199,
+    "w": "Le",
+    "do": "yet",
+    "title": "Le mot « encore »",
+    "before": "Je ne sais pas",
+    "after": "faire ça.",
+    "yetAt": {
+     "c": 202,
+     "w": "encore"
+    },
+    "more": [
+     {
+      "before": "Je ne parle pas",
+      "after": "très bien français.",
+      "c": 208,
+      "w": "parle"
+     },
+     {
+      "before": "Je ne cuisine pas",
+      "after": "très bien.",
+      "c": 209,
+      "w": "cuisine"
+     },
+     {
+      "before": "Je ne sais pas",
+      "after": "jouer du piano.",
+      "c": 210,
+      "w": "jouer"
+     }
+    ],
+    "yesText": "ce n'est pas fermé",
+    "label": "en train d'apprendre",
+    "labelAt": {
+     "c": 213,
+     "w": "apprendre."
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   216,
+   226
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 216,
+    "w": "Bien",
+    "do": "brain",
+    "title": "C'est comme un muscle",
+    "steps": [
+     {
+      "text": "au début, c'est bizarre",
+      "c": 217,
+      "w": "bizarre."
+     },
+     {
+      "text": "après, ça devient naturel",
+      "c": 218,
+      "w": "naturel."
+     },
+     {
+      "text": "je pense à quelque chose…",
+      "c": 220,
+      "w": "Pensez"
+     },
+     {
+      "text": "… et j'ajoute « encore »",
+      "c": 222,
+      "w": "ajoutez"
+     }
+    ],
+    "endText": "moins de pression",
+    "endAt": {
+     "c": 226,
+     "w": "pression,"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   231,
+   243
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 231,
+    "w": "Oui,",
+    "do": "zone",
+    "title": "Sortir de sa zone de confort",
+    "steps": [
+     {
+      "text": "commander un café",
+      "c": 240,
+      "w": "commander"
+     },
+     {
+      "text": "poser une question",
+      "c": 241,
+      "w": "poser"
+     },
+     {
+      "text": "une nouvelle recette",
+      "c": 242,
+      "w": "nouvelle"
+     }
+    ],
+    "endText": "un petit pas",
+    "endAt": {
+     "c": 243,
+     "w": "pas,"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   252,
+   258
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 252,
+    "w": "Comme",
+    "do": "petitpas",
+    "title": "Dix kilomètres… en une semaine ?",
+    "steps": [
+     {
+      "text": "dix minutes de marche",
+      "c": 257,
+      "w": "dix"
+     },
+     {
+      "text": "un peu plus",
+      "c": 257,
+      "w": "minutes"
+     },
+     {
+      "text": "courir un peu",
+      "c": 258,
+      "w": "marche,"
+     },
+     {
+      "text": "on continue !",
+      "c": 258,
+      "w": "continué."
+     }
+    ],
+    "goal": "dix kilomètres"
+   },
+   {
+    "c": 256,
+    "w": "abandonne.",
+    "do": "stamp",
+    "text": "on abandonne ?",
+    "x": 1520,
+    "y": 250,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   287,
+   294
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 287,
+    "w": "plante.",
+    "do": "sprout",
+    "title": "Comme une plante",
+    "steps": [
+     {
+      "text": "tous les jours",
+      "c": 288,
+      "w": "jours,"
+     },
+     {
+      "text": "heure après heure…",
+      "c": 289,
+      "w": "heure"
+     },
+     {
+      "text": "un jour : elle a grandi !",
+      "c": 291,
+      "w": "grandi."
+     }
+    ],
+    "label": "à son rythme",
+    "labelAt": {
+     "c": 294,
+     "w": "rythme."
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   338,
+   353
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 338,
+    "w": "nul.",
+    "do": "reframe",
+    "title": "La petite voix",
+    "pairs": [
+     {
+      "from": "« Tu es nul. »",
+      "to": "C'est difficile en ce moment…",
+      "c": 338,
+      "w": "nul.",
+      "toAt": {
+       "c": 347,
+       "w": "difficile"
+      }
+     },
+     {
+      "from": "« Tu n'y arriveras jamais. »",
+      "to": "… mais je fais des efforts.",
+      "c": 339,
+      "w": "jamais.",
+      "toAt": {
+       "c": 348,
+       "w": "efforts"
+      }
+     },
+     {
+      "from": "« Pourquoi tu essaies encore ? »",
+      "to": "avec gentillesse, avec patience",
+      "c": 340,
+      "w": "Pourquoi",
+      "toAt": {
+       "c": 353,
+       "w": "gentillesse,"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   398,
+   407
+  ],
+  "place": "papier",
+  "tag": "Souvenir|Léa en réunion",
+  "beats": [
+   {
+    "c": 398,
+    "w": "Bien",
+    "do": "title",
+    "text": "Un mot inconnu en réunion",
+    "y": 180
+   },
+   {
+    "c": 400,
+    "w": "rien",
+    "do": "note",
+    "text": "je n'ai rien dit…",
+    "x": 520,
+    "y": 380,
+    "rot": -3
+   },
+   {
+    "c": 401,
+    "w": "heure",
+    "do": "clock",
+    "x": 520,
+    "y": 600,
+    "d": 3,
+    "turns": 1
+   },
+   {
+    "c": 404,
+    "w": "dix",
+    "do": "stamp",
+    "text": "dix secondes !",
+    "x": 1400,
+    "y": 430,
+    "color": "#4f7a4b"
+   },
+   {
+    "c": 407,
+    "w": "perdre",
+    "do": "write",
+    "text": "du temps perdu",
+    "x": 1400,
+    "y": 640,
+    "size": 64,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   517,
+   519
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 517,
+    "w": "chef,",
+    "do": "draw",
+    "icon": "repas",
+    "x": 960,
+    "y": 380,
+    "label": "une soupe pas trop salée"
+   },
+   {
+    "c": 519,
+    "w": "victoire.",
+    "do": "stamp",
+    "text": "une victoire !",
+    "x": 960,
+    "y": 640,
+    "color": "#4f7a4b"
+   }
+  ]
+ }
+]

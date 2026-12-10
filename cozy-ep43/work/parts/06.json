@@ -1,0 +1,287 @@
+[
+ {
+  "who": "mat",
+  "fr": "Et essayer de les utiliser cette semaine,",
+  "en": "And try to use them this week,"
+ },
+ {
+  "who": "mat",
+  "fr": "dans une vraie phrase.",
+  "en": "in a real sentence."
+ },
+ {
+  "who": "lea",
+  "fr": "Par exemple : « Cette semaine, je sors de ma zone",
+  "en": "For example: \"This week, I'm leaving my comfort"
+ },
+ {
+  "who": "lea",
+  "fr": "de confort et j'essaie",
+  "en": "zone and trying"
+ },
+ {
+  "who": "lea",
+  "fr": "de parler français avec un voisin. »",
+  "en": "to speak French with a neighbour.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Ou : « Je ne parle pas encore parfaitement,",
+  "en": "Or: \"I don't speak perfectly yet,",
+  "board": {
+   "mode": "fill",
+   "bg": "liege",
+   "sentence": "Je ne parle pas ___ parfaitement.",
+   "answer": "encore",
+   "hint": "pas encore = not yet",
+   "en": "I don't speak perfectly yet.",
+   "reveal": 1
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "mais je progresse à mon rythme. »",
+  "en": "but I'm progressing at my own pace.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Ça, c'est une très belle phrase.",
+  "en": "That's a really lovely sentence."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous pouvez la garder pour vous.",
+  "en": "You can keep it for yourself.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Tu sais, Léa, en parlant de tout ça,",
+  "en": "You know, Léa, talking about all this,"
+ },
+ {
+  "who": "mat",
+  "fr": "je repense à notre début d'épisode.",
+  "en": "I'm thinking back to the start of the episode."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu veux dire, l'idée qu'on est né doué ou pas ?",
+  "en": "You mean the idea that you're born gifted or not?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Je me rends compte",
+  "en": "Yes. I realise"
+ },
+ {
+  "who": "mat",
+  "fr": "que je disais « je ne suis pas doué",
+  "en": "that I used to say \"I'm not good"
+ },
+ {
+  "who": "mat",
+  "fr": "pour la cuisine »,",
+  "en": "at cooking\","
+ },
+ {
+  "who": "mat",
+  "fr": "mais en fait, je n'avais juste pas encore appris.",
+  "en": "but actually, I just hadn't learned yet."
+ },
+ {
+  "who": "lea",
+  "fr": "Et maintenant ?",
+  "en": "And now?",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "Maintenant, je ne suis pas un grand chef,",
+  "en": "Now, I'm not a great chef,"
+ },
+ {
+  "who": "mat",
+  "fr": "mais je fais une soupe pas trop salée.",
+  "en": "but I make a soup that isn't too salty."
+ },
+ {
+  "who": "mat",
+  "fr": "Et ça, c'est déjà une victoire.",
+  "en": "And that's already a victory.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Tu vois, c'est ça.",
+  "en": "You see, that's it."
+ },
+ {
+  "who": "lea",
+  "fr": "Ce n'est pas devenir parfait.",
+  "en": "It's not about becoming perfect."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est avancer, petit à petit, à son rythme.",
+  "en": "It's moving forward, little by little, at your pace."
+ },
+ {
+  "who": "mat",
+  "fr": "Et vous qui nous écoutez,",
+  "en": "And you, listening to us,"
+ },
+ {
+  "who": "mat",
+  "fr": "quelle est la chose",
+  "en": "what's the thing"
+ },
+ {
+  "who": "mat",
+  "fr": "que vous ne savez pas encore faire,",
+  "en": "that you can't do yet,"
+ },
+ {
+  "who": "mat",
+  "fr": "mais que vous aimeriez apprendre ?",
+  "en": "but would like to learn?"
+ },
+ {
+  "who": "lea",
+  "fr": "Prenez un moment pour y réfléchir.",
+  "en": "Take a moment to think about it."
+ },
+ {
+  "who": "lea",
+  "fr": "Et si vous voulez,",
+  "en": "And if you like,"
+ },
+ {
+  "who": "lea",
+  "fr": "écrivez votre réponse en français,",
+  "en": "write your answer in French,"
+ },
+ {
+  "who": "lea",
+  "fr": "dans les commentaires.",
+  "en": "in the comments."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous pouvez écrire une phrase très simple.",
+  "en": "You can write a very simple sentence."
+ },
+ {
+  "who": "mat",
+  "fr": "Par exemple :",
+  "en": "For example:"
+ },
+ {
+  "who": "mat",
+  "fr": "« Je ne sais pas encore",
+  "en": "\"I can't speak"
+ },
+ {
+  "who": "mat",
+  "fr": "parler français [couramment,]",
+  "en": "French fluently yet,"
+ },
+ {
+  "who": "mat",
+  "fr": "mais je progresse. »",
+  "en": "but I'm making progress.\""
+ },
+ {
+  "who": "lea",
+  "fr": "On lira vos réponses avec beaucoup de plaisir.",
+  "en": "We'll read your answers with great pleasure."
+ },
+ {
+  "who": "lea",
+  "fr": "Et on vous répondra.",
+  "en": "And we'll reply to you."
+ },
+ {
+  "who": "mat",
+  "fr": "Et si cet épisode vous a fait du bien,",
+  "en": "And if this episode did you good,",
+  "illus": "musique",
+  "label": "cet épisode"
+ },
+ {
+  "who": "mat",
+  "fr": "vous pouvez l'écouter une deuxième fois,",
+  "en": "you can listen to it a second time,"
+ },
+ {
+  "who": "mat",
+  "fr": "ou le partager avec un ami",
+  "en": "or share it with a friend"
+ },
+ {
+  "who": "mat",
+  "fr": "qui se met trop la pression.",
+  "en": "who puts too much pressure on themselves."
+ },
+ {
+  "who": "lea",
+  "fr": "Merci beaucoup d'avoir passé ce moment avec nous,",
+  "en": "Thank you so much for spending this time with us,",
+  "emote": "coeur"
+ },
+ {
+  "who": "lea",
+  "fr": "dans votre petit coin tranquille.",
+  "en": "in your quiet little corner."
+ },
+ {
+  "who": "mat",
+  "fr": "N'oubliez pas :",
+  "en": "Don't forget:"
+ },
+ {
+  "who": "mat",
+  "fr": "vous n'avez pas besoin",
+  "en": "you don't need"
+ },
+ {
+  "who": "mat",
+  "fr": "d'être parfait pour commencer.",
+  "en": "to be perfect to start."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous avez juste besoin de commencer,",
+  "en": "You just need to start,"
+ },
+ {
+  "who": "mat",
+  "fr": "petit à petit.",
+  "en": "little by little."
+ },
+ {
+  "who": "lea",
+  "fr": "À très bientôt dans The Cozy French.",
+  "en": "See you very soon on The Cozy French."
+ },
+ {
+  "who": "lea",
+  "fr": "Prenez soin de vous.",
+  "en": "Take care of yourselves."
+ },
+ {
+  "who": "mat",
+  "fr": "À bientôt, tout le monde.",
+  "en": "See you soon, everyone."
+ },
+ {
+  "who": "mat",
+  "fr": "Et bon courage",
+  "en": "And good luck"
+ },
+ {
+  "who": "mat",
+  "fr": "pour votre petit pas de cette semaine.",
+  "en": "with your small step this week."
+ }
+]

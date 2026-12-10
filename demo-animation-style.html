@@ -118,7 +118,7 @@
    scene: cafe | salon | parc | cuisine | biblio | terrasse | chalet | boulangerie | train | quai
           marche | plage | atelier | lavande | bureau
           bistrot | verriere | peniche | toits | cinema | fleuriste | musee | disquaire | fromagerie | guinguette | laverie
-          creperie | cave | camping | piscine | potager | balcon | conservatoire | primeur | observatoire | cloitre | phare
+          creperie | cave | camping | piscine | potager | balcon | conservatoire | primeur | observatoire | cloitre | phare | classe
           đi dạo: promenade | ruelle | automne | corniche | village | jardin | canal | noel | vignoble | pluie | port
    lea:   pull | mariniere | trench | chemise | cardigan | pois | jean | lilas | foulard | doudoune | rose | tartan | torsade | vichy | fleurs | camel
    mat:   denim | hoodie | colroule | blazer | pull | carreaux | velours | polo | gilet | tablier | raye | chale | bomber | rouille | canard | jacquard
@@ -2155,6 +2155,58 @@ const SCENES={
   <ellipse cx="960" cy="900" rx="760" ry="120" fill="#8a3a32" opacity=".55"/><ellipse cx="960" cy="900" rx="700" ry="100" fill="none" stroke="#c9a24a" stroke-width="5" opacity=".5"/>
   ${TABLE('#4f6b7f','#3c5566')}</svg>`;},
   anim(tl){ sitAmb(tl); tl.fromTo('#clouds',{x:0},{x:-400,duration:TOTAL,ease:'none'},0); }},
+
+ classe:{label:'49. Salle de classe', html:()=>{
+   // old French classroom, golden late afternoon: sage-green upper wall over oak wainscot, a big slate blackboard behind the table
+   // (chalk « Leçon du jour », a conjugation of apprendre, a doodled sun + an arrow climbing steps, chalk tray with a sponge),
+   // school clock above it (.clockhand), tall window on the left with a chestnut tree (#leaves) and swallows (.bird), sunbeam + dust (.mote),
+   // a rolled-down map of France swinging gently (.flag) and a globe on a cabinet whose continents drift round (data-roll, clipped) on the right,
+   // satchels on coat hooks (.flag), an alphabet frieze, enamel pendant lamps (.glow), herringbone parquet
+   const chalk='#f2efe4';
+   const win=`<g><rect x="60" y="110" width="330" height="520" rx="8" fill="url(#csky)"/>
+     <g id="leaves" data-pivot="top">${range(26,()=>`<circle cx="${rnd(70,380)}" cy="${rnd(110,380)}" r="${rnd(30,58)}" fill="${pick(['#7fa055','#6a8f48','#93b062','#c9a24a'])}" opacity=".95"/>`)}</g>
+     <path d="M200 630 C206 520 190 460 214 380" stroke="#6b4a32" stroke-width="22" fill="none"/>
+     ${range(3,i=>`<path class="bird" d="M${-60-i*120} ${190+i*40} q12 -10 24 0 q12 -10 24 0" stroke="#3a3a44" stroke-width="4" fill="none" stroke-linecap="round"/>`)}
+     <path d="M225 110 V630 M60 290 H390 M60 460 H390" stroke="#efe6d2" stroke-width="12"/><rect x="60" y="110" width="330" height="520" rx="8" fill="none" stroke="#efe6d2" stroke-width="20"/>
+     <rect x="40" y="626" width="370" height="22" rx="4" fill="#d8ccb2"/></g>`;
+   const beam=`<path d="M390 110 L1100 716 H700 L390 630Z" fill="url(#cbeam)" opacity=".5"/>`;
+   const board=`<g><rect x="560" y="120" width="800" height="380" rx="10" fill="#7a5434"/><rect x="580" y="140" width="760" height="340" rx="4" fill="#2f4a3e"/>
+     <rect x="580" y="140" width="760" height="340" fill="#3b5a4b" opacity=".35"/>${range(6,()=>`<path d="M${rnd(600,1300)} ${rnd(160,460)} q${rnd(40,90)} ${rnd(-10,10)} ${rnd(90,160)} 0" stroke="${chalk}" stroke-width="10" opacity=".05" fill="none"/>`)}
+     <text x="960" y="200" text-anchor="middle" font-family="Caveat, 'Playfair Display', serif" font-style="italic" font-weight="700" font-size="46" fill="${chalk}" opacity=".92">Leçon du jour</text>
+     <path d="M820 214 q140 10 280 0" stroke="${chalk}" stroke-width="4" fill="none" opacity=".7"/>
+     ${[['j\'apprends',262],['tu apprends',304],['nous apprenons',346]].map(([s,y])=>`<text x="640" y="${y}" font-family="Caveat, Nunito, sans-serif" font-weight="700" font-size="32" fill="${chalk}" opacity=".85">${s}</text>`).join('')}
+     <g opacity=".85" stroke="${chalk}" stroke-width="5" fill="none" stroke-linecap="round"><path d="M1060 430 h50 v-40 h50 v-40 h50 v-40 h50"/><path d="M1240 286 l20 24 l-28 6" /><circle cx="1260" cy="200" r="22"/>${range(8,i=>{const a=i*Math.PI/4;return `<path d="M${1260+Math.cos(a)*30} ${200+Math.sin(a)*30} L${1260+Math.cos(a)*40} ${200+Math.sin(a)*40}"/>`;})}</g>
+     <text x="660" y="440" font-family="Caveat, Nunito, sans-serif" font-weight="700" font-size="30" fill="#f3c96b" opacity=".85">pas encore… mais bientôt !</text>
+     <rect x="580" y="480" width="760" height="18" rx="4" fill="#8a6240"/><rect x="1210" y="468" width="60" height="16" rx="3" fill="#c9b48e"/><rect x="1216" y="462" width="48" height="8" rx="2" fill="#5a4636"/>
+     ${[700,740,790].map((x,i)=>`<rect x="${x}" y="${472-i%2*2}" width="26" height="8" rx="4" fill="${['#f2efe4','#f3c96b','#e8907e'][i]}"/>`).join('')}</g>`;
+   const clock=`<g><circle cx="960" cy="64" r="44" fill="#fbf6ea" stroke="#6b4a32" stroke-width="8"/>${range(12,i=>{const a=i*Math.PI/6;return `<path d="M${960+Math.sin(a)*32} ${64-Math.cos(a)*32} L${960+Math.sin(a)*38} ${64-Math.cos(a)*38}" stroke="#3a2e28" stroke-width="${i%3?2:4}"/>`;})}
+     <rect class="clockhand" x="957" y="40" width="6" height="24" rx="3" fill="#3a2e28"/><rect class="clockhand" x="958.5" y="30" width="3" height="34" rx="1.5" fill="#b8552a"/><circle cx="960" cy="64" r="4" fill="#3a2e28"/></g>`;
+   const frieze=`<g>${'ABCDEFGHIJ'.split('').map((l,i)=>`<g transform="translate(${1420+i*48} 36) rotate(${i%2?3:-3})"><rect width="40" height="48" rx="4" fill="${['#f3c96b','#e8907e','#8fae8b','#9cb8d8'][i%4]}" stroke="#3a2e28" stroke-width="2"/><text x="20" y="36" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="30" fill="#3a2e28">${l}</text></g>`).join('')}
+     <path d="M1410 34 Q1650 52 1900 34" stroke="#6b4a32" stroke-width="3" fill="none"/></g>`;
+   const map=`<g class="flag"><path d="M1530 110 v20" stroke="#3a2e28" stroke-width="3"/><rect x="1410" y="128" width="250" height="24" rx="10" fill="#8a6240"/>
+     <rect x="1420" y="150" width="230" height="250" fill="#f3ead2" stroke="#c9b48e" stroke-width="3"/><rect x="1420" y="150" width="230" height="250" fill="#a9c8d8" opacity=".35"/>
+     <path d="M1490 178 L1560 168 L1610 210 L1600 268 L1622 300 L1590 350 L1530 362 L1478 346 L1470 300 L1448 260 L1462 214Z" fill="#cfe0a8" stroke="#6b8a4a" stroke-width="4"/>
+     <circle cx="1540" cy="226" r="7" fill="#b8552a"/><path d="M1500 260 q30 20 70 10 M1520 300 q20 -10 50 6" stroke="#6f9ab8" stroke-width="3" fill="none"/>
+     <text x="1535" y="390" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="22" fill="#3a2e28">FRANCE</text><rect x="1410" y="398" width="250" height="18" rx="8" fill="#8a6240"/></g>`;
+   const globe=`<g><rect x="1660" y="500" width="240" height="216" rx="6" fill="#7a5434"/><rect x="1676" y="520" width="96" height="180" rx="4" fill="#8a6240"/><rect x="1788" y="520" width="96" height="180" rx="4" fill="#8a6240"/><circle cx="1762" cy="610" r="5" fill="#c9a24a"/><circle cx="1798" cy="610" r="5" fill="#c9a24a"/>
+     <rect x="1650" y="490" width="260" height="16" rx="4" fill="#6b4a32"/>
+     <path d="M1780 490 v-24 h-40 h80" stroke="#6b4a32" stroke-width="10" fill="none"/>
+     <defs><clipPath id="cglobe"><circle cx="1780" cy="388" r="76"/></clipPath></defs>
+     <circle cx="1780" cy="388" r="76" fill="#7fb0cf"/>
+     <g clip-path="url(#cglobe)"><g data-roll="320,8">${[0,320,640].map(o=>`<g transform="translate(${o} 0)"><path d="M1700 340 q30 -20 60 0 q10 30 -20 50 q-30 10 -40 -20Z M1790 360 q30 -10 50 10 q0 40 -30 60 q-30 -20 -20 -70Z M1720 420 q20 0 30 20 q-10 20 -30 10Z M1870 320 q40 0 60 30 q-20 20 -60 0Z M1900 410 q30 0 40 30 q-30 10 -40 -30Z" fill="#a9c98a"/></g>`).join('')}</g></g>
+     <circle cx="1780" cy="388" r="76" fill="none" stroke="#3a2e28" stroke-width="4"/><circle cx="1754" cy="360" r="22" fill="#fff" opacity=".18"/>
+     <path d="M1690 388 A90 90 0 0 1 1870 388" stroke="#c9a24a" stroke-width="7" fill="none" transform="rotate(-20 1780 388)"/><path d="M1780 298 v-10 M1780 478 v-12" stroke="#c9a24a" stroke-width="7"/></g>`;
+   const hooks=`<g><path d="M420 560 h120" stroke="#6b4a32" stroke-width="10"/>${[440,520].map((x,i)=>`<path d="M${x} 560 v14" stroke="#3a2e28" stroke-width="5"/><g class="flag"><path d="M${x-30} 590 q30 -30 60 0" stroke="#5a3a28" stroke-width="5" fill="none"/><rect x="${x-40}" y="588" width="80" height="70" rx="12" fill="${['#b8552a','#5b7398'][i]}"/><rect x="${x-40}" y="588" width="80" height="26" rx="10" fill="${['#9a4422','#4a5f80'][i]}"/><rect x="${x-6}" y="604" width="12" height="16" rx="3" fill="#c9a24a"/></g>`).join('')}</g>`;
+   const pendant=x=>`<path d="M${x} 0 v70" stroke="#3a2e28" stroke-width="4"/><circle class="glow" cx="${x}" cy="130" r="170" fill="url(#lg)" opacity=".5"/><path d="M${x-44} 120 Q${x} 56 ${x+44} 120Z" fill="#f2efe4" stroke="#3a2e28" stroke-width="3"/><circle cx="${x}" cy="124" r="10" fill="#ffe9b8"/>`;
+   return `<svg class="bg" viewBox="0 0 1920 1080"><defs>${lampGrad}${gradV('csky','#cfe4ee','#f6e7c4')}
+   <linearGradient id="cbeam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".6"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs>
+  <rect width="1920" height="1080" fill="#a9bf9c"/><rect width="1920" height="40" fill="#97ad8a"/>
+  <rect y="520" width="1920" height="200" fill="#b0824f"/><rect y="512" width="1920" height="14" fill="#8a6240"/>${range(20,i=>`<rect x="${i*100+12}" y="540" width="76" height="160" rx="4" fill="none" stroke="#97693c" stroke-width="4"/>`)}
+  ${win}${board}${clock}${frieze}${map}${globe}${hooks}${pendant(470)}${pendant(1480)}${beam}
+  ${range(16,()=>`<circle class="mote" cx="${rnd(500,1000)}" cy="${rnd(380,680)}" r="${rnd(2,3.5)}" fill="#fff6d6" opacity=".8"/>`)}
+  <rect y="716" width="1920" height="364" fill="#a87a4c"/>${range(10,j=>range(26,i=>`<path d="M${i*80+(j%2?40:0)} ${730+j*36} l40 -14 M${i*80+(j%2?40:0)+40} ${716+j*36} l40 14" stroke="#8f6438" stroke-width="3"/>`))}
+  ${TABLE('#c9935a','#a8763f')}</svg>`;},
+  anim(tl){ sitAmb(tl); }},
 
  /* ---------------- 5 cảnh đi bộ mới ---------------- */
  canal:{label:'25. Canal Saint-Martin (đi dạo)', walk:true, html:()=>{

@@ -167,6 +167,25 @@ const PRESETS = {
     { c: [50, 54], place: 'papier', beats: [
       { c: 50, do: 'tent', title: 'Ne pas planter sa tente', steps: ['pourquoi moi ?', { text: 'toujours moi…', c: 51 }, { text: 'c\'est injuste', c: 52 }], leaveAt: { c: 53 }, leaveText: 'triste un après-midi, pas plus' } ] },
   ], drop: [12, 24] },
+  // growth kit (ep43): yet · brain · petitpas · toise · iceberg · lesson · zone · reframe — on ep17's audio
+  growth: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 4], place: 'papier', beats: [
+      { c: 1, do: 'yet', title: 'Un tout petit mot', after: 'jouer du piano.', yetAt: { c: 2 }, more: ['Je ne cuisine pas|très bien.', { before: 'Je ne parle pas', after: 'très bien français.', c: 3 }], yesText: 'ce n\'est pas fermé' } ] },
+    { c: [6, 10], place: 'papier', beats: [
+      { c: 6, do: 'brain', title: 'Comme un muscle', steps: ['j\'essaie', { text: 'je me trompe', c: 7 }, { text: 'je recommence', c: 8 }], endText: 'ça devient naturel' } ] },
+    { c: [12, 16], place: 'papier', beats: [
+      { c: 12, do: 'petitpas', title: 'Un petit pas', steps: ['10 min de marche', { text: '20 minutes', c: 13 }, { text: 'courir un peu', c: 14 }, { text: '10 km', c: 15 }], goal: 'objectif !' } ] },
+    { c: [18, 22], place: 'papier', beats: [
+      { c: 18, do: 'toise', title: 'Moi, il y a un an', others: 'il parle parfaitement', crossAt: { c: 18 }, marks: [{ text: 'il y a un an', c: 19 }, { text: 'il y a six mois', c: 20 }, { text: 'aujourd\'hui', c: 21 }], gainText: 'le chemin parcouru' } ] },
+    { c: [24, 29], place: 'papier', beats: [
+      { c: 24, do: 'iceberg', title: 'Le résultat… et le chemin', tip: 'il parle très bien', diveAt: { c: 25 }, under: 'ce qu\'on ne voit pas', items: ['cinq heures par jour', { text: 'un an en France', c: 26 }, { text: 'beaucoup d\'erreurs', c: 27 }, { text: 'des jours sans motivation', c: 28 }] } ] },
+    { c: [31, 36], place: 'papier', beats: [
+      { c: 31, do: 'lesson', title: 'Apprendre de ses erreurs', items: [{ err: 'une soupe trop salée', learn: 'goûter avant d\'ajouter du sel', icon: 'repas', flipAt: { c: 32 } }, { err: 'des pâtes collées', learn: 'surveiller la cuisson', c: 33, flipAt: { c: 35 } }] } ] },
+    { c: [38, 43], place: 'papier', beats: [
+      { c: 38, do: 'zone', title: 'Sortir de sa zone de confort', steps: ['commander un café', { text: 'poser une question', c: 39 }, { text: 'une nouvelle recette', c: 41 }], endText: 'petit à petit' } ] },
+    { c: [45, 50], place: 'papier', beats: [
+      { c: 45, do: 'reframe', title: 'La petite voix', pairs: [{ from: '« Tu es nul. »', to: 'Je suis en train d\'apprendre.', toAt: { c: 46 } }, { from: '« Tu n\'y arriveras jamais. »', to: 'Pas encore… mais bientôt.', c: 47, toAt: { c: 48 } }] } ] },
+  ], drop: [12, 24] },
   // pensées kit (ep35): rewind (ressasser) + tabs (perdre / reprendre le fil) on ep35's own audio; film / inspect / triage are in cozy-ep35/work/stories.json
   pensees: { ep: 'cozy-ep35', c: [200, 302], stories: [{"c": [204, 216], "place": "papier", "tag": "Mathieu|repasser la scène", "beats": [{"c": 204, "w": "reprends", "do": "rewind", "quote": "Pas mal.", "who": "— ma sœur", "stress": "Pas", "replays": [{"stress": "Pas", "c": 205, "w": "scène"}, {"c": 206, "w": "changé"}, {"stress": "mal", "c": 208, "w": "ton"}], "question": "Est-ce que je peux sortir le pain cinq minutes plus tôt ?", "stopAt": {"c": 211, "w": "noter"}}]}, {"c": [280, 300], "place": "papier", "tag": "Mathieu|mercredi", "beats": [{"c": 280, "w": "mail", "do": "tabs", "y": 440, "tabs": [{"text": "un mail pour l'association", "short": "Nouveau mail", "icon": "x:mail", "c": 280, "w": "mail"}, {"text": "le nom de la salle ?", "short": "salle", "icon": "x:question", "c": 283, "w": "chercher"}, {"text": "un article sur les loutres", "short": "Les loutres", "icon": "nature", "c": 286, "w": "loutres"}, {"text": "Mais… qu'est-ce que je fais là ?", "short": "???", "icon": "x:e-wow", "c": 290, "w": "adresse"}], "note": {"text": "Finir le mail sur la salle", "c": 294, "w": "Finir"}, "backAt": {"c": 300, "w": "reprendre"}, "backText": "on reprend le fil ✓"}]}] },
   sante: { ep: 'cozy-ep17', c: [0, 64], stories: [
