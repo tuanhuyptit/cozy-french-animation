@@ -1,0 +1,541 @@
+[
+ {
+  "who": "lea",
+  "fr": "Il est devenu très silencieux,",
+  "en": "He went very quiet,"
+ },
+ {
+  "who": "lea",
+  "fr": "puis il m'a demandé :",
+  "en": "then he asked me:"
+ },
+ {
+  "who": "lea",
+  "fr": "« Je peux être déçu pour un soir ? »",
+  "en": "\"Can I be disappointed for one evening?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Ça a dû [t'arrêter net.]",
+  "en": "That must have stopped you in your tracks."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. J'ai dit oui.",
+  "en": "Yes. I said yes."
+ },
+ {
+  "who": "lea",
+  "fr": "On a commandé à manger",
+  "en": "We ordered food"
+ },
+ {
+  "who": "lea",
+  "fr": "et on s'est plaints du processus d'entretien.",
+  "en": "and complained about the interview process."
+ },
+ {
+  "who": "mat",
+  "fr": "Et se plaindre, ce soir-là, ça l'a aidé ?",
+  "en": "And did complaining help him that night?"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. Il ne voulait pas un plan.",
+  "en": "Yes. He didn't want a plan."
+ },
+ {
+  "who": "lea",
+  "fr": "Il ne voulait pas un conseil. Il voulait",
+  "en": "He didn't want advice. He wanted"
+ },
+ {
+  "who": "lea",
+  "fr": "que quelqu'un comprenne pourquoi il était triste.",
+  "en": "someone to understand why he was sad."
+ },
+ {
+  "who": "mat",
+  "fr": "Et le lendemain ?",
+  "en": "And the next day?"
+ },
+ {
+  "who": "lea",
+  "fr": "Le lendemain,",
+  "en": "The next day,"
+ },
+ {
+  "who": "lea",
+  "fr": "on a regardé d'autres opportunités.",
+  "en": "we looked at other opportunities."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est important.",
+  "en": "That's important."
+ },
+ {
+  "who": "lea",
+  "fr": "La positivité n'a pas toujours besoin",
+  "en": "Positivity doesn't always need"
+ },
+ {
+  "who": "lea",
+  "fr": "d'arriver en premier.",
+  "en": "to come first."
+ },
+ {
+  "who": "mat",
+  "fr": "Parfois, la déception a besoin",
+  "en": "Sometimes disappointment needs"
+ },
+ {
+  "who": "mat",
+  "fr": "d'un peu de place",
+  "en": "a little space"
+ },
+ {
+  "who": "mat",
+  "fr": "avant que l'espoir puisse entrer.",
+  "en": "before hope can come in."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça, ça va dans le bocal.",
+  "en": "That one goes in the jar."
+ },
+ {
+  "who": "lea",
+  "fr": "Il me faudra un plus grand bout de papier.",
+  "en": "I'll need a bigger piece of paper.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Et ça montre aussi que se plaindre,",
+  "en": "And it also shows that complaining",
+  "board": {
+   "mode": "compare",
+   "bg": "craie",
+   "title": "Se plaindre…",
+   "left": {
+    "head": "ça aide",
+    "sub": "je dis ce que je ressens",
+    "items": [
+     {
+      "text": "« cette réunion était épuisante »",
+      "at": 3
+     },
+     {
+      "text": "« j'ai besoin d'une pause »",
+      "at": 4
+     }
+    ]
+   },
+   "right": {
+    "head": "ça bloque",
+    "sub": "je reste coincé dedans",
+    "items": [
+     {
+      "text": "chaque moment agaçant",
+      "at": 6
+     },
+     {
+      "text": "pendant trois heures",
+      "at": 7
+     }
+    ]
+   }
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "ce n'est pas toujours négatif.",
+  "en": "isn't always negative."
+ },
+ {
+  "who": "lea",
+  "fr": "Parfois, si tu dis",
+  "en": "Sometimes, if you say"
+ },
+ {
+  "who": "lea",
+  "fr": "« cette réunion était épuisante,",
+  "en": "\"that meeting was exhausting,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai besoin d'une petite pause »,",
+  "en": "I need a little break\","
+ },
+ {
+  "who": "lea",
+  "fr": "tu reconnais ce que tu ressens.",
+  "en": "you're acknowledging what you feel."
+ },
+ {
+  "who": "mat",
+  "fr": "Mais si je raconte chaque moment agaçant",
+  "en": "But if I recount every annoying moment"
+ },
+ {
+  "who": "mat",
+  "fr": "de la réunion pendant trois heures,",
+  "en": "of the meeting for three hours,"
+ },
+ {
+  "who": "mat",
+  "fr": "je reste coincé dedans.",
+  "en": "I stay stuck in it.",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Alors, comment savoir si parler aide ?",
+  "en": "So how do you know if talking helps?"
+ },
+ {
+  "who": "mat",
+  "fr": "Demande-toi : est-ce",
+  "en": "Ask yourself: do"
+ },
+ {
+  "who": "mat",
+  "fr": "que j'ai besoin de réconfort,",
+  "en": "I need comfort,"
+ },
+ {
+  "who": "mat",
+  "fr": "d'une solution, ou juste",
+  "en": "a solution, or just"
+ },
+ {
+  "who": "mat",
+  "fr": "de quelqu'un qui écoute ?",
+  "en": "someone who listens?"
+ },
+ {
+  "who": "lea",
+  "fr": "Et si je ne sais pas ?",
+  "en": "And what if I don't know?"
+ },
+ {
+  "who": "mat",
+  "fr": "Tu peux le dire aussi.",
+  "en": "You can say that too."
+ },
+ {
+  "who": "mat",
+  "fr": "« Je suis énervé",
+  "en": "\"I'm upset"
+ },
+ {
+  "who": "mat",
+  "fr": "et je ne sais pas encore ce dont j'ai besoin. »",
+  "en": "and I don't know yet what I need.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Ça sonne honnête.",
+  "en": "That sounds honest."
+ },
+ {
+  "who": "lea",
+  "fr": "Et le langage honnête est souvent plus utile",
+  "en": "And honest language is often more useful"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'un conseil positif.",
+  "en": "than positive advice."
+ },
+ {
+  "who": "mat",
+  "fr": "Je comprends maintenant.",
+  "en": "I understand now.",
+  "emote": "idee"
+ },
+ {
+  "who": "mat",
+  "fr": "Avec mon ami,",
+  "en": "With my friend,",
+  "illus": "amis",
+  "label": "mon ami"
+ },
+ {
+  "who": "mat",
+  "fr": "j'essayais de le pousser",
+  "en": "I was trying to push him"
+ },
+ {
+  "who": "mat",
+  "fr": "vite vers une fin positive,",
+  "en": "quickly toward a positive ending,"
+ },
+ {
+  "who": "mat",
+  "fr": "parce que sa déception me [mettait mal à l'aise.]",
+  "en": "because his disappointment made me uneasy."
+ },
+ {
+  "who": "lea",
+  "fr": "Et tu lui promettais un futur",
+  "en": "And you were promising him a future"
+ },
+ {
+  "who": "lea",
+  "fr": "que tu ne pouvais pas promettre.",
+  "en": "you couldn't promise."
+ },
+ {
+  "who": "lea",
+  "fr": "Ce qui nous ramène au premier message du bocal.",
+  "en": "Which brings us back to the jar's first message."
+ },
+ {
+  "who": "lea",
+  "fr": "« Tout arrive pour une raison. »",
+  "en": "\"Everything happens for a reason.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Tu le détestes toujours ?",
+  "en": "Do you still hate it?"
+ },
+ {
+  "who": "lea",
+  "fr": "Pas toujours.",
+  "en": "Not always."
+ },
+ {
+  "who": "lea",
+  "fr": "Je pense juste qu'on le dit souvent trop tôt.",
+  "en": "I just think we often say it too early."
+ },
+ {
+  "who": "lea",
+  "fr": "Avant que la personne ait eu le temps",
+  "en": "Before the person has had time"
+ },
+ {
+  "who": "lea",
+  "fr": "de comprendre ce qui s'est passé,",
+  "en": "to understand what happened,"
+ },
+ {
+  "who": "lea",
+  "fr": "ou d'admettre que ça lui a fait mal.",
+  "en": "or to admit that it hurt."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu crois que les expériences difficiles",
+  "en": "Do you think hard experiences"
+ },
+ {
+  "who": "mat",
+  "fr": "peuvent nous apprendre quelque chose ?",
+  "en": "can teach us something?"
+ },
+ {
+  "who": "lea",
+  "fr": "Bien sûr.",
+  "en": "Of course."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais ça ne veut pas dire",
+  "en": "But that doesn't mean"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'il faut transformer",
+  "en": "we have to turn"
+ },
+ {
+  "who": "lea",
+  "fr": "chaque expérience douloureuse",
+  "en": "every painful experience"
+ },
+ {
+  "who": "lea",
+  "fr": "en leçon, tout de suite.",
+  "en": "into a lesson, right away."
+ },
+ {
+  "who": "mat",
+  "fr": "Pourquoi pas ?",
+  "en": "Why not?"
+ },
+ {
+  "who": "lea",
+  "fr": "Parce que parfois,",
+  "en": "Because sometimes"
+ },
+ {
+  "who": "lea",
+  "fr": "on est encore en train de la vivre.",
+  "en": "we're still living through it."
+ },
+ {
+  "who": "lea",
+  "fr": "Imagine qu'un projet qui te tenait",
+  "en": "Imagine a project you really"
+ },
+ {
+  "who": "lea",
+  "fr": "à cœur vient d'échouer.",
+  "en": "cared about has just failed."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu es déçu, et je te demande tout de suite :",
+  "en": "You're disappointed, and I ask you right away:"
+ },
+ {
+  "who": "lea",
+  "fr": "« Qu'est-ce que ça t'a appris ? »",
+  "en": "\"What did that teach you?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Trop tôt. Beaucoup trop tôt.",
+  "en": "Too soon. Much too soon."
+ },
+ {
+  "who": "mat",
+  "fr": "À ce moment-là,",
+  "en": "At that moment,"
+ },
+ {
+  "who": "mat",
+  "fr": "la réponse honnête, c'est peut-être :",
+  "en": "the honest answer might be:"
+ },
+ {
+  "who": "mat",
+  "fr": "« Ça m'a appris que je suis triste. »",
+  "en": "\"It taught me that I'm sad.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Exactement. Alors, quand est-ce",
+  "en": "Exactly. So when"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'on cherche la leçon ?",
+  "en": "do we look for the lesson?"
+ },
+ {
+  "who": "mat",
+  "fr": "Quand on est prêt.",
+  "en": "When we're ready.",
+  "emote": "idee"
+ },
+ {
+  "who": "mat",
+  "fr": "Une leçon découverte naturellement peut aider.",
+  "en": "A lesson found naturally can help."
+ },
+ {
+  "who": "mat",
+  "fr": "Une leçon forcée trop tôt,",
+  "en": "A lesson forced too early"
+ },
+ {
+  "who": "mat",
+  "fr": "ça ressemble à de la pression.",
+  "en": "feels like pressure."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu as déjà compris quelque",
+  "en": "Have you ever understood"
+ },
+ {
+  "who": "lea",
+  "fr": "chose seulement beaucoup plus tard ?",
+  "en": "something only much later?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Il y a des années,",
+  "en": "Yes. Years ago,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'ai postulé pour une opportunité",
+  "en": "I applied for an opportunity"
+ },
+ {
+  "who": "mat",
+  "fr": "que je voulais vraiment.",
+  "en": "that I really wanted."
+ },
+ {
+  "who": "mat",
+  "fr": "Je ne l'ai pas eue.",
+  "en": "I didn't get it."
+ },
+ {
+  "who": "lea",
+  "fr": "Et à ce moment-là,",
+  "en": "And at that moment,"
+ },
+ {
+  "who": "lea",
+  "fr": "les gens te disaient",
+  "en": "people told you"
+ },
+ {
+  "who": "lea",
+  "fr": "que ce n'était pas fait pour toi,",
+  "en": "it wasn't meant for you,"
+ },
+ {
+  "who": "lea",
+  "fr": "et que quelque chose de mieux allait arriver.",
+  "en": "and that something better was coming."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Mais je venais juste d'être refusé.",
+  "en": "Yes. But I'd just been rejected."
+ },
+ {
+  "who": "mat",
+  "fr": "Ces commentaires ne m'ont pas réconforté,",
+  "en": "Those comments didn't comfort me,"
+ },
+ {
+  "who": "mat",
+  "fr": "à ce moment-là.",
+  "en": "at that moment."
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce qu'il te fallait, alors ?",
+  "en": "What did you need, then?"
+ },
+ {
+  "who": "mat",
+  "fr": "Quelqu'un qui me dise : « Je sais",
+  "en": "Someone to tell me: \"I know"
+ },
+ {
+  "who": "mat",
+  "fr": "que tu as beaucoup travaillé pour ça.",
+  "en": "you worked hard for this."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est normal d'être déçu. »",
+  "en": "It's normal to be disappointed.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Et qu'est-ce que tu as appris, plus tard ?",
+  "en": "And what did you learn, later?"
+ }
+]

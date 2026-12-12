@@ -471,6 +471,9 @@ const CORSE = `M${MX(9.4).toFixed(0)} ${MY(43.0).toFixed(0)} L${MX(9.55).toFixed
 //         lesson {items: [{err, learn, icon?, c?, w?, flipAt?: {c,w}}] (1–3), errHead?, learnHead?, title?, label?} mistake cards (✗) flip to the lesson (bulb)
 //         zone {steps: [text | {text, c?, w?}] (1–5), zone?: 'zone de confort', icon?, endText?, endAt?, title?, label?} token walks out of the comfort zone to each tag, the zone grows to take it in
 //         reframe {pairs: [{from, to, c?, w?, toAt?: {c,w}}] (1–3), title?, label?} harsh inner-voice sentences shake, an eraser wipes them, kind words are written by hand (green)
+// positivité kit (2026-12-12, ep44 — how to stay positive every day):
+//         jar {draws: [text | {text, c?, w?, fix?: text, fixAt?: {c,w}}] (1–4), jar?: 'positivité', title?, label?, labelAt?} glass jar of folded paper slips; each draw = the lid pops,
+//               the jar shakes, a slip flies out and unfolds into a card « text »; fix = the sentence is struck through in red and a better one is handwritten (green ✓)
 // Icons everywhere: demo ILLUS names · "b:<books icon>" · "x:<drawing>" from data/excalidraw/names.json (emoji faces e-*,
 //         objects: laptop smartphone clock calendar mail home basket alarm bell pencil letter parcel microphone headphones flag target…) · or a character.
 // Every drawing is traced (drawn on) when it appears; boxes have rough.js sketchy frames and "boil" (re-pose by ~1 px every 0.1 s).
@@ -492,7 +495,7 @@ export const BEATS = ['face', 'hold', 'drop', 'bob', 'work', 'walk', 'droop', 'b
   'remote', 'honk', 'pie', 'seats', 'detour', 'oven', 'steer', 'tent',
   'bank', 'advisors', 'cart', 'cushion', 'jars', 'balance',
   'seen', 'postpone', 'loop', 'circles', 'doors', 'cheque', 'payslip', 'daybars', 'web', 'metro', 'cone',
-  'yet', 'brain', 'petitpas', 'toise', 'iceberg', 'lesson', 'zone', 'reframe'];
+  'yet', 'brain', 'petitpas', 'toise', 'iceberg', 'lesson', 'zone', 'reframe', 'jar'];
 
 
 // ctx: { chunks, ILLUS, OUT_LEA, OUT_MAT, lea, mat }
@@ -2835,6 +2838,36 @@ export function buildStories(list, ctx) {
             sfx.push({ t: ti, k: 'buzz' }, { t: tw, k: 'scribble' }, { t: tw + .7, k: 'chime' }); });
           if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + .6)});`;
           out(); break; }
+        // ---------- positivité kit (2026-12-12, ep44) ----------
+        // jar: « le bocal de la positivité » — a glass jar full of folded slips (left); each draw (1–4): lid lifts (first time), jar shakes, a slip flies out
+        // and unfolds into a paper card « text » (right; the previous card drops away); fix = red strike-through, then the better sentence written by hand (green) + ✓
+        case 'jar': { const D = (b.draws || []).map(x => typeof x === 'string' ? { text: x } : x); if (!D.length || D.length > 4) throw new Error(`${where}: jar needs 1–4 draws`);
+          if (D.some(x => x.fix)) usesCaveat = true;
+          const SL = [[70, 300, -18, '#f3c96b'], [120, 318, 12, '#e8907e'], [180, 300, -8, '#8fb3c9'], [216, 268, 22, '#d5e6c4'], [90, 254, 30, '#f6e3a6'], [150, 248, -26, '#e8907e'], [196, 214, 8, '#f3c96b'], [104, 206, -6, '#8fb3c9'], [150, 330, 4, '#d5e6c4']];
+          const jarSvg = `<svg viewBox="0 0 300 390" width="300" height="390"><g filter="${P}">
+              <path d="M84 62 H216 V88 C262 98 280 126 280 168 V334 C280 364 260 378 228 378 H72 C40 378 20 364 20 334 V168 C20 126 38 98 84 88 Z" fill="#dcebee" fill-opacity=".55" stroke="#3a2e28" stroke-width="6"/>
+              ${SL.map(([x, y, r, c]) => `<g transform="rotate(${r} ${x + 22} ${y + 13})"><rect x="${x}" y="${y}" width="44" height="26" rx="3" fill="${c}" stroke="#3a2e28" stroke-width="3"/><path d="M${x + 22} ${y} V${y + 26}" stroke="#3a2e28" stroke-width="2" opacity=".5"/></g>`).join('')}
+              <path d="M46 160 C42 210 42 280 50 330" stroke="#fffaf0" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>
+              <g id="${id}lid"><rect x="72" y="28" width="156" height="40" rx="10" fill="#b8552a" stroke="#3a2e28" stroke-width="6"/><path d="M90 40 H210" stroke="#d9774b" stroke-width="5" stroke-linecap="round"/></g></g></svg>`;
+          box(`<div class="st-bj">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-bjw"><div class="st-bjj" id="${id}j">${jarSvg}<div class="st-bjn">${esc(b.jar ?? 'positivité')}</div></div>
+              ${D.map((x, i) => `<div class="st-bjs" id="${id}s${i}"></div><div class="st-bjc" id="${id}c${i}"><div class="st-bjt"><b id="${id}t${i}">${esc('« ' + x.text + ' »')}</b><i id="${id}x${i}"></i></div>${x.fix ? `<em id="${id}f${i}">${esc(x.fix)}</em><span id="${id}k${i}">✓</span>` : ''}</div>`).join('')}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-bjc',{opacity:0,transformOrigin:'50% 0%'},0);tl.set('#${id} .st-bjs',{opacity:0,x:0,y:0},0);tl.set('#${id}j',{transformOrigin:'50% 100%'},0);tl.set('#${id}lid',{svgOrigin:'228 48'},0);`
+            + D.map((x, i) => `tl.set('#${id}x${i}',{scaleX:0,transformOrigin:'0% 50%'},0);` + (x.fix ? `tl.set('#${id}f${i}',{clipPath:'inset(0% 100% 0% 0%)'},0);tl.set('#${id}k${i}',{opacity:0},0);` : '')).join('') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += drawCode(`#${id}j`, t + .1, jarSvg, .7);
+          let pv = t + .5; D.forEach((x, i) => { const ti = Math.max(pv, tAt(x, t + .6 + i * 3)); pv = ti + 1.4;
+            if (i === 0) { code += `tl.to('#${id}lid',{keyframes:[{y:-60,rotation:-28,duration:.3,ease:'back.out(2)'}],immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'click' }); }
+            if (i > 0) code += `tl.to('#${id}c${i - 1}',{opacity:0,y:90,rotation:${i % 2 ? 6 : -6},duration:.35,ease:'power2.in',immediateRender:false},${R2(ti)});`;
+            code += `tl.fromTo('#${id}j',{rotation:0},{rotation:-4,duration:.07,yoyo:true,repeat:5,ease:'none',immediateRender:false},${R2(ti + .15)});`;
+            code += `tl.set('#${id}s${i}',{opacity:1},${R2(ti + .45)});tl.to('#${id}s${i}',{keyframes:[{x:220,y:-150,rotation:-200,duration:.3,ease:'power1.out'},{x:650,y:40,rotation:-360,duration:.3,ease:'power1.in'}],immediateRender:false},${R2(ti + .45)});tl.set('#${id}s${i}',{opacity:0},${R2(ti + 1.05)});`;
+            code += `tl.fromTo('#${id}c${i}',{opacity:1,scaleY:.06,y:0,rotation:${i % 2 ? 1.5 : -1.5}},{opacity:1,scaleY:1,duration:.4,ease:'back.out(1.6)',immediateRender:false},${R2(ti + 1.05)});`;
+            sfx.push({ t: ti + .15, k: 'tick' }, { t: ti + .45, k: 'swish' }, { t: ti + 1.05, k: 'paper' });
+            if (x.fix) { const tf = Math.max(ti + 1.8, x.fixAt ? +R2(wordT(k, x.fixAt, where)) : ti + 2.6); pv = tf + 1.2;
+              code += `tl.to('#${id}x${i}',{scaleX:1,duration:.35,ease:'power1.inOut',immediateRender:false},${R2(tf)});tl.to('#${id}t${i}',{color:'#a08a80',duration:.3,immediateRender:false},${R2(tf + .2)});`
+                + `tl.to('#${id}f${i}',{clipPath:'inset(0% 0% 0% 0%)',duration:.9,ease:'none',immediateRender:false},${R2(tf + .45)});tl.fromTo('#${id}k${i}',{opacity:0,scale:2},{opacity:1,scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},${R2(tf + 1.4)});`;
+              sfx.push({ t: tf, k: 'scribble' }, { t: tf + .5, k: 'scribble' }, { t: tf + 1.4, k: 'chime' }); } });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + .4)});`;
+          out(); break; }
         // ---------- argent kit (2026-12-05, ep38 — save money or enjoy now) ----------
         // bank: a banking app on a phone — big balance on top; steps (1–5) = rows slide into the list (icon, text, +/− amount or a mark);
         // each amount makes the balance count to its new value (green flash for money in, red for money out) + coin / tap
@@ -3876,7 +3909,21 @@ export function buildStories(list, ctx) {
     .st-rvb>b{grid-area:1/1;align-self:center;justify-self:center}
     .st-rvh{font:900 44px Nunito;color:#8a3a2e;white-space:nowrap}
     .st-rvk{font:700 58px Caveat;color:#3f6a36;white-space:nowrap}
-    .st-rve{position:absolute;top:50%;left:0;width:100%;margin-top:-35px;margin-left:-60px}`;
+    .st-rve{position:absolute;top:50%;left:0;width:100%;margin-top:-35px;margin-left:-60px}
+    .st-bj{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .st-bj h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
+    .st-bjw{position:relative;width:1500px;height:520px}
+    .st-bjj{position:absolute;left:30px;top:60px;width:300px;height:390px}
+    .st-bjn{position:absolute;left:50%;top:200px;transform:translateX(-50%) rotate(-3deg);padding:6px 18px;background:#fffaf0;border:3px solid #3a2e28;border-radius:8px;font:700 30px "Playfair Display";color:#b8552a;white-space:nowrap}
+    .st-bjs{position:absolute;left:156px;top:70px;width:52px;height:30px;background:#f3c96b;border:3px solid #3a2e28;border-radius:3px}
+    .st-bjc{position:absolute;left:430px;top:90px;width:1040px;box-sizing:border-box;padding:34px 48px 30px;background:#fffaf0;border:4px solid #3a2e28;border-radius:10px;box-shadow:8px 10px 0 rgba(58,46,40,.15);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+    .st-bjc::before,.st-bjc::after{content:'';position:absolute;top:-4px;bottom:-4px;width:2px;border-left:3px dashed rgba(58,46,40,.25)}
+    .st-bjc::before{left:33%} .st-bjc::after{left:66%}
+    .st-bjt{position:relative;display:inline-block}
+    .st-bjt b{font:900 52px Nunito;color:#3a2e28;line-height:1.2}
+    .st-bjt i{position:absolute;left:-14px;right:-14px;top:52%;height:8px;margin-top:-4px;background:#c8553d;border-radius:4px}
+    .st-bjc em{font:700 64px Caveat;font-style:normal;color:#3f6a36;line-height:1.15}
+    .st-bjc span{position:absolute;right:-26px;bottom:-26px;width:64px;height:64px;border-radius:50%;background:#5f8a4a;color:#fffaf0;font:900 40px Nunito;display:flex;align-items:center;justify-content:center;border:4px solid #3a2e28}`
   return { html, css, js, sfx, wins };
 }
 function faceCode(C, face, t) {

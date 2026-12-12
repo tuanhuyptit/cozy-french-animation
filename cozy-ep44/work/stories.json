@@ -1,0 +1,1063 @@
+[
+ {
+  "c": [
+   0,
+   12
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 0,
+    "w": "Mathieu,",
+    "do": "jar",
+    "title": "Le bocal de la positivité",
+    "draws": [
+     {
+      "text": "Tout arrive pour une raison.",
+      "c": 11,
+      "w": "Tiens."
+     }
+    ]
+   },
+   {
+    "c": 3,
+    "w": "l'argent",
+    "do": "stamp",
+    "text": "de l'argent ?",
+    "x": 1250,
+    "y": 330,
+    "color": "#4f7a4b",
+    "until": {
+     "c": 6,
+     "w": "Ça"
+    }
+   },
+   {
+    "c": 8,
+    "w": "messages",
+    "do": "note",
+    "text": "des petits messages positifs",
+    "x": 1180,
+    "y": 360,
+    "rot": 3,
+    "until": {
+     "c": 11,
+     "w": "Tiens."
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   14,
+   16
+  ],
+  "place": "papier",
+  "tag": "Hier|Léa dans la cuisine",
+  "beats": [
+   {
+    "c": 14,
+    "w": "de",
+    "do": "draw",
+    "icon": "repas",
+    "x": 560,
+    "y": 400,
+    "label": "un bol de soupe"
+   },
+   {
+    "c": 14,
+    "w": "terre,",
+    "do": "stamp",
+    "text": "par terre !",
+    "x": 560,
+    "y": 640,
+    "color": "#c8553d"
+   },
+   {
+    "c": 16,
+    "w": "sol",
+    "do": "write",
+    "text": "le sol avait faim ?",
+    "x": 1360,
+    "y": 450,
+    "size": 76,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   28,
+   34
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 28,
+    "w": "Aujourd'hui,",
+    "do": "title",
+    "text": "Rester positif au quotidien",
+    "y": 190,
+    "mark": "positif"
+   },
+   {
+    "c": 31,
+    "w": "phrases",
+    "do": "note",
+    "text": "pas de phrases toutes faites",
+    "x": 600,
+    "y": 420,
+    "rot": -3
+   },
+   {
+    "c": 32,
+    "w": "l'épreuve.",
+    "do": "draw",
+    "icon": "x:target",
+    "x": 1400,
+    "y": 420,
+    "label": "à l'épreuve"
+   },
+   {
+    "c": 33,
+    "w": "l'avocate",
+    "do": "note",
+    "text": "Léa : l'avocate du bocal",
+    "x": 560,
+    "y": 650,
+    "rot": -3
+   },
+   {
+    "c": 34,
+    "w": "dérangent.",
+    "do": "note",
+    "text": "Mathieu : les questions qui dérangent",
+    "x": 1360,
+    "y": 650,
+    "rot": 2
+   }
+  ]
+ },
+ {
+  "c": [
+   40,
+   47
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 40,
+    "w": "Ce",
+    "do": "vs",
+    "left": {
+     "icon": "x:e-joy",
+     "label": "joyeux à chaque minute"
+    },
+    "right": {
+     "icon": "x:e-happy",
+     "label": "une journée imparfaite"
+    },
+    "mid": "≠"
+   },
+   {
+    "c": 42,
+    "w": "raté",
+    "do": "stamp",
+    "text": "raté !",
+    "x": 560,
+    "y": 660,
+    "color": "#c8553d"
+   },
+   {
+    "c": 47,
+    "w": "terrible.",
+    "do": "stamp",
+    "text": "pas « tout est terrible »",
+    "x": 1360,
+    "y": 660,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   50,
+   55
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 50,
+    "w": "Je",
+    "do": "jar",
+    "draws": [
+     {
+      "text": "Choisis le bonheur.",
+      "c": 54,
+      "w": "Celui-là."
+     }
+    ]
+   },
+   {
+    "c": 52,
+    "w": "main",
+    "do": "note",
+    "text": "un temps suspect…",
+    "x": 1200,
+    "y": 360,
+    "rot": -3,
+    "until": {
+     "c": 54,
+     "w": "Celui-là."
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   88,
+   96
+  ],
+  "place": "papier",
+  "tag": "Ce matin|Mathieu",
+  "beats": [
+   {
+    "c": 88,
+    "w": "En",
+    "do": "list",
+    "title": "Une matinée ratée",
+    "items": [
+     {
+      "text": "réveillé en retard",
+      "icon": "k:reveil",
+      "c": 88,
+      "w": "retard,"
+     },
+     {
+      "text": "la chemise à l'envers",
+      "icon": "x:e-wow",
+      "c": 89,
+      "w": "chemise"
+     },
+     {
+      "text": "la tartine brûlée",
+      "icon": "k:tartine",
+      "c": 90,
+      "w": "brûlé"
+     },
+     {
+      "text": "pas de clés ?",
+      "icon": "k:cle",
+      "c": 92,
+      "w": "clés."
+     }
+    ]
+   },
+   {
+    "c": 95,
+    "w": "tenais",
+    "do": "stamp",
+    "text": "dans sa main !",
+    "x": 1450,
+    "y": 620,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   113,
+   117
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 113,
+    "w": "heure",
+    "do": "clock",
+    "x": 520,
+    "y": 400,
+    "d": 2.5,
+    "turns": 1
+   },
+   {
+    "c": 115,
+    "w": "Toute",
+    "do": "write",
+    "text": "« Toute la journée va être horrible. »",
+    "x": 900,
+    "y": 190,
+    "size": 70,
+    "color": "#c8553d"
+   },
+   {
+    "c": 116,
+    "w": "matin",
+    "do": "note",
+    "text": "un matin difficile…",
+    "x": 1360,
+    "y": 400,
+    "rot": 3
+   },
+   {
+    "c": 117,
+    "w": "entière",
+    "do": "stamp",
+    "text": "… une journée entière !",
+    "x": 1360,
+    "y": 620,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   131,
+   141
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 131,
+    "w": "posé",
+    "do": "list",
+    "title": "Les cinq prochaines minutes",
+    "items": [
+     {
+      "text": "poser le téléphone",
+      "icon": "x:smartphone",
+      "c": 131,
+      "w": "posé"
+     },
+     {
+      "text": "changer de chemise",
+      "icon": "x:e-happy",
+      "c": 137,
+      "w": "chemise,"
+     },
+     {
+      "text": "ouvrir la fenêtre",
+      "icon": "soleil",
+      "c": 137,
+      "w": "fenêtre,"
+     },
+     {
+      "text": "une nouvelle tartine",
+      "icon": "k:tartine",
+      "c": 138,
+      "w": "nouvelle"
+     }
+    ]
+   },
+   {
+    "c": 140,
+    "w": "chaos.",
+    "do": "stamp",
+    "text": "moins de chaos",
+    "x": 1450,
+    "y": 640,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   157,
+   159
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 157,
+    "w": "Qu'est-ce",
+    "do": "jar",
+    "draws": [
+     {
+      "text": "Choisis le bonheur.",
+      "c": 157,
+      "w": "Qu'est-ce",
+      "fix": "Choisis un petit pas utile, pour la suite.",
+      "fixAt": {
+       "c": 158,
+       "w": "Choisis"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   188,
+   195
+  ],
+  "place": "papier",
+  "tag": "Il y a quelques semaines|Léa",
+  "beats": [
+   {
+    "c": 188,
+    "w": "Tu",
+    "do": "battery",
+    "x": 520,
+    "y": 380,
+    "from": 60,
+    "to": 10,
+    "d": 3,
+    "label": "fatiguée"
+   },
+   {
+    "c": 190,
+    "w": "Une",
+    "do": "call",
+    "who": "une amie",
+    "icon": "amis",
+    "sub": "inquiète pour une décision",
+    "acceptAt": {
+     "c": 190,
+     "w": "appelée"
+    }
+   },
+   {
+    "c": 192,
+    "w": "heure.",
+    "do": "stamp",
+    "text": "presque une heure",
+    "x": 1450,
+    "y": 640,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   209,
+   216
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 209,
+    "w": "Je",
+    "do": "chat",
+    "title": "Je l'ai rappelée",
+    "msgs": [
+     {
+      "text": "Je suis contente que tu m'aies parlé…",
+      "me": true,
+      "c": 210,
+      "w": "contente"
+     },
+     {
+      "text": "… mais moi aussi, j'avais une journée difficile.",
+      "me": true,
+      "c": 211,
+      "w": "moi"
+     },
+     {
+      "text": "Pourquoi tu ne me l'as pas dit ?",
+      "who": "mon amie",
+      "c": 215,
+      "w": "Pourquoi",
+      "hearts": 1,
+      "heartsAt": {
+       "c": 216,
+       "w": "question."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   219,
+   224
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 219,
+    "w": "Exactement.",
+    "do": "jar",
+    "draws": [
+     {
+      "text": "Que des bonnes ondes.",
+      "c": 222,
+      "w": "Le"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   258,
+   263
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 258,
+    "w": "Par",
+    "do": "jar",
+    "draws": [
+     {
+      "text": "Que des bonnes ondes.",
+      "c": 258,
+      "w": "Par",
+      "fix": "Tous les sentiments honnêtes sont les bienvenus.",
+      "fixAt": {
+       "c": 258,
+       "w": "sentiments"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   282,
+   286
+  ],
+  "place": "carte",
+  "tag": "Un ami|un entretien à Paris",
+  "beats": [
+   {
+    "c": 282,
+    "w": "postulé",
+    "do": "map",
+    "pins": [
+     {
+      "city": "Paris",
+      "label": "un poste à Paris",
+      "c": 283,
+      "w": "Paris."
+     }
+    ]
+   },
+   {
+    "c": 284,
+    "w": "semaines,",
+    "do": "calendar",
+    "labels": [
+     "semaine 1",
+     "semaine 2",
+     "semaine 3"
+    ],
+    "x": 1450,
+    "y": 330,
+    "d": 2.5
+   },
+   {
+    "c": 285,
+    "w": "dernier",
+    "do": "note",
+    "text": "le dernier entretien",
+    "x": 1450,
+    "y": 560,
+    "rot": 3
+   },
+   {
+    "c": 286,
+    "w": "refus.",
+    "do": "stamp",
+    "text": "REFUS",
+    "x": 1450,
+    "y": 680,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   295,
+   302
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 295,
+    "w": "Et",
+    "do": "note",
+    "text": "« Un meilleur poste t'attend. »",
+    "x": 560,
+    "y": 380,
+    "rot": -3
+   },
+   {
+    "c": 298,
+    "w": "savoir",
+    "do": "stamp",
+    "text": "tu ne pouvais pas savoir",
+    "x": 560,
+    "y": 600,
+    "color": "#c8553d"
+   },
+   {
+    "c": 301,
+    "w": "demandé",
+    "do": "write",
+    "text": "« Je peux être déçu pour un soir ? »",
+    "x": 1340,
+    "y": 470,
+    "size": 64,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   332,
+   339
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 332,
+    "w": "Demande-toi",
+    "do": "cards",
+    "items": [
+     {
+      "text": "du réconfort",
+      "icon": "x:e-love",
+      "c": 333,
+      "w": "réconfort,"
+     },
+     {
+      "text": "une solution",
+      "icon": "x:target",
+      "c": 334,
+      "w": "solution,"
+     },
+     {
+      "text": "quelqu'un qui écoute",
+      "icon": "x:headphones",
+      "c": 335,
+      "w": "écoute"
+     }
+    ]
+   },
+   {
+    "c": 338,
+    "w": "énervé",
+    "do": "note",
+    "text": "« Je ne sais pas encore ce dont j'ai besoin. »",
+    "x": 960,
+    "y": 690,
+    "rot": -2
+   }
+  ]
+ },
+ {
+  "c": [
+   368,
+   375
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 368,
+    "w": "Imagine",
+    "do": "lesson",
+    "title": "Trop tôt pour la leçon ?",
+    "items": [
+     {
+      "err": "un projet qui a échoué",
+      "learn": "ça m'a appris que je suis triste",
+      "c": 369,
+      "w": "échouer.",
+      "flipAt": {
+       "c": 375,
+       "w": "appris"
+      }
+     }
+    ]
+   },
+   {
+    "c": 371,
+    "w": "appris",
+    "do": "stamp",
+    "text": "trop tôt !",
+    "x": 1500,
+    "y": 260,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   394,
+   398
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 395,
+    "w": "fallait",
+    "do": "letter",
+    "to": "Mathieu,",
+    "lines": [
+     {
+      "text": "Je sais que tu as beaucoup",
+      "c": 396,
+      "w": "sais"
+     },
+     {
+      "text": "travaillé pour ça.",
+      "c": 397,
+      "w": "travaillé"
+     },
+     {
+      "text": "C'est normal d'être déçu.",
+      "c": 398,
+      "w": "normal"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   410,
+   412
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 410,
+    "w": "Alors,",
+    "do": "jar",
+    "draws": [
+     {
+      "text": "Tout arrive pour une raison.",
+      "c": 410,
+      "w": "Alors,",
+      "fix": "Tu n'es pas obligé de comprendre ça aujourd'hui.",
+      "fixAt": {
+       "c": 411,
+       "w": "obligé"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   440,
+   443
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 440,
+    "w": "On",
+    "do": "title",
+    "text": "Sans même décider…",
+    "y": 180,
+    "mark": "décider"
+   },
+   {
+    "c": 442,
+    "w": "surtout",
+    "do": "icons",
+    "y": 450,
+    "items": [
+     {
+      "icon": "x:e-sad",
+      "label": "mal à l'aise",
+      "c": 442,
+      "w": "aise,"
+     },
+     {
+      "icon": "x:e-tired",
+      "label": "on s'ennuie",
+      "c": 443,
+      "w": "ennuie,"
+     },
+     {
+      "icon": "x:clock",
+      "label": "dès le réveil",
+      "c": 443,
+      "w": "réveil."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   449,
+   455
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 449,
+    "w": "Rien",
+    "do": "curtains",
+    "title": "Deux minutes tranquilles",
+    "openAt": {
+     "c": 450,
+     "w": "rideaux,"
+    },
+    "items": [
+     {
+      "text": "un verre d'eau",
+      "c": 450,
+      "w": "verre"
+     },
+     {
+      "text": "près de la fenêtre",
+      "c": 451,
+      "w": "fenêtre"
+     },
+     {
+      "text": "deux minutes",
+      "c": 452,
+      "w": "deux"
+     }
+    ]
+   },
+   {
+    "c": 455,
+    "w": "verte",
+    "do": "stamp",
+    "text": "pas de boisson verte !",
+    "x": 1500,
+    "y": 250,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   503,
+   513
+  ],
+  "place": "papier",
+  "tag": "Il y a quelques années|Mathieu",
+  "beats": [
+   {
+    "c": 503,
+    "w": "De",
+    "do": "list",
+    "title": "La formation en ligne",
+    "items": [
+     {
+      "text": "de longues vidéos",
+      "icon": "x:laptop",
+      "c": 503,
+      "w": "vidéos,"
+     },
+     {
+      "text": "des pages de notes",
+      "icon": "x:pencil",
+      "c": 503,
+      "w": "notes,"
+     },
+     {
+      "text": "des exercices difficiles",
+      "icon": "etudes",
+      "c": 504,
+      "w": "exercices"
+     }
+    ]
+   },
+   {
+    "c": 508,
+    "w": "trois",
+    "do": "calendar",
+    "labels": [
+     "mois 1",
+     "mois 2",
+     "mois 3"
+    ],
+    "x": 1450,
+    "y": 360,
+    "d": 2.5
+   },
+   {
+    "c": 513,
+    "w": "coupable.",
+    "do": "stamp",
+    "text": "coupable…",
+    "x": 1450,
+    "y": 630,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   532,
+   541
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 532,
+    "w": "C'est",
+    "do": "detour",
+    "title": "Une autre approche",
+    "goal": "apprendre",
+    "blockAt": {
+     "c": 534,
+     "w": "arrêté"
+    },
+    "signs": [
+     {
+      "text": "un petit cours",
+      "c": 537,
+      "w": "petit"
+     },
+     {
+      "text": "poser des questions",
+      "c": 539,
+      "w": "questions"
+     },
+     {
+      "text": "avec d'autres",
+      "c": 540,
+      "w": "autres"
+     }
+    ]
+   },
+   {
+    "c": 541,
+    "w": "mieux",
+    "do": "stamp",
+    "text": "beaucoup mieux !",
+    "x": 1520,
+    "y": 690,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   554,
+   558
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 554,
+    "w": "que",
+    "do": "jar",
+    "draws": [
+     {
+      "text": "N'abandonne jamais.",
+      "c": 554,
+      "w": "que",
+      "fix": "Savoir quand continuer, et quand changer de méthode.",
+      "fixAt": {
+       "c": 556,
+       "w": "Savoir"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   575,
+   580
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 575,
+    "w": "tartine,",
+    "do": "draw",
+    "icon": "k:tartine",
+    "x": 560,
+    "y": 400,
+    "label": "une tartine brûlée ?"
+   },
+   {
+    "c": 575,
+    "w": "fais-en",
+    "do": "stamp",
+    "text": "fais-en une autre !",
+    "x": 560,
+    "y": 640,
+    "color": "#4f7a4b"
+   },
+   {
+    "c": 576,
+    "w": "clés,",
+    "do": "draw",
+    "icon": "k:cle",
+    "x": 1360,
+    "y": 400,
+    "label": "tes clés ?"
+   },
+   {
+    "c": 577,
+    "w": "mains.",
+    "do": "write",
+    "text": "regarde dans tes mains",
+    "x": 1360,
+    "y": 640,
+    "size": 60,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   691,
+   697
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 691,
+    "w": "Et",
+    "do": "jar",
+    "title": "Et dans votre bocal ?",
+    "jar": "mon bocal",
+    "draws": [
+     {
+      "text": "Je peux être déçu ce soir, et essayer à nouveau demain.",
+      "c": 696,
+      "w": "exemple"
+     }
+    ]
+   },
+   {
+    "c": 695,
+    "w": "court,",
+    "do": "icons",
+    "y": 300,
+    "items": [
+     {
+      "icon": "x:e-happy",
+      "label": "court",
+      "c": 695,
+      "w": "court,"
+     },
+     {
+      "icon": "x:e-love",
+      "label": "gentil",
+      "c": 695,
+      "w": "gentil,"
+     },
+     {
+      "icon": "x:yes",
+      "label": "croyable",
+      "c": 695,
+      "w": "croyable."
+     }
+    ],
+    "until": {
+     "c": 696,
+     "w": "exemple"
+    }
+   }
+  ]
+ }
+]

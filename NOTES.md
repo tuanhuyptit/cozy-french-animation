@@ -226,3 +226,8 @@ Tự động: skill `skills/cozy-french-episode` (người dùng chỉ gửi voi
 ## Bộ beat "growth" + cảnh `classe` (2026-12-10, ep43)
 - Ep43 (How to build a growth mindset, 22,8 phút) thêm cảnh ngồi mới `classe` (lớp học Pháp xưa, `demo-animation-style.html`, đã thêm vào luật tránh trùng tông trong `tools/pick-setup.mjs`: Léa chemise/tartan/camel, Mathieu pull/bomber/canard/velours/rouille) và 8 beat vào `cozy-ep01/tools/story.mjs` (mục "growth kit"): `yet brain petitpas toise iceberg lesson zone reframe`. Preset xem thử `growth` trong `tools/story-preview.mjs`.
 - Beat cầu thang mới đặt tên `petitpas` vì `stairs` đã có (case cũ đứng trước sẽ bắt mất). Tween `left` bị check báo `gsap_non_transform_motion` → cục tẩy của `reframe` dùng wrapper rộng 100 % + `xPercent`.
+
+## Beat `jar` + tập "rester positif" (2026-12-12, ep44)
+- Ep44 (How to stay positive every day, 27,9 phút, cảnh `phare`, Léa `mariniere`, Mathieu `raye`) thêm beat `jar` vào `cozy-ep01/tools/story.mjs` (mục "positivité kit"): hũ thuỷ tinh đầy mảnh giấy gấp; mỗi `draws` (1–4) nắp bật, hũ rung, một mảnh giấy bay ra và mở thành thẻ « câu »; `fix` + `fixAt` = gạch đỏ câu cũ, viết tay câu mới (xanh ✓). Tham số `jar` (nhãn trên hũ), `title`, `label`. Tiền tố CSS `st-bj*`. Dùng cho bocal à messages, bocal de gratitude, résolutions.
+- Ep44 làm theo quy trình script → words (whisper `ggml-small.bin`, align 98,6 %), `turnfix --apply --only=…` cho 6 lượt lệch (bỏ lượt 496 vì cao độ 178 Hz mơ hồ), `work/chunkpitch.mjs` mới = cao độ trung vị từng đoạn để soát người nói. `extras.mjs` dùng thẳng số đoạn của chunks3.
+- Bảng bắt đầu ngay sau một thẻ từ (thẻ 4,4 s) thì thẻ đè lên bảng → lùi bảng 1–2 đoạn. Ở ep44 `k:reveil` trong beat `icons` hiện trống → đã đổi sang `x:clock` (chưa rõ nguyên nhân).
