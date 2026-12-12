@@ -128,6 +128,11 @@ export const KICON = {
   tirelire: `<ellipse cx="-2" cy="4" rx="32" ry="24" fill="#e8a2a0"/><circle cx="26" cy="2" r="10" fill="#e8a2a0"/><circle cx="29" cy="2" r="2" fill="#3a2e28"/><path d="M-14 -18 L-8 -28 L-2 -18Z" fill="#d98886"/><path d="M-12 -14 H8" stroke="#3a2e28" stroke-width="3" stroke-linecap="round"/><path d="M-20 26 V34 M14 26 V34" stroke="#d98886" stroke-width="7" stroke-linecap="round"/><circle cx="8" cy="-4" r="3" fill="#3a2e28"/>`,
   billet: `<rect x="-36" y="-20" width="72" height="40" rx="5" fill="#a8c79a"/><rect x="-30" y="-14" width="60" height="28" rx="3" fill="none" stroke="#6f8e6b" stroke-width="2"/><circle cx="0" cy="0" r="10" fill="#d6e8cc"/><path d="M-3 -5 C-8 -5 -8 5 -3 5 M-9 -1 H1 M-9 2 H1" stroke="#4f7a4b" stroke-width="2.5" fill="none"/>`,
   recu: `<path d="M-22 -32 H22 V30 L16 26 L10 32 L4 26 L-2 32 L-8 26 L-14 32 L-22 26Z" fill="#e9dfc8"/><path d="M-14 -20 H14 M-14 -10 H8 M-14 0 H14 M-14 12 H4" stroke="#8a847c" stroke-width="3"/>`,
+  croissant: `<path d="M-34 12 C-30 -10 -14 -24 0 -24 C14 -24 30 -10 34 12 C24 6 16 6 10 10 C6 2 -6 2 -10 10 C-16 6 -24 6 -34 12Z" fill="#e2a53f"/><path d="M-10 10 C-8 -4 -4 -14 0 -22 M10 10 C8 -4 4 -14 0 -22 M-22 8 C-20 -4 -14 -14 -8 -20 M22 8 C20 -4 14 -14 8 -20" stroke="#b8752a" stroke-width="3" fill="none"/>`,
+  baguette: `<g transform="rotate(-25)"><rect x="-40" y="-10" width="80" height="20" rx="10" fill="#e2a53f"/><path d="M-26 -6 l8 10 M-10 -6 l8 10 M6 -6 l8 10 M22 -6 l8 10" stroke="#b8752a" stroke-width="3"/></g>`,
+  cerveau: `<path d="M-6 -30 C-20 -34 -32 -26 -32 -14 C-40 -8 -40 8 -30 14 C-30 26 -18 32 -6 28Z" fill="#f2a6b8"/><path d="M6 -30 C20 -34 32 -26 32 -14 C40 -8 40 8 30 14 C30 26 18 32 6 28Z" fill="#f2a6b8"/><path d="M0 -30 V28 M-22 -16 C-14 -14 -14 -4 -22 0 M-26 10 C-18 8 -12 14 -14 20 M22 -16 C14 -14 14 -4 22 0 M26 10 C18 8 12 14 14 20" stroke="#c97a8a" stroke-width="3" fill="none"/>`,
+  bolrate: `<g transform="rotate(-9)"><path d="M-34 -8 C-30 -16 -10 -10 6 -14 C20 -18 30 -10 34 -6 C30 18 18 30 -2 28 C-22 26 -32 14 -34 -8Z" fill="#b5a2c9"/><path d="M-30 -8 C-12 -2 14 -8 30 -6" stroke="#8a77a2" stroke-width="3" fill="none"/></g>`,
+  piano: `<rect x="-36" y="-22" width="72" height="44" rx="6" fill="#3a2e28"/>${[-32,-20,-8,4,16,28].map(x=>`<rect x="${x}" y="-14" width="10" height="32" rx="2" fill="#fffaf0"/>`).join('')}${[-24,-12,8,20].map(x=>`<rect x="${x}" y="-14" width="6" height="18" fill="#3a2e28"/>`).join('')}`,
 };
 // tween code that draws every traced drawing inside sel (only the parts present, so GSAP never warns about empty targets)
 function drawCode(sel, t, html, dur = .8) {
@@ -474,6 +479,21 @@ const CORSE = `M${MX(9.4).toFixed(0)} ${MY(43.0).toFixed(0)} L${MX(9.55).toFixed
 // positivité kit (2026-12-12, ep44 — how to stay positive every day):
 //         jar {draws: [text | {text, c?, w?, fix?: text, fixAt?: {c,w}}] (1–4), jar?: 'positivité', title?, label?, labelAt?} glass jar of folded paper slips; each draw = the lid pops,
 //               the jar shakes, a slip flies out and unfolds into a card « text »; fix = the sentence is struck through in red and a better one is handwritten (green ✓)
+// neuroplasticité kit (2026-12-12, ep46 — how to rewire your brain):
+//         pathway {steps: [text | {text?, c?, w?}] (1–5), old?, new?, icon?, endText?, endAt?, title?, label?} worn path vs faint new trail; each step the token walks the new one, it widens (×n), the old fades
+//         autopilot {from?, to?, stop: {icon, label}, planned?, think?, thinkAt?, goAt?, oopsAt?, oopsText?, badge?, icon?, title?, label?} street map: planned new route drawn, « pilote automatique » → the token goes the usual way to the stop, « Oups ! »
+//         inflate {fact, guess, factHead?, guessHead?, guessAt?, steps: [{c,w}] (0–3), certAt?, certText?, popAt?, popText?, title?, label?} fact card vs a supposition balloon that inflates into « une certitude ?! »; popAt = a pin pops it → « Je ne sais pas encore. »
+//         boxed {label, shakes: [{c,w}] (0–3), openAt?, others: [text | {text,c,w}] (0–4), face?, faceAfter?, endText?, title?, label2?} « se mettre dans une case »: token in a box with a sticker; flaps open, it pops out, the other sides appear
+//         keys {reps: [{c,w}] (1–4), seq?: [key…], wrongAt?, wrongKey?, slowAt?, slowText?, endText?, title?, label?} piano: the melody played fast hits the same wrong key every time (×n); slowAt = metronome, slow + right key ✓
+// stress kit (2026-12-12, ep47 — make stress your friend):
+//         spiral {steps: [text | {text, c?, w?}] (2–4), title?, label?, labelAt?} « le stress du stress »: a loop of cards round a worried face; each step = card pops +
+//               arrow draws to it, the face blushes redder and the loop swells; after the last step a red dot runs round the loop (it feeds itself)
+//         shrink {problem?: 'la catastrophe', items: [text | {text, c?, w?}] (1–5), ask?: text | {text, c?, w?}, real: {text, icon?, c?, w?}, realLabel?, title?, label?}
+//               a storm cloud grows with each imagined consequence (jagged bubbles that shake round it); ask = a question note; real = everything is sucked in,
+//               the cloud shrinks away and a small calm card (icon + text) is left, stamped ✓ realLabel — « le problème est redevenu tout petit »
+//         load {items: [text | {text, c?, w?}] (2–6), shareAt?: {c,w}, share: [text | {text, icon?}] (1–3), meter?: 'la charge', endText?, title?, label?}
+//               boxes stack one by one on a backpack that sinks under them, the load bar fills red; shareAt = the boxes fly off to the helper slots
+//               (round-robin), the backpack springs back, the bar drops to green + endText stamp — répartir les tâches, demander de l'aide
 // Icons everywhere: demo ILLUS names · "b:<books icon>" · "x:<drawing>" from data/excalidraw/names.json (emoji faces e-*,
 //         objects: laptop smartphone clock calendar mail home basket alarm bell pencil letter parcel microphone headphones flag target…) · or a character.
 // Every drawing is traced (drawn on) when it appears; boxes have rough.js sketchy frames and "boil" (re-pose by ~1 px every 0.1 s).
@@ -495,7 +515,8 @@ export const BEATS = ['face', 'hold', 'drop', 'bob', 'work', 'walk', 'droop', 'b
   'remote', 'honk', 'pie', 'seats', 'detour', 'oven', 'steer', 'tent',
   'bank', 'advisors', 'cart', 'cushion', 'jars', 'balance',
   'seen', 'postpone', 'loop', 'circles', 'doors', 'cheque', 'payslip', 'daybars', 'web', 'metro', 'cone',
-  'yet', 'brain', 'petitpas', 'toise', 'iceberg', 'lesson', 'zone', 'reframe', 'jar'];
+  'yet', 'brain', 'petitpas', 'toise', 'iceberg', 'lesson', 'zone', 'reframe', 'jar', 'spiral', 'shrink', 'load',
+  'pathway', 'autopilot', 'inflate', 'boxed', 'keys'];
 
 
 // ctx: { chunks, ILLUS, OUT_LEA, OUT_MAT, lea, mat }
@@ -2032,7 +2053,7 @@ export function buildStories(list, ctx) {
           const wi = s => { if (s === undefined) return -1; const nw = x => x.toLowerCase().replace(/[^a-zà-ÿœæç0-9']/g, ''); const i = QW.findIndex(w => nw(w) === nw(s)); if (i < 0) throw new Error(`${where}: stress "${s}" not in quote`); return i; };
           popIn(); code += QW.map((_, i) => `tl.set('#${id}w${i}',{transformOrigin:'${QW.length < 2 ? 50 : i === 0 ? 100 : i === QW.length - 1 ? 0 : 50}% 80%'},0);`).join('') + `tl.set('#${id}f',{scaleX:0,transformOrigin:'0% 50%'},0);tl.set('#${id} .st-qrk b',{opacity:0},0);tl.set('#${id}n0',{opacity:1},0);tl.set('#${id}rw',{svgOrigin:'30 25'},0);` + (b.question ? `tl.set('#${id}q',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
           const play = (ti, s) => { let c = `tl.to('#${id} .st-qrq span',{scale:1,color:'#3a2e28',duration:.15,immediateRender:false},${R2(ti)});tl.to('#${id}f',{scaleX:1,duration:1.3,ease:'none',immediateRender:false},${R2(ti + .1)});`;
-            if (s >= 0) c += `tl.to('#${id}w${s}',{scale:1.4,color:'#c8553d',duration:.3,ease:'back.out(3)',immediateRender:false},${R2(ti + .35)});`; return c; };
+            if (s >= 0) c += `tl.to('#${id}w${s}',{scale:1.25,color:'#c8553d',duration:.3,ease:'back.out(3)',immediateRender:false},${R2(ti + .35)});`; return c; };
           code += play(t + .3, wi(b.stress)); let pv = t + 1.8, last = t;
           RP.forEach((r, i) => { const ti = Math.max(pv, tAt(r, pv + .2)); pv = ti + 1.7; last = ti;
             code += `tl.fromTo('#${id}rw',{scale:1},{scale:1.5,duration:.15,yoyo:true,repeat:1,immediateRender:false},${R2(ti)});tl.to('#${id}f',{scaleX:0,duration:.3,ease:'power2.in',immediateRender:false},${R2(ti)});`
@@ -2868,6 +2889,266 @@ export function buildStories(list, ctx) {
               sfx.push({ t: tf, k: 'scribble' }, { t: tf + .5, k: 'scribble' }, { t: tf + 1.4, k: 'chime' }); } });
           if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + .4)});`;
           out(); break; }
+        // ---------- stress kit (2026-12-12, ep47) ----------
+        // spiral: cards on a circle (r 250) round a worried face; arrows (arcs) draw from card to card; cheeks redden, loop swells; red dot laps the loop at the end
+        case 'spiral': { const SP = (b.steps || []).map(x => typeof x === 'string' ? { text: x } : x); if (SP.length < 2 || SP.length > 4) throw new Error(`${where}: spiral needs 2–4 steps`);
+          const n = SP.length, CX = 650, CY = 285, RX = 430, RY = 215, ang = i => -Math.PI / 2 + i * 2 * Math.PI / n, pt = a => [CX + Math.cos(a) * RX, CY + Math.sin(a) * RY];
+          const arc = i => { const d = Math.PI * 2 / n, a0 = ang(i) + d * .3, a1 = ang(i) + d * .7, [x0, y0] = pt(a0), [x1, y1] = pt(a1);
+            let tx = -RX * Math.sin(a1), ty = RY * Math.cos(a1); const L = Math.hypot(tx, ty); tx /= L; ty /= L;
+            const hx = x1 - tx * 26 - ty * 16, hy = y1 - ty * 26 + tx * 16, gx = x1 - tx * 26 + ty * 16, gy = y1 - ty * 26 - tx * 16;
+            return `<path id="${id}a${i}" d="M${R2(x0)} ${R2(y0)} A${RX} ${RY} 0 0 1 ${R2(x1)} ${R2(y1)}" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none" stroke="#b8552a" stroke-width="9" stroke-linecap="round"/>
+              <path id="${id}h${i}" d="M${R2(hx)} ${R2(hy)} L${R2(x1)} ${R2(y1)} L${R2(gx)} ${R2(gy)}" fill="none" stroke="#b8552a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>`; };
+          const sx = RX / RY;
+          const svg = `<svg class="st-zspv" viewBox="0 0 1300 570" width="1300" height="570"><g filter="${P}">
+              <ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="none" stroke="#3a2e28" stroke-width="3" stroke-dasharray="6 14" opacity=".35"/>${SP.map((_, i) => arc(i)).join('')}
+              <g id="${id}f"><circle cx="${CX}" cy="${CY}" r="88" fill="#fde3cf" stroke="#3a2e28" stroke-width="6"/>
+                <ellipse id="${id}k1" cx="${CX - 48}" cy="${CY + 22}" rx="24" ry="14" fill="#e8584a" opacity="0"/><ellipse id="${id}k2" cx="${CX + 48}" cy="${CY + 22}" rx="24" ry="14" fill="#e8584a" opacity="0"/>
+                <path d="M${CX - 46} ${CY - 34} l26 10 M${CX + 46} ${CY - 34} l-26 10" stroke="#3a2e28" stroke-width="6" stroke-linecap="round"/><circle cx="${CX - 30}" cy="${CY - 8}" r="8" fill="#3a2e28"/><circle cx="${CX + 30}" cy="${CY - 8}" r="8" fill="#3a2e28"/>
+                <path d="M${CX - 32} ${CY + 46} q16 -14 32 0 q16 14 32 0" fill="none" stroke="#3a2e28" stroke-width="6" stroke-linecap="round"/>
+                <path id="${id}sw" d="M${CX + 78} ${CY - 70} q14 22 0 30 q-14 -8 0 -30Z" fill="#8fc6e0" stroke="#3a2e28" stroke-width="4" opacity="0"/></g>
+              <g transform="translate(${CX} ${CY}) scale(${R2(sx)} 1)"><ellipse id="${id}d" cx="0" cy="${-RY}" rx="${R2(15 / sx)}" ry="15" fill="#c8443a" stroke="#3a2e28" stroke-width="3" opacity="0"/></g></g></svg>`;
+          box(`<div class="st-zsp">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-zspw" id="${id}w">${svg}
+              ${SP.map((x, i) => { const [x0, y0] = pt(ang(i)); return `<div class="st-zspc" id="${id}c${i}" style="left:${R2(x0)}px;top:${R2(y0)}px">${esc(x.text)}</div>`; }).join('')}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-zspc',{opacity:0,xPercent:-50,yPercent:-50},0);tl.set('#${id}w',{transformOrigin:'50% 50%'},0);tl.set('#${id}f',{svgOrigin:'${CX} ${CY}'},0);tl.set('#${id}d',{svgOrigin:'0 0'},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .3; const TS = SP.map((x, i) => { const ti = Math.max(pv, tAt(x, t + .4 + i * 1.6)); pv = ti + .9; return ti; });
+          TS.forEach((ti, i) => { const heat = (i + 1) / n;
+            code += `tl.fromTo('#${id}c${i}',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(ti)});`;
+            code += `tl.to('#${id}a${i}',{strokeDashoffset:0,duration:.55,ease:'power1.inOut',immediateRender:false},${R2(ti + .25)});tl.to('#${id}h${i}',{opacity:1,duration:.15,immediateRender:false},${R2(ti + .75)});`;
+            code += `tl.to('#${id}k1,#${id}k2',{opacity:${R2(.25 + .75 * heat)},duration:.4,immediateRender:false},${R2(ti + .3)});tl.fromTo('#${id}f',{scale:${R2(1 + .06 * i)}},{scale:${R2(1.06 + .06 * i)},duration:.3,ease:'back.out(3)',immediateRender:false},${R2(ti + .3)});`;
+            code += `tl.to('#${id}w',{scale:${R2(1 + .025 * (i + 1))},duration:.4,ease:'power2.out',immediateRender:false},${R2(ti + .3)});`;
+            if (i === 1) code += `tl.fromTo('#${id}sw',{opacity:0,y:-10},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ti + .4)});`;
+            sfx.push({ t: ti, k: 'pop' }, { t: ti + .25, k: 'scribble' }); });
+          const tl0 = TS.at(-1) + 1.2, laps = Math.max(1, Math.min(6, Math.floor(((end ? +end : OUT) - tl0) / 1.6)));
+          code += `tl.set('#${id}d',{opacity:1},${R2(tl0)});tl.fromTo('#${id}d',{rotation:0},{rotation:${360 * laps},duration:${R2(1.5 * laps)},ease:'none',immediateRender:false},${R2(tl0)});`;
+          code += `tl.to('#${id} [id^="${id}a"]',{strokeWidth:13,duration:.4,immediateRender:false},${R2(tl0)});`;
+          sfx.push({ t: tl0, k: 'whoosh' });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : tl0 + .3)});`;
+          out(); break; }
+        // shrink: storm cloud + imagined consequences grow; real = all sucked in, cloud shrinks, a small calm card stays (✓ realLabel)
+        case 'shrink': { const I = (b.items || []).map(x => typeof x === 'string' ? { text: x } : x); if (!I.length || I.length > 5 || !b.real) throw new Error(`${where}: shrink needs 1–5 items and real`);
+          const real = typeof b.real === 'string' ? { text: b.real } : b.real, ask = b.ask ? (typeof b.ask === 'string' ? { text: b.ask } : b.ask) : null;
+          const POS = [[-470, -150], [470, -130], [-500, 110], [500, 140], [0, 230]];
+          const cloud = `<svg viewBox="0 0 420 260" width="420" height="260"><g filter="${P}"><path d="M70 210 C10 210 10 130 72 128 C70 70 150 48 186 92 C210 30 320 36 330 108 C400 104 412 206 340 210Z" fill="#7d7f92" stroke="#3a2e28" stroke-width="7"/>
+              <path d="M168 214 l-24 44 l34 -14 l-18 40" fill="none" stroke="#f3c96b" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/></g></svg>`;
+          box(`<div class="st-zsk">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-zskw"><div class="st-zskc" id="${id}c">${cloud}<b>${esc(b.problem ?? 'la catastrophe')}</b></div>
+              ${I.map((x, i) => `<div class="st-zski" id="${id}i${i}" style="left:${710 + POS[i][0]}px;top:${280 + POS[i][1]}px">${esc(x.text)}</div>`).join('')}
+              ${ask ? `<div class="st-zska" id="${id}q">${esc(ask.text)}</div>` : ''}
+              <div class="st-zskr" id="${id}r">${real.icon ? iconSVG(ILLUS, real.icon, 120) : ''}<b>${esc(real.text)}</b>${b.realLabel ? `<span id="${id}rl">${esc(b.realLabel)}</span>` : ''}</div></div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-zski',{opacity:0,xPercent:-50,yPercent:-50},0);tl.set('#${id}c',{xPercent:-50,yPercent:-50,transformOrigin:'50% 50%'},0);tl.set('#${id}r',{opacity:0,xPercent:-50,yPercent:-50},0);`
+            + (ask ? `tl.set('#${id}q',{opacity:0,xPercent:-50},0);` : '') + (b.realLabel ? `tl.set('#${id}rl',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += drawCode(`#${id}c`, t + .1, cloud, .6);
+          const tr = Math.max(t + 1.2 + I.length * .6, tAt(real, t + 2 + I.length * 1.4));
+          let pv = t + .5; I.forEach((x, i) => { const ti = Math.min(tr - .6, Math.max(pv, tAt(x, t + .6 + i * 1.2))); pv = ti + .45;
+            code += `tl.fromTo('#${id}i${i}',{opacity:0,scale:.3,x:${-POS[i][0] * .6},y:${-POS[i][1] * .6}},{opacity:1,scale:1,x:0,y:0,duration:.45,ease:'back.out(1.8)',immediateRender:false},${R2(ti)});`;
+            code += `tl.to('#${id}c',{scale:${R2(1 + .08 * (i + 1))},duration:.4,ease:'back.out(2)',immediateRender:false},${R2(ti + .1)});`;
+            const rep = Math.max(1, Math.floor((tr - ti - .6) / .14));
+            code += `tl.to('#${id}i${i}',{rotation:${i % 2 ? 3 : -3},duration:.07,yoyo:true,repeat:${rep * 2 - 1},ease:'none',immediateRender:false},${R2(ti + .5)});`;
+            sfx.push({ t: ti, k: 'pop' }); });
+          if (ask) { const ta = Math.min(tr - .4, Math.max(pv, tAt(ask, tr - 1.2))); code += `tl.fromTo('#${id}q',{opacity:0,y:-30,rotation:-4},{opacity:1,y:0,rotation:-2,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(ta)});`; sfx.push({ t: ta, k: 'paper' }); }
+          I.forEach((x, i) => { code += `tl.to('#${id}i${i}',{x:${-POS[i][0]},y:${-POS[i][1]},scale:.1,opacity:0,rotation:0,duration:.5,ease:'power2.in',immediateRender:false},${R2(tr + i * .06)});`; });
+          code += `tl.to('#${id}c',{scale:.15,opacity:0,duration:.55,ease:'power2.in',immediateRender:false},${R2(tr + .35)});`;
+          code += `tl.fromTo('#${id}r',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.5,ease:'back.out(2)',immediateRender:false},${R2(tr + .85)});`;
+          if (real.icon) code += drawCode(`#${id}r`, tr + 1, iconSVG(ILLUS, real.icon, 120), .5);
+          sfx.push({ t: tr, k: 'whoosh' }, { t: tr + .85, k: 'pop' });
+          if (b.realLabel) { code += `tl.fromTo('#${id}rl',{opacity:0,scale:2.2,rotation:-16},{opacity:1,scale:1,rotation:-4,duration:.35,ease:'back.out(1.6)',immediateRender:false},${R2(tr + 1.6)});`; sfx.push({ t: tr + 1.6, k: 'stamp' }, { t: tr + 1.7, k: 'chime' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : tr + 2.2)});`;
+          out(); break; }
+        // load: boxes stack on a backpack that sinks; shareAt = boxes fly to helper slots, backpack springs back, bar goes green
+        case 'load': { const I = (b.items || []).map(x => typeof x === 'string' ? { text: x } : x), S = (b.share || []).map(x => typeof x === 'string' ? { text: x } : x);
+          if (I.length < 2 || I.length > 6 || S.length > 3 || (b.shareAt && !S.length)) throw new Error(`${where}: load needs 2–6 items and 1–3 share slots when shareAt is set`);
+          const COL = ['#f3c96b', '#e8907e', '#8fb3c9', '#a9c98f', '#d9b48a', '#c9b5dc'];
+          const bag = `<svg viewBox="0 0 260 260" width="260" height="260"><g filter="${P}"><path d="M70 60 q0 -40 60 -40 q60 0 60 40" fill="none" stroke="#3a2e28" stroke-width="10"/>
+              <rect x="40" y="52" width="180" height="196" rx="40" fill="#5b7398" stroke="#3a2e28" stroke-width="7"/><rect x="72" y="140" width="116" height="78" rx="16" fill="#6f88ad" stroke="#3a2e28" stroke-width="5"/>
+              <path d="M84 162 H176" stroke="#3a2e28" stroke-width="5"/><path d="M40 110 q90 22 180 0" fill="none" stroke="#3a2e28" stroke-width="5"/></g></svg>`;
+          box(`<div class="st-zld">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-zldw">
+              <div class="st-zldb" id="${id}b">${bag}</div>
+              ${I.map((x, i) => `<div class="st-zldx" id="${id}x${i}" style="bottom:${236 + i * 66}px;background:${COL[i % 6]}">${esc(x.text)}</div>`).join('')}
+              <div class="st-zldm"><span>${esc(b.meter ?? 'la charge')}</span><div><i id="${id}m"></i></div></div>
+              ${S.map((x, i) => `<div class="st-zlds" id="${id}s${i}" style="top:${60 + i * 170}px">${x.icon ? iconSVG(ILLUS, x.icon, 90) : ''}<b>${esc(x.text)}</b></div>`).join('')}
+              ${b.endText ? `<div class="st-zlde" id="${id}e">${esc(b.endText)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); code += `tl.set('#${id} .st-zldx',{opacity:0},0);tl.set('#${id} .st-zlds',{opacity:0},0);tl.set('#${id}b',{transformOrigin:'50% 100%'},0);tl.set('#${id}m',{scaleX:0,transformOrigin:'0% 50%',backgroundColor:'#e0a23a'},0);`
+            + (b.endText ? `tl.set('#${id}e',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += drawCode(`#${id}b`, t + .1, bag, .6);
+          const tsA = b.shareAt ? +R2(wordT(k, b.shareAt, where)) : null;
+          let pv = t + .5; I.forEach((x, i) => { const ti = Math.max(pv, tAt(x, t + .6 + i * 1.1)); pv = ti + .5; const f = (i + 1) / I.length;
+            code += `tl.fromTo('#${id}x${i}',{opacity:1,y:-520,rotation:${i % 2 ? 6 : -6}},{opacity:1,y:0,rotation:${i % 2 ? 1.5 : -1.5},duration:.45,ease:'bounce.out',immediateRender:false},${R2(ti)});`;
+            code += `tl.to('#${id}b',{scaleY:${R2(1 - .05 * (i + 1))},scaleX:${R2(1 + .03 * (i + 1))},duration:.25,ease:'power2.out',immediateRender:false},${R2(ti + .35)});`;
+            code += `tl.to('${I.slice(0, i + 1).map((_, j) => `#${id}x${j}`).join(',')}',{y:${13 * (i + 1)},duration:.25,ease:'power2.out',immediateRender:false},${R2(ti + .36)});`;
+            code += `tl.to('#${id}m',{scaleX:${R2(f)},backgroundColor:'${f > .7 ? '#c8443a' : '#e0a23a'}',duration:.35,immediateRender:false},${R2(ti + .35)});`;
+            sfx.push({ t: ti + .3, k: 'thud' }); });
+          if (tsA) { const ta = Math.max(pv + .3, tsA);
+            S.forEach((x, i) => { code += `tl.fromTo('#${id}s${i}',{opacity:0,x:60},{opacity:1,x:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(ta + i * .2)});`; if (x.icon) code += drawCode(`#${id}s${i}`, ta + i * .2 + .1, iconSVG(ILLUS, x.icon, 90), .5); });
+            const keep = I.length > S.length ? 1 : 0;
+            I.forEach((_, i) => { if (i < keep) return; const sl = (i - keep) % S.length, tf = ta + .8 + (i - keep) * .3;
+              code += `tl.to('#${id}x${i}',{x:725,y:${-248 + 170 * sl + 66 * i},scale:.55,rotation:0,opacity:0,duration:.55,ease:'power2.inOut',immediateRender:false},${R2(tf)});`;
+              code += `tl.fromTo('#${id}s${sl}',{scale:1},{scale:1.1,duration:.15,yoyo:true,repeat:1,ease:'sine.inOut',immediateRender:false},${R2(tf + .5)});`;
+              sfx.push({ t: tf, k: 'swish' }); });
+            const tb = ta + .9 + (I.length - keep) * .3;
+            code += `tl.to('#${id}b',{scaleY:1,scaleX:1,duration:.5,ease:'elastic.out(1,.5)',immediateRender:false},${R2(tb)});tl.to('#${id}x0',{y:0,duration:.5,ease:'elastic.out(1,.5)',immediateRender:false},${R2(tb)});`;
+            code += `tl.to('#${id}m',{scaleX:${R2(keep / I.length || .15)},backgroundColor:'#5f8a4a',duration:.5,immediateRender:false},${R2(tb)});`;
+            if (b.endText) { code += `tl.fromTo('#${id}e',{opacity:0,scale:2.2,rotation:-16},{opacity:1,scale:1,rotation:-4,duration:.35,ease:'back.out(1.6)',immediateRender:false},${R2(tb + .6)});`; sfx.push({ t: tb + .6, k: 'stamp' }, { t: tb + .7, k: 'chime' }); }
+            if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tb + 1.2)});`;
+          } else if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(pv + .4)});`;
+          out(); break; }
+        // ---------- neuroplasticité kit (2026-12-12, ep46 — how to rewire your brain) ----------
+        // pathway: two paths across a meadow from « départ » to « arrivée »: the old one deep and worn (top), the new one a faint dashed trail (bottom);
+        // each step (1–5) a token walks the new path and it gets wider / darker (×n), the old one fades a little (never erased); endText stamp
+        case 'pathway': { const SP = (b.steps || []).map(x => typeof x === 'string' ? { text: x } : x); if (!SP.length || SP.length > 5) throw new Error(`${where}: pathway needs 1–5 steps`);
+          const A = [[150, 300], [450, 120], [950, 120], [1250, 300]], B = [[150, 300], [450, 500], [950, 500], [1250, 300]];
+          const bz = (p, u) => [0, 1].map(j => Math.round((1 - u) ** 3 * p[0][j] + 3 * (1 - u) ** 2 * u * p[1][j] + 3 * (1 - u) * u * u * p[2][j] + u ** 3 * p[3][j]));
+          const dP = p => `M${p[0]} C${p[1]} ${p[2]} ${p[3]}`;
+          const tufts = [[300, 260], [560, 300], [820, 280], [1060, 250], [260, 430], [700, 400], [1100, 420], [420, 60], [980, 40], [640, 560], [200, 540], [1200, 520]];
+          box(`<div class="st-pw">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-pww"><svg viewBox="0 0 1400 600" width="1400" height="600"><g filter="${P}">
+              <rect x="20" y="10" width="1360" height="580" rx="40" fill="#cfe0b0"/>${tufts.map(([x, y]) => `<path d="M${x} ${y} l-8 -22 M${x + 8} ${y} l0 -26 M${x + 16} ${y} l8 -22" stroke="#7fa055" stroke-width="5" stroke-linecap="round"/>`).join('')}
+              <path id="${id}o" d="${dP(A)}" stroke="#b08a5c" stroke-width="46" fill="none" stroke-linecap="round"/><path id="${id}o2" d="${dP(A)}" stroke="#8a6a44" stroke-width="10" fill="none" stroke-dasharray="4 26" stroke-linecap="round"/>
+              <path id="${id}n" d="${dP(B)}" stroke="#c9a77c" stroke-width="8" fill="none" stroke-dasharray="14 18" stroke-linecap="round" opacity=".7"/>
+              <circle cx="150" cy="300" r="26" fill="#f3c96b" stroke="#3a2e28" stroke-width="5"/><circle cx="1250" cy="300" r="26" fill="#b8552a" stroke="#3a2e28" stroke-width="5"/></g></svg>
+              <div class="st-pwl o" id="${id}lo">${esc(b.old ?? 'le chemin habituel')}</div><div class="st-pwl n" id="${id}ln">${esc(b.new ?? 'un nouveau chemin')}</div>
+              <div class="st-pwk" id="${id}k">${iconSVG(ILLUS, b.icon ?? 'x:e-happy', 90)}</div><div class="st-pwc" id="${id}c"></div>
+              ${SP.map((s, i) => s.text ? `<div class="st-pwt" id="${id}t${i}">${esc(s.text)}</div>` : '').join('')}</div>
+            ${b.endText ? `<div class="st-gkv" id="${id}v">${esc(b.endText)}</div>` : ''}${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}k',{x:105,y:210,opacity:0},0);tl.set('#${id} .st-pwt',{opacity:0},0);tl.set('#${id}c',{opacity:0},0);` + (b.endText ? `tl.set('#${id}v',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += `tl.fromTo('#${id}k',{opacity:0},{opacity:1,duration:.3,immediateRender:false},${R2(t + .4)});` + drawCode(`#${id}k`, t + .4, iconSVG(ILLUS, b.icon ?? 'x:e-happy', 90), .5);
+          let pv = t + 1; SP.forEach((s, i) => { const ti = Math.max(pv, tAt(s, t + 1 + i * 2.2)); pv = ti + 2;
+            const kf = Array.from({ length: 8 }, (_, j) => { const [x, y] = bz(B, (j + 1) / 8); return `{x:${x - 45},y:${y - 90},duration:.2,ease:'none'}`; }).join(',');
+            code += `tl.set('#${id}k',{x:105,y:210},${R2(ti)});tl.to('#${id}k',{keyframes:[${kf}],immediateRender:false},${R2(ti)});`;
+            const w = 8 + 34 * (i + 1) / SP.length, last = i === SP.length - 1;
+            code += `tl.to('#${id}n',{attr:{'stroke-width':${R2(w)}},opacity:${R2(.7 + .3 * (i + 1) / SP.length)},stroke:'${last ? '#b08a5c' : '#c29a6a'}',duration:.6,ease:'power1.out',immediateRender:false},${R2(ti + 1.2)});`;
+            if (last) code += `tl.set('#${id}n',{attr:{'stroke-dasharray':'none'}},${R2(ti + 1.5)});`;
+            code += `tl.to('#${id}o,#${id}o2',{opacity:${R2(1 - .4 * (i + 1) / SP.length)},duration:.6,immediateRender:false},${R2(ti + 1.2)});`;
+            code += `(function(){const el=document.getElementById('${id}c');tl.call(()=>{el.textContent='×${i + 1}';},null,${R2(ti + 1.2)});})();tl.fromTo('#${id}c',{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},${R2(ti + 1.2)});`;
+            if (s.text) { if (i) code += SP.slice(0, i).map((p, j) => p.text ? `tl.to('#${id}t${j}',{opacity:0,duration:.25,immediateRender:false},${R2(ti)});` : '').join('');
+              code += `tl.fromTo('#${id}t${i}',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(ti + .3)});`; }
+            sfx.push(...Array.from({ length: 4 }, (_, j) => ({ t: ti + j * .4, k: 'tap' })), { t: ti + 1.2, k: 'rise' }); });
+          if (b.endText) { const tv = Math.max(pv, b.endAt ? +R2(wordT(k, b.endAt, where)) : pv); code += `tl.fromTo('#${id}v',{opacity:0,scale:2.2,rotation:-14},{opacity:1,scale:1,rotation:-6,duration:.3,ease:'power3.in',immediateRender:false},${R2(tv)});`; sfx.push({ t: tv + .25, k: 'stamp' }); pv = tv + .4; }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + .6)});`;
+          out(); break; }
+        // autopilot: a street map from `from` (left) to `to` (right); the planned new route is drawn dashed green on top; the token sets off
+        // (goAt), a « pilote automatique » badge lights up, a thought bubble shows what the mind is busy with (think), and the token takes
+        // the usual street straight to the `stop` (icon + label); oopsAt = stamp « Oups ! » there
+        case 'autopilot': {
+          const ST = { icon: 'k:croissant', label: 'la boulangerie', ...(b.stop || {}) };
+          const map = `<svg viewBox="0 0 1400 560" width="1400" height="560"><g filter="${P}"><rect x="20" y="10" width="1360" height="540" rx="30" fill="#efe6d2"/>
+              ${[[60, 70, 300, 140], [420, 70, 380, 140], [880, 70, 440, 140], [60, 390, 300, 130], [420, 390, 380, 130], [880, 390, 440, 130]].map(([x, y, w, h], i) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${['#e2d3b8', '#d9e3c6', '#e6d1c4'][i % 3]}"/>`).join('')}
+              <path d="M20 280 H1380 M20 30 H1380" stroke="#fffaf0" stroke-width="90"/><path d="M380 30 V550 M840 30 V550" stroke="#fffaf0" stroke-width="70"/>
+              <path d="M40 280 H1360" stroke="#d8c9ae" stroke-width="5" stroke-dasharray="26 22"/></g>
+              <path id="${id}p" d="M150 280 V40 H1250 V280" stroke="#5f8a4a" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1"/>
+              <path id="${id}h" d="M150 280 H700" stroke="#c8553d" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1"/>
+              <g filter="${P}"><circle cx="150" cy="280" r="24" fill="#f3c96b" stroke="#3a2e28" stroke-width="5"/><circle cx="1250" cy="280" r="24" fill="#5b7398" stroke="#3a2e28" stroke-width="5"/></g></svg>`;
+          box(`<div class="st-ap">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-apw">${map}
+              <div class="st-apf" style="left:150px;top:330px">${esc(b.from ?? 'départ')}</div><div class="st-apf" style="left:1250px;top:330px">${esc(b.to ?? 'chez moi')}</div>
+              <div class="st-apn" id="${id}n">${esc(b.planned ?? 'le nouveau chemin')}</div>
+              <div class="st-aps" id="${id}s">${iconSVG(ILLUS, ST.icon, 150)}<b>${esc(ST.label)}</b></div>
+              <div class="st-apk" id="${id}k">${iconSVG(ILLUS, b.icon ?? 'x:e-neutral', 80)}</div>
+              ${b.think ? `<div class="st-apt" id="${id}t">${esc(b.think)}</div>` : ''}
+              <div class="st-apb" id="${id}b">${esc(b.badge ?? 'pilote automatique')}</div>
+              <div class="st-apo" id="${id}o">${esc(b.oopsText ?? 'Oups !')}</div></div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}k',{x:110,y:200},0);tl.set('#${id} .st-apn,#${id}s,#${id}b,#${id}o${b.think ? `,#${id}t` : ''}',{opacity:0},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += drawCode(`#${id}s`, t + .3, iconSVG(ILLUS, ST.icon, 150), .6) + drawCode(`#${id}k`, t + .2, iconSVG(ILLUS, b.icon ?? 'x:e-neutral', 80), .5);
+          code += `tl.to('#${id}s',{opacity:1,duration:.3,immediateRender:false},${R2(t + .3)});tl.to('#${id}p',{strokeDashoffset:0,duration:1.1,ease:'power1.inOut',immediateRender:false},${R2(t + .5)});tl.fromTo('#${id}n',{opacity:0,y:-10},{opacity:1,y:0,duration:.35,immediateRender:false},${R2(t + 1.2)});`;
+          sfx.push({ t: t + .5, k: 'scribble' }, { t: t + 1.2, k: 'pop' });
+          const go = Math.max(t + 1.8, b.goAt ? +R2(wordT(k, b.goAt, where)) : t + 1.8);
+          code += `tl.fromTo('#${id}b',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(go)});tl.fromTo('#${id}b',{boxShadow:'0 0 0 0 rgba(243,201,107,.9)'},{boxShadow:'0 0 0 18px rgba(243,201,107,0)',duration:.8,repeat:3,ease:'power1.out',immediateRender:false},${R2(go + .3)});`;
+          const oops = Math.max(go + 2.6, b.oopsAt ? +R2(wordT(k, b.oopsAt, where)) : go + 2.8), walkD = Math.max(1.6, oops - go - .5);
+          code += `tl.to('#${id}k',{x:610,duration:${R2(walkD)},ease:'none',immediateRender:false},${R2(go + .3)});tl.to('#${id}h',{strokeDashoffset:0,duration:${R2(walkD)},ease:'none',immediateRender:false},${R2(go + .3)});`;
+          sfx.push({ t: go, k: 'pop' }, ...Array.from({ length: Math.floor(walkD / .45) }, (_, j) => ({ t: go + .3 + j * .45, k: 'tap' })));
+          if (b.think) { const tt = Math.max(go + .4, b.thinkAt ? +R2(wordT(k, b.thinkAt, where)) : go + .6); code += `tl.fromTo('#${id}t',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tt)});tl.to('#${id}t',{x:${R2(Math.min(460, 460 * (oops - tt) / walkD))},duration:${R2(Math.max(.5, go + .3 + walkD - tt))},ease:'none',immediateRender:false},${R2(tt)});`; sfx.push({ t: tt, k: 'pop' }); }
+          code += `tl.fromTo('#${id}s',{scale:1},{scale:1.18,duration:.18,yoyo:true,repeat:3,ease:'sine.inOut',immediateRender:false},${R2(oops)});tl.fromTo('#${id}o',{opacity:0,scale:2.2,rotation:-16},{opacity:1,scale:1,rotation:-8,duration:.3,ease:'power3.in',immediateRender:false},${R2(oops)});`;
+          sfx.push({ t: oops + .25, k: 'stamp' });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : oops + .8)});`;
+          out(); break; }
+        // inflate: « une supposition » — left a solid card « un fait » (fact); right a balloon with the guess; each step (0–3) it inflates bigger;
+        // certAt = its tag turns into « une certitude ? » (red, shaking); popAt = a pin pops it (burst) and a small calm card popText takes its place
+        case 'inflate': { const SP = (b.steps || []).map(x => typeof x === 'string' ? {} : x); if (SP.length > 3 || !b.fact || !b.guess) throw new Error(`${where}: inflate needs fact, guess and 0–3 steps`);
+          const bal = `<svg viewBox="0 0 400 460" width="400" height="460"><g filter="${P}"><path d="M200 380 C190 410 214 430 200 460" stroke="#3a2e28" stroke-width="4" fill="none"/><path d="M188 384 L212 384 L200 368Z" fill="#c8553d" stroke="#3a2e28" stroke-width="4"/>
+              <ellipse cx="200" cy="200" rx="170" ry="172" fill="#e8907e" stroke="#3a2e28" stroke-width="6"/><path d="M110 120 Q130 80 175 66" stroke="#fffaf0" stroke-width="14" fill="none" stroke-linecap="round" opacity=".8"/></g></svg>`;
+          const pin = `<svg viewBox="0 0 160 60" width="160" height="60"><g filter="${P}"><path d="M10 30 H120" stroke="#8a8f96" stroke-width="6" stroke-linecap="round"/><circle cx="132" cy="30" r="22" fill="#c8553d" stroke="#3a2e28" stroke-width="5"/></g></svg>`;
+          box(`<div class="st-if">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-ifw">
+              <div class="st-iff" id="${id}f"><span class="tag">${esc(b.factHead ?? 'un fait')}</span><b>${esc(b.fact)}</b><i>✓</i></div>
+              <div class="st-ifb" id="${id}b">${bal}<div class="st-ifg">${esc(b.guess)}</div></div>
+              <div class="st-ift" id="${id}h"><span>${esc(b.guessHead ?? 'une supposition')}</span><span class="c" id="${id}c">${esc(b.certText ?? 'une certitude ?!')}</span></div>
+              ${b.popAt ? `<div class="st-ifp" id="${id}p">${pin}</div><div class="st-ifx" id="${id}x">${Array.from({ length: 8 }, (_, i) => `<i style="transform:rotate(${i * 45}deg)"></i>`).join('')}</div><div class="st-ifq" id="${id}q">${esc(b.popText ?? 'Je ne sais pas encore.')}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}f,#${id}b,#${id}h,#${id}c',{opacity:0},0);tl.set('#${id}b',{scale:.55,transformOrigin:'50% 85%'},0);` + (b.popAt ? `tl.set('#${id}p,#${id}x,#${id}q',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += `tl.fromTo('#${id}f',{opacity:0,x:-40},{opacity:1,x:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(t + .2)});`;
+          const tg = tAt(b.guessAt || {}, t + 1.2) ; const tb = Math.max(t + .8, tg);
+          code += `tl.to('#${id}b,#${id}h',{opacity:1,duration:.3,immediateRender:false},${R2(tb)});tl.fromTo('#${id}b',{scale:.3},{scale:.55,duration:.5,ease:'back.out(2)',immediateRender:false},${R2(tb)});`;
+          sfx.push({ t: t + .2, k: 'swish' }, { t: tb, k: 'pop' });
+          let pv = tb + .8, sc = .55; SP.forEach((s, i) => { const ti = Math.max(pv, tAt(s, tb + 1 + i * 1.4)); pv = ti + .8; sc = .55 + .45 * (i + 1) / Math.max(1, SP.length);
+            code += `tl.to('#${id}b',{scale:${R2(sc)},duration:.5,ease:'back.out(1.6)',immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'rise' }); });
+          if (b.certAt) { const tc = Math.max(pv, +R2(wordT(k, b.certAt, where))); pv = tc + .8;
+            code += `tl.to('#${id}c',{opacity:1,duration:.25,immediateRender:false},${R2(tc)});tl.to('#${id}b',{scale:${R2(Math.max(sc, 1) + .08)},duration:.3,immediateRender:false},${R2(tc)});tl.fromTo('#${id}b',{rotation:-2},{rotation:2,duration:.08,yoyo:true,repeat:9,ease:'none',immediateRender:false},${R2(tc + .3)});`;
+            sfx.push({ t: tc, k: 'buzz' }); }
+          if (b.popAt) { const tp = Math.max(pv + .4, +R2(wordT(k, b.popAt, where)));
+            code += `tl.fromTo('#${id}p',{opacity:0,x:-260},{opacity:1,x:0,duration:.45,ease:'power2.in',immediateRender:false},${R2(tp - .45)});`
+              + `tl.to('#${id}b',{scale:${R2(Math.max(sc, 1) + .35)},opacity:0,duration:.14,immediateRender:false},${R2(tp)});tl.to('#${id}h,#${id}p',{opacity:0,duration:.2,immediateRender:false},${R2(tp)});`
+              + `tl.fromTo('#${id}x',{opacity:1,scale:.4},{opacity:0,scale:1.6,duration:.45,ease:'power2.out',immediateRender:false},${R2(tp)});tl.fromTo('#${id}q',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tp + .35)});`;
+            sfx.push({ t: tp, k: 'thud' }, { t: tp + .35, k: 'pop' }); pv = tp + 1; }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + .3)});`;
+          out(); break; }
+        // boxed: « se mettre dans une case » — a cardboard box with a sticker `label` on the front, the token (face) squeezed inside, peeking;
+        // shakes (0–3) = it rattles; openAt = the flaps fall open, the token pops up smiling and `others` (0–4) tags appear around: everything else it is
+        case 'boxed': { const OT = (b.others || []).map(x => typeof x === 'string' ? { text: x } : x); if (OT.length > 4 || !b.label) throw new Error(`${where}: boxed needs label and 0–4 others`);
+          const SH = (b.shakes || []).map(x => typeof x === 'string' ? {} : x);
+          const boxSvg = `<svg viewBox="0 0 420 360" width="420" height="360"><g filter="${P}">
+              <path id="${id}fl" d="M40 110 L10 40 L140 70 L150 110Z" fill="#d4a86a" stroke="#3a2e28" stroke-width="5"/><path id="${id}fr" d="M380 110 L410 40 L280 70 L270 110Z" fill="#d4a86a" stroke="#3a2e28" stroke-width="5"/>
+              <rect x="40" y="110" width="340" height="240" fill="#c9965f" stroke="#3a2e28" stroke-width="6"/><path d="M40 110 L80 90 H340 L380 110" fill="#a87542" stroke="#3a2e28" stroke-width="5"/>
+              <path d="M210 110 V350" stroke="#a87542" stroke-width="4" opacity=".6"/><path d="M60 330 l30 -20 M330 330 l-24 -16" stroke="#a87542" stroke-width="4"/></g></svg>`;
+          const f0 = b.face ?? 'x:e-worried', f1 = b.faceAfter ?? 'x:e-happy';
+          const POS = [[-360, -150], [360, -150], [-380, 110], [380, 110]];
+          box(`<div class="st-bx">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-bxw">
+              <div class="st-bxk" id="${id}k"><div id="${id}k0">${iconSVG(ILLUS, f0, 150)}</div><div class="st-bxk1" id="${id}k1">${iconSVG(ILLUS, f1, 150)}</div></div>
+              <div class="st-bxb" id="${id}b">${boxSvg}<div class="st-bxs" id="${id}s">${esc(b.label)}</div></div>
+              ${OT.map((o, i) => `<div class="st-bxo" id="${id}o${i}" style="left:${710 + POS[i][0]}px;top:${300 + POS[i][1]}px">${esc(o.text)}</div>`).join('')}</div>
+            ${b.endText ? `<div class="st-gkv" id="${id}v">${esc(b.endText)}</div>` : ''}${b.label2 ? `<div class="st-talb" id="${id}l">${esc(b.label2)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}k1,#${id} .st-bxo',{opacity:0},0);tl.set('#${id} .st-bxo',{xPercent:-50,yPercent:-50},0);tl.set('#${id}k',{y:110},0);tl.set('#${id}b',{transformOrigin:'50% 100%'},0);tl.set('#${id}fl',{svgOrigin:'40 110'},0);tl.set('#${id}fr',{svgOrigin:'380 110'},0);tl.set('#${id}s',{opacity:0},0);` + (b.endText ? `tl.set('#${id}v',{opacity:0},0);` : '') + (b.label2 ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += drawCode(`#${id}k0`, t + .2, iconSVG(ILLUS, f0, 150), .5) + `tl.fromTo('#${id}s',{opacity:0,scale:2,rotation:-12},{opacity:1,scale:1,rotation:-4,duration:.3,ease:'power3.in',immediateRender:false},${R2(t + .7)});`;
+          sfx.push({ t: t + .95, k: 'stamp' });
+          let pv = t + 1.4; SH.forEach((s, i) => { const ti = Math.max(pv, tAt(s, t + 1.6 + i * 1.3)); pv = ti + 1;
+            code += `tl.fromTo('#${id}b',{rotation:-3},{rotation:3,duration:.07,yoyo:true,repeat:7,ease:'none',immediateRender:false},${R2(ti)});tl.fromTo('#${id}k',{y:110},{y:80,duration:.15,yoyo:true,repeat:1,immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'thud' }); });
+          const to = Math.max(pv, b.openAt ? +R2(wordT(k, b.openAt, where)) : pv + .5);
+          code += `tl.to('#${id}fl',{rotation:-120,duration:.4,ease:'back.out(1.4)',immediateRender:false},${R2(to)});tl.to('#${id}fr',{rotation:120,duration:.4,ease:'back.out(1.4)',immediateRender:false},${R2(to)});`
+            + `tl.to('#${id}k',{y:-150,duration:.5,ease:'back.out(2)',immediateRender:false},${R2(to + .2)});tl.to('#${id}k0',{opacity:0,duration:.2,immediateRender:false},${R2(to + .4)});tl.to('#${id}k1',{opacity:1,duration:.2,immediateRender:false},${R2(to + .4)});`
+            + drawCode(`#${id}k1`, to + .4, iconSVG(ILLUS, f1, 150), .4) + `tl.to('#${id}s',{opacity:.45,rotation:12,y:40,duration:.4,immediateRender:false},${R2(to + .2)});`;
+          sfx.push({ t: to, k: 'flip' }, { t: to + .2, k: 'rise' });
+          pv = to + .9; OT.forEach((o, i) => { const ti = Math.max(pv, tAt(o, to + .9 + i * 1)); pv = ti + .5;
+            code += `tl.fromTo('#${id}o${i}',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.35,ease:'back.out(2.2)',immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'pop' }); });
+          if (b.endText) { const tv = Math.max(pv, b.endAt ? +R2(wordT(k, b.endAt, where)) : pv + .2); code += `tl.fromTo('#${id}v',{opacity:0,scale:2.2,rotation:-14},{opacity:1,scale:1,rotation:-6,duration:.3,ease:'power3.in',immediateRender:false},${R2(tv)});`; sfx.push({ t: tv + .25, k: 'stamp' }); }
+          if (b.label2) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + .6)});`;
+          out(); break; }
+        // keys: practising the piano — a keyboard (10 white keys) and a melody `seq` of key indexes; each rep (1–4) plays it fast, the note at
+        // `wrongAt` lands on the wrong key (red ✗, buzz) and the counter shows ×n; slowAt = metronome « ralentir » + the melody slowly, right key green ✓
+        case 'keys': { const RP = (b.reps || []).map(x => typeof x === 'string' ? {} : x); if (!RP.length || RP.length > 4) throw new Error(`${where}: keys needs 1–4 reps`);
+          const SQ = b.seq ?? [0, 2, 4, 5, 4, 2], WA = b.wrongAt ?? 3, WK = b.wrongKey ?? Math.min(9, SQ[WA] + 1), KW = 100;
+          const kb = `<svg viewBox="0 0 1004 300" width="1004" height="300"><g filter="${P}"><rect x="0" y="0" width="1004" height="300" rx="18" fill="#3a2e28"/>
+              ${Array.from({ length: 10 }, (_, i) => `<rect id="${id}w${i}" x="${2 + i * KW}" y="40" width="${KW - 4}" height="250" rx="8" fill="#fffaf0" stroke="#3a2e28" stroke-width="3"/>`).join('')}
+              ${[0, 1, 3, 4, 5, 7, 8].map(i => `<rect x="${2 + i * KW + 66}" y="40" width="60" height="150" rx="6" fill="#2a211c"/>`).join('')}
+              <rect x="0" y="0" width="1004" height="44" rx="12" fill="#7a5434"/></g></svg>`;
+          box(`<div class="st-pn">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-pnw"><div class="st-pnk" id="${id}kb">${kb}</div>
+              <div class="st-pnc" id="${id}c"></div><div class="st-pnx" id="${id}x">✗</div><div class="st-pnv" id="${id}v">✓</div>
+              ${b.slowAt ? `<div class="st-pns" id="${id}s"><svg viewBox="0 0 120 150" width="96" height="120"><g filter="${P}"><path d="M30 140 L50 20 H70 L90 140Z" fill="#b8552a" stroke="#3a2e28" stroke-width="5"/><path id="${id}m" d="M60 120 L60 36" stroke="#3a2e28" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="120" r="7" fill="#3a2e28"/></g></svg><b>${esc(b.slowText ?? 'ralentir…')}</b></div>` : ''}</div>
+            ${b.endText ? `<div class="st-gkv" id="${id}e">${esc(b.endText)}</div>` : ''}${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          const kx = i => 2 + i * KW + KW / 2;
+          popIn(); code += `tl.set('#${id}c,#${id}x,#${id}v',{opacity:0},0);` + (b.slowAt ? `tl.set('#${id}s',{opacity:0},0);tl.set('#${id}m',{svgOrigin:'60 120'},0);` : '') + (b.endText ? `tl.set('#${id}e',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          const press = (key, tt, col, dur) => `tl.to('#${id}w${key}',{attr:{fill:'${col}'},y:6,duration:.05,immediateRender:false},${R2(tt)});tl.to('#${id}w${key}',{attr:{fill:'#fffaf0'},y:0,duration:.12,immediateRender:false},${R2(tt + dur)});`;
+          let pv = t + .5; RP.forEach((r, i) => { const ti = Math.max(pv, tAt(r, t + .6 + i * 2.4)); const step = .26;
+            SQ.forEach((key, j) => { const tt = ti + j * step, wrong = j === WA; code += press(wrong ? WK : key, tt, wrong ? '#e8907e' : '#f3c96b', .18); sfx.push({ t: tt, k: wrong ? 'buzz' : 'tick' }); });
+            const tw = ti + WA * step; code += `tl.set('#${id}x',{left:${kx(WK)}},0);tl.fromTo('#${id}x',{opacity:0,scale:2},{opacity:1,scale:1,duration:.2,immediateRender:false},${R2(tw)});tl.to('#${id}x',{opacity:0,duration:.3,immediateRender:false},${R2(tw + .7)});`;
+            code += `(function(){const el=document.getElementById('${id}c');tl.call(()=>{el.textContent='×${i + 1}';},null,${R2(ti)});})();tl.fromTo('#${id}c',{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},${R2(ti)});`;
+            pv = ti + SQ.length * step + .6; });
+          if (b.slowAt) { const ts = Math.max(pv, +R2(wordT(k, b.slowAt, where))), step = .62;
+            code += `tl.fromTo('#${id}s',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(ts)});tl.to('#${id}c',{opacity:0,duration:.25,immediateRender:false},${R2(ts)});`
+              + `tl.fromTo('#${id}m',{rotation:-24},{rotation:24,duration:${step},yoyo:true,repeat:${SQ.length + 1},ease:'sine.inOut',immediateRender:false},${R2(ts + .3)});`;
+            SQ.forEach((key, j) => { const tt = ts + .6 + j * step, ok = j === WA; code += press(key, tt, ok ? '#a8d08d' : '#f3c96b', ok ? .45 : .3); sfx.push({ t: tt, k: ok ? 'ding' : 'tick' });
+              if (ok) code += `tl.set('#${id}v',{left:${kx(key)}},0);tl.fromTo('#${id}v',{opacity:0,scale:2},{opacity:1,scale:1,duration:.25,ease:'back.out(2)',immediateRender:false},${R2(tt)});`; });
+            pv = ts + .6 + SQ.length * step + .3; }
+          if (b.endText) { const tv = Math.max(pv, b.endAt ? +R2(wordT(k, b.endAt, where)) : pv); code += `tl.fromTo('#${id}e',{opacity:0,scale:2.2,rotation:-14},{opacity:1,scale:1,rotation:-6,duration:.3,ease:'power3.in',immediateRender:false},${R2(tv)});`; sfx.push({ t: tv + .25, k: 'stamp' }); pv = tv + .4; }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + .5)});`;
+          out(); break; }
         // ---------- argent kit (2026-12-05, ep38 — save money or enjoy now) ----------
         // bank: a banking app on a phone — big balance on top; steps (1–5) = rows slide into the list (icon, text, +/− amount or a mark);
         // each amount makes the balance count to its new value (green flash for money in, red for money out) + coin / tap
@@ -3593,7 +3874,7 @@ export function buildStories(list, ctx) {
     .st-qtn{position:absolute;right:-60px;bottom:-40px;width:330px;padding:26px 22px;background:#f6e3a6;border:3px solid #3a2e28;font:700 46px Caveat,cursive;color:#3a2e28;text-align:center;line-height:1.05;box-shadow:0 8px 0 rgba(58,46,40,.15)}
     .st-qrw{position:relative;width:1200px;height:470px;background:#2f2a33;border:6px solid #3a2e28;border-radius:22px;box-sizing:border-box;box-shadow:0 10px 0 rgba(58,46,40,.18)}
     .st-qrs{position:absolute;left:0;right:0;top:0;bottom:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-    .st-qrq{padding:18px 44px;background:#fffaf0;border:5px solid #3a2e28;border-radius:36px;font:900 72px Nunito;color:#3a2e28;white-space:nowrap;display:flex;align-items:baseline;gap:.45em} .st-qrq span{display:inline-block}
+    .st-qrq{padding:18px 44px;background:#fffaf0;border:5px solid #3a2e28;border-radius:36px;font:900 72px Nunito;color:#3a2e28;white-space:nowrap;display:flex;align-items:baseline;gap:.6em} .st-qrq span{display:inline-block}
     .st-qrn{font:700 40px Caveat,cursive;color:#f6e3a6;white-space:nowrap}
     .st-qrc{position:absolute;left:30px;right:30px;bottom:24px;height:54px;display:flex;align-items:center;gap:22px}
     .st-qrt{flex:1;height:14px;border-radius:7px;background:#5e5866;overflow:hidden} .st-qrt div{height:100%;background:#d9774b}
@@ -3923,7 +4204,73 @@ export function buildStories(list, ctx) {
     .st-bjt b{font:900 52px Nunito;color:#3a2e28;line-height:1.2}
     .st-bjt i{position:absolute;left:-14px;right:-14px;top:52%;height:8px;margin-top:-4px;background:#c8553d;border-radius:4px}
     .st-bjc em{font:700 64px Caveat;font-style:normal;color:#3f6a36;line-height:1.15}
-    .st-bjc span{position:absolute;right:-26px;bottom:-26px;width:64px;height:64px;border-radius:50%;background:#5f8a4a;color:#fffaf0;font:900 40px Nunito;display:flex;align-items:center;justify-content:center;border:4px solid #3a2e28}`
+    .st-bjc span{position:absolute;right:-26px;bottom:-26px;width:64px;height:64px;border-radius:50%;background:#5f8a4a;color:#fffaf0;font:900 40px Nunito;display:flex;align-items:center;justify-content:center;border:4px solid #3a2e28}
+    .st-zsp,.st-zsk,.st-zld{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .st-zsp h3,.st-zsk h3,.st-zld h3{margin:0;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
+    .st-zspw{position:relative;width:1300px;height:570px}
+    .st-zspv{position:absolute;left:0;top:0}
+    .st-zspc{position:absolute;padding:14px 24px;background:#fffaf0;border:4px solid #3a2e28;border-radius:16px;box-shadow:6px 8px 0 rgba(58,46,40,.15);font:800 34px/1.2 Nunito;color:#3a2e28;text-align:center;white-space:nowrap}
+    .st-zskw{position:relative;width:1420px;height:600px}
+    .st-zskc{position:absolute;left:710px;top:280px;width:420px;display:flex;flex-direction:column;align-items:center}
+    .st-zskc b{margin-top:-6px;padding:6px 22px;background:#3a2e28;color:#fffaf0;border-radius:12px;font:800 38px Nunito;white-space:nowrap}
+    .st-zski{position:absolute;padding:14px 26px;background:#fde3cf;border:4px solid #c8443a;border-radius:30px 8px 30px 8px;font:800 36px Nunito;color:#8a2f2a;white-space:nowrap;box-shadow:5px 6px 0 rgba(58,46,40,.15)}
+    .st-zska{position:absolute;left:710px;top:18px;padding:14px 30px;background:#f6e3a6;border:3px solid #3a2e28;border-radius:6px;font:800 40px Nunito;color:#3a2e28;white-space:nowrap;box-shadow:6px 8px 0 rgba(58,46,40,.15)}
+    .st-zskr{position:absolute;left:710px;top:300px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 46px 30px;background:#fffaf0;border:5px solid #5f8a4a;border-radius:18px;box-shadow:8px 10px 0 rgba(58,46,40,.15)}
+    .st-zskr b{font:900 56px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-zskr span{position:absolute;right:-60px;bottom:-34px;padding:8px 22px;border:5px solid #5f8a4a;border-radius:12px;background:#e6f0dc;font:900 34px Nunito;color:#3f6a36;white-space:nowrap}
+    .st-zldw{position:relative;width:1300px;height:640px}
+    .st-zldb{position:absolute;left:250px;bottom:0;width:260px;height:260px}
+    .st-zldx{position:absolute;left:380px;margin-left:-170px;width:340px;box-sizing:border-box;padding:10px 14px;border:4px solid #3a2e28;border-radius:8px;font:800 30px Nunito;color:#3a2e28;text-align:center;white-space:nowrap;box-shadow:4px 5px 0 rgba(58,46,40,.18)}
+    .st-zldm{position:absolute;left:30px;top:20px;display:flex;align-items:center;gap:16px;font:800 32px Nunito;color:#3a2e28}
+    .st-zldm div{width:240px;height:30px;border:4px solid #3a2e28;border-radius:16px;background:#fffaf0;overflow:hidden} .st-zldm i{display:block;width:100%;height:100%}
+    .st-zlds{position:absolute;left:940px;width:330px;height:140px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:10px 20px;background:#fffaf0;border:4px dashed #5f8a4a;border-radius:18px}
+    .st-zlds b{font:800 36px Nunito;color:#3f6a36;white-space:nowrap}
+    .st-zlde{position:absolute;left:600px;top:20px;padding:10px 26px;border:5px solid #5f8a4a;border-radius:12px;background:#e6f0dc;font:900 38px Nunito;color:#3f6a36;white-space:nowrap}
+    /* neuroplasticité kit (ep46) */
+    .st-pw,.st-ap,.st-if,.st-bx,.st-pn{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .st-pw h3,.st-ap h3,.st-if h3,.st-bx h3,.st-pn h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
+    .st-pww{position:relative;width:1400px;height:600px}
+    .st-pwl{position:absolute;left:700px;transform:translateX(-50%);padding:6px 22px;background:#fffaf0;border:3px solid #3a2e28;border-radius:12px;font:800 34px Nunito;white-space:nowrap}
+    .st-pwl.o{top:30px;color:#8a6a44} .st-pwl.n{top:520px;color:#4f7a4b}
+    .st-pwk{position:absolute;left:0;top:0;width:90px}
+    .st-pwc{position:absolute;right:40px;top:40px;font:900 72px Nunito;color:#b8552a}
+    .st-pwt{position:absolute;left:700px;top:260px;transform:translateX(-50%);font:700 50px Caveat;color:#3f6a36;white-space:nowrap}
+    .st-apw{position:relative;width:1400px;height:560px}
+    .st-apf{position:absolute;transform:translateX(-50%);padding:4px 16px;background:#fffaf0;border:3px solid #3a2e28;border-radius:10px;font:800 30px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-apn{position:absolute;left:700px;top:56px;transform:translateX(-50%);font:700 44px Caveat;color:#3f6a36;white-space:nowrap}
+    .st-aps{position:absolute;left:700px;top:330px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+    .st-aps b{font:800 30px Nunito;color:#3a2e28;white-space:nowrap;background:#f6e3a6;border:3px solid #3a2e28;border-radius:10px;padding:2px 14px}
+    .st-apk{position:absolute;left:0;top:0;width:80px}
+    .st-apt{position:absolute;left:120px;top:120px;padding:12px 22px;background:#fffaf0;border:3px solid #3a2e28;border-radius:30px;font:700 34px Caveat;color:#5b7398;white-space:nowrap}
+    .st-apb{position:absolute;left:30px;top:-10px;padding:8px 22px;background:#f3c96b;border:4px solid #3a2e28;border-radius:30px;font:900 32px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-apo{position:absolute;left:820px;top:380px;padding:4px 22px;border:6px solid #c8553d;border-radius:14px;font:900 54px Nunito;color:#c8553d;background:rgba(255,250,240,.9);white-space:nowrap}
+    .st-ifw{position:relative;width:1400px;height:560px}
+    .st-iff{position:absolute;left:30px;top:150px;width:480px;box-sizing:border-box;padding:30px 34px;background:#fffaf0;border:4px solid #3a2e28;border-radius:14px;box-shadow:8px 10px 0 rgba(58,46,40,.15);display:flex;flex-direction:column;gap:14px}
+    .st-iff .tag{align-self:flex-start;font:800 24px Nunito;letter-spacing:.08em;text-transform:uppercase;background:#d5e6c4;padding:4px 14px;border-radius:20px;color:#3a2e28}
+    .st-iff b{font:800 42px/1.25 Nunito;color:#3a2e28}
+    .st-iff i{position:absolute;right:-24px;top:-24px;width:60px;height:60px;border-radius:50%;background:#5f8a4a;color:#fffaf0;font:900 36px/60px Nunito;text-align:center;font-style:normal;border:4px solid #3a2e28}
+    .st-ifb{position:absolute;left:800px;top:40px;width:400px;height:460px}
+    .st-ifg{position:absolute;left:40px;right:40px;top:120px;text-align:center;font:800 40px/1.2 Nunito;color:#3a2e28}
+    .st-ift{position:absolute;left:1000px;top:-20px;transform:translateX(-50%)}
+    .st-ift span{display:block;padding:6px 22px;background:#f6e3a6;border:3px solid #3a2e28;border-radius:12px;font:800 34px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-ift span.c{position:absolute;left:0;top:0;background:#c8553d;color:#fffaf0}
+    .st-ifp{position:absolute;left:560px;top:170px}
+    .st-ifx{position:absolute;left:1000px;top:230px;width:0;height:0}
+    .st-ifx i{position:absolute;left:-6px;top:-200px;width:12px;height:70px;border-radius:6px;background:#e8907e;transform-origin:6px 200px}
+    .st-ifq{position:absolute;left:1000px;top:200px;transform:translateX(-50%);padding:24px 34px;background:#fffaf0;border:4px dashed #5b7398;border-radius:16px;font:700 54px Caveat;color:#2f4d7a;white-space:nowrap}
+    .st-bxw{position:relative;width:1420px;height:600px}
+    .st-bxb{position:absolute;left:500px;top:220px;width:420px;height:360px}
+    .st-bxk{position:absolute;left:635px;top:150px;width:150px}
+    .st-bxk1{position:absolute;left:0;top:0}
+    .st-bxs{position:absolute;left:50%;top:190px;transform:translateX(-50%) rotate(-4deg);padding:8px 24px;background:#fffaf0;border:4px solid #3a2e28;border-radius:8px;font:900 40px Nunito;color:#c8553d;white-space:nowrap}
+    .st-bxo{position:absolute;padding:12px 26px;background:#d5e6c4;border:3px solid #3a2e28;border-radius:30px;font:800 34px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-pnw{position:relative;width:1300px;height:420px}
+    .st-pnk{position:absolute;left:148px;top:100px}
+    .st-pnc{position:absolute;right:0;top:0;font:900 80px Nunito;color:#b8552a}
+    .st-pnx,.st-pnv{position:absolute;top:20px;margin-left:148px;width:72px;height:72px;transform:translateX(-50%);border-radius:50%;border:4px solid #3a2e28;color:#fffaf0;font:900 44px/64px Nunito;text-align:center}
+    .st-pnx{background:#c8553d} .st-pnv{background:#5f8a4a}
+    .st-pns{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px}
+    .st-pns b{font:700 52px Caveat;color:#2f4d7a;white-space:nowrap}`
   return { html, css, js, sfx, wins };
 }
 function faceCode(C, face, t) {

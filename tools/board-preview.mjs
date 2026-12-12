@@ -46,6 +46,11 @@ const SAMPLES = {
   family: { word: 'heureux', tag: 'adjectif', root: 'heur', items: [['nom', 'le bonheur', 'happiness'], ['adverbe', 'heureusement', 'luckily'], ['contraire', 'malheureux', 'unhappy']], note: 'Même racine : « heur » = la chance' },
   dodont: { title: 'Bien dormir', do: ['se coucher tôt', 'lire un livre', 'boire une tisane'], dont: ['regarder son téléphone', 'boire du café le soir'] },
   fact: { text: 'En France, il y a plus de mille fromages différents. Le général de Gaulle en parlait déjà !', number: '1 000', numberLabel: 'fromages différents', icon: 'repas', en: 'In France there are over a thousand different cheeses.' },
+  connect: { title: 'Un connecteur : pourtant', left: 'Il pleuvait,', conn: 'pourtant', right: 'je suis allé me promener.', sense: '= mais, malgré ça (contraste)', en: 'It was raining, yet I went for a walk.', more: ['Je connais beaucoup de mots, *pourtant* j’ai du mal à parler.'] },
+  starter: { title: 'À vous !', starters: ['Jusqu’à présent, je pensais que…', 'Maintenant, je me demande si…'], examples: [['je n’avais aucun sens de l’orientation.', 'j’avais besoin de pratiquer.'], ['j’étais nul en français.', 'je manque surtout d’expérience.']] },
+  sort: { title: 'Ce que je sais / ce que j’imagine', left: { head: 'Je sais', sub: 'un fait', sym: '✓' }, right: { head: 'J’imagine', sub: 'une supposition', sym: '?' }, items: [{ text: 'Il a annulé le déjeuner.', side: 'l' }, { text: 'Il ne veut pas me voir.', side: 'r' }, { text: 'Sa fille est malade.', side: 'l' }, { text: 'Il ne m’aime pas.', side: 'r' }] },
+  innervoice: { voice: 'Je vais tout oublier.', replies: ['J’ai mes idées sur une feuille.', 'Je ne pars pas de rien.', 'Je peux prendre un mot plus simple.', 'Je sais comment réagir.'] },
+  rescue: { kit: 'en cas de trou', phrases: [{ text: 'Excusez-moi, je reprends mon idée.', when: 'si je perds le fil' }, { text: 'Je vais le dire autrement.', when: 'si un mot me manque' }] },
 };
 const LINES = [
   ['lea', 'Alors, on regarde ça ensemble ?', 'So, shall we look at this together?'],

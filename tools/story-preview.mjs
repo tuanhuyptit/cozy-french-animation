@@ -167,6 +167,28 @@ const PRESETS = {
     { c: [50, 54], place: 'papier', beats: [
       { c: 50, do: 'tent', title: 'Ne pas planter sa tente', steps: ['pourquoi moi ?', { text: 'toujours moi…', c: 51 }, { text: 'c\'est injuste', c: 52 }], leaveAt: { c: 53 }, leaveText: 'triste un après-midi, pas plus' } ] },
   ], drop: [12, 24] },
+  // stress kit (ep47): spiral · shrink · load — on ep17's audio
+  stress: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 6], place: 'papier', beats: [
+      { c: 1, do: 'spiral', title: 'Le stress du stress', steps: ['je rougis', { text: 'je m’en rends compte', c: 2 }, { text: 'j’ai honte', c: 3 }, { text: 'je rougis encore plus', c: 4 }], label: 'une deuxième difficulté' } ] },
+    { c: [9, 16], place: 'papier', beats: [
+      { c: 9, do: 'shrink', title: 'Un film complet', items: ['la salle vide', { text: 'pas de chaises', c: 10 }, { text: 'l’événement annulé', c: 11 }, { text: 'la honte…', c: 12 }], ask: { text: '« Qu’est-ce qui manque ? »', c: 13 }, real: { text: 'un code', icon: 'k:placard', c: 14 }, realLabel: 'quatre chiffres' } ] },
+    { c: [25, 32], place: 'papier', beats: [
+      { c: 25, do: 'load', title: 'Ce qu’elle devait porter', items: ['le travail', { text: 'son père', c: 26 }, { text: 'les messages', c: 27 }, { text: 'les rendez-vous', c: 28 }], shareAt: { c: 30 }, share: [{ text: 'sa famille', icon: 'famille' }, { text: 'ses proches', icon: 'amis' }], endText: 'les tâches réparties ✓' } ] },
+  ], drop: [12, 24] },
+  // neuroplasticité kit (ep46): pathway · autopilot · inflate · boxed · keys — on ep17's audio
+  rewire: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 6], place: 'papier', beats: [
+      { c: 1, do: 'pathway', title: 'Un nouveau chemin', steps: [{ text: 'la première fois…', c: 2 }, { c: 3 }, { text: 'ça devient familier', c: 5 }], endText: 'plus naturel' } ] },
+    { c: [9, 14], place: 'papier', beats: [
+      { c: 9, do: 'autopilot', title: 'Mon cerveau rentre à ma place', from: 'le travail', to: 'chez moi', stop: { icon: 'k:croissant', label: 'ma boulangerie' }, think: 'ma liste de courses…', goAt: { c: 10 }, oopsAt: { c: 13 } } ] },
+    { c: [17, 22], place: 'papier', beats: [
+      { c: 17, do: 'inflate', title: 'Fait ou supposition ?', fact: 'Il a annulé le déjeuner.', guess: 'Il ne veut pas me voir.', guessAt: { c: 18 }, steps: [{ c: 19 }], certAt: { c: 20 }, popAt: { c: 22 } } ] },
+    { c: [25, 30], place: 'papier', beats: [
+      { c: 25, do: 'boxed', title: 'Se mettre dans une case', label: 'je suis timide', shakes: [{ c: 26 }], openAt: { c: 27 }, others: [{ text: 'à l\'aise avec mes amis', c: 28 }, { text: 'curieux', c: 29 }, 'drôle'], endText: 'pas seulement ça' } ] },
+    { c: [33, 40], place: 'papier', beats: [
+      { c: 33, do: 'keys', title: 'Répéter la même erreur', reps: [{ c: 34 }, { c: 35 }, { c: 36 }], slowAt: { c: 38 }, endText: 'la qualité compte' } ] },
+  ], drop: [12, 24] },
   // growth kit (ep43): yet · brain · petitpas · toise · iceberg · lesson · zone · reframe — on ep17's audio
   growth: { ep: 'cozy-ep17', c: [0, 64], stories: [
     { c: [1, 4], place: 'papier', beats: [

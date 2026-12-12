@@ -158,9 +158,21 @@ bubs.forEach((b, i) => {
 //   dodont      = « À faire / À éviter »: ✓ column and ✗ column, items alternate: { title?, do:[…] (1–4), dont:[…] (1–4), doHead?, dontHead? }
 //   fact        = « Le saviez-vous ? » culture postcard: message on the left, stamp + postmark + illustration on the right:
 //                 { title?, text, number?: "400", numberLabel?: "fromages", icon?, stamp?: "FRANCE", en?, textAt?: chunk offset }
+//   connect     = « un connecteur » (2026-12-12, ep46): two halves of a sentence + the connector that links them stamps in between:
+//                 { title?, left: "Il pleuvait,", conn: "pourtant", right: "je suis allé me promener.", sense?: "= et pourtant… (contraste)", en?, connAt?: chunk offset,
+//                   more?: [ "Je connais beaucoup de mots, *pourtant* j'ai du mal…" | { text, at } ] (0–2, *…* = highlighted connector) }
+//   starter     = « À vous ! » sentence starters (ep46): 1–3 cards on the left, the example endings written on the right (next example replaces the previous):
+//                 { title?, starters: ["Jusqu'à présent, je pensais que…", "Maintenant, je me demande si…"], examples: [ { lines: ["…", "…"], at? } | ["…","…"] ] (1–3, one line per starter) }
+//   sort        = « Ce que je sais / ce que j'imagine » (ep46): items pop in the middle then fly into the left or right tray (✓ / ? marks):
+//                 { title?, left: { head, sub?, sym? }, right: { head, sub?, sym? }, items: [ { text, side: "l"|"r", at? } ] (2–8, ≤ 4 a side) }
+//   innervoice  = « Répondre à la petite voix » (2026-12-12, ep47): the catastrophic inner voice in a shaking lilac thought bubble (left);
+//                 calm answers slide in on the right (✓ stamps), and with each answer the bubble shrinks and fades a little:
+//                 { title?, voice: "Je vais tout oublier.", voiceLabel?: "la petite voix", replies: [ "J'ai mes notes." | { text, at } ] (1–4), end?: "stamp text", endAt?: chunk offset }
+//   rescue      = « Phrases de secours » (ep47): a first-aid kit pops in, its lid flips open, and 1–4 phrase cards fly out of it to the right:
+//                 { title?, kit?: "label under the kit", phrases: [ "Je vais le dire autrement." | { text, when?: "si je perds le fil", at } ] (1–4) }
 // Item = "text" (appears automatically, evenly spread over the segment) or { "text": "…", "at": n } (appears with the n-th chunk of the segment, 0 = first).
 // segments less than 1.5 s apart share one board session (characters stay in the corners; the session keeps the first segment's bg).
-const BOARD_BG = ['liege', 'craie', 'carnet'], BOARD_MODES = ['word', 'sketch', 'compare', 'steps', 'conjug', 'mindmap', 'quiz', 'timeline', 'truefalse', 'fill', 'mistake', 'scale', 'idiom', 'order', 'gender', 'falsefriend', 'pronounce', 'register', 'match', 'formula', 'transform', 'family', 'dodont', 'fact'];
+const BOARD_BG = ['liege', 'craie', 'carnet'], BOARD_MODES = ['word', 'sketch', 'compare', 'steps', 'conjug', 'mindmap', 'quiz', 'timeline', 'truefalse', 'fill', 'mistake', 'scale', 'idiom', 'order', 'gender', 'falsefriend', 'pronounce', 'register', 'match', 'formula', 'transform', 'family', 'dodont', 'fact', 'connect', 'starter', 'sort', 'innervoice', 'rescue'];
 const segs = []; let curSeg = null;
 chunks.forEach((c, i) => {
   if (c.board) { if (curSeg) throw new Error(`chunk ${i}: board opens before chunk ${curSeg.a}'s board is closed`); curSeg = { ...c.board, a: i }; }
@@ -269,6 +281,28 @@ segs.forEach(sg => {
     need('dont', x => Array.isArray(x) && x.length >= 1 && x.length <= 4, 'dont: 1–4 items');
   }
   else if (sg.mode === 'fact') { need('text', Boolean, 'text (the fact)'); if (sg.icon === undefined) sg.icon = ''; if (sg.textAt !== undefined) chunkT(sg.textAt); }
+  else if (sg.mode === 'connect') {
+    need('left', Boolean, 'left (first half)'); need('conn', Boolean, 'conn (the connector)'); need('right', Boolean, 'right (second half)');
+    if (sg.connAt !== undefined) chunkT(sg.connAt);
+    if (sg.more !== undefined) need('more', x => Array.isArray(x) && x.length <= 2, 'more: 0–2 extra examples');
+  }
+  else if (sg.mode === 'starter') {
+    need('starters', x => Array.isArray(x) && x.length >= 1 && x.length <= 3, 'starters: 1–3 sentence starts');
+    need('examples', x => Array.isArray(x) && x.length >= 1 && x.length <= 3, 'examples: 1–3');
+    sg.examples = sg.examples.map((e, i) => { const o = Array.isArray(e) ? { lines: e } : e;
+      if (!o || !Array.isArray(o.lines) || o.lines.length !== sg.starters.length) throw new Error(`${where}: starter example ${i} needs one line per starter (${sg.starters.length})`); return o; });
+  }
+  else if (sg.mode === 'sort') {
+    need('left', x => x && x.head, 'left.head'); need('right', x => x && x.head, 'right.head');
+    need('items', x => Array.isArray(x) && x.length >= 2 && x.length <= 8 && x.every(it => it && it.text && (it.side === 'l' || it.side === 'r')), 'items: 2–8 { text, side: "l"|"r" }');
+    for (const sd of ['l', 'r']) if (sg.items.filter(it => it.side === sd).length > 4) throw new Error(`${where}: sort board fits at most 4 items a side`);
+  }
+  else if (sg.mode === 'innervoice') {
+    need('voice', Boolean, 'voice (what the inner voice says)');
+    need('replies', x => Array.isArray(x) && x.length >= 1 && x.length <= 4, 'replies: 1–4 calm answers');
+    if (sg.endAt !== undefined) chunkT(sg.endAt);
+  }
+  else if (sg.mode === 'rescue') need('phrases', x => Array.isArray(x) && x.length >= 1 && x.length <= 4, 'phrases: 1–4 rescue phrases');
   // answer time for quiz-like modes: chunk "reveal" (offset in the segment) or the last chunk, never before the question had time to be read
   sg.revealAt = (minR, what) => {
     const R = sg.reveal !== undefined ? Math.max(minR, sg.times([{ at: sg.reveal }])[0]) : Math.max(minR, chunks[sg.b].show + 0.2);
@@ -408,6 +442,34 @@ sessions.forEach(ss => ss.segs.forEach((sg, j) => {
     if (sg.number) rv.push(['num', T, 'stamp'], ['num', T + 0.5, 'pulse']);
     rv.push(['x', T + (sg.number ? 0.8 : 0), 'fade']);
     if (sg.en) rv.push(['e', T + (sg.number ? 0.8 : 0) + 0.9, 'fade']);
+  } else if (sg.mode === 'connect') {
+    if (sg.title) rv.push(['t', t0, 'drop']);
+    rv.push(['l', t0 + 0.4, 'slide'], ['r', t0 + 0.8, 'slideL']);
+    const C = sg.connAt !== undefined ? Math.max(t0 + 1.6, sg.times([{ at: sg.connAt }])[0]) : t0 + 1.8;
+    rv.push(['c', C, 'stamp'], ['lk', C + 0.3, 'draw']);
+    if (sg.sense) rv.push(['s', C + 0.8, 'pop']);
+    if (sg.en) rv.push(['e', C + 1.1, 'fade']);
+    (sg.more || []).length && sg.times(sg.more, C + 2.2, Math.max(C + 2.2, end)).forEach((t, i) => rv.push(['x' + i, t, 'rise']));
+  } else if (sg.mode === 'starter') {
+    rv.push(['t', t0, 'drop']);
+    sg.starters.forEach((st, i) => rv.push(['s' + i, t0 + 0.5 + i * 0.5, 'slide']));
+    const base = t0 + 0.6 + sg.starters.length * 0.5;
+    const ts = sg.times(sg.examples, base + 0.6, Math.max(base + 0.6, end - 1));
+    ts.forEach((t, j) => { t = Math.max(t, base + 0.4); if (j) sg.starters.forEach((_, i) => rv.push(['e' + (j - 1) + '_' + i, t - 0.35, 'out']));
+      sg.starters.forEach((_, i) => rv.push(['e' + j + '_' + i, t + i * 0.9, 'write'])); });
+  } else if (sg.mode === 'sort') {
+    if (sg.title) rv.push(['t', t0, 'drop']);
+    rv.push(['L', t0 + 0.4, 'pop'], ['R', t0 + 0.6, 'pop']);
+    sg.times(sg.items, t0 + 1.4, end).forEach((t, i) => rv.push(['i' + i, t, sg.items[i].side === 'l' ? 'sortL' : 'sortR'], ['m' + i, t + 0.75, 'stamp']));
+  } else if (sg.mode === 'innervoice') {
+    rv.push(['t', t0, 'drop'], ['v', t0 + 0.4, 'pop'], ['v', t0 + 1.0, 'shake']);
+    const ts = sg.times(sg.replies, t0 + 2.2, end).map(t => Math.max(t, t0 + 1.8));
+    ts.forEach((t, i) => rv.push(['r' + i, t, 'slideL'], ['rk' + i, t + 0.3, 'stamp'], ['v', t + 0.25, 'shrink' + (i + 1)]));
+    if (sg.end) rv.push(['x', sg.endAt !== undefined ? Math.max(ts.at(-1) + 0.8, sg.times([{ at: sg.endAt }])[0]) : Math.min(ts.at(-1) + 1.4, Math.max(ts.at(-1) + 0.8, sg.e - 1.2)), 'stamp']);
+  } else if (sg.mode === 'rescue') {
+    rv.push(['t', t0, 'drop'], ['b', t0 + 0.35, 'pop'], ['lid', t0 + 1.0, 'lid']);
+    if (sg.kit) rv.push(['kl', t0 + 0.7, 'fade']);
+    sg.times(sg.phrases, t0 + 1.5, end).forEach((t, i) => rv.push(['p' + i, Math.max(t, t0 + 1.4), 'flyout']));
   }
 }));
 cards.forEach(c => { c.hidden = sessions.some(ss => c.s >= ss.s - 0.3 && c.s <= ss.e + 0.3); });
@@ -663,6 +725,44 @@ Object.assign(MODE_HTML, {
             ${sg.icon ? `<div class="bpic rv" id="bs${k}_i"><svg viewBox="0 0 300 200" width="330" height="220"><g filter="url(#pencil)">${sandbox.ILLUS[sg.icon].svg}</g></svg></div>`
               : `<div class="bpad"><i></i><i></i><i></i></div>`}</div>
         </div></div>`,
+  connect: (sg, k) => {
+    const hl = s => esc(String(s)).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    return `
+        ${titleHTML(sg, k)}
+        <div class="bcnrow${sg.title ? '' : ' hi'}"><div class="bcnh pc rv" id="bs${k}_l"><i class="pin"></i>${esc(sg.left)}</div>
+          <div class="bcnc"><svg class="bcnk" viewBox="0 0 300 60" width="300" height="60"><path class="rv" id="bs${k}_lk" d="M6 30 C80 -4 220 64 294 30" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><b class="rv" id="bs${k}_c">${esc(sg.conn)}</b></div>
+          <div class="bcnh pc rv" id="bs${k}_r"><i class="pin y"></i>${esc(sg.right)}</div></div>
+        ${sg.sense ? `<div class="bcns rv" id="bs${k}_s">${esc(sg.sense)}</div>` : ''}
+        ${sg.en ? `<div class="bcne rv" id="bs${k}_e">${esc(sg.en)}</div>` : ''}
+        ${(sg.more || []).map((m, i) => `<div class="bcnx pc rv" id="bs${k}_x${i}" style="top:${sg.title ? 640 + i * 110 : 600 + i * 110}px">${hl(itemText(m))}</div>`).join('')}`;
+  },
+  starter: (sg, k) => `
+        ${titleHTML(sg, k, 'À vous !')}
+        ${sg.starters.map((st, i) => `<div class="bsts pc rv" id="bs${k}_s${i}" style="top:${210 + i * 190}px"><i class="pin${i % 2 ? ' y' : ''}"></i>${esc(itemText(st))}</div>
+          ${sg.examples.map((ex, j) => `<div class="bste rv" id="bs${k}_e${j}_${i}" style="top:${232 + i * 190}px">${esc(ex.lines[i])}</div>`).join('')}`).join('')}`,
+  sort: (sg, k) => {
+    const col = (side, o, def) => { const its = sg.items.map((it, i) => [it, i]).filter(([it]) => it.side === side);
+      return `<div class="bsoc ${side}"><div class="bsoh pc rv" id="bs${k}_${side === 'l' ? 'L' : 'R'}"><i class="pin${side === 'l' ? '' : ' y'}"></i><b class="bsoi">${esc(o.sym || def)}</b><div><div class="bsohh">${esc(o.head)}</div>${o.sub ? `<div class="bsohs">${esc(o.sub)}</div>` : ''}</div></div>
+          ${its.map(([it, i]) => `<div class="bsoit pc rv" id="bs${k}_i${i}"><span>${esc(it.text)}</span><b class="bsoi sm rv" id="bs${k}_m${i}">${esc(o.sym || def)}</b></div>`).join('')}</div>`; };
+    return `
+        ${titleHTML(sg, k)}
+        ${col('l', sg.left, '✓')}${col('r', sg.right, '?')}`;
+  },
+  innervoice: (sg, k) => `
+        ${titleHTML(sg, k, 'Répondre à la petite voix')}
+        <div class="bivv rv" id="bs${k}_v"><div class="bivb"><span class="bivl">${esc(sg.voiceLabel || 'la petite voix')}</span><div class="bivt">« ${esc(sg.voice)} »</div></div><i class="bivd a"></i><i class="bivd b"></i></div>
+        <div class="bivr${sg.replies.length > 3 ? ' many' : ''}">${sg.replies.map((r, i) => `<div class="bivc pc rv" id="bs${k}_r${i}"><b class="bivk rv" id="bs${k}_rk${i}">✓</b><span>${esc(itemText(r))}</span></div>`).join('')}</div>
+        ${sg.end ? `<div class="bive rv" id="bs${k}_x">${esc(sg.end)}</div>` : ''}`,
+  rescue: (sg, k) => `
+        ${titleHTML(sg, k, 'Phrases de secours')}
+        <div class="brsk rv" id="bs${k}_b"><svg viewBox="0 0 380 300" width="380" height="300"><g filter="url(#pencil)">
+          <rect x="28" y="118" width="324" height="164" rx="22" fill="#d9483b" stroke="#3a2e28" stroke-width="6"/>
+          <rect x="160" y="150" width="60" height="104" rx="8" fill="#fffaf0"/><rect x="138" y="172" width="104" height="60" rx="8" fill="#fffaf0"/>
+          <path d="M40 262 H340" stroke="#b23a2f" stroke-width="6" opacity=".6"/>
+          <g id="bs${k}_lid"><path d="M142 92 V66 q0 -18 18 -18 h60 q18 0 18 18 V92" fill="none" stroke="#3a2e28" stroke-width="10"/>
+            <rect x="20" y="88" width="340" height="44" rx="18" fill="#c43c31" stroke="#3a2e28" stroke-width="6"/><path d="M48 104 H332" stroke="#e8776a" stroke-width="5" stroke-linecap="round"/></g></g></svg>
+          ${sg.kit ? `<div class="brskl rv" id="bs${k}_kl">${esc(sg.kit)}</div>` : ''}</div>
+        <div class="brsr${sg.phrases.length > 3 ? ' many' : ''}">${sg.phrases.map((p, i) => `<div class="brsp pc rv" id="bs${k}_p${i}">${p && p.when ? `<small>${esc(p.when)}</small>` : ''}<span>« ${esc(itemText(p))} »</span></div>`).join('')}</div>`,
 });
 const boardHTML = segs.map((sg, k) => `
       <div class="bseg th-${(sessions.find(ss => ss.segs.includes(sg)) || sg).bg} m-${sg.mode}" id="bseg${k}">${MODE_HTML[sg.mode](sg, k)}
@@ -1047,6 +1147,57 @@ const talk = `<template>
     .bpic{position:absolute;left:30px;bottom:10px;padding:16px 16px 40px;background:#fffaf0;box-shadow:var(--sh);transform:rotate(-3deg)}
     .bpad{position:absolute;left:20px;right:0;bottom:40px;display:flex;flex-direction:column;gap:64px}
     .bpad i{display:block;border-bottom:4px solid var(--line)}
+    /* connect (ep46) */
+    .bcnrow{position:absolute;left:300px;right:300px;top:250px;display:flex;align-items:center;justify-content:center;gap:0}
+    .bcnrow.hi{top:200px}
+    .bcnh{position:relative;width:500px;box-sizing:border-box;padding:34px 30px;border-radius:18px;font:800 42px/1.25 Nunito;color:var(--ink);text-align:center}
+    .bcnc{position:relative;width:300px;height:160px;display:flex;align-items:center;justify-content:center}
+    .bcnc b{position:relative;z-index:1;padding:10px 26px;border-radius:40px;background:var(--acc);color:#fffaf0;font:700 50px 'Playfair Display',serif;font-style:italic;white-space:nowrap;box-shadow:var(--sh)}
+    .th-craie .bcnc b{background:none;border:4px solid var(--acc);color:var(--acc)}
+    .bcnk{position:absolute;left:0;top:50px} .bcnk path{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round;opacity:1}
+    .bcns{position:absolute;left:0;right:0;top:470px;text-align:center;font:700 40px 'Playfair Display',serif;font-style:italic;color:var(--acc2)}
+    .bcnrow.hi~.bcns{top:420px}
+    .bcne{position:absolute;left:0;right:0;top:536px;text-align:center;font:600 32px Nunito;color:var(--mut)}
+    .bcnrow.hi~.bcne{top:486px}
+    .bcnx{position:absolute;left:50%;transform:translateX(-50%);padding:16px 36px;border-radius:16px;font:700 36px Nunito;color:var(--ink);white-space:nowrap}
+    .bcnx em{font-style:normal;color:var(--acc);border-bottom:5px solid var(--tag)}
+    /* starter (ep46) */
+    .bsts{position:absolute;left:300px;width:640px;box-sizing:border-box;padding:30px 34px;border-radius:16px;font:800 40px/1.25 Nunito;color:var(--acc2);transform:rotate(-1deg)}
+    .bste{position:absolute;left:990px;width:640px;font:700 44px/1.25 'Playfair Display',serif;font-style:italic;color:var(--ink);clip-path:inset(0 100% 0 0)}
+    .bste::after{content:'';display:block;margin-top:10px;border-bottom:4px dashed var(--line)}
+    /* sort (ep46) */
+    .bsoc{position:absolute;top:190px;width:580px;display:flex;flex-direction:column;gap:16px}
+    .bsoc.l{left:330px} .bsoc.r{left:1010px}
+    .bsoh{position:relative;display:flex;align-items:center;gap:22px;padding:20px 28px;border-radius:18px}
+    .bsohh{font:700 50px/1.1 'Playfair Display',serif;color:var(--okc)} .bsoc.r .bsohh{color:var(--acc2)}
+    .bsohs{font:800 26px Nunito;color:var(--mut);margin-top:4px}
+    .bsoi{flex:none;width:70px;height:70px;border-radius:50%;background:var(--okc);color:#fffaf0;font:900 44px/70px Nunito;text-align:center}
+    .bsoc.r .bsoi{background:var(--acc2)}
+    .th-craie .bsoi{background:none;border:3px solid var(--okc);color:var(--okc);line-height:64px} .th-craie .bsoc.r .bsoi{border-color:var(--acc2);color:var(--acc2)}
+    .bsoit{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 24px 16px 28px;border-radius:16px;font:800 34px/1.2 Nunito;color:var(--ink)}
+    .bsoc.l .bsoit{border-left:10px solid var(--okc)} .bsoc.r .bsoit{border-left:10px solid var(--acc2)}
+    .bsoi.sm{width:46px;height:46px;font-size:28px;line-height:46px} .th-craie .bsoi.sm{line-height:40px}
+    /* innervoice + rescue (ep47) */
+    .bivv{position:absolute;left:230px;top:250px;width:640px;transform-origin:50% 50%}
+    .bivb{position:relative;padding:40px 46px 48px;border-radius:80px;background:#ece4f2;border:5px solid #7d6b92;box-shadow:var(--sh);text-align:center}
+    .th-craie .bivb{background:#ffffff14;border:4px dashed #d9c9ea;box-shadow:none} .th-carnet .bivb{box-shadow:0 6px 0 #26324f1f}
+    .bivl{display:inline-block;margin-bottom:14px;padding:4px 16px;border-radius:20px;background:#7d6b92;color:#fffaf0;font:800 24px Nunito;letter-spacing:.08em;text-transform:uppercase}
+    .th-craie .bivl{background:#d9c9ea;color:#2f4a3e}
+    .bivt{font:italic 800 46px/1.25 Nunito;color:var(--ink)}
+    .bivd{position:absolute;border-radius:50%;background:#ece4f2;border:5px solid #7d6b92} .th-craie .bivd{background:#ffffff14;border:4px dashed #d9c9ea}
+    .bivd.a{left:110px;bottom:-56px;width:44px;height:44px} .bivd.b{left:70px;bottom:-104px;width:26px;height:26px}
+    .bivr{position:absolute;left:960px;top:200px;width:720px;display:flex;flex-direction:column;gap:24px} .bivr.many{gap:16px;top:186px}
+    .bivc{position:relative;display:flex;align-items:center;gap:22px;padding:20px 30px;border-radius:18px;font:800 38px/1.22 Nunito;color:var(--ink);border-left:12px solid var(--okc)}
+    .bivr.many .bivc{font-size:34px;padding:16px 28px}
+    .bivk{flex:none;width:54px;height:54px;border-radius:50%;background:var(--okc);color:#fffaf0;font:900 32px/54px Nunito;text-align:center}
+    .th-craie .bivk{background:none;border:4px solid var(--okc);color:var(--okc);line-height:46px}
+    .bive{position:absolute;left:50%;top:650px;transform:translateX(-50%) rotate(-2deg);padding:12px 34px;border:6px solid var(--okc);border-radius:16px;color:var(--okc);font:900 46px Nunito;white-space:nowrap;letter-spacing:.02em}
+    .brsk{position:absolute;left:300px;top:250px;width:380px;text-align:center}
+    .brskl{margin-top:8px;font:700 36px 'Playfair Display',serif;font-style:italic;color:var(--acc)}
+    .brsr{position:absolute;left:800px;top:200px;width:860px;display:flex;flex-direction:column;gap:26px} .brsr.many{gap:18px;top:186px}
+    .brsp{position:relative;padding:22px 34px;border-radius:18px;font:800 40px/1.22 Nunito;color:var(--ink);border-left:14px solid #d9483b}
+    .brsr.many .brsp{font-size:36px;padding:16px 30px}
+    .brsp small{display:block;margin-bottom:6px;font:700 26px Nunito;color:var(--mut);letter-spacing:.02em}
     .borren{font:600 34px Nunito;color:var(--mut);margin-top:18px;white-space:nowrap}
     .bqx{left:50%;top:610px;width:auto;max-width:1100px;min-height:0;transform:translateX(-50%) rotate(-1.5deg);font-size:32px;padding:30px 36px 24px}
     #talk-badge{position:absolute;right:40px;top:34px;width:132px;height:132px;filter:drop-shadow(0 4px 8px #0004)}
@@ -1227,6 +1378,17 @@ const talk = `<template>
       strike:(e,t)=>tl.fromTo(e,{opacity:1,scaleX:0},{scaleX:1,duration:.4,ease:'power2.out',immediateRender:false},t),
       slideL:(e,t)=>tl.fromTo(e,{opacity:0,x:46},{opacity:1,x:0,duration:.42,ease:'power2.out',immediateRender:false},t),
       pulse:(e,t)=>tl.fromTo(e,{scale:1},{scale:1.14,duration:.18,yoyo:true,repeat:1,ease:'sine.inOut',immediateRender:false},t),
+      out:(e,t)=>tl.to(e,{opacity:0,duration:.3,immediateRender:false},t),
+      write:(e,t)=>tl.fromTo(e,{opacity:1,clipPath:'inset(0% 100% 0% 0%)'},{opacity:1,clipPath:'inset(0% 0% 0% 0%)',duration:.85,ease:'none',immediateRender:false},t),
+      shake:(e,t)=>tl.fromTo(e,{x:0},{x:12,duration:.06,yoyo:true,repeat:9,ease:'none',immediateRender:false},t),
+      shrink1:(e,t)=>tl.to(e,{scale:.88,opacity:.86,duration:.45,ease:'power2.inOut',immediateRender:false},t),
+      shrink2:(e,t)=>tl.to(e,{scale:.77,opacity:.72,duration:.45,ease:'power2.inOut',immediateRender:false},t),
+      shrink3:(e,t)=>tl.to(e,{scale:.67,opacity:.6,duration:.45,ease:'power2.inOut',immediateRender:false},t),
+      shrink4:(e,t)=>tl.to(e,{scale:.58,opacity:.5,duration:.45,ease:'power2.inOut',immediateRender:false},t),
+      lid:(e,t)=>tl.fromTo(e,{rotation:0},{rotation:-34,svgOrigin:'20 132',duration:.45,ease:'back.out(2)',immediateRender:false},t),
+      flyout:(e,t)=>tl.fromTo(e,{opacity:0,x:-520,y:120,scale:.3,rotation:-12},{opacity:1,x:0,y:0,scale:1,rotation:0,duration:.6,ease:'back.out(1.3)',immediateRender:false},t),
+      sortL:(e,t)=>{tl.fromTo(e,{opacity:0,x:340,y:-80,scale:.7,rotation:6},{opacity:1,scale:1.05,duration:.25,ease:'back.out(2)',immediateRender:false},t);tl.to(e,{x:0,y:0,scale:1,rotation:0,duration:.45,ease:'power2.inOut',immediateRender:false},t+.25);},
+      sortR:(e,t)=>{tl.fromTo(e,{opacity:0,x:-340,y:-80,scale:.7,rotation:-6},{opacity:1,scale:1.05,duration:.25,ease:'back.out(2)',immediateRender:false},t);tl.to(e,{x:0,y:0,scale:1,rotation:0,duration:.45,ease:'power2.inOut',immediateRender:false},t+.25);},
     };
     SESS.forEach(ss=>{
       const a=ss.s-.3, b=ss.e-.1, bg='#bbg-'+ss.bg, I=BG_IN[ss.bg];
@@ -1288,7 +1450,7 @@ fs.writeFileSync(path.join(ROOT, 'compositions/talk.html'), talk);
    episode.json "sfx": false turns it off, "sfxVolume" (default 0.35) sets the level. */
 const SFX_ON = EP.sfx !== false, sfxEv = [];
 if (SFX_ON) {
-  const FX_SND = { pop: 'pop', drop: 'tap', slide: 'swish', slideL: 'swish', stamp: 'stamp', draw: 'scribble', strike: 'scribble', rise: 'rise', pulse: 'tick' };
+  const FX_SND = { pop: 'pop', drop: 'tap', slide: 'swish', slideL: 'swish', stamp: 'stamp', draw: 'scribble', strike: 'scribble', rise: 'rise', pulse: 'tick', write: 'scribble', sortL: 'swish', sortR: 'swish', shake: 'tick', lid: 'click', flyout: 'swish' };
   const GOOD = { quiz: ['tick'], fill: ['a'], mistake: ['rx'], falsefriend: ['mx'], match: [] }, BAD = { mistake: ['wx'], falsefriend: ['lx'] };
   const BG_SND = { liege: 'paper', craie: 'thud', carnet: 'whoosh' };
   sfxEv.push(...STORY.sfx);

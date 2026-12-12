@@ -118,7 +118,7 @@
    scene: cafe | salon | parc | cuisine | biblio | terrasse | chalet | boulangerie | train | quai
           marche | plage | atelier | lavande | bureau
           bistrot | verriere | peniche | toits | cinema | fleuriste | musee | disquaire | fromagerie | guinguette | laverie
-          creperie | cave | camping | piscine | potager | balcon | conservatoire | primeur | observatoire | cloitre | phare | classe
+          creperie | cave | camping | piscine | potager | balcon | conservatoire | primeur | observatoire | cloitre | phare | classe | poterie | lac
           đi dạo: promenade | ruelle | automne | corniche | village | jardin | canal | noel | vignoble | pluie | port
    lea:   pull | mariniere | trench | chemise | cardigan | pois | jean | lilas | foulard | doudoune | rose | tartan | torsade | vichy | fleurs | camel
    mat:   denim | hoodie | colroule | blazer | pull | carreaux | velours | polo | gilet | tablier | raye | chale | bomber | rouille | canard | jacquard
@@ -2207,6 +2207,105 @@ const SCENES={
   <rect y="716" width="1920" height="364" fill="#a87a4c"/>${range(10,j=>range(26,i=>`<path d="M${i*80+(j%2?40:0)} ${730+j*36} l40 -14 M${i*80+(j%2?40:0)+40} ${716+j*36} l40 14" stroke="#8f6438" stroke-width="3"/>`))}
   ${TABLE('#c9935a','#a8763f')}</svg>`;},
   anim(tl){ sitAmb(tl); }},
+ poterie:{label:'50. Atelier de poterie', html:()=>{
+   // ceramics workshop, late afternoon (ep46 — "voyons ce qu'on peut en faire"): whitewashed brick wall, tall steel-framed window on the left
+   // (courtyard, ivy #leaves, swallows .bird, sunbeam + clay dust .mote), a potter's wheel on the left with a wet pot spinning (.orbit stripes),
+   // long plank shelves of glazed bowls / vases / one wonky bowl on the right, a brick kiln with a glowing door (.glow, .cflame) + heat haze (.vapeur),
+   // slate « Voyons ce qu'on peut en faire ! », aprons on hooks (.flag), clay bags, a drying board of raw bowls, polished concrete floor
+   const brick=range(16,j=>range(22,i=>`<rect x="${i*92-(j%2?46:0)}" y="${j*34}" width="86" height="28" rx="3" fill="${pick(['#efe4d4','#ebdecb','#f2e9db','#e6d8c3'])}"/>`)).replace(/^/, '');
+   const win=`<g><rect x="70" y="100" width="380" height="540" rx="6" fill="url(#psky)"/>
+     <path d="M70 470 H450 V640 H70Z" fill="#c9b59a"/><path d="M70 470 H450" stroke="#a8927a" stroke-width="6"/>${range(5,i=>`<rect x="${90+i*72}" y="${380-i%2*30}" width="50" height="${90+i%2*30}" fill="${pick(['#d9c4a6','#cdb28f','#e2d0b4'])}"/><rect x="${100+i*72}" y="${396-i%2*30}" width="14" height="20" fill="#7d8fa4"/>`)}
+     <g id="leaves" data-pivot="top">${range(22,()=>`<circle cx="${rnd(70,250)}" cy="${rnd(100,420)}" r="${rnd(22,44)}" fill="${pick(['#6f9a55','#5e8a48','#86ab62','#9cb86e'])}" opacity=".95"/>`)}</g>
+     ${range(3,i=>`<path class="bird" d="M${-60-i*130} ${170+i*36} q12 -10 24 0 q12 -10 24 0" stroke="#3a3a44" stroke-width="4" fill="none" stroke-linecap="round"/>`)}
+     <g stroke="#3d4148" fill="none"><rect x="70" y="100" width="380" height="540" rx="6" stroke-width="16"/><path d="M197 100 V640 M323 100 V640" stroke-width="9"/>${range(5,j=>`<path d="M70 ${190+j*90} H450" stroke-width="7"/>`)}</g>
+     <rect x="50" y="636" width="420" height="22" rx="4" fill="#cfc2ad"/>
+     ${[[110,'#5b7398'],[190,'#b8552a'],[262,'#8fae8b']].map(([x,c],i)=>`<path d="M${x} 636 c-2 -20 6 -34 24 -38 c18 4 26 18 24 38Z" fill="${c}" stroke="#3a2e28" stroke-width="3"/>`).join('')}</g>`;
+   const beam=`<path d="M450 100 L1150 716 H760 L450 640Z" fill="url(#pbeam)" opacity=".45"/>`;
+   const shelf=y=>`<rect x="1380" y="${y}" width="520" height="16" rx="3" fill="#9a6e47"/><path d="M1410 ${y+16} l14 26 M1870 ${y+16} l-14 26" stroke="#7a5434" stroke-width="8"/>`;
+   const pot=(x,y,h,w,c,k)=>k===0?`<path d="M${x-w/2} ${y} c0 -${h*.6} ${w*.15} -${h} ${w*.3} -${h} h${w*.4} c${w*.15} 0 ${w*.3} ${h*.4} ${w*.3} ${h}Z" fill="${c}" stroke="#3a2e28" stroke-width="3"/>`
+     :k===1?`<path d="M${x-w/2} ${y-h} h${w} c0 ${h*.8} -${w*.2} ${h} -${w/2} ${h} c-${w*.3} 0 -${w/2} -${h*.2} -${w/2} -${h}Z" fill="${c}" stroke="#3a2e28" stroke-width="3"/><ellipse cx="${x}" cy="${y-h}" rx="${w/2}" ry="5" fill="#00000022"/>`
+     :`<path d="M${x-w*.18} ${y-h} h${w*.36} v${h*.2} c${w*.3} ${h*.1} ${w*.32} ${h*.6} ${w*.14} ${h*.8} h-${w*.64} c-${w*.18} -${h*.2} -${w*.16} -${h*.7} ${w*.14} -${h*.8}Z" fill="${c}" stroke="#3a2e28" stroke-width="3"/>`;
+   const glazes=['#5b7398','#8fae8b','#b8552a','#e0c26a','#9cb8d8','#d9774b','#6f8a9e','#c97a8a'];
+   const shelves=`<g>${shelf(170)}${shelf(330)}${shelf(490)}
+     ${[170,330,490].map((y,r)=>range(6,i=>pot(1420+i*82+rnd(-6,6),y,rnd(48,82),rnd(52,70),glazes[(i+r*3)%glazes.length],(i+r)%3))).join('')}
+     <g transform="translate(1720 490) rotate(-9)"><path d="M-34 0 c4 -40 -6 -54 10 -62 c18 4 30 -6 52 4 c6 20 -4 40 8 58Z" fill="#b5a2c9" stroke="#3a2e28" stroke-width="3"/></g>
+     <text x="1640" y="540" font-family="Caveat, Nunito, sans-serif" font-weight="700" font-size="24" fill="#5a4636" transform="rotate(-3 1640 540)">« un bol ? »</text></g>`;
+   const kiln=`<g><rect x="1500" y="560" width="250" height="160" rx="10" fill="#a8553a"/>${range(5,j=>range(5,i=>`<rect x="${1500+i*50-(j%2?25:0)}" y="${560+j*32}" width="46" height="28" rx="2" fill="${pick(['#b8603f','#a24e33','#c06a48'])}"/>`))}
+     <rect x="1500" y="560" width="250" height="160" rx="10" fill="none" stroke="#3a2e28" stroke-width="4"/>
+     <rect x="1570" y="600" width="110" height="84" rx="40" fill="#3a2e28"/><circle class="glow" cx="1625" cy="642" r="110" fill="url(#pkg)" opacity=".6"/>
+     <path class="cflame" d="M1600 680 C1596 660 1612 648 1610 632 C1622 646 1626 660 1620 680Z M1630 680 C1626 656 1644 644 1640 626 C1656 642 1658 662 1650 680Z" fill="#f3a24a"/>
+     <rect x="1590" y="520" width="70" height="44" fill="#8a4a33"/><rect x="1580" y="512" width="90" height="12" rx="3" fill="#6e3a28"/>
+     ${range(3,i=>`<path class="vapeur" d="M${1610+i*16} 500 q-12 -20 0 -40 q12 -20 0 -40" stroke="#ffffff" stroke-width="6" fill="none" opacity="0" stroke-linecap="round"/>`)}</g>`;
+   const wheel=`<g><path d="M480 716 L520 600 H700 L740 716" fill="#6b7a86"/><rect x="510" y="590" width="200" height="22" rx="8" fill="#4f5b66"/>
+     <ellipse cx="610" cy="590" rx="108" ry="22" fill="#8c98a2" stroke="#3a2e28" stroke-width="4"/>
+     <path d="M562 586 c-4 -40 10 -60 18 -84 h60 c8 24 22 44 18 84Z" fill="#b98c6a" stroke="#3a2e28" stroke-width="4"/><ellipse cx="610" cy="502" rx="30" ry="8" fill="#9a6e4f"/>
+     <g clip-path="url(#pclay)"><g data-roll="40,45">${range(9,i=>`<path d="M${556+i*20} 500 q-6 40 0 90" stroke="#9a6e4f" stroke-width="3" fill="none" opacity=".7"/>`)}</g></g>
+     <path d="M560 708 h100 l-10 -28 h-80Z" fill="#c9b59a"/><path d="M582 680 c4 -14 18 -14 22 0" stroke="#8a7a62" stroke-width="3" fill="none"/></g>`;
+   const slate=`<g transform="rotate(-2 960 230)"><rect x="740" y="110" width="440" height="230" rx="10" fill="#7a5434"/><rect x="756" y="126" width="408" height="198" rx="4" fill="#33403f"/>
+     <text x="960" y="196" text-anchor="middle" font-family="Caveat, 'Playfair Display', serif" font-weight="700" font-size="44" fill="#f2efe4" opacity=".92">Voyons ce qu'on</text>
+     <text x="960" y="246" text-anchor="middle" font-family="Caveat, 'Playfair Display', serif" font-weight="700" font-size="44" fill="#f2efe4" opacity=".92">peut en faire !</text>
+     <g stroke="#f3c96b" stroke-width="4" fill="none" opacity=".85" stroke-linecap="round"><path d="M850 290 c4 -26 24 -26 30 0Z M1040 292 c-4 -22 8 -34 24 -30 c12 10 10 26 6 30Z"/><path d="M900 282 h110 l-12 -10 M1010 282 l-12 10"/></g>
+     <path d="M960 110 l-60 -50 M960 110 l60 -50" stroke="#3a2e28" stroke-width="3"/><circle cx="960" cy="58" r="6" fill="#3a2e28"/></g>`;
+   const hooks=`<g><path d="M480 300 h220" stroke="#7a5434" stroke-width="10"/>${[[520,'#d9774b'],[600,'#5b7398'],[670,'#8fae8b']].map(([x,c])=>`<path d="M${x} 300 v12" stroke="#3a2e28" stroke-width="5"/><g class="flag"><path d="M${x-18} 312 h36 l12 60 c0 70 -10 100 -30 110 h-12 c-20 -10 -30 -40 -30 -110Z" fill="${c}" stroke="#3a2e28" stroke-width="3"/><path d="M${x-14} 400 h28" stroke="#3a2e28" stroke-width="3" opacity=".5"/><circle cx="${x+8}" cy="430" r="6" fill="#c9b59a" opacity=".8"/></g>`).join('')}</g>`;
+   const drying=`<g><rect x="1180" y="420" width="190" height="14" rx="3" fill="#9a6e47"/>${range(4,i=>`<path d="M${1196+i*44} 420 c0 -22 6 -30 18 -30 c12 0 18 8 18 30Z" fill="#cdb7a0" stroke="#3a2e28" stroke-width="3"/>`)}
+     <path d="M1200 434 v40 M1350 434 v40" stroke="#7a5434" stroke-width="6"/></g>`;
+   const bags=`<g>${[[780,'#d8ccb6'],[860,'#cfbfa6']].map(([x,c],i)=>`<path d="M${x} 716 c-10 -60 0 -90 10 -104 h56 c10 14 20 44 10 104Z" fill="${c}" stroke="#3a2e28" stroke-width="3"/><text x="${x+38}" y="680" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="18" fill="#7a5434">ARGILE</text>`).join('')}</g>`;
+   const pendant=x=>`<path d="M${x} 0 v70" stroke="#3a2e28" stroke-width="4"/><circle class="glow" cx="${x}" cy="130" r="170" fill="url(#lg)" opacity=".5"/><path d="M${x-50} 124 Q${x} 50 ${x+50} 124Z" fill="#3f5a52" stroke="#3a2e28" stroke-width="3"/><circle cx="${x}" cy="128" r="11" fill="#ffe9b8"/>`;
+   return `<svg class="bg" viewBox="0 0 1920 1080"><defs>${lampGrad}${gradV('psky','#d6e6ec','#f5e3c2')}
+   <radialGradient id="pkg"><stop offset="0" stop-color="#ffb35c" stop-opacity=".95"/><stop offset="1" stop-color="#ff8a3c" stop-opacity="0"/></radialGradient>
+   <linearGradient id="pbeam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c8" stop-opacity=".6"/><stop offset="1" stop-color="#fff1c8" stop-opacity="0"/></linearGradient>
+   <clipPath id="pclay"><path d="M562 586 c-4 -40 10 -60 18 -84 h60 c8 24 22 44 18 84Z"/></clipPath></defs>
+  <rect width="1920" height="1080" fill="#e2d3bd"/>${brick}
+  <rect y="560" width="1920" height="160" fill="#7f97a0"/><rect y="552" width="1920" height="12" rx="3" fill="#63797f"/>${range(24,i=>`<path d="M${i*80+40} 566 V716" stroke="#6f868e" stroke-width="3"/>`)}
+  ${win}${hooks}${slate}${drying}${shelves}${kiln}${wheel}${bags}${pendant(960)}${beam}
+  ${range(18,()=>`<circle class="mote" cx="${rnd(460,1100)}" cy="${rnd(360,680)}" r="${rnd(2,3.5)}" fill="#fff4d8" opacity=".8"/>`)}
+  <rect y="716" width="1920" height="364" fill="#b9b1a4"/>${range(14,()=>`<ellipse cx="${rnd(60,1860)}" cy="${rnd(760,1060)}" rx="${rnd(18,46)}" ry="${rnd(5,12)}" fill="#a8916f" opacity=".35"/>`)}
+  <path d="M0 880 H1920 M640 716 L560 1080 M1280 716 L1360 1080" stroke="#a9a194" stroke-width="3"/>
+  ${TABLE('#c7a37a','#9e7b52')}</svg>`;},
+  anim(tl){ sitAmb(tl); }},
+
+ /* ---------------- cảnh ngồi mới (ep47): ponton au lac ---------------- */
+ lac:{label:'51. Ponton au lac (matin)', html:()=>{
+   // mountain lake at dawn, calm (ep47 — make stress your friend): peach→blue sky, low sun with a soft halo (.glow) behind blue mountains (snow caps),
+   // clouds + mist bands drifting (#clouds), a dark pine line + a small boathouse with a lit window on the far shore, the lake with sun reflections + ripples (.ripple),
+   // a sailboat and two ducks bobbing (.boat), birds (.bird); near side: reeds + cattails swaying (.tige) and pines on the left,
+   // a lantern on a post (.glow) and a moored rowboat (.boat) on the right, a wooden pontoon (planks, mooring posts, coiled rope) under a light wooden table
+   const pine=(x,y,s,c)=>`<path d="M${x} ${y} l${-26*s} ${44*s} h${12*s} l${-20*s} ${36*s} h${14*s} l${-22*s} ${40*s} h${84*s} l${-22*s} ${-40*s} h${14*s} l${-20*s} ${-36*s} h${12*s}Z" fill="${c}"/>`;
+   const cloud=(x,y,o)=>`<g opacity="${o}"><ellipse cx="${x}" cy="${y}" rx="110" ry="26"/><ellipse cx="${x+60}" cy="${y-16}" rx="70" ry="26"/><ellipse cx="${x-50}" cy="${y-8}" rx="60" ry="20"/></g>`;
+   const reed=(x,h,lean)=>`<g class="tige"><path d="M${x} 716 Q${x+lean*.4} ${716-h*.6} ${x+lean} ${716-h}" stroke="#6f8a4a" stroke-width="5" fill="none"/><rect x="${x+lean-6}" y="${716-h-6}" width="12" height="40" rx="6" fill="#7a5034" transform="rotate(${lean/4} ${x+lean} ${716-h+14})"/></g>`;
+   const blade=(x,h,lean)=>`<path class="tige" d="M${x} 716 Q${x+lean*.5} ${716-h*.5} ${x+lean} ${716-h}" stroke="${pick(['#7f9a55','#8fae62','#6c8a48'])}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+   const duck=(x,y,s)=>`<g class="boat"><ellipse cx="${x}" cy="${y}" rx="${26*s}" ry="${11*s}" fill="#7a5a3a"/><path d="M${x+14*s} ${y-6*s} q${6*s} ${-20*s} ${18*s} ${-18*s} q${10*s} 2 ${6*s} ${10*s} l${10*s} ${3*s} l${-10*s} ${3*s} q${-8*s} ${6*s} ${-20*s} ${4*s}Z" fill="#3f6a4a"/><path d="M${x-20*s} ${y-2*s} q${14*s} ${-10*s} ${30*s} ${-2*s}" stroke="#5a3f28" stroke-width="${3*s}" fill="none"/><ellipse cx="${x}" cy="${y+9*s}" rx="${34*s}" ry="${3*s}" fill="#e8f3f6" opacity=".5"/></g>`;
+   return `<svg class="bg" viewBox="0 0 1920 1080"><defs>${lampGrad}${gradV('lksky','#a9c8dc','#f8dcc0')}${gradV('lkwat','#c7dbe2','#7fa6b8')}
+   <radialGradient id="lksun"><stop offset="0" stop-color="#fff2d0"/><stop offset=".45" stop-color="#ffe0b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe0b0" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1920" height="1080" fill="url(#lksky)"/>
+  <circle class="glow" cx="1330" cy="380" r="330" fill="url(#lksun)" opacity=".6"/><circle cx="1330" cy="392" r="62" fill="#fff0cc"/>
+  ${range(3,i=>`<path class="bird" d="M${-90-i*110} ${150+i*36} q13 -11 26 0 q13 -11 26 0" stroke="#4a4458" stroke-width="4" fill="none" stroke-linecap="round"/>`)}
+  <path d="M0 470 L180 300 L300 380 L470 220 L640 400 L760 330 L900 470Z" fill="#9db1c6"/><path d="M430 258 L470 220 L512 262 L490 256 L470 272 L452 254Z M150 330 L180 300 L212 332 L180 322Z" fill="#f4f1ea"/>
+  <path d="M780 470 L1000 260 L1120 360 L1260 250 L1460 420 L1600 300 L1780 400 L1920 330 V470Z" fill="#a7bbcf"/><path d="M960 298 L1000 260 L1042 300 L1018 294 L1000 312 L982 292Z M1564 334 L1600 300 L1640 336 L1606 326Z" fill="#f4f1ea"/>
+  <path d="M0 470 L120 400 L260 452 L420 380 L600 450 L820 400 L1000 452 L1180 410 L1400 456 L1640 404 L1920 450 V480 H0Z" fill="#8aa0b6"/>
+  <g id="clouds" fill="#fffaf2">${cloud(300,150,.9)}${cloud(980,110,.75)}${cloud(1680,180,.85)}${cloud(2200,130,.8)}
+    ${[[200,452],[900,470],[1600,458],[2300,466]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="420" ry="20" opacity=".45"/>`).join('')}</g>
+  ${range(58,i=>pine(i*34+rnd(-6,6),rnd(408,428),rnd(.52,.72),pick(['#4f6f60','#5a7a68','#46665a'])))}
+  <g transform="translate(250 418)"><rect x="0" y="22" width="120" height="48" fill="#8a5a42"/><path d="M-12 26 L60 -12 L132 26Z" fill="#6a3e30"/><rect x="48" y="40" width="22" height="22" fill="#ffd98a"/><circle class="glow" cx="59" cy="51" r="34" fill="url(#lg)" opacity=".5"/>${range(4,i=>`<rect x="${8+i*34}" y="70" width="6" height="18" fill="#5a3e2c"/>`)}</g>
+  <rect y="478" width="1920" height="238" fill="url(#lkwat)"/>
+  <path d="M0 480 L120 512 L260 488 L420 520 L600 490 L820 516 L1000 488 L1180 514 L1400 486 L1640 518 L1920 490 V478 H0Z" fill="#8aa0b6" opacity=".25"/>
+  ${range(9,i=>`<rect class="ripple" x="${1330-90+i%3*30-i*6}" y="${500+i*22}" width="${180-i*12}" height="6" rx="3" fill="#fff1cf" opacity=".7"/>`)}
+  ${range(34,()=>`<rect class="ripple" x="${rnd(0,1880)}" y="${rnd(500,700)}" width="${rnd(30,90)}" height="4" rx="2" fill="#eef6f8" opacity=".55"/>`)}
+  <g class="boat"><path d="M860 532 h120 l-18 18 h-86Z" fill="#f4f1ea" stroke="#5a5a66" stroke-width="3"/><path d="M918 532 V430" stroke="#5a5a66" stroke-width="4"/><path d="M922 436 L966 526 H922Z" fill="#fffaf0"/><path d="M914 446 L878 526 H914Z" fill="#e8907e"/></g>
+  ${duck(640,600,1)}${duck(720,618,.8)}
+  <path d="M0 716 Q240 690 520 704 L520 716Z" fill="#6f8a5a"/>
+  ${pine(70,250,2.3,'#3f5f52')}${pine(170,360,1.6,'#4a6a5a')}
+  ${range(6,i=>reed(30+i*34,rnd(150,230),rnd(-20,24)))}${range(14,i=>blade(10+i*24,rnd(70,150),rnd(-30,30)))}
+  ${range(5,i=>reed(1730+i*36,rnd(140,210),rnd(-24,18)))}${range(12,i=>blade(1700+i*20,rnd(60,130),rnd(-30,30)))}
+  <g class="boat"><path d="M1440 664 Q1560 700 1700 664 L1680 692 Q1560 716 1460 692Z" fill="#b8552a" stroke="#6b3a24" stroke-width="4"/><path d="M1470 676 Q1570 700 1672 676" stroke="#f3c96b" stroke-width="5" fill="none"/><path d="M1520 668 l-60 -40 M1620 668 l70 -34" stroke="#8a6240" stroke-width="7" stroke-linecap="round"/></g>
+  <g><rect x="1592" y="420" width="16" height="296" fill="#5a3e2c"/><path d="M1600 440 h40 v18" stroke="#3a2e28" stroke-width="5" fill="none"/><circle class="glow" cx="1640" cy="490" r="90" fill="url(#lg)" opacity=".5"/>
+    <path d="M1620 458 h40 l-6 54 h-28Z" fill="#3a2e28"/><rect x="1626" y="466" width="28" height="40" fill="#ffd98a" opacity=".9"/><path d="M1616 512 h48" stroke="#3a2e28" stroke-width="6"/></g>
+  <rect y="716" width="1920" height="364" fill="#a8825a"/>${range(9,j=>`<path d="M0 ${740+j*40} H1920" stroke="#8a6644" stroke-width="5"/>`)}
+  ${range(9,j=>range(5,i=>`<path d="M${(i*420+j*170)%1920} ${716+j*40} v40" stroke="#8a6644" stroke-width="4"/><circle cx="${(i*420+j*170)%1920+14}" cy="${730+j*40}" r="3" fill="#6b4a32"/>`))}
+  ${[140,1780].map(x=>`<rect x="${x-18}" y="664" width="36" height="110" rx="8" fill="#7a5434"/><ellipse cx="${x}" cy="664" rx="18" ry="7" fill="#9a7048"/>`).join('')}
+  <g transform="translate(1760 930)" fill="none" stroke="#c9a46a" stroke-width="10"><ellipse rx="70" ry="24"/><ellipse rx="48" ry="16"/><ellipse rx="26" ry="8"/></g>
+  ${TABLE('#e2c896','#b8955f')}</svg>`;},
+  anim(tl){ sitAmb(tl); tl.fromTo('#clouds',{x:0},{x:-400,duration:TOTAL,ease:'none'},0); }},
 
  /* ---------------- 5 cảnh đi bộ mới ---------------- */
  canal:{label:'25. Canal Saint-Martin (đi dạo)', walk:true, html:()=>{
