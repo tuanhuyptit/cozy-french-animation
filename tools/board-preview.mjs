@@ -51,6 +51,8 @@ const SAMPLES = {
   sort: { title: 'Ce que je sais / ce que j’imagine', left: { head: 'Je sais', sub: 'un fait', sym: '✓' }, right: { head: 'J’imagine', sub: 'une supposition', sym: '?' }, items: [{ text: 'Il a annulé le déjeuner.', side: 'l' }, { text: 'Il ne veut pas me voir.', side: 'r' }, { text: 'Sa fille est malade.', side: 'l' }, { text: 'Il ne m’aime pas.', side: 'r' }] },
   innervoice: { voice: 'Je vais tout oublier.', replies: ['J’ai mes idées sur une feuille.', 'Je ne pars pas de rien.', 'Je peux prendre un mot plus simple.', 'Je sais comment réagir.'] },
   rescue: { kit: 'en cas de trou', phrases: [{ text: 'Excusez-moi, je reprends mon idée.', when: 'si je perds le fil' }, { text: 'Je vais le dire autrement.', when: 'si un mot me manque' }] },
+  between: { q: 'Alors, le dessin ?', left: 'Très bien !', right: 'J’ai tout raté.', items: ['Je suis content d’être inscrit', 'et un peu nerveux à l’idée de revenir.'], label: 'un peu de place entre les deux' },
+  swap: { parts: ['Je n’ai pas pu', 'cette semaine,', 'je reprends', 'jeudi prochain.'], alts: [['Je n’ai pas eu le temps'], ['samedi,', 'ce mois-ci,'], ['je reviens', 'je m’y remets'], ['la semaine prochaine.', 'lundi.']], en: 'I couldn’t this week, I’m starting again next Thursday.' },
 };
 const LINES = [
   ['lea', 'Alors, on regarde ça ensemble ?', 'So, shall we look at this together?'],

@@ -494,6 +494,18 @@ const CORSE = `M${MX(9.4).toFixed(0)} ${MY(43.0).toFixed(0)} L${MX(9.55).toFixed
 //         load {items: [text | {text, c?, w?}] (2–6), shareAt?: {c,w}, share: [text | {text, icon?}] (1–3), meter?: 'la charge', endText?, title?, label?}
 //               boxes stack one by one on a backpack that sinks under them, the load bar fills red; shareAt = the boxes fly off to the helper slots
 //               (round-robin), the backpack springs back, the bar drops to green + endText stamp — répartir les tâches, demander de l'aide
+// comeback kit (2026-12-14, ep51 — make 2027 your comeback year):
+//         form {q, options?: ['Oui','Non'] (2–3), hover?: [{c,w}] (0–4), pick?, pickAt?, stamp?, stampAt?, head?: 'Inscription', title?, label?}
+//               a sign-up form; the pencil hesitates between the boxes (each hover = it moves to the next box and wiggles), ticks « pick » at pickAt, stamp
+//         easel {strokes: [{c,w}] (1–4), icon?, caption?, captionAt?, title?, label?} a canvas on an easel: a wobbly cup (or icon) drawn part by part, caption handwritten
+//         slots {items: [text | {text, c?, w?, v?: 'x'|'ok'|'?', mark?: {c,w}}] (2–5), head?: 'Horaires', icon?, endText?, endAt?, title?, label?}
+//               timetable board: rows pop in, then crossed out ✗ / circled ✓ / « ? » at their mark time
+//         yearbar {year?: '2027', marks: [text | {text, m: months from Jan 1 (0–12), c?, w?}] (0–5), spans: [{from?, to, text, c?, w?}] (0–2), title?, label?}
+//               12-month ribbon, pins drop on dates with labels; spans = brackets under a stretch (« la première semaine » vs « toute l'année »)
+//         excuse {lines: [text | {text, c?, w?}] (2–6), reply: text | {text, c?, w?}, who?, head?, endText?, endAt?, title?, label?}
+//               a long prepared justification written line by line; reply = a short answer bubble pops and the long paper crumples away
+//         later {pause, back, pauseAt?, backAt?, later?: 'plus tard…', laterAt?, topLabel?, bottomLabel?, title?, label?}
+//               two lanes: « une pause » ⏸ + card → ▶ the track goes on to the flag ✓ / « sans rien décider »: dashed track fading into fog « plus tard… »
 // Icons everywhere: demo ILLUS names · "b:<books icon>" · "x:<drawing>" from data/excalidraw/names.json (emoji faces e-*,
 //         objects: laptop smartphone clock calendar mail home basket alarm bell pencil letter parcel microphone headphones flag target…) · or a character.
 // Every drawing is traced (drawn on) when it appears; boxes have rough.js sketchy frames and "boil" (re-pose by ~1 px every 0.1 s).
@@ -516,7 +528,7 @@ export const BEATS = ['face', 'hold', 'drop', 'bob', 'work', 'walk', 'droop', 'b
   'bank', 'advisors', 'cart', 'cushion', 'jars', 'balance',
   'seen', 'postpone', 'loop', 'circles', 'doors', 'cheque', 'payslip', 'daybars', 'web', 'metro', 'cone',
   'yet', 'brain', 'petitpas', 'toise', 'iceberg', 'lesson', 'zone', 'reframe', 'jar', 'spiral', 'shrink', 'load',
-  'pathway', 'autopilot', 'inflate', 'boxed', 'keys'];
+  'pathway', 'autopilot', 'inflate', 'boxed', 'keys', 'form', 'easel', 'slots', 'yearbar', 'excuse', 'later'];
 
 
 // ctx: { chunks, ILLUS, OUT_LEA, OUT_MAT, lea, mat }
@@ -775,7 +787,7 @@ export function buildStories(list, ctx) {
             sfx.push({ t: ti, k: 'pop' }, ...(i ? [{ t: ti - .3, k: 'scribble' }] : [])); });
           code += `tl.set('#${id} .st-fi',{opacity:0},0);`; out(); break; }
         case 'quote': { const words = String(b.text).split(/\s+/), mk = markIdx(words, b.mark), step = Math.min(.25, (b.d ?? words.length * .18) / words.length);
-          box(`<div class="st-quote"><span class="st-qm" id="${id}ql">«</span><span class="st-qt">${words.map((w, i) => `<span class="st-w" id="${id}w${i}">${i === mk ? `<i class="st-mk" id="${id}mk"></i>` : ''}${esc(w)}</span>`).join(' ')}</span><span class="st-qm" id="${id}qr">»</span>${b.by ? `<div class="st-qby" id="${id}by">— ${esc(b.by)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 380);
+          box(`<div class="st-quote"><span class="st-qm" id="${id}ql">«</span><span class="st-qtx">${words.map((w, i) => `<span class="st-w" id="${id}w${i}">${i === mk ? `<i class="st-mk" id="${id}mk"></i>` : ''}${esc(w)}</span>`).join(' ')}</span><span class="st-qm" id="${id}qr">»</span>${b.by ? `<div class="st-qby" id="${id}by">— ${esc(b.by)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 380);
           code += `tl.set('#${id}',{opacity:1},${R2(t)});tl.fromTo('#${id}ql',{opacity:0,scale:2.5},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(t)});`;
           words.forEach((_, i) => code += `tl.fromTo('#${id}w${i}',{opacity:0,y:20},{opacity:1,y:0,duration:.35,immediateRender:false},${R2(t + .2 + i * step)});`);
           const te = t + .2 + words.length * step;
@@ -3149,6 +3161,142 @@ export function buildStories(list, ctx) {
           if (b.endText) { const tv = Math.max(pv, b.endAt ? +R2(wordT(k, b.endAt, where)) : pv); code += `tl.fromTo('#${id}e',{opacity:0,scale:2.2,rotation:-14},{opacity:1,scale:1,rotation:-6,duration:.3,ease:'power3.in',immediateRender:false},${R2(tv)});`; sfx.push({ t: tv + .25, k: 'stamp' }); pv = tv + .4; }
           if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + .5)});`;
           out(); break; }
+        // ---------- comeback kit (2026-12-14, ep51 — make 2027 your comeback year) ----------
+        // form: a sign-up form, the pencil hesitates between the boxes (hover), ticks one (pickAt), optional stamp
+        case 'form': { const O = b.options || ['Oui', 'Non'], HV = b.hover || []; if (O.length < 2 || O.length > 3 || !b.q || HV.length > 4) throw new Error(`${where}: form needs q, 2–3 options, 0–4 hover`);
+          const RY = i => 300 + i * 96, BX = -10;
+          const pen = `<svg viewBox="0 0 130 130" width="130" height="130" style="transform:scaleX(-1)"><g filter="${P}"><path d="M8 122 L22 84 L98 8 L122 32 L46 108Z" fill="#f3c96b" stroke="#3a2e28" stroke-width="6" stroke-linejoin="round"/><path d="M8 122 L22 84 L46 108Z" fill="#f2dcb8" stroke="#3a2e28" stroke-width="5" stroke-linejoin="round"/><path d="M8 122 l6 -16 l10 10Z" fill="#3a2e28"/><path d="M86 20 l24 24" stroke="#e8907e" stroke-width="14"/></g></svg>`;
+          box(`<div class="st-y7f">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-y7fc"><div class="st-y7fh">${esc(b.head ?? 'Inscription')}</div>
+              <div class="st-y7fq">«\u00a0${esc(b.q).replace(/ ([?!:;])/g, '\u00a0$1')}\u00a0»</div>
+              ${O.map((o, i) => `<div class="st-y7fo" style="top:${RY(i)}px"><span id="${id}x${i}"><svg viewBox="0 0 64 64" width="64" height="64"><path id="${id}k${i}" d="M12 34 L26 48 L54 12" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none" stroke="#2f4d7a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>${esc(o)}</b></div>`).join('')}
+              <div class="st-y7fp" id="${id}p">${pen}</div>
+              ${b.stamp ? `<div class="st-y7fs" id="${id}s">${esc(b.stamp)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id}p',{opacity:0,x:${BX},y:${RY(0) - 88}},0);` + (b.stamp ? `tl.set('#${id}s',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += `tl.to('#${id}p',{opacity:1,duration:.3,immediateRender:false},${R2(t + .7)});`;
+          const go = (i, ti, wig = true) => { code += `tl.to('#${id}p',{x:${BX},y:${RY(i) - 88},duration:.45,ease:'power2.inOut',immediateRender:false},${R2(ti)});`;
+            if (wig) code += `tl.to('#${id}p',{rotation:-6,duration:.12,yoyo:true,repeat:3,ease:'sine.inOut',immediateRender:false},${R2(ti + .45)});`; sfx.push({ t: ti, k: 'swish' }); };
+          let pv = t + 1.1; HV.forEach((h, j) => { const ti = Math.max(pv, tAt(h, pv + .9)); go((j + 1) % O.length, ti); pv = ti + 1; });
+          const pick = b.pick ?? O.length - 1, tp = Math.max(pv, b.pickAt ? +R2(wordT(k, b.pickAt, where)) : pv + .6);
+          go(pick, tp - .5, false);
+          code += `tl.to('#${id}k${pick}',{strokeDashoffset:0,duration:.35,ease:'power2.out',immediateRender:false},${R2(tp)});tl.to('#${id}x${pick}',{backgroundColor:'#dfe8f4',duration:.2,immediateRender:false},${R2(tp)});`;
+          code += `tl.to('#${id}p',{x:${BX - 120},y:${RY(pick) - 160},opacity:0,duration:.5,ease:'power2.in',immediateRender:false},${R2(tp + .5)});`;
+          sfx.push({ t: tp, k: 'scribble' });
+          if (b.stamp) { const ts = b.stampAt ? Math.max(tp + .4, +R2(wordT(k, b.stampAt, where))) : tp + 1; code += `tl.fromTo('#${id}s',{opacity:0,scale:2.2,rotation:-18},{opacity:1,scale:1,rotation:-6,duration:.35,ease:'back.out(1.6)',immediateRender:false},${R2(ts)});`; sfx.push({ t: ts, k: 'stamp' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : tp + 1.4)});`;
+          out(); break; }
+        // easel: a canvas on an easel; a wobbly cup is drawn part by part (strokes), pencil wiggles; caption handwritten at captionAt
+        case 'easel': { const ST = b.strokes || [{}]; if (!ST.length || ST.length > 4) throw new Error(`${where}: easel needs 1–4 strokes`);
+          const W = 'stroke="#3a2e28" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"';
+          const PARTS = b.icon ? [] : [`<path ${W} d="M150 150 C146 200 158 250 166 282 C210 298 262 296 300 280 C310 240 314 196 312 146 C260 160 200 158 150 150Z"/>`,
+            `<path ${W} d="M312 182 C362 176 372 238 304 250"/>`, `<path ${W} d="M110 296 C170 326 300 330 352 296"/>`,
+            `<path ${W} d="M200 128 C186 108 214 92 200 70 M244 126 C230 104 258 90 244 66" stroke-width="6"/>`];
+          const per = Math.ceil(PARTS.length / ST.length);
+          const art = b.icon ? `<g transform="translate(230 200)">${iconSVG(ILLUS, b.icon, 260)}</g>` : PARTS.map((p, i) => `<g id="${id}g${Math.min(ST.length - 1, Math.floor(i / per))}_${i}">${p}</g>`).join('');
+          box(`<div class="st-y7e">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-y7ew"><svg viewBox="0 0 560 620" width="560" height="620"><g filter="${P}">
+              <path d="M90 600 L230 20 L370 600 M230 20 V610 M60 470 H400" stroke="#9a6a40" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <rect x="40" y="40" width="460" height="380" fill="#fbf6ea" stroke="#cdbf9f" stroke-width="5"/><rect x="30" y="420" width="480" height="18" rx="6" fill="#7a5434"/></g>
+              <g transform="translate(20 10)" id="${id}a">${art}</g></svg>
+              <div class="st-y7ep" id="${id}p"><svg viewBox="0 0 130 130" width="110" height="110"><path d="M8 122 L22 84 L98 8 L122 32 L46 108Z" fill="#8fb3c9" stroke="#3a2e28" stroke-width="6" stroke-linejoin="round"/><path d="M8 122 L22 84 L46 108Z" fill="#f2dcb8" stroke="#3a2e28" stroke-width="5"/><path d="M8 122 l6 -16 l10 10Z" fill="#3a2e28"/></svg></div>
+              ${b.caption ? `<div class="st-y7ec" id="${id}c">${esc(b.caption)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          popIn(); code += `tl.set('#${id}p',{opacity:0},0);` + (b.caption ? `tl.set('#${id}c',{opacity:0,clipPath:'inset(0% 100% 0% 0%)'},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .4; const TS = ST.map((s, j) => { const ti = Math.max(pv, tAt(s, t + .5 + j * 1.4)); pv = ti + .9; return ti; });
+          code += `tl.to('#${id}p',{opacity:1,duration:.3,immediateRender:false},${R2(TS[0] - .2)});`;
+          TS.forEach((ti, j) => { if (b.icon) code += drawCode(`#${id}a`, ti, art, 1.2);
+            else code += `tl.to('#${id}a [id^="${id}g${j}_"] path',{strokeDashoffset:0,duration:.8,ease:'power1.inOut',stagger:.25,immediateRender:false},${R2(ti)});`;
+            code += `tl.fromTo('#${id}p',{x:0,y:0,rotation:0},{x:${j % 2 ? -40 : 40},y:${j % 2 ? 30 : -20},rotation:${j % 2 ? 8 : -8},duration:.2,yoyo:true,repeat:3,ease:'sine.inOut',immediateRender:false},${R2(ti)});`;
+            sfx.push({ t: ti, k: 'scribble' }); if (b.icon) return; });
+          if (b.caption) { const tc = Math.max(pv, b.captionAt ? +R2(wordT(k, b.captionAt, where)) : pv + .3);
+            code += `tl.set('#${id}c',{opacity:1},${R2(tc)});tl.to('#${id}c',{clipPath:'inset(0% 0% 0% 0%)',duration:.7,ease:'none',immediateRender:false},${R2(tc)});`; sfx.push({ t: tc, k: 'scribble' }); pv = tc + .8; }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + .4)});`;
+          out(); break; }
+        // slots: a timetable board; each row pops in, then is crossed out (v:x ✗), circled (v:ok ✓) or left with a « ? » at its mark time
+        case 'slots': { const I = (b.items || []).map(x => typeof x === 'string' ? { text: x } : x); if (I.length < 2 || I.length > 5) throw new Error(`${where}: slots needs 2–5 items`);
+          box(`<div class="st-y7s">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-y7sb"${b.width ? ` style="width:${b.width}px"` : ''}><div class="st-y7sh">${b.icon ? iconSVG(ILLUS, b.icon, 70) : ''}<b>${esc(b.head ?? 'Horaires')}</b></div>
+              ${I.map((x, i) => `<div class="st-y7sr" id="${id}r${i}"><i>◷</i><span id="${id}t${i}">${esc(x.text)}</span>
+                ${x.v === 'x' ? `<em class="x" id="${id}s${i}"></em><u class="x" id="${id}m${i}">✗</u>` : x.v === 'ok' ? `<svg class="st-y7so" viewBox="0 0 700 110" preserveAspectRatio="none"><path id="${id}s${i}" d="M40 60 C40 10 660 6 670 52 C676 100 60 108 30 64 C20 40 80 22 140 18" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none" stroke="#5f8a4a" stroke-width="7" stroke-linecap="round"/></svg><u class="ok" id="${id}m${i}">✓</u>` : x.v === '?' ? `<u class="q" id="${id}m${i}">?</u>` : ''}</div>`).join('')}</div>
+            ${b.endText ? `<div class="st-y7se" id="${id}e">${esc(b.endText)}</div>` : ''}
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          popIn(); code += `tl.set('#${id} .st-y7sr',{opacity:0},0);tl.set('#${id} .st-y7sr u',{opacity:0},0);tl.set('#${id} em.x',{scaleX:0,transformOrigin:'0% 50%'},0);` + (b.endText ? `tl.set('#${id}e',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          if (b.icon) code += drawCode(`#${id} .st-y7sh`, t + .2, iconSVG(ILLUS, b.icon, 70), .6);
+          let pv = t + .4;
+          I.forEach((x, i) => { const ti = Math.max(pv, tAt(x, t + .5 + i * .9)); pv = ti + .4;
+            code += `tl.fromTo('#${id}r${i}',{opacity:0,x:-40},{opacity:1,x:0,duration:.4,ease:'power2.out',immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'pop' });
+            if (!x.v) return; const tm = Math.max(ti + .5, x.mark ? +R2(wordT(k, { c: x.mark.c ?? b.c, w: x.mark.w }, where)) : ti + .7); pv = Math.max(pv, tm + .3);
+            if (x.v === 'x') { code += `tl.to('#${id}s${i}',{scaleX:1,duration:.35,ease:'power2.out',immediateRender:false},${R2(tm)});tl.to('#${id}t${i}',{color:'#a08a80',duration:.3,immediateRender:false},${R2(tm)});`; sfx.push({ t: tm, k: 'scribble' }, { t: tm + .35, k: 'buzz' }); }
+            if (x.v === 'ok') { code += `tl.to('#${id}s${i}',{strokeDashoffset:0,duration:.5,ease:'power1.inOut',immediateRender:false},${R2(tm)});`; sfx.push({ t: tm, k: 'scribble' }, { t: tm + .45, k: 'ding' }); }
+            code += `tl.fromTo('#${id}m${i}',{opacity:0,scale:2},{opacity:1,scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},${R2(tm + .35)});`; });
+          if (b.endText) { const te = Math.max(pv + .3, b.endAt ? +R2(wordT(k, b.endAt, where)) : pv + .5); code += `tl.fromTo('#${id}e',{opacity:0,scale:2.2,rotation:-16},{opacity:1,scale:1,rotation:-4,duration:.35,ease:'back.out(1.6)',immediateRender:false},${R2(te)});`; sfx.push({ t: te, k: 'stamp' }); pv = te + .4; }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + .4)});`;
+          out(); break; }
+        // yearbar: a 12-month ribbon (Jan → Dec) of the year; marks = pins dropped on a date (m = months from Jan 1, e.g. .55 = Jan 18) with a label;
+        // spans = brackets under a stretch (« la première semaine » vs « toute l'année »)
+        case 'yearbar': { const M = (b.marks || []).map(x => typeof x === 'string' ? { text: x } : x), SP = b.spans || []; if (M.length > 5 || SP.length > 2 || (!M.length && !SP.length)) throw new Error(`${where}: yearbar needs 1–5 marks and/or 1–2 spans`);
+          const X0 = 60, CW = 105, X = m => R2(X0 + m * CW), LX = []; M.forEach((x, i) => { const wdt = x.text.length * 17 + 50, want = X(x.m ?? 0); LX[i] = Math.round(Math.max(+want, i ? LX[i - 1] + (M[i - 1].text.length * 17 + 50) / 2 + wdt / 2 + 24 : wdt / 2 + 10)); }); const MO = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+          box(`<div class="st-y7y">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-y7yw">${b.title ? '' : `<div class="st-y7yy">${esc(b.year ?? '2027')}</div>`}
+              ${MO.map((m, i) => `<div class="st-y7ym${i ? '' : ' j'}" style="left:${X0 + i * CW}px">${m}</div>`).join('')}
+              <svg class="st-y7yl" viewBox="0 0 1380 420" width="1380" height="420">${M.map((x, i) => `<path id="${id}ln${i}" d="M${X(x.m ?? 0)} 112 L${LX[i]} 60" stroke="#c8553d" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none"/>`).join('')}</svg>
+              ${M.map((x, i) => `<div class="st-y7yp" id="${id}p${i}" style="left:${X(x.m ?? 0)}px"><span></span></div><b class="st-y7yb" id="${id}b${i}" style="left:${LX[i]}px">${esc(x.text)}</b>`).join('')}
+              ${SP.map((s, i) => `<div class="st-y7ys${i ? ' b' : ''}" id="${id}s${i}" style="left:${X(s.from ?? 0)}px;width:${R2(Math.max(44, (s.to - (s.from ?? 0)) * CW))}px;top:${200 + i * 92}px"><em></em><b>${esc(s.text)}</b></div>`).join('')}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 430);
+          popIn(); code += `tl.set('#${id} .st-y7ym',{opacity:0},0);tl.set('#${id} .st-y7yp,#${id} .st-y7yb',{opacity:0},0);tl.set('#${id} .st-y7yb',{xPercent:-50},0);tl.set('#${id} .st-y7ys',{opacity:0},0);tl.set('#${id} .st-y7ys em',{scaleX:0,transformOrigin:'0% 50%'},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += `tl.fromTo('#${id} .st-y7ym',{opacity:0,y:20},{opacity:1,y:0,duration:.3,stagger:.05,ease:'back.out(2)',immediateRender:false},${R2(t + .2)});`; sfx.push({ t: t + .2, k: 'tick' });
+          let pv = t + .9;
+          M.forEach((x, i) => { const ti = Math.max(pv, tAt(x, t + 1 + i * 1.2)); pv = ti + .5;
+            code += `tl.fromTo('#${id}p${i}',{opacity:0,y:-120},{opacity:1,y:0,duration:.45,ease:'bounce.out',immediateRender:false},${R2(ti)});`;
+            code += `tl.to('#${id}ln${i}',{strokeDashoffset:0,duration:.3,ease:'power1.out',immediateRender:false},${R2(ti + .4)});tl.fromTo('#${id}b${i}',{opacity:0,y:16},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(ti + .6)});`;
+            sfx.push({ t: ti + .3, k: 'tap' }); });
+          SP.forEach((s, i) => { const ti = Math.max(pv, tAt(s, pv + .4)); pv = ti + .6;
+            code += `tl.set('#${id}s${i}',{opacity:1},${R2(ti)});tl.to('#${id}s${i} em',{scaleX:1,duration:${R2(.3 + .06 * (s.to - (s.from ?? 0)))},ease:'power2.out',immediateRender:false},${R2(ti)});`;
+            code += `tl.fromTo('#${id}s${i} b',{opacity:0,y:10},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ti + .3)});`; sfx.push({ t: ti, k: 'swish' }); });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + .4)});`;
+          out(); break; }
+        // excuse: a long prepared justification unrolls line by line (left); at reply a short answer bubble pops (right) and the long paper crumples away
+        case 'excuse': { const L = (b.lines || []).map(x => typeof x === 'string' ? { text: x } : x); if (L.length < 2 || L.length > 6 || !b.reply) throw new Error(`${where}: excuse needs 2–6 lines and reply`);
+          const rp = typeof b.reply === 'string' ? { text: b.reply } : b.reply;
+          box(`<div class="st-y7x">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-y7xw">
+              <div class="st-y7xp" id="${id}p"><div class="st-y7xh">${esc(b.head ?? 'Ce que j\'avais préparé')}</div>${L.map((x, i) => `<div class="st-y7xl" id="${id}l${i}">${esc(x.text)}</div>`).join('')}<div class="st-y7xd">…</div></div>
+              <div class="st-y7xr" id="${id}r">${b.who ? `<small>${esc(b.who)}</small>` : ''}<b>« ${esc(rp.text)} »</b></div>
+              ${b.endText ? `<div class="st-y7xe" id="${id}e">${esc(b.endText)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}lb">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          popIn(); code += `tl.set('#${id} .st-y7xl',{opacity:0},0);tl.set('#${id}r',{opacity:0},0);tl.set('#${id}p',{transformOrigin:'50% 50%'},0);` + (b.endText ? `tl.set('#${id}e',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}lb',{opacity:0},0);` : '');
+          const tr0 = tAt(rp, t + 1 + L.length * 1.2); let pv = t + .4;
+          L.forEach((x, i) => { const ti = Math.min(tr0 - .4, Math.max(pv, tAt(x, t + .5 + i * .9))); pv = ti + .35;
+            code += `tl.fromTo('#${id}l${i}',{opacity:0,x:-30},{opacity:1,x:0,duration:.35,ease:'power2.out',immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'scribble' }); });
+          const tr = Math.max(pv + .3, tr0);
+          code += `tl.fromTo('#${id}r',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},${R2(tr)});`;
+          code += `tl.to('#${id}p',{scale:.32,rotation:-24,x:-60,y:170,opacity:.55,duration:.6,ease:'power2.in',immediateRender:false},${R2(tr + .5)});`;
+          sfx.push({ t: tr, k: 'pop' }, { t: tr + .5, k: 'paper' });
+          if (b.endText) { const te = Math.max(tr + 1, b.endAt ? +R2(wordT(k, b.endAt, where)) : tr + 1.2); code += `tl.fromTo('#${id}e',{opacity:0,scale:2.2,rotation:-16},{opacity:1,scale:1,rotation:-4,duration:.35,ease:'back.out(1.6)',immediateRender:false},${R2(te)});`; sfx.push({ t: te, k: 'stamp' }); }
+          if (b.label) code += `tl.fromTo('#${id}lb',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : tr + 1.6)});`;
+          out(); break; }
+        // later: two lanes. Top « une pause »: track draws, ⏸ + card (pauseAt), then ▶ + the track goes on to the flag + card (backAt) ✓.
+        // Bottom « plus tard… »: track draws, turns dashed and fades into a fog cloud with « plus tard… » (laterAt)
+        case 'later': { if (!b.pause || !b.back) throw new Error(`${where}: later needs pause and back`);
+          const tP = b.pauseAt ? +R2(wordT(k, b.pauseAt, where)) : t + 1, tB = Math.max(tP + 1.2, b.backAt ? +R2(wordT(k, b.backAt, where)) : tP + 2), tL = Math.max(t + 1, b.laterAt ? +R2(wordT(k, b.laterAt, where)) : tB + 1.4);
+          const lane = (y, c) => `<path id="${id}${c}" d="M60 ${y} H${c === 'a' ? 600 : 560}" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" stroke="#3a2e28" stroke-width="12" stroke-linecap="round" fill="none"/>`;
+          const svg = `<svg viewBox="0 0 1400 520" width="1400" height="520"><g filter="${P}">${lane(130, 'a')}
+              <path id="${id}a2" d="M720 130 H1240" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" stroke="#5f8a4a" stroke-width="12" stroke-linecap="round" fill="none"/>
+              <g id="${id}f"><path d="M1270 160 V50" stroke="#3a2e28" stroke-width="7"/><path d="M1270 52 H1340 L1322 74 L1340 96 H1270Z" fill="#5f8a4a" stroke="#3a2e28" stroke-width="5"/></g>
+              ${lane(390, 'b')}<path id="${id}b2" d="M580 390 H1000" stroke="#3a2e28" stroke-width="10" stroke-dasharray="10 26" stroke-linecap="round" fill="none" opacity="0"/>
+              <g id="${id}fg" opacity="0"><ellipse cx="1080" cy="380" rx="230" ry="80" fill="#d9dde3"/><ellipse cx="980" cy="350" rx="120" ry="60" fill="#e6e9ee"/><ellipse cx="1180" cy="356" rx="130" ry="64" fill="#e3e6eb"/><ellipse cx="1080" cy="410" rx="200" ry="50" fill="#eef0f3"/></g></g></svg>`;
+          box(`<div class="st-y7l">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-y7lw">${svg}
+              <div class="st-y7ln a">${esc(b.topLabel ?? 'une pause')}</div><div class="st-y7ln b">${esc(b.bottomLabel ?? 'sans rien décider')}</div>
+              <div class="st-y7lb" id="${id}pb">⏸</div><div class="st-y7lc" id="${id}pc">${esc(b.pause)}</div>
+              <div class="st-y7lb g" id="${id}bb">▶</div><div class="st-y7lc g" id="${id}bc">${esc(b.back)}<u>✓</u></div>
+              <div class="st-y7lf" id="${id}lt">${esc(b.later ?? 'plus tard…')}</div></div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); code += `tl.set('#${id}pb,#${id}pc,#${id}bb,#${id}bc,#${id}lt,#${id}f',{opacity:0},0);` + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += `tl.to('#${id}a',{strokeDashoffset:0,duration:.8,ease:'power1.inOut',immediateRender:false},${R2(Math.min(tP - .8, t + .3))});tl.to('#${id}b',{strokeDashoffset:0,duration:.8,ease:'power1.inOut',immediateRender:false},${R2(Math.min(tL - .8, t + .5))});`;
+          code += `tl.fromTo('#${id}pb',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tP)});tl.fromTo('#${id}pc',{opacity:0,y:-20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tP + .2)});`;
+          code += `tl.to('#${id}pb',{opacity:0,scale:.5,duration:.2,immediateRender:false},${R2(tB - .1)});tl.fromTo('#${id}bb',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tB)});`;
+          code += `tl.to('#${id}a2',{strokeDashoffset:0,duration:.7,ease:'power1.inOut',immediateRender:false},${R2(tB + .2)});tl.fromTo('#${id}f',{opacity:0,y:-30},{opacity:1,y:0,duration:.4,ease:'bounce.out',immediateRender:false},${R2(tB + .8)});tl.fromTo('#${id}bc',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tB + .9)});`;
+          code += `tl.to('#${id}b2',{opacity:.8,duration:.5,immediateRender:false},${R2(tL)});tl.to('#${id}fg',{opacity:1,duration:.8,immediateRender:false},${R2(tL + .3)});tl.fromTo('#${id}lt',{opacity:0,x:-30},{opacity:1,x:0,duration:.6,ease:'power2.out',immediateRender:false},${R2(tL + .7)});`;
+          code += `tl.to('#${id}b2',{opacity:.15,duration:1.2,immediateRender:false},${R2(tL + 1.4)});tl.to('#${id}lt',{opacity:.45,duration:1.2,immediateRender:false},${R2(tL + 1.6)});`;
+          sfx.push({ t: tP, k: 'click' }, { t: tB, k: 'click' }, { t: tB + .9, k: 'ding' }, { t: tL + .3, k: 'whoosh' });
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : Math.max(tB, tL) + 1.6)});`;
+          out(); break; }
         // ---------- argent kit (2026-12-05, ep38 — save money or enjoy now) ----------
         // bank: a banking app on a phone — big balance on top; steps (1–5) = rows slide into the list (icon, text, +/− amount or a mark);
         // each amount makes the balance count to its new value (green flash for money in, red for money out) + coin / tap
@@ -3669,7 +3817,7 @@ export function buildStories(list, ctx) {
     .st-flow{display:flex;align-items:center;gap:6px}
     .st-fi{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 26px;max-width:340px;font-family:Nunito;font-weight:800;color:#3a2e28;text-align:center;line-height:1.15;opacity:0}
     .st-quote{position:relative;max-width:1400px;text-align:center;font:italic 700 72px "Playfair Display";color:#3a2e28;line-height:1.25}
-    .st-qt{isolation:isolate} .st-qm{display:inline-block;color:#b8552a;font-size:1.3em;opacity:0;margin:0 .15em}
+    .st-qtx{isolation:isolate} .st-qm{display:inline-block;color:#b8552a;font-size:1.3em;opacity:0;margin:0 .15em}
     .st-qby{font:800 38px Nunito;color:#5b7398;margin-top:14px;opacity:0}
     .st-rc{width:560px;padding:30px 40px 46px;background:#fffdf6;box-shadow:0 18px 30px rgba(0,0,0,.22);font:700 36px "Courier New",monospace;color:#3a2e28;
       -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 18px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/36px 18px repeat-x}
@@ -4226,6 +4374,62 @@ export function buildStories(list, ctx) {
     .st-zlds{position:absolute;left:940px;width:330px;height:140px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:10px 20px;background:#fffaf0;border:4px dashed #5f8a4a;border-radius:18px}
     .st-zlds b{font:800 36px Nunito;color:#3f6a36;white-space:nowrap}
     .st-zlde{position:absolute;left:600px;top:20px;padding:10px 26px;border:5px solid #5f8a4a;border-radius:12px;background:#e6f0dc;font:900 38px Nunito;color:#3f6a36;white-space:nowrap}
+    /* comeback kit (ep51) */
+    .st-y7f,.st-y7e,.st-y7s,.st-y7y,.st-y7x,.st-y7l{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .st-y7f h3,.st-y7e h3,.st-y7s h3,.st-y7y h3,.st-y7x h3,.st-y7l h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
+    .st-y7fc{position:relative;width:960px;height:520px;background:#fffaf0;border:4px solid #3a2e28;border-radius:10px;box-shadow:10px 12px 0 rgba(58,46,40,.15);overflow:visible}
+    .st-y7fh{position:absolute;left:0;right:0;top:0;height:80px;background:#2f4d7a;color:#fffaf0;font:800 38px/80px Nunito;padding-left:40px;letter-spacing:.04em}
+    .st-y7fq{position:absolute;left:60px;right:60px;top:120px;font:800 44px/1.25 Nunito;color:#3a2e28}
+    .st-y7fo{position:absolute;left:80px;display:flex;align-items:center;gap:30px}
+    .st-y7fo span{display:block;width:64px;height:64px;border:5px solid #3a2e28;border-radius:8px;background:#fffaf0}
+    .st-y7fo b{font:800 46px Nunito;color:#3a2e28}
+    .st-y7fp{position:absolute;left:0;top:0}
+    .st-y7fs{position:absolute;right:40px;bottom:50px;padding:10px 26px;border:6px solid #c8553d;border-radius:14px;font:900 40px Nunito;color:#c8553d;background:rgba(255,250,240,.92);white-space:nowrap}
+    .st-y7ew{position:relative;width:560px;height:620px}
+    .st-y7ep{position:absolute;left:370px;top:230px}
+    .st-y7ec{position:absolute;left:250px;top:330px;font:700 70px Caveat;color:#c8553d;white-space:nowrap;transform:rotate(-6deg)}
+    .st-y7sb{position:relative;width:980px;padding:0 0 24px;background:#2f3a44;border:6px solid #3a2e28;border-radius:18px;box-shadow:10px 12px 0 rgba(58,46,40,.15);display:flex;flex-direction:column;gap:14px}
+    .st-y7sh{display:flex;align-items:center;justify-content:center;gap:18px;padding:12px 0;background:#5b7398;border-radius:12px 12px 0 0}
+    .st-y7sh b{font:800 42px Nunito;color:#fffaf0;letter-spacing:.04em}
+    .st-y7sr{position:relative;margin:0 34px;display:flex;align-items:center;gap:22px;padding:14px 26px;background:#fffaf0;border-radius:10px;font:800 42px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-y7sr i{font-style:normal;color:#5b7398;font-size:40px}
+    .st-y7sr em{position:absolute;left:80px;right:110px;top:50%;height:8px;margin-top:-4px;background:#c8443a;border-radius:4px}
+    .st-y7so{position:absolute;left:-14px;top:-14px;width:calc(100% + 28px);height:calc(100% + 28px);overflow:visible}
+    .st-y7sr u{position:absolute;right:20px;top:50%;width:58px;height:58px;margin-top:-29px;border-radius:50%;color:#fffaf0;font:900 34px/58px Nunito;text-align:center;text-decoration:none}
+    .st-y7sr u.x{background:#c8443a} .st-y7sr u.ok{background:#5f8a4a} .st-y7sr u.q{background:#e0a23a}
+    .st-y7se{position:absolute;right:10px;bottom:-56px;padding:10px 26px;border:6px solid #5f8a4a;border-radius:14px;background:#e6f0dc;font:900 40px Nunito;color:#3f6a36;white-space:nowrap}
+    .st-y7yw{position:relative;width:1380px;height:420px}
+    .st-y7yy{position:absolute;left:0;top:-10px;font:900 64px Nunito;color:#2f4d7a}
+    .st-y7ym{position:absolute;top:120px;width:99px;height:64px;box-sizing:border-box;background:#fffaf0;border:4px solid #3a2e28;border-radius:8px;font:800 28px/56px Nunito;color:#3a2e28;text-align:center}
+    .st-y7ym.j{background:#f6e3a6}
+    .st-y7yp{position:absolute;top:120px;width:0;height:0}
+    .st-y7yl{position:absolute;left:0;top:0}
+    .st-y7yb{position:absolute;top:0;padding:6px 16px;background:#fffaf0;border:4px solid #c8553d;border-radius:12px;font:800 30px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-y7yp span{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:#c8553d;border:4px solid #3a2e28}
+    .st-y7ys{position:absolute;height:80px}
+    .st-y7ys em{position:absolute;left:0;right:0;top:0;height:26px;border:6px solid #5f8a4a;border-top:none;border-radius:0 0 14px 14px}
+    .st-y7ys.b em{border-color:#2f4d7a}
+    .st-y7ys b{position:absolute;left:0;top:34px;font:700 46px Caveat;color:#3f6a36;white-space:nowrap}
+    .st-y7ys.b b{color:#2f4d7a;left:50%;transform:translateX(-50%)}
+    .st-y7xw{position:relative;width:1400px;height:560px}
+    .st-y7xp{position:absolute;left:40px;top:0;width:640px;box-sizing:border-box;padding:24px 34px 20px;background:#fffaf0;border:4px solid #3a2e28;border-radius:8px;box-shadow:8px 10px 0 rgba(58,46,40,.15);display:flex;flex-direction:column;gap:6px}
+    .st-y7xh{font:800 26px Nunito;color:#8a7a6a;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+    .st-y7xl{font:700 44px/1.18 Caveat;color:#2f4d7a;white-space:nowrap}
+    .st-y7xd{font:700 44px Caveat;color:#8a7a6a}
+    .st-y7xr{position:absolute;left:820px;top:120px;max-width:560px;padding:30px 40px;background:#d5e6c4;border:5px solid #3a2e28;border-radius:40px 40px 40px 8px;box-shadow:8px 10px 0 rgba(58,46,40,.15)}
+    .st-y7xr small{display:block;font:800 26px Nunito;color:#4f7a4b;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+    .st-y7xr b{font:800 46px/1.2 Nunito;color:#3a2e28}
+    .st-y7xe{position:absolute;left:880px;top:420px;padding:10px 26px;border:6px solid #5f8a4a;border-radius:14px;background:#e6f0dc;font:900 40px Nunito;color:#3f6a36;white-space:nowrap}
+    .st-y7lw{position:relative;width:1400px;height:520px}
+    .st-y7lw>svg{position:absolute;left:0;top:0}
+    .st-y7ln{position:absolute;left:60px;font:800 32px Nunito;color:#8a7a6a;letter-spacing:.04em;white-space:nowrap}
+    .st-y7ln.a{top:50px} .st-y7ln.b{top:310px}
+    .st-y7lb{position:absolute;left:660px;top:130px;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#e0a23a;border:5px solid #3a2e28;color:#fffaf0;font:900 46px/86px Nunito;text-align:center}
+    .st-y7lb.g{background:#5f8a4a}
+    .st-y7lc{position:absolute;left:660px;top:200px;transform:translateX(-50%);padding:10px 24px;background:#fffaf0;border:4px solid #3a2e28;border-radius:12px;font:800 32px Nunito;color:#3a2e28;white-space:nowrap}
+    .st-y7lc.g{left:1060px;top:-10px;border-color:#5f8a4a}
+    .st-y7lc u{margin-left:12px;color:#5f8a4a;text-decoration:none;font-weight:900}
+    .st-y7lf{position:absolute;left:960px;top:350px;font:700 64px Caveat;color:#6a6f78;white-space:nowrap}
     /* neuroplasticité kit (ep46) */
     .st-pw,.st-ap,.st-if,.st-bx,.st-pn{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
     .st-pw h3,.st-ap h3,.st-if h3,.st-bx h3,.st-pn h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}

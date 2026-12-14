@@ -170,9 +170,15 @@ bubs.forEach((b, i) => {
 //                 { title?, voice: "Je vais tout oublier.", voiceLabel?: "la petite voix", replies: [ "J'ai mes notes." | { text, at } ] (1–4), end?: "stamp text", endAt?: chunk offset }
 //   rescue      = « Phrases de secours » (ep47): a first-aid kit pops in, its lid flips open, and 1–4 phrase cards fly out of it to the right:
 //                 { title?, kit?: "label under the kit", phrases: [ "Je vais le dire autrement." | { text, when?: "si je perds le fil", at } ] (1–4) }
+//   between     = « Entre les deux » (2026-12-14, ep51): a question, two extreme answers at both ends of a line, then the honest
+//                 in-between answer(s) rise in the middle (✓) while the extremes dim + get a ✗:
+//                 { title?, q?: "Alors, le dessin ?", left: "Très bien !", right: "J'ai tout raté.", items: [ "…" | { text, at } ] (1–3), label?: "small caption under the line" }
+//   swap        = « Une phrase, plein de variantes » (ep51): a model sentence as coloured blocks; the alternatives fill a substitution table
+//                 under each block, row by row: { title?, parts: ["Je n'ai pas pu", "cette semaine,", "je reprends", "jeudi prochain."] (2–5),
+//                 alts: [[], ["samedi,"], ["je reviens"], ["lundi."]] (one array per part, 0–3 each), altAt?: [chunk offset per row], en?, note? }
 // Item = "text" (appears automatically, evenly spread over the segment) or { "text": "…", "at": n } (appears with the n-th chunk of the segment, 0 = first).
 // segments less than 1.5 s apart share one board session (characters stay in the corners; the session keeps the first segment's bg).
-const BOARD_BG = ['liege', 'craie', 'carnet'], BOARD_MODES = ['word', 'sketch', 'compare', 'steps', 'conjug', 'mindmap', 'quiz', 'timeline', 'truefalse', 'fill', 'mistake', 'scale', 'idiom', 'order', 'gender', 'falsefriend', 'pronounce', 'register', 'match', 'formula', 'transform', 'family', 'dodont', 'fact', 'connect', 'starter', 'sort', 'innervoice', 'rescue'];
+const BOARD_BG = ['liege', 'craie', 'carnet'], BOARD_MODES = ['word', 'sketch', 'compare', 'steps', 'conjug', 'mindmap', 'quiz', 'timeline', 'truefalse', 'fill', 'mistake', 'scale', 'idiom', 'order', 'gender', 'falsefriend', 'pronounce', 'register', 'match', 'formula', 'transform', 'family', 'dodont', 'fact', 'connect', 'starter', 'sort', 'innervoice', 'rescue', 'between', 'swap'];
 const segs = []; let curSeg = null;
 chunks.forEach((c, i) => {
   if (c.board) { if (curSeg) throw new Error(`chunk ${i}: board opens before chunk ${curSeg.a}'s board is closed`); curSeg = { ...c.board, a: i }; }
@@ -303,6 +309,17 @@ segs.forEach(sg => {
     if (sg.endAt !== undefined) chunkT(sg.endAt);
   }
   else if (sg.mode === 'rescue') need('phrases', x => Array.isArray(x) && x.length >= 1 && x.length <= 4, 'phrases: 1–4 rescue phrases');
+  else if (sg.mode === 'between') {
+    need('left', Boolean, 'left (one extreme)'); need('right', Boolean, 'right (the other extreme)');
+    need('items', x => Array.isArray(x) && x.length >= 1 && x.length <= 3, 'items: 1–3 in-between answers');
+  }
+  else if (sg.mode === 'swap') {
+    need('parts', x => Array.isArray(x) && x.length >= 2 && x.length <= 5, 'parts: 2–5 blocks');
+    need('alts', x => Array.isArray(x) && x.length === sg.parts.length && x.every(a => Array.isArray(a) && a.length <= 3), 'alts: one array (0–3) per part');
+    sg.nRows = Math.max(...sg.alts.map(a => a.length));
+    if (!sg.nRows) throw new Error(`${where}: swap board needs at least one alternative`);
+    if (sg.altAt !== undefined) need('altAt', x => Array.isArray(x) && x.length === sg.nRows, 'altAt: one chunk offset per row');
+  }
   // answer time for quiz-like modes: chunk "reveal" (offset in the segment) or the last chunk, never before the question had time to be read
   sg.revealAt = (minR, what) => {
     const R = sg.reveal !== undefined ? Math.max(minR, sg.times([{ at: sg.reveal }])[0]) : Math.max(minR, chunks[sg.b].show + 0.2);
@@ -470,6 +487,24 @@ sessions.forEach(ss => ss.segs.forEach((sg, j) => {
     rv.push(['t', t0, 'drop'], ['b', t0 + 0.35, 'pop'], ['lid', t0 + 1.0, 'lid']);
     if (sg.kit) rv.push(['kl', t0 + 0.7, 'fade']);
     sg.times(sg.phrases, t0 + 1.5, end).forEach((t, i) => rv.push(['p' + i, Math.max(t, t0 + 1.4), 'flyout']));
+  } else if (sg.mode === 'between') {
+    if (sg.title) rv.push(['t', t0, 'drop']);
+    let t = t0 + 0.4;
+    if (sg.q) { rv.push(['q', t, 'pop']); t += 0.7; }
+    rv.push(['ln', t, 'draw'], ['L', t + 0.2, 'slide'], ['R', t + 0.5, 'slideL']);
+    const ts = sg.times(sg.items, t + 1.6, end).map(x => Math.max(x, t + 1.4));
+    rv.push(['L', ts[0] - 0.3, 'dim'], ['R', ts[0] - 0.3, 'dim'], ['Lx', ts[0] - 0.2, 'stamp'], ['Rx', ts[0] - 0.1, 'stamp'], ['ar', ts[0] - 0.1, 'draw']);
+    ts.forEach((x, i) => rv.push(['i' + i, x, 'rise'], ['k' + i, x + 0.3, 'stamp']));
+    if (sg.label) rv.push(['lb', ts.at(-1) + 0.8, 'fade']);
+  } else if (sg.mode === 'swap') {
+    if (sg.title) rv.push(['t', t0, 'drop']);
+    sg.parts.forEach((p, i) => { if (i) rv.push(['p' + i, t0 + 0.4 + i * 0.4, 'fade']); rv.push(['b' + i, t0 + 0.5 + i * 0.4, 'pop']); });
+    const built = t0 + 0.6 + sg.parts.length * 0.4;
+    if (sg.en) rv.push(['en', built, 'fade']);
+    const rows = Array.from({ length: sg.nRows }, (_, r) => sg.altAt ? { at: sg.altAt[r] } : 'row');
+    const ts = sg.times(rows, built + 1.0, end).map(x => Math.max(x, built + 0.8));
+    ts.forEach((x, r) => sg.alts.forEach((a, i) => { if (a[r] !== undefined) rv.push(['a' + i + '_' + r, x + i * 0.18, 'drop']); }));
+    if (sg.note) rv.push(['n', ts.at(-1) + 0.9, 'pop']);
   }
 }));
 cards.forEach(c => { c.hidden = sessions.some(ss => c.s >= ss.s - 0.3 && c.s <= ss.e + 0.3); });
@@ -764,6 +799,21 @@ Object.assign(MODE_HTML, {
           ${sg.kit ? `<div class="brskl rv" id="bs${k}_kl">${esc(sg.kit)}</div>` : ''}</div>
         <div class="brsr${sg.phrases.length > 3 ? ' many' : ''}">${sg.phrases.map((p, i) => `<div class="brsp pc rv" id="bs${k}_p${i}">${p && p.when ? `<small>${esc(p.when)}</small>` : ''}<span>« ${esc(itemText(p))} »</span></div>`).join('')}</div>`,
 });
+MODE_HTML.between = (sg, k) => `
+        ${titleHTML(sg, k, 'Entre les deux')}
+        ${sg.q ? `<div class="bbtq pc rv" id="bs${k}_q">« ${esc(sg.q)} »</div>` : ''}
+        <svg class="bbtl" viewBox="0 0 1600 60" width="1600" height="60"><path class="rv" id="bs${k}_ln" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M20 30 H1580" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
+        <div class="bbte l pc rv" id="bs${k}_L">« ${esc(sg.left)} »<b class="bbtx rv" id="bs${k}_Lx">✗</b></div>
+        <div class="bbte r pc rv" id="bs${k}_R">« ${esc(sg.right)} »<b class="bbtx rv" id="bs${k}_Rx">✗</b></div>
+        <svg class="bbta" viewBox="0 0 900 80" width="900" height="80"><path class="rv" id="bs${k}_ar" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M40 14 Q250 70 400 62 M400 62 l-26 -14 M400 62 l-24 14 M860 14 Q650 70 500 62 M500 62 l26 -14 M500 62 l24 14" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+        <div class="bbtm${sg.items.length > 2 ? ' many' : ''}">${sg.items.map((it, i) => `<div class="bbti pc rv" id="bs${k}_i${i}"><b class="bbtk rv" id="bs${k}_k${i}">✓</b><span>${esc(itemText(it))}</span></div>`).join('')}</div>
+        ${sg.label ? `<div class="bbtlb rv" id="bs${k}_lb">${esc(sg.label)}</div>` : ''}`;
+MODE_HTML.swap = (sg, k) => `
+        ${titleHTML(sg, k, 'Une phrase, plein de variantes')}
+        <div class="bswr${sg.parts.join(' ').length > 48 ? ' sm' : ''}">${sg.parts.map((p, i) => `${i ? `<b class="bswp rv" id="bs${k}_p${i}">+</b>` : ''}<div class="bswc"><div class="bswb c${i % 5} rv" id="bs${k}_b${i}">${esc(p)}</div>
+          ${sg.alts[i].map((a, r) => `<div class="bswa c${i % 5} rv" id="bs${k}_a${i}_${r}">${esc(a)}</div>`).join('')}</div>`).join('')}</div>
+        ${sg.en ? `<div class="bswe rv" id="bs${k}_en">${esc(sg.en)}</div>` : ''}
+        ${sg.note ? `<div class="bswn pc rv" id="bs${k}_n"><i class="pin y"></i>${esc(sg.note)}</div>` : ''}`;
 const boardHTML = segs.map((sg, k) => `
       <div class="bseg th-${(sessions.find(ss => ss.segs.includes(sg)) || sg).bg} m-${sg.mode}" id="bseg${k}">${MODE_HTML[sg.mode](sg, k)}
       </div>`).join('');
@@ -1198,6 +1248,32 @@ const talk = `<template>
     .brsp{position:relative;padding:22px 34px;border-radius:18px;font:800 40px/1.22 Nunito;color:var(--ink);border-left:14px solid #d9483b}
     .brsr.many .brsp{font-size:36px;padding:16px 30px}
     .brsp small{display:block;margin-bottom:6px;font:700 26px Nunito;color:var(--mut);letter-spacing:.02em}
+    /* between + swap (ep51) */
+    .bbtq{position:absolute;left:50%;top:190px;transform:translateX(-50%);padding:18px 40px;border-radius:40px;font:italic 800 42px Nunito;color:var(--ink);white-space:nowrap}
+    .bbtl path.rv,.bbta path.rv{opacity:1}
+    .bbtl{position:absolute;left:160px;top:400px;color:var(--mut)} .bbta{position:absolute;left:510px;top:440px;color:var(--okc)}
+    .bbte{position:absolute;top:318px;padding:18px 30px;border-radius:18px;font:800 38px Nunito;color:var(--ink);white-space:nowrap}
+    .bbte.l{left:120px;border-left:12px solid var(--acc2)} .bbte.r{right:120px;border-right:12px solid var(--acc2)}
+    .bbtx{position:absolute;top:-30px;width:58px;height:58px;border-radius:50%;background:var(--acc2);color:#fffaf0;font:900 34px/58px Nunito;text-align:center}
+    .bbte.l .bbtx{right:-24px} .bbte.r .bbtx{left:-24px}
+    .th-craie .bbtx{background:none;border:4px solid var(--acc2);color:var(--acc2);line-height:50px}
+    .bbtm{position:absolute;left:50%;top:520px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:18px;width:1200px} .bbtm.many{gap:12px;top:505px}
+    .bbti{display:flex;align-items:center;gap:20px;padding:18px 34px;border-radius:18px;font:800 40px/1.2 Nunito;color:var(--ink);border-bottom:8px solid var(--okc)}
+    .bbtm.many .bbti{font-size:34px;padding:12px 28px}
+    .bbtk{flex:none;width:52px;height:52px;border-radius:50%;background:var(--okc);color:#fffaf0;font:900 30px/52px Nunito;text-align:center}
+    .th-craie .bbtk{background:none;border:4px solid var(--okc);color:var(--okc);line-height:44px}
+    .bbtlb{position:absolute;left:50%;top:350px;transform:translateX(-50%);font:700 30px 'Playfair Display',serif;font-style:italic;color:var(--okc);white-space:nowrap}
+    .bswr{position:absolute;left:50%;top:230px;transform:translateX(-50%);display:flex;align-items:flex-start;gap:14px}
+    .bswc{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+    .bswp{font:900 46px/84px Nunito;color:var(--mut)}
+    .bswb{padding:16px 26px;border-radius:16px;font:900 42px/52px Nunito;color:#fffaf0;white-space:nowrap;text-align:center;box-shadow:var(--sh)}
+    .bswa{padding:10px 22px;border-radius:14px;font:800 36px/44px Nunito;white-space:nowrap;text-align:center;border:4px dashed currentColor;background:#fffaf0cc}
+    .bswr.sm .bswb{font-size:36px;padding:14px 20px} .bswr.sm .bswa{font-size:31px;padding:8px 16px}
+    .bswb.c0{background:#2f4d7a}.bswb.c1{background:#c8553d}.bswb.c2{background:#4f7a4b}.bswb.c3{background:#b5832a}.bswb.c4{background:#7d6b92}
+    .bswa.c0{color:#2f4d7a}.bswa.c1{color:#c8553d}.bswa.c2{color:#4f7a4b}.bswa.c3{color:#b5832a}.bswa.c4{color:#7d6b92}
+    .th-craie .bswb{box-shadow:none} .th-craie .bswa{background:none;filter:brightness(1.7)}
+    .bswe{position:absolute;left:50%;top:660px;transform:translateX(-50%);font:600 32px Nunito;color:var(--mut);white-space:nowrap}
+    .bswn{position:absolute;right:170px;top:600px;width:440px;padding:24px 28px;font:800 32px/1.25 Nunito;color:var(--ink);transform:rotate(2deg)}
     .borren{font:600 34px Nunito;color:var(--mut);margin-top:18px;white-space:nowrap}
     .bqx{left:50%;top:610px;width:auto;max-width:1100px;min-height:0;transform:translateX(-50%) rotate(-1.5deg);font-size:32px;padding:30px 36px 24px}
     #talk-badge{position:absolute;right:40px;top:34px;width:132px;height:132px;filter:drop-shadow(0 4px 8px #0004)}

@@ -1,0 +1,522 @@
+[
+ {
+  "who": "mat",
+  "fr": "je vois les trucs laissés en route.",
+  "en": "I see the things left along the way."
+ },
+ {
+  "who": "mat",
+  "fr": "Le dessin, quelques projets,",
+  "en": "Drawing, a few projects,"
+ },
+ {
+  "who": "mat",
+  "fr": "des personnes que je voulais revoir…",
+  "en": "people I wanted to see again…"
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai vite l'impression",
+  "en": "I quickly feel"
+ },
+ {
+  "who": "mat",
+  "fr": "de n'avoir rien mené au bout.",
+  "en": "like I haven't finished anything."
+ },
+ {
+  "who": "lea",
+  "fr": "Rien ?",
+  "en": "Nothing?",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "Non, pas rien.",
+  "en": "No, not nothing."
+ },
+ {
+  "who": "mat",
+  "fr": "Je sais que j'exagère.",
+  "en": "I know I'm exaggerating."
+ },
+ {
+  "who": "mat",
+  "fr": "Mais en décembre,",
+  "en": "But in December,"
+ },
+ {
+  "who": "mat",
+  "fr": "les choses que je n'ai pas faites",
+  "en": "the things I didn't do"
+ },
+ {
+  "who": "mat",
+  "fr": "me reviennent toutes en même temps.",
+  "en": "all come back to me at once."
+ },
+ {
+  "who": "mat",
+  "fr": "Et janvier commence à ressembler à un moment",
+  "en": "And January starts to look like a time"
+ },
+ {
+  "who": "mat",
+  "fr": "où je dois enfin me rattraper.",
+  "en": "when I finally have to catch up."
+ },
+ {
+  "who": "lea",
+  "fr": "Quand tu dis te rattraper, tu veux faire quoi ?",
+  "en": "When you say catch up, what do you want to do?"
+ },
+ {
+  "who": "lea",
+  "fr": "Reprendre le dessin,",
+  "en": "Take up drawing again,"
+ },
+ {
+  "who": "lea",
+  "fr": "voir les amis, finir les projets…",
+  "en": "see friends, finish projects…",
+  "illus": "amis",
+  "label": "les amis"
+ },
+ {
+  "who": "lea",
+  "fr": "Tout dès le premier mois ?",
+  "en": "All in the very first month?"
+ },
+ {
+  "who": "mat",
+  "fr": "Dit comme ça, ça semble un peu chargé.",
+  "en": "Put like that, it sounds a bit much.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "Mais j'ai envie que l'année soit différente.",
+  "en": "But I want the year to be different."
+ },
+ {
+  "who": "mat",
+  "fr": "J'aimerais arriver à la fin",
+  "en": "I'd like to get to the end"
+ },
+ {
+  "who": "mat",
+  "fr": "de deux mille vingt-sept",
+  "en": "of twenty twenty-seven"
+ },
+ {
+  "who": "mat",
+  "fr": "et ne pas avoir cette même conversation.",
+  "en": "and not have this same conversation."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi aussi,",
+  "en": "Me too,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'aimerais que certaines choses changent.",
+  "en": "I'd like some things to change."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais je me demande si on commence bien",
+  "en": "But I wonder if we're starting well"
+ },
+ {
+  "who": "lea",
+  "fr": "quand on regarde l'année précédente seulement",
+  "en": "when we only look at the past year"
+ },
+ {
+  "who": "lea",
+  "fr": "comme une liste de reproches.",
+  "en": "as a list of reproaches."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu voudrais faire un [bilan] plus positif ?",
+  "en": "You'd want a more positive review?",
+  "board": {
+   "mode": "word",
+   "bg": "liege",
+   "note": "= regarder toute l'année : ce qui a marché et ce qui a moins marché",
+   "icon": "temps"
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "Plus complet.",
+  "en": "A more complete one."
+ },
+ {
+  "who": "lea",
+  "fr": "Même s'il reste des choses décevantes.",
+  "en": "Even if there are still disappointing things.",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Par exemple, toi, cette année,",
+  "en": "For example, you, this year,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu [t'es investi]",
+  "en": "you got really involved"
+ },
+ {
+  "who": "lea",
+  "fr": "dans plusieurs rencontres avec l'association.",
+  "en": "in several events with the association."
+ },
+ {
+  "who": "lea",
+  "fr": "Quand tu me racontais certaines journées,",
+  "en": "When you told me about some of those days,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu rentrais tard et tu avais parlé",
+  "en": "you came home late and you'd talked"
+ },
+ {
+  "who": "lea",
+  "fr": "à plein de monde.",
+  "en": "to loads of people."
+ },
+ {
+  "who": "lea",
+  "fr": "Ce temps-là a existé,",
+  "en": "That time existed,"
+ },
+ {
+  "who": "lea",
+  "fr": "même s'il n'était pas sur ta liste de janvier.",
+  "en": "even if it wasn't on your January list."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est vrai. J'étais content de ces journées.",
+  "en": "That's true. I was happy with those days.",
+  "emote": "coeur"
+ },
+ {
+  "who": "mat",
+  "fr": "Je ne les mets pas spontanément dans mon bilan,",
+  "en": "I don't naturally put them in my review,"
+ },
+ {
+  "who": "mat",
+  "fr": "parce que je ne les avais pas annoncées",
+  "en": "because I hadn't announced them"
+ },
+ {
+  "who": "mat",
+  "fr": "comme de grands objectifs.",
+  "en": "as big goals."
+ },
+ {
+  "who": "lea",
+  "fr": "Et elles comptent quand même.",
+  "en": "And they still count."
+ },
+ {
+  "who": "lea",
+  "fr": "On peut vouloir changer quelque chose",
+  "en": "You can want to change something"
+ },
+ {
+  "who": "lea",
+  "fr": "sans traiter tout le reste comme du temps perdu.",
+  "en": "without treating everything else as wasted time."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu as fait ton bilan, toi ?",
+  "en": "Have you done your review?"
+ },
+ {
+  "who": "lea",
+  "fr": "Un peu.",
+  "en": "A bit."
+ },
+ {
+  "who": "lea",
+  "fr": "Et j'ai eu une surprise avec une idée",
+  "en": "And I got a surprise with an idea"
+ },
+ {
+  "who": "lea",
+  "fr": "que je répétais depuis des mois :",
+  "en": "I'd been repeating for months:"
+ },
+ {
+  "who": "lea",
+  "fr": "reprendre l'espagnol.",
+  "en": "taking up Spanish again.",
+  "illus": "etudes",
+  "label": "l'espagnol"
+ },
+ {
+  "who": "lea",
+  "fr": "Je disais toujours que je manquais de temps.",
+  "en": "I always said I didn't have time."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais quand je me suis demandé",
+  "en": "But when I asked myself"
+ },
+ {
+  "who": "lea",
+  "fr": "ce que j'avais envie de faire en janvier,",
+  "en": "what I felt like doing in January,"
+ },
+ {
+  "who": "lea",
+  "fr": "ce n'est pas du tout ce qui m'est venu.",
+  "en": "that's not what came to mind at all."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu n'en as plus envie ?",
+  "en": "You don't want to anymore?",
+  "emote": "surpris"
+ },
+ {
+  "who": "lea",
+  "fr": "Mmh… Je ne sais pas.",
+  "en": "Hmm… I don't know.",
+  "emote": "question"
+ },
+ {
+  "who": "lea",
+  "fr": "J'aime toujours la langue.",
+  "en": "I still love the language."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais j'avais mis ce projet dans ma tête",
+  "en": "But I'd put that project in my head"
+ },
+ {
+  "who": "lea",
+  "fr": "après avoir écouté une amie parler de ses cours.",
+  "en": "after hearing a friend talk about her classes."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle était [enthousiaste,]",
+  "en": "She was enthusiastic,"
+ },
+ {
+  "who": "lea",
+  "fr": "elle racontait ses progrès…",
+  "en": "she talked about her progress…"
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais envie de ressentir ça aussi.",
+  "en": "I wanted to feel that too."
+ },
+ {
+  "who": "lea",
+  "fr": "Pas forcément de passer mes soirées",
+  "en": "Not necessarily to spend my evenings"
+ },
+ {
+  "who": "lea",
+  "fr": "sur les mêmes exercices.",
+  "en": "on the same exercises."
+ },
+ {
+  "who": "mat",
+  "fr": "Donc, si tu remets l'espagnol sur ta liste,",
+  "en": "So, if you put Spanish back on your list,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu reprends peut-être une envie",
+  "en": "maybe you're picking up a wish"
+ },
+ {
+  "who": "mat",
+  "fr": "qui n'est plus vraiment la tienne.",
+  "en": "that isn't really yours anymore."
+ },
+ {
+  "who": "lea",
+  "fr": "Peut-être.",
+  "en": "Maybe."
+ },
+ {
+  "who": "lea",
+  "fr": "Je pourrais aussi le découvrir autrement.",
+  "en": "I could also discover it another way."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais je n'ai pas envie de décider",
+  "en": "But I don't want to decide"
+ },
+ {
+  "who": "lea",
+  "fr": "que deux mille vingt-sept sera l'année",
+  "en": "that twenty twenty-seven will be the year"
+ },
+ {
+  "who": "lea",
+  "fr": "où je dois enfin",
+  "en": "when I finally have to"
+ },
+ {
+  "who": "lea",
+  "fr": "accomplir toutes mes anciennes promesses.",
+  "en": "keep all my old promises."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est un peu inconfortable, ce que tu dis.",
+  "en": "What you're saying is a bit uncomfortable.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "Parce qu'une partie de moi entend :",
+  "en": "Because part of me hears:"
+ },
+ {
+  "who": "mat",
+  "fr": "« Si tu n'as pas réussi,",
+  "en": "\"If you didn't succeed,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu peux décider que ça ne t'intéressait pas. »",
+  "en": "you can decide you weren't interested.\""
+ },
+ {
+  "who": "mat",
+  "fr": "C'est pratique aussi, comme explication.",
+  "en": "It's handy too, as an explanation."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. Ce serait facile",
+  "en": "Yes. It would be easy"
+ },
+ {
+  "who": "lea",
+  "fr": "de l'utiliser pour éviter tout effort.",
+  "en": "to use it to avoid any effort."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais pour ton dessin, par exemple,",
+  "en": "But for your drawing, for example,"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'est-ce qui te donne envie d'y retourner ?",
+  "en": "what makes you want to go back?"
+ },
+ {
+  "who": "mat",
+  "fr": "J'aimais être concentré sur quelque chose",
+  "en": "I liked focusing on something"
+ },
+ {
+  "who": "mat",
+  "fr": "que je faisais avec mes mains.",
+  "en": "I was doing with my hands."
+ },
+ {
+  "who": "mat",
+  "fr": "Et regarder les dessins des autres.",
+  "en": "And looking at the others' drawings."
+ },
+ {
+  "who": "mat",
+  "fr": "On partait du même objet,",
+  "en": "We started from the same object,"
+ },
+ {
+  "who": "mat",
+  "fr": "on obtenait des choses très différentes.",
+  "en": "we ended up with very different things."
+ },
+ {
+  "who": "mat",
+  "fr": "Je sortais de là avec envie",
+  "en": "I'd leave wanting"
+ },
+ {
+  "who": "mat",
+  "fr": "de regarder davantage autour de moi.",
+  "en": "to look around me more."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu viens de me donner plusieurs raisons",
+  "en": "You've just given me several reasons",
+  "emote": "idee"
+ },
+ {
+  "who": "lea",
+  "fr": "qui n'ont rien à voir",
+  "en": "that have nothing to do"
+ },
+ {
+  "who": "lea",
+  "fr": "avec la peur d'avoir abandonné.",
+  "en": "with the fear of having given up."
+ },
+ {
+  "who": "mat",
+  "fr": "D'accord. Donc je peux commencer",
+  "en": "OK. So I can start"
+ },
+ {
+  "who": "mat",
+  "fr": "par demander ce qui me plaît encore",
+  "en": "by asking what I still like"
+ },
+ {
+  "who": "mat",
+  "fr": "dans ce projet.",
+  "en": "about this project."
+ },
+ {
+  "who": "mat",
+  "fr": "Et pas seulement me rappeler",
+  "en": "And not just remind myself"
+ },
+ {
+  "who": "mat",
+  "fr": "que je devrais l'avoir terminé.",
+  "en": "that I should have finished it."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. Moi, quand je pense à la natation,",
+  "en": "Yes. Me, when I think about swimming,",
+  "illus": "sport",
+  "label": "la natation"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai tout de suite envie",
+  "en": "I immediately want"
+ },
+ {
+  "who": "lea",
+  "fr": "de retrouver la sensation d'être dans l'eau.",
+  "en": "to feel what it's like to be in the water again."
+ }
+]

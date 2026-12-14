@@ -244,3 +244,28 @@ Tự động: skill `skills/cozy-french-episode` (người dùng chỉ gửi voi
 - 3 beat mới trong `story.mjs` (mục "stress kit"): `spiral` (vòng luẩn quẩn quanh khuôn mặt, chấm đỏ chạy vòng elip — chấm nằm trong `<g scale(rx/ry,1)>` nên quay theo elip), `shrink` (mây thảm hoạ → thẻ vấn đề thật nhỏ), `load` (hộp chồng lên ba lô → chia cho người giúp). Preset `stress` trong `tools/story-preview.mjs`.
 - Sửa `rewind`: chữ nhấn phóng 1,4× đè lên chữ bên cạnh → giờ 1,25× + `gap:.6em`. Không dùng tween `fontSize` (check báo `gsap_non_transform_motion`).
 - Quy trình script → words như ep45 (whisper `ggml-small.bin`, align 98,4 %, không lượt nào cần sửa người nói). Mốc `[a, b]` trong `V` của `extras.mjs` phải viết không có dấu câu cuối (combine so sánh sau khi bỏ dấu). Story cách bảng ≥ 0,8 s, bảng liền nhau < 1,5 s gộp một lần chuyển (innervoice → rescue).
+
+## Tập "se faire confiance à nouveau" — chỉ dùng lại thư viện (2026-12-13, ep48)
+- Ep48 (How to trust yourself again, 21,6 phút, cảnh `phare`, Léa `chemise`, Mathieu `carreaux`, decor fleurs + macarons): chủ kênh yêu cầu **không vẽ mới** — chỉ phối lại ảnh cũ (`lampe-table` là running gag, `table-pliante`, `carnet-stylo`, `boussole`, `fauteuil-jaune`) và beat có sẵn. 15 từ vựng, 10 bảng (10 kiểu khác nhau), 31 cảnh. Ảnh CC BY cần ghi công: table-pliante.
+- Sửa lỗi thư viện: beat `quote` dùng class `.st-qt` trùng với beat `tabs` (bộ "pensées", flex dọc) → chữ trích dẫn xếp mỗi từ một dòng từ ep35. Đổi class của `quote` thành `.st-qtx`.
+- `inspect` với tin nhắn ngắn vẫn phóng chữ `detail` đè lên chữ bên cạnh → tập này thay bằng `quote` + `stamp`.
+- Quy trình script → words như ep47 (whisper `ggml-small.bin`, align 98,2 %, cao độ khớp hết người nói).
+
+## Tập "faire l'impossible" — chỉ dùng lại thư viện (2026-12-13, ep49)
+- Ep49 (Do the impossible, 20,6 phút + outro, cảnh `piscine`, Léa `torsade`, Mathieu `bomber`, decor boule + livres): 12 từ vựng, 9 bảng (9 kiểu khác nhau: innervoice compare word steps rescue sort sketch starter idiom), 17 cảnh — không vẽ mới, ảnh xe đạp có sẵn (`velo-electrique`, `pompe-velo`, `roue-velo`). Ảnh CC BY cần ghi công: plaque-rue.
+- Chủ kênh yêu cầu bỏ sàn kẻ caro của cảnh `piscine` cho đỡ rối mắt → sàn giờ là màu kem trơn trong `demo-animation-style.html` (áp dụng cho mọi tập dùng piscine về sau).
+- Bối cảnh `atelier` (xưởng) có trong demo nhưng không có trong `pick-setup.mjs` → không chọn được.
+- Quy trình script → words như ep48 (whisper `ggml-small.bin`, align 98,4 %, cao độ khớp người nói trừ 5 đoạn Mathieu nhại giọng / câu ngắn).
+
+## Cảnh `secret` (jardin secret) — chỉ dùng lại thư viện animation (2026-12-13, ep50)
+- Ep50 (Why keep your life private, 20,4 phút + outro, Léa `rose`, Mathieu `jacquard`, decor boule + macarons) thêm cảnh ngồi `secret` (52. Jardin secret) vào `demo-animation-style.html`: vườn kín sau bức tường đá vàng phủ thường xuân, cửa gỗ xanh vòm hé mở có nắng lọt qua (`.glow`), hoa hồng leo quanh vòm, biển « Privé » trên cánh cửa, chìa khoá treo đinh (`.flag`), tử đằng + dây thường xuân rủ (`.flag`), cánh hoa rơi (`.leaf`), bụi nắng (`.mote`), chậu tắm chim (`.ripple`), cẩm tú cầu, đèn lồng nến (`.cflame` + `.glow`), mao địa hoàng (`.tige`), bãi cỏ + đá lát, bàn vườn trắng, mây `#clouds` trôi. Chỉ dùng class ambience có sẵn. Luật trùng tông trong `tools/pick-setup.mjs`: tránh Léa `chemise tartan lilas fleurs`, Mathieu `pull bomber canard`.
+- Story chỉ dùng beat có sẵn (draw, write, stamp, count, title, vs, map, photo, list, chat, zoomout, call, note, dream) + ảnh `corbeille-pain carnet-croquis tarte-pommes levain`. 15 từ vựng, 9 bảng (8 kiểu), 18 cảnh. Không có ảnh CC BY cần ghi công mới.
+- Lưu ý: icon `x:smartphone` hiện trống trong `draw` → dùng `telephone` (ILLUS). Beat `arrow` với `from/to` ngang vẽ ra hai nét dọc từ mép trên (chưa rõ) → đã bỏ. Trong cảnh có thẻ từ, thẻ chiếm khoảng x 700–1240 → nội dung bên phải đặt x ≥ 1500; `stamp` chữ dài phóng rất to, giữ ≤ 15 ký tự.
+- Quy trình script → words như ep49 (whisper turbo, align 98,5 %, cao độ khớp người nói trừ 5 câu ngắn của Mathieu).
+
+## Cảnh `dessin` + 2 bảng mới + bộ beat "comeback" (2026-12-14, ep51)
+- Ep51 (Make 2027 your comeback year, 21,5 phút + outro, Léa `camel`, Mathieu `colroule`, decor livres + fleurs) thêm cảnh ngồi `dessin` (53. Atelier de dessin) vào `demo-animation-style.html`: tường kem + ốp xanh xám, cửa sổ tuyết (`.snow` trong clipPath `#adwin`), dây tranh ghim (`.flag`, một bức « tasse ? » là running gag với beat `easel`), bụi nắng `.mote`, hai đèn `.glow`, đồng hồ `.clockhand`, giá vẽ + cốc, sàn xương cá. `tools/pick-setup.mjs`: tránh Léa `jean pois torsade`, Mathieu `denim blazer raye`.
+- 2 kiểu bảng mới trong `build.mjs`: `between` (hai câu cực đoan ở hai đầu, câu thật ở giữa ✓) và `swap` (câu mẫu thành khối màu + bảng thay thế). Mẫu trong `tools/board-preview.mjs`. Một bảng `word` có thể ghi đè `word/tag/ipa/mean/ex/exEn` để giải thích cụm không phải thẻ từ (vd. « s'y remettre » ngay sau `swap`).
+- 6 beat mới trong `story.mjs` (mục "comeback kit"): `form easel slots yearbar excuse later`.
+- Lỗi đã gặp: `R2()` trả về **chuỗi** → cộng dồn vị trí bằng R2 bị nối chuỗi thành NaN (nhãn yearbar dồn về góc trái). Tính bằng số, chỉ R2 khi in ra. Streak không nhận `counter: false` (hiện « false : 0 »).
+- Quy trình script → words như ep50 (whisper turbo, align 98,5 %, 11 chỗ gộp lại đoạn trong `fix.json`). Cao độ báo 5 đoạn Mathieu bắt đầu lượt bị đọc thành Léa (39, 318, 457, 476, 549) — để chủ kênh nghe lại.
