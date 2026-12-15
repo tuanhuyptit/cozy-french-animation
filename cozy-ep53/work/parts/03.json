@@ -1,0 +1,552 @@
+[
+ {
+  "who": "mat",
+  "fr": "Et ça, on peut le demander aussi.",
+  "en": "And you can ask for that too."
+ },
+ {
+  "who": "mat",
+  "fr": "« Pose-moi une question",
+  "en": "\"Ask me a question"
+ },
+ {
+  "who": "mat",
+  "fr": "sur un détail de ma réponse. »",
+  "en": "about a detail of my answer.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Essayez avec un souvenir à vous.",
+  "en": "Try it with a memory of your own."
+ },
+ {
+  "who": "lea",
+  "fr": "Rien qu'en racontant",
+  "en": "Just by telling"
+ },
+ {
+  "who": "lea",
+  "fr": "une petite déception de vacances,",
+  "en": "a little holiday disappointment,"
+ },
+ {
+  "who": "lea",
+  "fr": "vous pouvez pratiquer le passé,",
+  "en": "you can practise the past tense,"
+ },
+ {
+  "who": "lea",
+  "fr": "les descriptions, l'humour...",
+  "en": "descriptions, humour..."
+ },
+ {
+  "who": "mat",
+  "fr": "Et la gymnastique, dans certains logements.",
+  "en": "And gymnastics, in some rentals.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Dis-moi, tu voudrais qu'on te corrige",
+  "en": "Tell me, do you want to be corrected"
+ },
+ {
+  "who": "lea",
+  "fr": "pendant que tu racontes ton histoire ?",
+  "en": "while you're telling your story?"
+ },
+ {
+  "who": "mat",
+  "fr": "Bien sûr.",
+  "en": "Of course."
+ },
+ {
+  "who": "mat",
+  "fr": "Sinon, comment je sais que je fais une erreur ?",
+  "en": "Otherwise, how do I know I'm making a mistake?"
+ },
+ {
+  "who": "lea",
+  "fr": "Bon. On recommence.",
+  "en": "Right. Let's start again."
+ },
+ {
+  "who": "lea",
+  "fr": "Raconte-moi tes vacances,",
+  "en": "Tell me about your holiday,"
+ },
+ {
+  "who": "lea",
+  "fr": "avec quelques erreurs, s'il te plaît.",
+  "en": "with a few mistakes, please."
+ },
+ {
+  "who": "mat",
+  "fr": "L'été dernière, je suis parti...",
+  "en": "\"L'été dernière\", I went...",
+  "board": {
+   "mode": "mistake",
+   "bg": "carnet",
+   "wrong": "L'été dernière, je suis parti…",
+   "right": "L'été dernier, je suis parti…",
+   "rightAt": 1,
+   "note": "un été → dernier"
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "Dernier. L'été dernier.",
+  "en": "\"Dernier\". \"L'été dernier\"."
+ },
+ {
+  "who": "mat",
+  "fr": "L'été dernier, je suis parti en Bretagne",
+  "en": "Last summer, I went to Brittany"
+ },
+ {
+  "who": "mat",
+  "fr": "et j'ai loué une maison",
+  "en": "and I rented a house"
+ },
+ {
+  "who": "mat",
+  "fr": "que je pouvais voir la mer...",
+  "en": "\"que\" I could see the sea..."
+ },
+ {
+  "who": "lea",
+  "fr": "D'où je pouvais voir la mer.",
+  "en": "\"D'où\" I could see the sea."
+ },
+ {
+  "who": "mat",
+  "fr": "D'où je pouvais voir la mer.",
+  "en": "From where I could see the sea.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Enfin, à condition que je...",
+  "en": "Well, as long as I..."
+ },
+ {
+  "who": "lea",
+  "fr": "Que tu ?",
+  "en": "As long as you?"
+ },
+ {
+  "who": "mat",
+  "fr": "Là, je n'ai plus envie de raconter la suite.",
+  "en": "Now I don't feel like telling the rest.",
+  "emote": "triste"
+ },
+ {
+  "who": "lea",
+  "fr": "Déjà ?",
+  "en": "Already?"
+ },
+ {
+  "who": "mat",
+  "fr": "Tu avais l'air tellement contente",
+  "en": "You looked so pleased"
+ },
+ {
+  "who": "mat",
+  "fr": "quand j'ai dit « dernière ».",
+  "en": "when I said \"dernière\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Pardon, je [me suis prise au jeu.]",
+  "en": "Sorry, I got carried away.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "Je cherchais comment raconter la partie drôle.",
+  "en": "I was working out how to tell the funny bit."
+ },
+ {
+  "who": "mat",
+  "fr": "Maintenant, je cherche une phrase",
+  "en": "Now I'm looking for a sentence"
+ },
+ {
+  "who": "mat",
+  "fr": "où je suis sûr de ne pas me tromper.",
+  "en": "where I'm sure not to make a mistake."
+ },
+ {
+  "who": "lea",
+  "fr": "Et qu'est-ce que tu vas dire ?",
+  "en": "And what are you going to say?"
+ },
+ {
+  "who": "mat",
+  "fr": "« C'était bien. »",
+  "en": "\"It was nice.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Ah oui. On a perdu le lit,",
+  "en": "Oh yes. We lost the bed,"
+ },
+ {
+  "who": "lea",
+  "fr": "le livre d'or et la vue sur mer.",
+  "en": "the guestbook and the sea view."
+ },
+ {
+  "who": "mat",
+  "fr": "Mais je maintiens qu'il y a des moments",
+  "en": "But I still say there are times"
+ },
+ {
+  "who": "mat",
+  "fr": "où j'aimerais être corrigé tout de suite.",
+  "en": "when I'd like to be corrected right away."
+ },
+ {
+  "who": "lea",
+  "fr": "Lesquels ?",
+  "en": "Which ones?"
+ },
+ {
+  "who": "mat",
+  "fr": "Si je travaille justement",
+  "en": "If I'm working precisely on"
+ },
+ {
+  "who": "mat",
+  "fr": "« dernier » et « dernière »,",
+  "en": "\"dernier\" and \"dernière\","
+ },
+ {
+  "who": "mat",
+  "fr": "je veux savoir dès que je me trompe.",
+  "en": "I want to know as soon as I get it wrong."
+ },
+ {
+  "who": "mat",
+  "fr": "Sinon, je vais refaire la même erreur dix fois.",
+  "en": "Otherwise, I'll make the same mistake ten times."
+ },
+ {
+  "who": "lea",
+  "fr": "Là, je te rejoins.",
+  "en": "There, I agree with you."
+ },
+ {
+  "who": "lea",
+  "fr": "On peut choisir le moment de la correction",
+  "en": "You can choose when to be corrected"
+ },
+ {
+  "who": "lea",
+  "fr": "en fonction de ce qu'on veut travailler.",
+  "en": "depending on what you want to work on."
+ },
+ {
+  "who": "mat",
+  "fr": "Aujourd'hui, j'ai envie de parler plus longtemps.",
+  "en": "Today, I want to speak for longer."
+ },
+ {
+  "who": "mat",
+  "fr": "Alors je dis « Laisse-moi finir mon histoire.",
+  "en": "So I say \"Let me finish my story."
+ },
+ {
+  "who": "mat",
+  "fr": "À la fin, relève deux erreurs",
+  "en": "At the end, point out two mistakes"
+ },
+ {
+  "who": "mat",
+  "fr": "et laisse-moi les corriger moi-même. »",
+  "en": "and let me correct them myself.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Et demain, si je veux travailler les accords,",
+  "en": "And tomorrow, if I want to work on agreement,"
+ },
+ {
+  "who": "lea",
+  "fr": "je peux dire « Arrête-moi quand je me trompe",
+  "en": "I can say \"Stop me when I get"
+ },
+ {
+  "who": "lea",
+  "fr": "sur le masculin ou le féminin. »",
+  "en": "masculine or feminine wrong.\""
+ },
+ {
+  "who": "mat",
+  "fr": "On essaye avec vous ?",
+  "en": "Shall we try with you?",
+  "board": {
+   "mode": "fill",
+   "bg": "liege",
+   "sentence": "On a passé une très ___ soirée.",
+   "answer": "bonne",
+   "hint": "une soirée → féminin",
+   "en": "We had a very good evening.",
+   "reveal": 9
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "Je vais dire une phrase.",
+  "en": "I'm going to say a sentence."
+ },
+ {
+  "who": "mat",
+  "fr": "Il y a une petite erreur.",
+  "en": "There's a small mistake in it."
+ },
+ {
+  "who": "mat",
+  "fr": "Essayez de la trouver avant Léa.",
+  "en": "Try to find it before Léa."
+ },
+ {
+  "who": "lea",
+  "fr": "Je promets de patienter.",
+  "en": "I promise to be patient."
+ },
+ {
+  "who": "mat",
+  "fr": "« On a passé une très bon soirée chez des amis. »",
+  "en": "\"We had a very good evening at friends' house.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Prenez quelques secondes.",
+  "en": "Take a few seconds."
+ },
+ {
+  "who": "lea",
+  "fr": "Quel mot vous aimeriez changer ?",
+  "en": "Which word would you like to change?"
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, j'hésite entre « bon » et « bonne ».",
+  "en": "I'm torn between \"bon\" and \"bonne\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Une soirée. Donc, une très bonne soirée.",
+  "en": "\"Une soirée\". So, \"une très bonne soirée\".",
+  "boardEnd": true,
+  "emote": "idee"
+ },
+ {
+  "who": "mat",
+  "fr": "Maintenant, racontez la même chose",
+  "en": "Now, tell the same thing",
+  "board": {
+   "mode": "gender",
+   "bg": "liege",
+   "title": "Bon ou bonne ?",
+   "items": [
+    "une soirée",
+    "une bonne soirée",
+    "un moment",
+    "un bon moment"
+   ]
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "avec le mot « moment ».",
+  "en": "with the word \"moment\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous diriez quoi ?",
+  "en": "What would you say?"
+ },
+ {
+  "who": "lea",
+  "fr": "« On a passé un très bon moment chez des amis. »",
+  "en": "\"We had a very good time at friends' house.\"",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Là, vous avez dû refaire l'accord vous-mêmes.",
+  "en": "There, you had to do the agreement yourselves."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous avez senti la petite seconde d'hésitation ?",
+  "en": "Did you feel that little second of hesitation?"
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, je la sens très bien",
+  "en": "I feel it very clearly"
+ },
+ {
+  "who": "lea",
+  "fr": "quand je cherche un mot dans une autre langue.",
+  "en": "when I'm looking for a word in another language."
+ },
+ {
+  "who": "lea",
+  "fr": "Et c'est souvent là",
+  "en": "And that's often when"
+ },
+ {
+  "who": "lea",
+  "fr": "que je demande la réponse trop vite.",
+  "en": "I ask for the answer too quickly."
+ },
+ {
+  "who": "mat",
+  "fr": "Même quand tu la connais ?",
+  "en": "Even when you know it?"
+ },
+ {
+  "who": "lea",
+  "fr": "Surtout quand je la connais !",
+  "en": "Especially when I know it!",
+  "emote": "gene"
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai [le mot sur le bout de la langue,]",
+  "en": "The word is on the tip of my tongue,"
+ },
+ {
+  "who": "lea",
+  "fr": "ça m'agace.",
+  "en": "it annoys me."
+ },
+ {
+  "who": "lea",
+  "fr": "Alors je regarde.",
+  "en": "So I look."
+ },
+ {
+  "who": "mat",
+  "fr": "Si l'IA propose la solution immédiatement,",
+  "en": "If the AI gives the solution straight away,"
+ },
+ {
+  "who": "mat",
+  "fr": "je fais pareil.",
+  "en": "I do the same."
+ },
+ {
+  "who": "mat",
+  "fr": "Mes yeux vont droit à la réponse.",
+  "en": "My eyes go straight to the answer."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu peux lui demander un indice.",
+  "en": "You can ask it for a hint."
+ },
+ {
+  "who": "lea",
+  "fr": "« Donne-moi la première lettre. »",
+  "en": "\"Give me the first letter.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Ou « Décris-moi le mot sans le dire. »",
+  "en": "Or \"Describe the word without saying it.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Tiens, je vais te faire deviner un mot.",
+  "en": "Here, I'll make you guess a word."
+ },
+ {
+  "who": "mat",
+  "fr": "On y écrit un petit message",
+  "en": "You write a little message in it"
+ },
+ {
+  "who": "mat",
+  "fr": "avant de quitter un gîte.",
+  "en": "before leaving a gîte."
+ },
+ {
+  "who": "lea",
+  "fr": "Le livre d'or.",
+  "en": "The guestbook.",
+  "emote": "idee"
+ },
+ {
+  "who": "mat",
+  "fr": "Et parfois, des conseils",
+  "en": "And sometimes, tips"
+ },
+ {
+  "who": "mat",
+  "fr": "pour apercevoir l'Atlantique.",
+  "en": "on how to catch sight of the Atlantic."
+ },
+ {
+  "who": "lea",
+  "fr": "À mon tour.",
+  "en": "My turn."
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai inventé deux corrections pour une phrase.",
+  "en": "I made up two corrections for a sentence."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu me dis laquelle tu gardes ?",
+  "en": "Will you tell me which one you'd keep?"
+ },
+ {
+  "who": "mat",
+  "fr": "J'écoute.",
+  "en": "I'm listening."
+ },
+ {
+  "who": "lea",
+  "fr": "La phrase de départ,",
+  "en": "The original sentence"
+ },
+ {
+  "who": "lea",
+  "fr": "c'est « J'ai passé la soirée chez une copine. »",
+  "en": "is \"I spent the evening at a friend's.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Jusque-là, ça me va.",
+  "en": "So far, I'm fine with it."
+ },
+ {
+  "who": "lea",
+  "fr": "Première correction possible.",
+  "en": "First possible correction.",
+  "board": {
+   "mode": "quiz",
+   "bg": "craie",
+   "q": "« J'ai passé la soirée… » : laquelle garder ?",
+   "options": [
+    "… chez une copine.",
+    "… avec ma petite amie.",
+    "… chez une amie."
+   ],
+   "answer": 0,
+   "reveal": 14,
+   "explain": "Le piège : les trois sont correctes, mais pas la même soirée !"
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "« J'ai passé la soirée avec ma petite amie. »",
+  "en": "\"I spent the evening with my girlfriend.\""
+ }
+]

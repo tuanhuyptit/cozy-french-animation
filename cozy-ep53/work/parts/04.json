@@ -1,0 +1,538 @@
+[
+ {
+  "who": "lea",
+  "fr": "Deuxième possibilité.",
+  "en": "Second possibility."
+ },
+ {
+  "who": "lea",
+  "fr": "« J'ai passé la soirée chez une amie. »",
+  "en": "\"I spent the evening at a friend's place.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Attends, on vient de me mettre en couple, là ?",
+  "en": "Wait, did someone just put me in a couple?",
+  "emote": "surpris"
+ },
+ {
+  "who": "lea",
+  "fr": "C'est aussi ce que je me suis dit.",
+  "en": "That's what I thought too."
+ },
+ {
+  "who": "mat",
+  "fr": "Une copine, ça peut être une amie.",
+  "en": "\"Une copine\" can be a friend."
+ },
+ {
+  "who": "mat",
+  "fr": "Et puis « chez », ça indique où tu étais.",
+  "en": "And \"chez\" tells you where you were."
+ },
+ {
+  "who": "mat",
+  "fr": "Avec quelqu'un, tu peux être au cinéma,",
+  "en": "With someone, you could be at the cinema,"
+ },
+ {
+  "who": "mat",
+  "fr": "au parc, n'importe où.",
+  "en": "in the park, anywhere."
+ },
+ {
+  "who": "lea",
+  "fr": "Donc tu choisis la deuxième ?",
+  "en": "So you choose the second one?"
+ },
+ {
+  "who": "mat",
+  "fr": "Si c'est une amie, oui.",
+  "en": "If it's a friend, yes."
+ },
+ {
+  "who": "mat",
+  "fr": "Enfin... pourquoi on corrige la première phrase ?",
+  "en": "Hang on... why are we correcting the first one?"
+ },
+ {
+  "who": "mat",
+  "fr": "Elle me paraît très naturelle.",
+  "en": "It sounds very natural to me."
+ },
+ {
+  "who": "lea",
+  "fr": "C'était le piège.",
+  "en": "That was the trap.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Les trois phrases sont correctes en français,",
+  "en": "All three sentences are correct French,"
+ },
+ {
+  "who": "lea",
+  "fr": "mais elles ne racontent pas forcément",
+  "en": "but they don't necessarily tell"
+ },
+ {
+  "who": "lea",
+  "fr": "la même soirée.",
+  "en": "the same evening.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Et si quelqu'un me dit « ma copine » ?",
+  "en": "And if someone says \"ma copine\" to me?"
+ },
+ {
+  "who": "lea",
+  "fr": "Ça peut désigner sa partenaire.",
+  "en": "It can mean their partner."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais si je dis « ma copine Julie,",
+  "en": "But if I say \"my friend Julie,"
+ },
+ {
+  "who": "lea",
+  "fr": "celle qui travaille à la mairie »,",
+  "en": "the one who works at the town hall\","
+ },
+ {
+  "who": "lea",
+  "fr": "ça peut très bien être une amie.",
+  "en": "it can very well be a friend."
+ },
+ {
+  "who": "mat",
+  "fr": "Donc même toi, tu as besoin du contexte.",
+  "en": "So even you need the context."
+ },
+ {
+  "who": "lea",
+  "fr": "Bah oui. Si je ne suis pas sûre,",
+  "en": "Well, yes. If I'm not sure,"
+ },
+ {
+  "who": "lea",
+  "fr": "je demande « Tu veux dire une amie",
+  "en": "I ask \"Do you mean a friend"
+ },
+ {
+  "who": "lea",
+  "fr": "ou la personne avec qui tu es en couple ? »",
+  "en": "or the person you're in a relationship with?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Et c'est le genre de question",
+  "en": "And that's the kind of question I'd like"
+ },
+ {
+  "who": "mat",
+  "fr": "que j'aimerais qu'un prof me pose",
+  "en": "a teacher to ask me"
+ },
+ {
+  "who": "mat",
+  "fr": "avant de changer le sens de ma phrase.",
+  "en": "before changing the meaning of my sentence."
+ },
+ {
+  "who": "lea",
+  "fr": "On peut d'ailleurs lui dire",
+  "en": "In fact, you can tell it:",
+  "board": {
+   "mode": "dodont",
+   "bg": "carnet",
+   "title": "Bien utiliser l'IA",
+   "do": [
+    {
+     "text": "« Si ma phrase est correcte, dis-le-moi. »",
+     "at": 1
+    },
+    {
+     "text": "vérifier dans un dictionnaire",
+     "at": 12
+    },
+    {
+     "text": "demander un deuxième avis",
+     "at": 14
+    }
+   ],
+   "dont": [
+    {
+     "text": "croire une explication très convaincante",
+     "at": 7
+    }
+   ]
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "« Si ma phrase est correcte, dis-le-moi.",
+  "en": "\"If my sentence is correct, say so."
+ },
+ {
+  "who": "lea",
+  "fr": "Si tu proposes une autre version,",
+  "en": "If you suggest another version,"
+ },
+ {
+  "who": "lea",
+  "fr": "explique ce qui change. »",
+  "en": "explain what changes.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Ça m'aurait évité",
+  "en": "That would have saved me organizing"
+ },
+ {
+  "who": "mat",
+  "fr": "d'organiser mon pot de départ ce matin.",
+  "en": "my own leaving do this morning.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Il reste un problème.",
+  "en": "There's still one problem."
+ },
+ {
+  "who": "lea",
+  "fr": "L'IA peut donner une explication",
+  "en": "AI can give a very convincing"
+ },
+ {
+  "who": "lea",
+  "fr": "très convaincante et se tromper.",
+  "en": "explanation and still be wrong."
+ },
+ {
+  "who": "mat",
+  "fr": "Même si je lui demande si elle est sûre ?",
+  "en": "Even if I ask it whether it's sure?"
+ },
+ {
+  "who": "lea",
+  "fr": "Ça ne suffit pas pour vérifier.",
+  "en": "That's not enough to check."
+ },
+ {
+  "who": "lea",
+  "fr": "Si j'ai un doute sur un mot,",
+  "en": "If I'm unsure about a word,"
+ },
+ {
+  "who": "lea",
+  "fr": "je regarde les exemples dans un dictionnaire.",
+  "en": "I look at the examples in a dictionary."
+ },
+ {
+  "who": "lea",
+  "fr": "Et pour le ton d'un message,",
+  "en": "And for the tone of a message,"
+ },
+ {
+  "who": "lea",
+  "fr": "je demande parfois un deuxième avis.",
+  "en": "I sometimes ask for a second opinion.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, je fais un truc avec toi",
+  "en": "I do something with you"
+ },
+ {
+  "who": "mat",
+  "fr": "que je n'oserais pas forcément",
+  "en": "that I wouldn't necessarily dare"
+ },
+ {
+  "who": "mat",
+  "fr": "faire avec mon prof.",
+  "en": "to do with my teacher."
+ },
+ {
+  "who": "lea",
+  "fr": "Je [crains le pire.]",
+  "en": "I fear the worst.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "Je te demande « Tu dirais vraiment ça, toi ? »",
+  "en": "I ask you \"Would you really say that?\""
+ },
+ {
+  "who": "lea",
+  "fr": "C'est une super question à poser à un prof !",
+  "en": "That's a great question to ask a teacher!"
+ },
+ {
+  "who": "lea",
+  "fr": "Il peut répondre « Moi, oui,",
+  "en": "They might answer \"Me, yes,"
+ },
+ {
+  "who": "lea",
+  "fr": "mais ma fille dirait ça autrement. »",
+  "en": "but my daughter would say it differently.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Ah, et ça fait deux bonnes réponses.",
+  "en": "Ah, so that makes two right answers."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça arrive assez souvent, en français.",
+  "en": "That happens quite often in French."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu sais à quel moment j'aimerais avoir une IA",
+  "en": "You know when I'd like to have an AI"
+ },
+ {
+  "who": "mat",
+  "fr": "pour m'entraîner ?",
+  "en": "to practise with?"
+ },
+ {
+  "who": "lea",
+  "fr": "Quand ?",
+  "en": "When?"
+ },
+ {
+  "who": "mat",
+  "fr": "Avant une soirée où tout le monde parle vite.",
+  "en": "Before a party where everyone talks fast.",
+  "illus": "amis",
+  "label": "une soirée"
+ },
+ {
+  "who": "mat",
+  "fr": "Une amie qui vit ici depuis deux ans",
+  "en": "A friend who's lived here for two years"
+ },
+ {
+  "who": "mat",
+  "fr": "m'a raconté quelque chose.",
+  "en": "told me something."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle parle très bien français",
+  "en": "She speaks French really well"
+ },
+ {
+  "who": "mat",
+  "fr": "quand on est tous les deux.",
+  "en": "when it's just the two of us."
+ },
+ {
+  "who": "lea",
+  "fr": "Et dès qu'il y a du monde ?",
+  "en": "And as soon as there are people around?"
+ },
+ {
+  "who": "mat",
+  "fr": "Elle parle beaucoup moins.",
+  "en": "She speaks much less."
+ },
+ {
+  "who": "mat",
+  "fr": "Un soir, elle a eu une bonne nouvelle.",
+  "en": "One evening, she had some good news."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle voulait nous annoncer",
+  "en": "She wanted to tell us"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'elle avait obtenu un appartement.",
+  "en": "that she'd got a flat."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, chouette !",
+  "en": "Oh, great!",
+  "emote": "coeur"
+ },
+ {
+  "who": "mat",
+  "fr": "On était six autour d'une table.",
+  "en": "There were six of us around a table."
+ },
+ {
+  "who": "mat",
+  "fr": "Chaque fois qu'elle avait sa phrase en tête,",
+  "en": "Every time she had her sentence ready,"
+ },
+ {
+  "who": "mat",
+  "fr": "quelqu'un lançait un nouveau sujet.",
+  "en": "someone started a new topic."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle a fini par vous le dire ?",
+  "en": "Did she end up telling you?"
+ },
+ {
+  "who": "mat",
+  "fr": "Elle m'a envoyé un message",
+  "en": "She sent me a message"
+ },
+ {
+  "who": "mat",
+  "fr": "dans le tram, en rentrant.",
+  "en": "on the tram, on the way home."
+ },
+ {
+  "who": "mat",
+  "fr": "« Au fait, j'ai eu l'appartement. »",
+  "en": "\"By the way, I got the flat.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Oh... Elle avait passé toute la soirée avec vous.",
+  "en": "Oh... She'd spent the whole evening with you."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai repensé à toutes les fois",
+  "en": "I thought back to all the times"
+ },
+ {
+  "who": "mat",
+  "fr": "où je lui avais dit",
+  "en": "I had told her"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'elle pouvait prendre son temps avec nous.",
+  "en": "she could take her time with us."
+ },
+ {
+  "who": "mat",
+  "fr": "En fait, on ne lui laissait pas beaucoup de temps.",
+  "en": "Actually, we didn't leave her much time."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça me fait un petit pincement au cœur.",
+  "en": "That gives me a little pang in my heart.",
+  "emote": "triste"
+ },
+ {
+  "who": "lea",
+  "fr": "Elle avait sûrement envie de voir votre réaction.",
+  "en": "She must have wanted to see your reaction."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est ce qu'elle m'a dit.",
+  "en": "That's what she told me."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle voulait qu'on lève nos verres ensemble.",
+  "en": "She wanted us to raise our glasses together."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous l'avez fait, finalement ?",
+  "en": "Did you do it in the end?"
+ },
+ {
+  "who": "mat",
+  "fr": "Le lendemain,",
+  "en": "The next day,"
+ },
+ {
+  "who": "mat",
+  "fr": "on s'est retrouvés à trois en terrasse.",
+  "en": "three of us met up on a café terrace."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle a sorti les plans de l'appartement,",
+  "en": "She got out the plans of the flat,"
+ },
+ {
+  "who": "mat",
+  "fr": "on a discuté de la place du canapé.",
+  "en": "we discussed where the sofa would go."
+ },
+ {
+  "who": "lea",
+  "fr": "Et vous avez [trinqué ?]",
+  "en": "And did you clink glasses?"
+ },
+ {
+  "who": "mat",
+  "fr": "Deux fois.",
+  "en": "Twice."
+ },
+ {
+  "who": "mat",
+  "fr": "Une pour l'appartement et une pour la baignoire.",
+  "en": "Once for the flat and once for the bathtub.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Elle en rêvait depuis des années.",
+  "en": "She'd been dreaming of one for years."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu sais, je me demande",
+  "en": "You know, I wonder"
+ },
+ {
+  "who": "lea",
+  "fr": "si on a tiré la même conclusion de ton histoire.",
+  "en": "if we drew the same conclusion from your story."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah bon ?",
+  "en": "Really?"
+ },
+ {
+  "who": "lea",
+  "fr": "Toi, tu pensais à tout le temps",
+  "en": "You were thinking of all the time"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'une IA peut lui laisser pour chercher ses mots.",
+  "en": "an AI could give her to find her words."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, je pensais à vous cinq",
+  "en": "I was thinking of the five of you"
+ },
+ {
+  "who": "lea",
+  "fr": "qui auriez pu lui faire un peu de place.",
+  "en": "who could have made a little room for her."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu as raison.",
+  "en": "You're right."
+ }
+]

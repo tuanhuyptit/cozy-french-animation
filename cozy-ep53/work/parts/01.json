@@ -1,0 +1,521 @@
+[
+ {
+  "who": "mat",
+  "fr": "Léa, tu es libre vendredi soir ?",
+  "en": "Léa, are you free on Friday evening?"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui, pourquoi ?",
+  "en": "Yes, why?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je souhaiterais savoir",
+  "en": "I would like to know"
+ },
+ {
+  "who": "mat",
+  "fr": "si tu serais éventuellement disponible",
+  "en": "whether you might possibly be available"
+ },
+ {
+  "who": "mat",
+  "fr": "afin de partager un moment convivial",
+  "en": "in order to share a convivial moment"
+ },
+ {
+  "who": "mat",
+  "fr": "autour d'un verre.",
+  "en": "over a drink."
+ },
+ {
+  "who": "lea",
+  "fr": "Mathieu, tu quittes l'entreprise ?",
+  "en": "Mathieu, are you leaving the company?"
+ },
+ {
+  "who": "mat",
+  "fr": "Pardon ?",
+  "en": "Sorry?",
+  "emote": "surpris"
+ },
+ {
+  "who": "lea",
+  "fr": "On dirait une invitation à un [pot de départ.]",
+  "en": "It sounds like an invitation to a farewell party."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu vas où ?",
+  "en": "Where are you going?"
+ },
+ {
+  "who": "mat",
+  "fr": "Au café d'en face.",
+  "en": "To the café across the street."
+ },
+ {
+  "who": "mat",
+  "fr": "Et je voulais juste que tu viennes avec moi.",
+  "en": "And I just wanted you to come with me."
+ },
+ {
+  "who": "lea",
+  "fr": "Qui t'a écrit ça ?",
+  "en": "Who wrote that for you?",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "Mon nouveau prof de français.",
+  "en": "My new French teacher."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, j'ai ma petite idée.",
+  "en": "Ah, I have a pretty good idea."
+ },
+ {
+  "who": "mat",
+  "fr": "Il est disponible jour et nuit,",
+  "en": "He's available day and night,"
+ },
+ {
+  "who": "mat",
+  "fr": "il répond en quelques secondes et il trouve",
+  "en": "he answers in a few seconds and he thinks"
+ },
+ {
+  "who": "mat",
+  "fr": "que je fais des progrès remarquables.",
+  "en": "I'm making remarkable progress."
+ },
+ {
+  "who": "lea",
+  "fr": "Il faut dire que ça fait un moment",
+  "en": "Well, you have been speaking French"
+ },
+ {
+  "who": "lea",
+  "fr": "que tu parles français.",
+  "en": "for quite a while."
+ },
+ {
+  "who": "mat",
+  "fr": "Depuis tout petit. Je m'accroche.",
+  "en": "Since I was little. I'm hanging in there."
+ },
+ {
+  "who": "lea",
+  "fr": "Bonjour tout le monde",
+  "en": "Hello everyone"
+ },
+ {
+  "who": "lea",
+  "fr": "et bienvenue sur The Cozy French,",
+  "en": "and welcome to The Cozy French,"
+ },
+ {
+  "who": "lea",
+  "fr": "ton petit coin tranquille",
+  "en": "your quiet little corner"
+ },
+ {
+  "who": "lea",
+  "fr": "pour apprendre le français vrai.",
+  "en": "for learning real French."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, c'est Léa.",
+  "en": "I'm Léa."
+ },
+ {
+  "who": "mat",
+  "fr": "Et moi, c'est Mathieu.",
+  "en": "And I'm Mathieu."
+ },
+ {
+  "who": "mat",
+  "fr": "Aujourd'hui, on se demande",
+  "en": "Today, we're asking"
+ },
+ {
+  "who": "mat",
+  "fr": "si l'intelligence artificielle",
+  "en": "whether artificial intelligence"
+ },
+ {
+  "who": "mat",
+  "fr": "peut vraiment devenir votre prof de français.",
+  "en": "can really become your French teacher."
+ },
+ {
+  "who": "lea",
+  "fr": "On va dire « l'IA ».",
+  "en": "We'll just say \"AI\"."
+ },
+ {
+  "who": "lea",
+  "fr": "On a préparé quelques petits jeux.",
+  "en": "We've prepared a few little games."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous allez même pouvoir corriger le prof.",
+  "en": "You'll even get to correct the teacher."
+ },
+ {
+  "who": "lea",
+  "fr": "Cette conversation s'adresse",
+  "en": "This conversation is mainly"
+ },
+ {
+  "who": "lea",
+  "fr": "aux niveaux B1 et B2.",
+  "en": "for B1 and B2 levels."
+ },
+ {
+  "who": "lea",
+  "fr": "Si vous perdez un peu le fil,",
+  "en": "If you lose the thread a little,"
+ },
+ {
+  "who": "lea",
+  "fr": "écoutez surtout les dialogues.",
+  "en": "listen mostly to the dialogues."
+ },
+ {
+  "who": "lea",
+  "fr": "On va les rejouer de plusieurs façons.",
+  "en": "We'll replay them in several ways."
+ },
+ {
+  "who": "mat",
+  "fr": "D'ailleurs, chez vous,",
+  "en": "By the way, at home,"
+ },
+ {
+  "who": "mat",
+  "fr": "comment vous m'auriez invité à prendre un verre ?",
+  "en": "how would you have invited me for a drink?"
+ },
+ {
+  "who": "mat",
+  "fr": "Dites-le à voix haute, juste pour voir.",
+  "en": "Say it out loud, just to see."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, j'aurais dit",
+  "en": "I would have said"
+ },
+ {
+  "who": "lea",
+  "fr": "[« Ça te dit] de prendre un verre vendredi ? »",
+  "en": "\"Do you fancy a drink on Friday?\""
+ },
+ {
+  "who": "mat",
+  "fr": "D'accord. Et si je te dis que c'est",
+  "en": "OK. And what if I told you that's"
+ },
+ {
+  "who": "mat",
+  "fr": "à peu près ce que j'avais écrit au départ ?",
+  "en": "roughly what I had written at first?"
+ },
+ {
+  "who": "lea",
+  "fr": "Attends, tu avais déjà une bonne phrase ?",
+  "en": "Wait, you already had a good sentence?"
+ },
+ {
+  "who": "mat",
+  "fr": "« On va boire un verre vendredi ? »",
+  "en": "\"Shall we go for a drink on Friday?\""
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai demandé à l'IA de l'améliorer.",
+  "en": "I asked the AI to improve it."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, améliorer...",
+  "en": "Ah, improve..."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu lui as dit à qui tu écrivais ?",
+  "en": "Did you tell it who you were writing to?"
+ },
+ {
+  "who": "mat",
+  "fr": "Non.",
+  "en": "No."
+ },
+ {
+  "who": "lea",
+  "fr": "Ni pourquoi ?",
+  "en": "Or why?"
+ },
+ {
+  "who": "mat",
+  "fr": "Bah, pour boire un verre.",
+  "en": "Well, to have a drink."
+ },
+ {
+  "who": "lea",
+  "fr": "Avec une amie que tu connais depuis des années.",
+  "en": "With a friend you've known for years."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça change tout !",
+  "en": "That changes everything!",
+  "emote": "surpris"
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, si je reçois ton premier message,",
+  "en": "If I get your first message,"
+ },
+ {
+  "who": "lea",
+  "fr": "je te réponds « Vers quelle heure ? »",
+  "en": "I reply \"Around what time?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Et avec le deuxième,",
+  "en": "And with the second one,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu prépares mon cadeau de départ.",
+  "en": "you start preparing my leaving present."
+ },
+ {
+  "who": "lea",
+  "fr": "J'allais lancer une cagnotte.",
+  "en": "I was going to start a collection."
+ },
+ {
+  "who": "mat",
+  "fr": "Ce qui m'embête,",
+  "en": "What bothers me"
+ },
+ {
+  "who": "mat",
+  "fr": "c'est que si j'apprenais le français,",
+  "en": "is that if I were learning French,"
+ },
+ {
+  "who": "mat",
+  "fr": "je trouverais peut-être",
+  "en": "I might find"
+ },
+ {
+  "who": "mat",
+  "fr": "la deuxième version meilleure.",
+  "en": "the second version better."
+ },
+ {
+  "who": "lea",
+  "fr": "À cause des mots plus compliqués ?",
+  "en": "Because of the more complicated words?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Je vois « je souhaiterais »,",
+  "en": "Yes. I see \"je souhaiterais\",",
+  "board": {
+   "mode": "falsefriend",
+   "bg": "craie",
+   "word": "éventuellement",
+   "looks": "eventually",
+   "means": "possibly, if need be",
+   "fr": "finalement",
+   "ex": "Je pourrais éventuellement venir samedi.",
+   "exEn": "I could possibly come on Saturday.",
+   "meaningAt": 1
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "« éventuellement », « afin de ».",
+  "en": "\"éventuellement\", \"afin de\"."
+ },
+ {
+  "who": "mat",
+  "fr": "Je me dis que là, je passe au niveau supérieur.",
+  "en": "I think: now I'm moving up a level."
+ },
+ {
+  "who": "lea",
+  "fr": "Et moi, j'hésite à venir en tailleur.",
+  "en": "And I'm wondering whether to wear a suit.",
+  "boardEnd": true,
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Tu vois le problème ?",
+  "en": "You see the problem?"
+ },
+ {
+  "who": "mat",
+  "fr": "Comment je peux juger la réponse",
+  "en": "How can I judge the answer"
+ },
+ {
+  "who": "mat",
+  "fr": "si c'est justement ça",
+  "en": "if that's exactly"
+ },
+ {
+  "who": "mat",
+  "fr": "que je suis en train d'apprendre ?",
+  "en": "what I'm in the middle of learning?"
+ },
+ {
+  "who": "lea",
+  "fr": "C'est la question qui me fait hésiter",
+  "en": "That's the question that makes me hesitate"
+ },
+ {
+  "who": "lea",
+  "fr": "à appeler l'IA « mon prof ».",
+  "en": "to call AI \"my teacher\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais il y a un truc que j'aurais bien aimé",
+  "en": "But there's one thing I would have loved"
+ },
+ {
+  "who": "lea",
+  "fr": "avoir quand j'apprenais l'anglais.",
+  "en": "to have when I was learning English."
+ },
+ {
+  "who": "mat",
+  "fr": "Quoi donc ?",
+  "en": "What's that?"
+ },
+ {
+  "who": "lea",
+  "fr": "Quelqu'un à qui poser six fois la même question",
+  "en": "Someone to ask the same question six times"
+ },
+ {
+  "who": "lea",
+  "fr": "sans le voir [soupirer] à la cinquième.",
+  "en": "without seeing them sigh at the fifth."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu penses à quelqu'un en particulier ?",
+  "en": "Are you thinking of someone in particular?"
+ },
+ {
+  "who": "lea",
+  "fr": "À une famille qui m'a accueillie en Angleterre.",
+  "en": "Of a family who hosted me in England."
+ },
+ {
+  "who": "lea",
+  "fr": "Le premier soir, on m'a demandé",
+  "en": "On the first evening, they asked me"
+ },
+ {
+  "who": "lea",
+  "fr": "si je voulais encore des pommes de terre.",
+  "en": "if I wanted some more potatoes."
+ },
+ {
+  "who": "mat",
+  "fr": "Question difficile.",
+  "en": "Tough question.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "J'en voulais, mais je n'avais pas compris.",
+  "en": "I wanted some, but I hadn't understood."
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai répondu que j'avais seize ans.",
+  "en": "I answered that I was sixteen.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "Oh, Léa...",
+  "en": "Oh, Léa..."
+ },
+ {
+  "who": "lea",
+  "fr": "Ils ont été adorables.",
+  "en": "They were lovely."
+ },
+ {
+  "who": "lea",
+  "fr": "On a ri, j'ai eu mes pommes de terre.",
+  "en": "We laughed, I got my potatoes."
+ },
+ {
+  "who": "lea",
+  "fr": "Le lendemain, à table,",
+  "en": "The next day, at the table,"
+ },
+ {
+  "who": "lea",
+  "fr": "je surveillais le plat [du coin de l'œil.]",
+  "en": "I was watching the dish out of the corner of my eye."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu attendais la question ?",
+  "en": "You were waiting for the question?"
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais préparé ma réponse dans le bus.",
+  "en": "I'd prepared my answer on the bus."
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais tellement envie qu'on me la repose !",
+  "en": "I really wanted them to ask me again!"
+ },
+ {
+  "who": "mat",
+  "fr": "Et alors ?",
+  "en": "And then?"
+ },
+ {
+  "who": "lea",
+  "fr": "On s'est servis nous-mêmes.",
+  "en": "We served ourselves."
+ },
+ {
+  "who": "mat",
+  "fr": "Une journée de préparation pour rien.",
+  "en": "A whole day of preparation for nothing.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Enfin, j'aurais aimé pouvoir rejouer",
+  "en": "Anyway, I'd have liked to replay"
+ },
+ {
+  "who": "lea",
+  "fr": "la scène tout de suite,",
+  "en": "the scene right away,"
+ }
+]
