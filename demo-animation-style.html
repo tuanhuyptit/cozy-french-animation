@@ -118,7 +118,7 @@
    scene: cafe | salon | parc | cuisine | biblio | terrasse | chalet | boulangerie | train | quai
           marche | plage | atelier | lavande | bureau
           bistrot | verriere | peniche | toits | cinema | fleuriste | musee | disquaire | fromagerie | guinguette | laverie
-          creperie | cave | camping | piscine | potager | balcon | conservatoire | primeur | observatoire | cloitre | phare | classe | poterie | lac | secret | dessin | gite | bal
+          creperie | cave | camping | piscine | potager | balcon | conservatoire | primeur | observatoire | cloitre | phare | classe | poterie | lac | secret | dessin | gite | bal | asso
           đi dạo: promenade | ruelle | automne | corniche | village | jardin | canal | noel | vignoble | pluie | port
    lea:   pull | mariniere | trench | chemise | cardigan | pois | jean | lilas | foulard | doudoune | rose | tartan | torsade | vichy | fleurs | camel
    mat:   denim | hoodie | colroule | blazer | pull | carreaux | velours | polo | gilet | tablier | raye | chale | bomber | rouille | canard | jacquard
@@ -2569,6 +2569,75 @@ const SCENES={
   <!-- floor -->
   <rect y="716" width="1920" height="364" fill="url(#baparq)"/>${range(6,k=>`<ellipse cx="${200+k*300}" cy="${800+(k%2)*90}" rx="80" ry="12" fill="#fff6d0" opacity=".18"/>`)}
   ${TABLE('#2f4d7a','#1f3554')}</svg>`;},
+  anim(tl){ sitAmb(tl); }},
+
+ /* ---------------- cảnh ngồi mới (ep55): salle de l'association, un jeudi soir ---------------- */
+ asso:{label:'56. Salle de l’association (jeudi soir)', html:()=>{
+   // the neighbourhood association's room on the first Thursday of the month (ep55 — take charge of your life: Mathieu said « comme vous voulez »
+   // and got the keys for a year): cream wall over a muted teal dado, two fluorescent tubes (.glow); left: night window with rain (.drop, clipped)
+   // and a street lamp (.glow), an old cast-iron radiator with a post-it « Chauffage ?? » (running gag), the key board with the big
+   // « SALLE » key ring swinging (.flag); centre-left: cork board with flyers « Balade sonore — les commerces disparus », « Réunion de rentrée »,
+   // « 1er jeudi du mois » and a photo of the old cinema « REX » (.flag); centre: school clock (.clockhand), coffee trolley with a steaming
+   // percolator (.vapeur), paper cups and the mirabelle tart; right: framed poster « Cinéma Le Rex », a shelf with the archive box « Lettres des
+   // spectateurs » (envelopes peeking out), a field recorder, headphones and a mic with a foam windscreen, stacks of folding chairs; plain lino floor
+   const chair=(x,y,c='#c8553d')=>`<g transform="translate(${x} ${y})"><rect x="2" y="-60" width="66" height="46" rx="8" fill="${c}" stroke="#3a2e28" stroke-width="3"/><path d="M0 0 h70 v12 h-70Z" fill="${c}" stroke="#3a2e28" stroke-width="3"/><path d="M8 12 l-8 92 M62 12 l8 92 M6 -14 v14 M64 -14 v14" stroke="#4a4f58" stroke-width="6" stroke-linecap="round"/></g>`;
+   const flyer=(x,y,w,h,r,bg,inner)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect width="${w}" height="${h}" fill="${bg}" stroke="#3a2e2833" stroke-width="2"/>${inner}<circle cx="${w/2}" cy="8" r="6" fill="#c8443a" stroke="#3a2e28" stroke-width="1.5"/></g>`;
+   const T=(x,y,s,txt,c='#3a2e28',w=800,f='Nunito')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${f}" font-weight="${w}" font-size="${s}" fill="${c}">${txt}</text>`;
+   return `<svg class="bg" viewBox="0 0 1920 1080"><defs>${lampGrad}${gradV('aswall','#f3e8d4','#ecdcc0')}${gradV('asnight','#1f2742','#3b4466')}
+    <clipPath id="aswin"><rect x="96" y="166" width="268" height="318"/></clipPath>
+    <pattern id="ascork" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#c99a62"/><circle cx="4" cy="5" r="1.6" fill="#a97a46"/><circle cx="12" cy="11" r="1.3" fill="#b5864f"/><circle cx="9" cy="2" r="1" fill="#dcb27c"/></pattern></defs>
+  <rect width="1920" height="1080" fill="url(#aswall)"/>
+  <rect y="548" width="1920" height="168" fill="#7f9e9b"/><rect y="540" width="1920" height="12" fill="#5f7d7a"/>${range(16,i=>`<path d="M${i*124+60} 556 v150" stroke="#6f8e8b" stroke-width="3"/>`)}
+  <!-- fluorescent tubes -->
+  ${[620,1300].map(x=>`<rect x="${x-130}" y="22" width="260" height="22" rx="10" fill="#eef4f0" stroke="#b7c2bd" stroke-width="3"/><path d="M${x-120} 14 v10 M${x+120} 14 v10" stroke="#8a8f8c" stroke-width="4"/><circle class="glow" cx="${x}" cy="60" r="190" fill="url(#lg)" opacity=".45"/>`).join('')}
+  <!-- left: night window with rain + street lamp -->
+  <rect x="80" y="150" width="300" height="350" rx="6" fill="#f6f1e6" stroke="#b8a888" stroke-width="6"/>
+  <g clip-path="url(#aswin)"><rect x="96" y="166" width="268" height="318" fill="url(#asnight)"/>
+    ${range(8,()=>`<circle class="star" cx="${rnd(110,350)}" cy="${rnd(180,300)}" r="${rnd(1.5,3)}" fill="#fff4cf"/>`)}
+    ${range(5,i=>{const x=96+i*56,h=rnd(80,150);return `<rect x="${x}" y="${484-h}" width="54" height="${h}" fill="#2a3150"/>${range(2,k=>`<rect x="${x+10+k*20}" y="${504-h}" width="10" height="14" fill="#ffd98a" opacity="${rnd(.4,.9)}"/>`)}`;})}
+    <path d="M300 484 V300 q0 -16 -16 -16 h-22" stroke="#20253a" stroke-width="6" fill="none"/><path d="M252 284 h30 l-6 14 h-18Z" fill="#20253a"/><circle class="glow" cx="267" cy="304" r="60" fill="url(#lg)" opacity=".6"/>
+    ${range(26,()=>`<rect class="drop" x="${rnd(96,364)}" y="${rnd(110,190)}" width="2.5" height="${rnd(16,26)}" rx="1.5" fill="#dfe6f2" opacity=".55"/>`)}</g>
+  <path d="M230 166 V484 M96 320 H364" stroke="#f6f1e6" stroke-width="10"/><rect x="64" y="494" width="332" height="18" rx="6" fill="#e2d6bd"/>
+  <!-- cast-iron radiator + post-it -->
+  <g transform="translate(96 560)"><rect x="-6" y="96" width="282" height="10" rx="4" fill="#8a8f96"/>${range(11,k=>`<rect x="${k*25}" y="0" width="21" height="100" rx="9" fill="#e9e4da" stroke="#9aa0a6" stroke-width="3"/>`)}
+    <path d="M-10 30 h10 M-10 70 h10" stroke="#9aa0a6" stroke-width="6"/><circle cx="-18" cy="70" r="11" fill="#c8443a" stroke="#3a2e28" stroke-width="2"/><path d="M-24 70 h12" stroke="#fbf6ea" stroke-width="3"/></g>
+  <g transform="translate(212 520) rotate(-5)"><rect width="104" height="70" fill="#f7e27a" stroke="#d9c25a" stroke-width="2"/>${T(52,30,22,'Chauffage','#3a2e28',700,'Caveat')}${T(52,58,26,'??','#c8443a',700,'Caveat')}</g>
+  <!-- key board -->
+  <g transform="translate(1140 200)"><rect width="120" height="150" rx="8" fill="#9a6a40" stroke="#6e4a2c" stroke-width="4"/>${T(60,26,16,'CLÉS','#fbf2dc',900)}
+    ${range(3,k=>`<circle cx="${26+k*34}" cy="50" r="5" fill="#d8b04a"/>`)}
+    <g class="flag"><g transform="translate(60 50)"><circle cx="0" cy="28" r="22" fill="none" stroke="#c9a24a" stroke-width="5"/><path d="M-6 46 v40 h8 v-8 h6 v-6 h-6 v-6 h8 v-8 h-8 v-12" fill="#d8b04a" stroke="#8a6a2a" stroke-width="2"/><path d="M14 44 v30 h7 v-6 h5 v-6 h-5 v-18" fill="#c0c6cc" stroke="#6a7076" stroke-width="2"/>
+      <rect x="-34" y="12" width="30" height="20" rx="4" fill="#fbf6ea" stroke="#3a2e28" stroke-width="2" transform="rotate(-14)"/>${'<text x="-21" y="27" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="9" fill="#c8443a" transform="rotate(-14)">SALLE</text>'}</g></g></g>
+  <!-- cork board with flyers -->
+  <g transform="translate(560 150)"><rect width="330" height="270" rx="6" fill="url(#ascork)" stroke="#7a5434" stroke-width="10"/>
+    ${flyer(18,18,150,120,-3,'#fbf6ea',`<rect width="150" height="34" fill="#2f4d7a"/>${T(75,24,17,'Balade sonore','#fbf6ea',900)}<path d="M50 80 q0 -28 25 -28 q25 0 25 28" stroke="#3a2e28" stroke-width="5" fill="none"/><rect x="42" y="76" width="14" height="22" rx="5" fill="#c8553d"/><rect x="94" y="76" width="14" height="22" rx="5" fill="#c8553d"/>${T(75,114,12,'les commerces disparus','#5a4a40',800)}`)}
+    <g class="flag">${flyer(182,14,128,96,4,'#f3c96b',`${T(64,36,15,'Réunion','#3a2e28',900)}${T(64,56,15,'de rentrée','#3a2e28',900)}${T(64,82,13,'septembre','#8a2f2a',800)}`)}</g>
+    ${flyer(24,152,126,100,2,'#fbf6ea',`<rect x="12" y="18" width="102" height="64" fill="#8a7a6a"/><rect x="22" y="26" width="82" height="20" fill="#c8443a"/>${T(63,42,15,'REX','#fbf2dc',900)}<rect x="30" y="52" width="66" height="30" fill="#3a3030"/>${T(63,96,11,'le cinéma, 1962','#5a4a40',700)}`)}
+    ${flyer(176,128,136,120,-4,'#e9f0e4',`${T(68,30,28,'1<tspan font-size="16" dy="-10">er</tspan>','#4f7a4b',900)}${T(68,58,15,'jeudi du mois','#3a2e28',900)}<path d="M20 74 h96" stroke="#4f7a4b" stroke-width="3"/>${T(68,96,13,'salle ouverte','#5a4a40',700)}${T(68,112,13,'19 h – 22 h','#5a4a40',700)}`)}</g>
+  <!-- clock -->
+  <circle cx="1010" cy="150" r="58" fill="#fbf6ea" stroke="#3a2e28" stroke-width="8"/>${range(12,k=>`<path d="M${1010+Math.sin(k*Math.PI/6)*44} ${150-Math.cos(k*Math.PI/6)*44} L${1010+Math.sin(k*Math.PI/6)*52} ${150-Math.cos(k*Math.PI/6)*52}" stroke="#3a2e28" stroke-width="${k%3?3:6}"/>`)}
+  <line class="clockhand" x1="1010" y1="150" x2="1010" y2="112" stroke="#3a2e28" stroke-width="8" stroke-linecap="round"/><line class="clockhand" x1="1010" y1="150" x2="1010" y2="102" stroke="#c8443a" stroke-width="5" stroke-linecap="round"/><circle cx="1010" cy="150" r="8" fill="#3a2e28"/>
+  <!-- coffee trolley: percolator, cups, mirabelle tart -->
+  <g transform="translate(880 430)"><rect x="0" y="80" width="260" height="14" rx="5" fill="#9aa0a6"/><rect x="0" y="200" width="260" height="12" rx="5" fill="#9aa0a6"/><path d="M8 94 V286 M252 94 V286" stroke="#7a8086" stroke-width="7"/>
+    <path d="M40 80 V-4 q0 -14 14 -14 h44 q14 0 14 14 V80Z" fill="#c9ced6" stroke="#3a2e28" stroke-width="3"/><rect x="36" y="-26" width="80" height="12" rx="5" fill="#8a8f96"/><path d="M112 44 h14 v12 h-6" stroke="#3a2e28" stroke-width="4" fill="none"/><rect x="58" y="20" width="36" height="26" rx="4" fill="#fbf6ea" opacity=".7"/>
+    ${range(3,k=>`<path class="vapeur" d="M${62+k*14} -32 q-8 -12 0 -24 q8 -12 0 -24" stroke="#fbf6ea" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`)}
+    ${range(4,k=>`<path d="M${136+k*12} 80 l-3 -${26-k*0} h${16} l-3 ${26}Z" fill="#fbf6ea" stroke="#3a2e28" stroke-width="2" transform="translate(0 ${-k*6})"/>`)}
+    <ellipse cx="210" cy="74" rx="46" ry="10" fill="#fbf6ea" stroke="#3a2e28" stroke-width="2"/><path d="M168 72 q42 -26 84 0 l-6 -10 q-36 -18 -72 0Z" fill="#d9a05b" stroke="#3a2e28" stroke-width="2"/>${range(9,k=>`<circle cx="${178+(k%5)*16}" cy="${60-Math.floor(k/5)*6}" r="5" fill="#f3c03a" stroke="#c9912a" stroke-width="1.5"/>`)}</g>
+  <!-- right: cinema poster -->
+  <g transform="translate(1330 150) rotate(-1.5)"><rect width="200" height="270" fill="#2f2a3a" stroke="#c9a24a" stroke-width="8"/><rect x="14" y="14" width="172" height="56" fill="#c8443a"/>${T(100,40,18,'Cinéma','#fbf2dc',800,'Playfair Display')}${T(100,64,26,'LE REX','#f3c96b',900)}
+    <path d="M40 180 q60 -80 120 0Z" fill="#f3c96b" opacity=".85"/><circle cx="100" cy="128" r="22" fill="#fbf2dc"/>${range(5,k=>`<path d="M${40+k*30} 200 h18" stroke="#fbf2dc" stroke-width="4"/>`)}${T(100,244,18,'séance 20 h 30','#fbf2dc',800)}</g>
+  <!-- shelf: letters archive box, recorder, headphones, mic -->
+  <g transform="translate(1570 300)"><rect x="-10" y="120" width="330" height="14" rx="4" fill="#9a6a40"/><path d="M10 134 l14 24 M300 134 l-14 24" stroke="#7a5434" stroke-width="6"/>
+    <rect x="0" y="30" width="150" height="90" rx="4" fill="#d9c39a" stroke="#3a2e28" stroke-width="3"/>${range(4,k=>`<rect x="${14+k*32}" y="${14+(k%2)*6}" width="28" height="30" fill="${['#fbf6ea','#e8dfc8','#fbf6ea','#f4e6c6'][k]}" stroke="#8a7a6a" stroke-width="2" transform="rotate(${(k%2?5:-6)} ${28+k*32} 30)"/>`)}
+    <rect x="12" y="62" width="126" height="40" rx="3" fill="#fbf6ea" stroke="#8a7a6a" stroke-width="2"/>${T(75,80,14,'Lettres des','#3a2e28',900)}${T(75,96,14,'spectateurs','#3a2e28',900)}
+    <rect x="176" y="64" width="54" height="56" rx="6" fill="#3a3f48"/><rect x="184" y="72" width="38" height="20" rx="3" fill="#8fd18a"/><circle cx="194" cy="106" r="5" fill="#c8443a"/><circle cx="212" cy="106" r="5" fill="#8a8f96"/>
+    <path d="M246 112 q0 -44 30 -44 q30 0 30 44" stroke="#3a2e28" stroke-width="6" fill="none"/><rect x="238" y="96" width="18" height="26" rx="6" fill="#2f4d7a"/><rect x="296" y="96" width="18" height="26" rx="6" fill="#2f4d7a"/></g>
+  <g transform="translate(1520 300)"><path d="M0 0 V416 M-34 416 H34" stroke="#3a3f48" stroke-width="6"/><path d="M0 40 L34 -10" stroke="#3a3f48" stroke-width="5"/><ellipse cx="44" cy="-26" rx="20" ry="30" fill="#5a5f6a" transform="rotate(34 44 -26)"/></g>
+  <!-- stacks of folding chairs -->
+  ${range(5,k=>chair(1700+k*5,640-k*15,'#c8553d'))}${range(4,k=>chair(1810+k*5,655-k*15,'#2f4d7a'))}
+  ${range(10,()=>`<circle class="mote" cx="${rnd(500,1500)}" cy="${rnd(200,520)}" r="${rnd(1.5,3.5)}" fill="#fff7d8"/>`)}
+  <!-- floor: plain lino -->
+  <rect y="716" width="1920" height="364" fill="#cdbd9f"/>${range(5,k=>`<path d="M0 ${790+k*62} H1920" stroke="#bfae8e" stroke-width="2"/>`)}<rect y="716" width="1920" height="10" fill="#8a7a62"/>
+  ${TABLE('#e7d3a8','#c4a876')}</svg>`;},
   anim(tl){ sitAmb(tl); }},
 
  /* ---------------- 5 cảnh đi bộ mới ---------------- */

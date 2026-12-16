@@ -1,0 +1,567 @@
+[
+ {
+  "who": "mat",
+  "fr": "J'avais tellement envie qu'il trouve une solution",
+  "en": "I was so keen for him to find a solution"
+ },
+ {
+  "who": "mat",
+  "fr": "que je ne lui avais jamais",
+  "en": "that I had never"
+ },
+ {
+  "who": "mat",
+  "fr": "demandé ce que ça lui faisait",
+  "en": "asked him how it felt"
+ },
+ {
+  "who": "mat",
+  "fr": "de devoir attendre encore un an.",
+  "en": "to have to wait another year.",
+  "illus": "temps",
+  "label": "encore un an"
+ },
+ {
+  "who": "lea",
+  "fr": "Et ça lui faisait quoi ?",
+  "en": "And how did it feel?"
+ },
+ {
+  "who": "mat",
+  "fr": "Il était triste.",
+  "en": "He was sad.",
+  "emote": "triste"
+ },
+ {
+  "who": "mat",
+  "fr": "Il avait déjà acheté une trousse.",
+  "en": "He'd already bought a pencil case."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça m'a fait quelque chose,",
+  "en": "It really got to me"
+ },
+ {
+  "who": "mat",
+  "fr": "quand il m'a parlé de cette trousse.",
+  "en": "when he told me about that pencil case."
+ },
+ {
+  "who": "lea",
+  "fr": "Je comprends.",
+  "en": "I understand."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu as déjà fait un petit geste d'étudiant.",
+  "en": "He'd already made a little student gesture."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu as commencé à y croire.",
+  "en": "He'd started to believe in it."
+ },
+ {
+  "who": "mat",
+  "fr": "C'était une trousse bleue avec deux fermetures.",
+  "en": "It was a blue pencil case with two zips."
+ },
+ {
+  "who": "mat",
+  "fr": "Il l'avait choisie avec son fils.",
+  "en": "He'd chosen it with his son."
+ },
+ {
+  "who": "mat",
+  "fr": "Son fils entrait au collège",
+  "en": "His son was starting secondary school"
+ },
+ {
+  "who": "mat",
+  "fr": "et ils devaient [faire leur rentrée] ensemble.",
+  "en": "and they were going to start the year together."
+ },
+ {
+  "who": "lea",
+  "fr": "Oh... Et toi, tu lui envoyais des horaires.",
+  "en": "Oh... And you were sending him timetables."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. J'aurais pu l'appeler, déjà.",
+  "en": "Yes. I could have just called him."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu l'as fait, après ?",
+  "en": "Did you, afterwards?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je suis passé le voir.",
+  "en": "I went round to see him."
+ },
+ {
+  "who": "mat",
+  "fr": "On a joué aux cartes avec son fils",
+  "en": "We played cards with his son"
+ },
+ {
+  "who": "mat",
+  "fr": "et j'ai perdu trois euros",
+  "en": "and I lost three euros"
+ },
+ {
+  "who": "mat",
+  "fr": "en pièces de dix centimes.",
+  "en": "in ten-cent coins.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Et la formation, finalement ?",
+  "en": "And the course, in the end?"
+ },
+ {
+  "who": "mat",
+  "fr": "Il attend toujours de savoir",
+  "en": "He's still waiting to find out",
+  "illus": "etudes",
+  "label": "les cours à distance"
+ },
+ {
+  "who": "mat",
+  "fr": "s'il pourra suivre une partie des cours",
+  "en": "if he can do part of the course"
+ },
+ {
+  "who": "mat",
+  "fr": "à distance à la prochaine rentrée.",
+  "en": "remotely next year."
+ },
+ {
+  "who": "mat",
+  "fr": "Pour l'instant, je n'en sais pas plus.",
+  "en": "For now, I don't know any more."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu sais, j'espérais vraiment",
+  "en": "You know, I really hoped"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'il aurait pu faire sa rentrée avec son fils.",
+  "en": "he could have started the year with his son."
+ },
+ {
+  "who": "mat",
+  "fr": "J'aurais bien aimé t'annoncer une bonne nouvelle.",
+  "en": "I would have loved to give you good news."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi aussi.",
+  "en": "Me too."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais je pense aux gens qui nous écoutent",
+  "en": "But I'm thinking of people listening to us"
+ },
+ {
+  "who": "lea",
+  "fr": "et qui ont dû mettre un projet de côté",
+  "en": "who had to put a project on hold"
+ },
+ {
+  "who": "lea",
+  "fr": "cette année.",
+  "en": "this year."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça peut faire du bien d'entendre",
+  "en": "It can feel good to hear"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'on en est parfois encore là.",
+  "en": "that we're sometimes still at that point."
+ },
+ {
+  "who": "mat",
+  "fr": "Quand ça t'arrive, toi, comment tu sais",
+  "en": "When that happens to you,"
+ },
+ {
+  "who": "mat",
+  "fr": "si ça vaut le coup d'insister",
+  "en": "how do you know if it's worth persisting"
+ },
+ {
+  "who": "mat",
+  "fr": "ou si tu perds ton temps ?",
+  "en": "or if you're wasting your time?"
+ },
+ {
+  "who": "lea",
+  "fr": "D'abord, je laisse passer un peu de temps.",
+  "en": "First, I let a bit of time go by."
+ },
+ {
+  "who": "lea",
+  "fr": "Si tu me poses la question le soir",
+  "en": "If you ask me the evening"
+ },
+ {
+  "who": "lea",
+  "fr": "où je viens de recevoir un refus,",
+  "en": "I've just had a rejection,"
+ },
+ {
+  "who": "lea",
+  "fr": "je vais te dire que tout est fichu.",
+  "en": "I'll tell you it's all ruined."
+ },
+ {
+  "who": "mat",
+  "fr": "Et une semaine plus tard ?",
+  "en": "And a week later?"
+ },
+ {
+  "who": "lea",
+  "fr": "J'essaie de finir une phrase.",
+  "en": "I try to finish a sentence.",
+  "board": {
+   "mode": "starter",
+   "bg": "craie",
+   "title": "Pour que ce soit possible…",
+   "starters": [
+    "Pour que ce soit possible,",
+    "il faudrait que…"
+   ],
+   "examples": [
+    {
+     "lines": [
+      "qu'il puisse rentrer chez lui",
+      "après les cours."
+     ],
+     "at": 4
+    },
+    {
+     "lines": [
+      "qu'il puisse suivre les cours",
+      "depuis chez lui."
+     ],
+     "at": 5
+    },
+    {
+     "lines": [
+      "que Mireille soit disponible",
+      "le jeudi."
+     ],
+     "at": 9
+    }
+   ]
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "« Pour que ce soit possible, il faudrait que... »",
+  "en": "\"For this to be possible, it would take...\""
+ },
+ {
+  "who": "lea",
+  "fr": "Et je regarde ce qui me vient.",
+  "en": "And I see what comes to mind."
+ },
+ {
+  "who": "mat",
+  "fr": "Pour mon ami, il faudrait",
+  "en": "For my friend, it would take"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'il puisse rentrer chez lui après les cours.",
+  "en": "being able to get home after class."
+ },
+ {
+  "who": "lea",
+  "fr": "Ou qu'il puisse suivre les cours depuis chez lui.",
+  "en": "Or being able to follow classes from home."
+ },
+ {
+  "who": "lea",
+  "fr": "Il a déjà posé la question.",
+  "en": "He's already asked."
+ },
+ {
+  "who": "lea",
+  "fr": "Il attend la réponse.",
+  "en": "He's waiting for the answer."
+ },
+ {
+  "who": "mat",
+  "fr": "Et pour moi, il faudrait",
+  "en": "And for me, it would take"
+ },
+ {
+  "who": "mat",
+  "fr": "que Mireille soit disponible le jeudi.",
+  "en": "Mireille being free on Thursdays."
+ },
+ {
+  "who": "lea",
+  "fr": "Pour les clés, oui.",
+  "en": "For the keys, yes."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais pour ton reportage, il faudrait quoi ?",
+  "en": "But for your report, what would it take?",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Que les deux autres acceptent",
+  "en": "For the other two to agree"
+ },
+ {
+  "who": "mat",
+  "fr": "de me faire une place.",
+  "en": "to make room for me."
+ },
+ {
+  "who": "mat",
+  "fr": "Et que je sache me servir de leur matériel.",
+  "en": "And for me to know how to use their equipment."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu as déjà vu le matériel ?",
+  "en": "Have you seen the equipment?"
+ },
+ {
+  "who": "mat",
+  "fr": "De loin.",
+  "en": "From a distance."
+ },
+ {
+  "who": "lea",
+  "fr": "À quelle distance ?",
+  "en": "How far away?"
+ },
+ {
+  "who": "mat",
+  "fr": "Léa, si c'est pour te moquer...",
+  "en": "Léa, if you're going to make fun of me...",
+  "emote": "gene"
+ },
+ {
+  "who": "lea",
+  "fr": "Un peu. Mais j'ai une vraie question.",
+  "en": "A bit. But I have a real question."
+ },
+ {
+  "who": "lea",
+  "fr": "Qui t'a dit que tu devais t'occuper du son ?",
+  "en": "Who said you had to handle the sound?"
+ },
+ {
+  "who": "mat",
+  "fr": "Personne.",
+  "en": "Nobody."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah, tu penses que je pourrais mener l'entretien",
+  "en": "Oh, you think I could lead the interview"
+ },
+ {
+  "who": "mat",
+  "fr": "pendant que quelqu'un d'autre enregistre ?",
+  "en": "while someone else records?"
+ },
+ {
+  "who": "lea",
+  "fr": "Ça me paraît même assez pratique.",
+  "en": "It even sounds quite practical."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu peux regarder le monsieur quand il te parle.",
+  "en": "You can look at the man when he talks to you."
+ },
+ {
+  "who": "mat",
+  "fr": "Et je pourrais préparer les questions",
+  "en": "And I could prepare the questions"
+ },
+ {
+  "who": "mat",
+  "fr": "avec l'équipe.",
+  "en": "with the team."
+ },
+ {
+  "who": "mat",
+  "fr": "Tiens, c'est marrant, d'un coup,",
+  "en": "Hey, that's funny, all of a sudden,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'ai envie de leur écrire.",
+  "en": "I want to write to them."
+ },
+ {
+  "who": "lea",
+  "fr": "Vas-y, on s'entraîne.",
+  "en": "Go on, let's practise."
+ },
+ {
+  "who": "lea",
+  "fr": "Je fais partie de l'équipe.",
+  "en": "I'm part of the team.",
+  "illus": "amis",
+  "label": "l'équipe"
+ },
+ {
+  "who": "lea",
+  "fr": "On vient de finir la réunion",
+  "en": "We've just finished the meeting"
+ },
+ {
+  "who": "lea",
+  "fr": "et je range mes affaires.",
+  "en": "and I'm packing up my things."
+ },
+ {
+  "who": "mat",
+  "fr": "Attends, on peut demander aux gens",
+  "en": "Wait, can we ask the people"
+ },
+ {
+  "who": "mat",
+  "fr": "qui nous écoutent ce qu'ils diraient à ma place ?",
+  "en": "listening what they'd say in my place?"
+ },
+ {
+  "who": "lea",
+  "fr": "Bien sûr.",
+  "en": "Of course."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous vous êtes engagés à faire quelque chose",
+  "en": "You've committed to doing something"
+ },
+ {
+  "who": "lea",
+  "fr": "et vous aimeriez changer un peu votre rôle.",
+  "en": "and you'd like to change your role a little."
+ },
+ {
+  "who": "lea",
+  "fr": "Comment vous lancez la conversation ?",
+  "en": "How do you start the conversation?"
+ },
+ {
+  "who": "mat",
+  "fr": "Vous pouvez commencer par",
+  "en": "You can start with",
+  "board": {
+   "mode": "rescue",
+   "bg": "liege",
+   "kit": "pour rouvrir une discussion",
+   "phrases": [
+    {
+     "text": "Dis, tu aurais deux minutes ?",
+     "when": "pour commencer",
+     "at": 1
+    },
+    {
+     "text": "J'aimerais revenir sur ce qu'on a décidé.",
+     "when": "pour revenir sur une décision",
+     "at": 6
+    }
+   ]
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "« Dis, tu aurais deux minutes ? »",
+  "en": "\"Hey, have you got two minutes?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Et après, à vous de trouver la suite.",
+  "en": "And then, it's up to you to find the rest."
+ },
+ {
+  "who": "lea",
+  "fr": "Prenez quelques secondes.",
+  "en": "Take a few seconds."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, je range très lentement mes affaires.",
+  "en": "I'm packing up my things very slowly."
+ },
+ {
+  "who": "mat",
+  "fr": "« Dis, tu aurais deux minutes ?",
+  "en": "\"Hey, have you got two minutes?"
+ },
+ {
+  "who": "mat",
+  "fr": "J'aimerais revenir",
+  "en": "I'd like to go back"
+ },
+ {
+  "who": "mat",
+  "fr": "sur ce qu'on a décidé en septembre. »",
+  "en": "over what we decided in September.\"",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "« Ah bon ? Il y a un souci le jeudi ? »",
+  "en": "\"Oh really? Is there a problem with Thursdays?\"",
+  "board": {
+   "mode": "sketch",
+   "bg": "liege",
+   "title": "En situation : après la réunion"
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "« Non, ça va.",
+  "en": "\"No, it's fine."
+ },
+ {
+  "who": "mat",
+  "fr": "En fait, ça me ferait plaisir",
+  "en": "Actually, I'd love"
+ },
+ {
+  "who": "mat",
+  "fr": "de participer aux entretiens.",
+  "en": "to take part in the interviews."
+ },
+ {
+  "who": "mat",
+  "fr": "Je me demandais si vous aviez",
+  "en": "I was wondering if you still needed"
+ },
+ {
+  "who": "mat",
+  "fr": "encore besoin de quelqu'un. »",
+  "en": "someone.\""
+ },
+ {
+  "who": "lea",
+  "fr": "« Pour les entretiens,",
+  "en": "\"For the interviews,"
+ }
+]

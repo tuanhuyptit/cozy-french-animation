@@ -1,0 +1,546 @@
+[
+ {
+  "who": "mat",
+  "fr": "Je voulais dire que j'étais capable",
+  "en": "I meant I was capable"
+ },
+ {
+  "who": "mat",
+  "fr": "de faire les deux.",
+  "en": "of doing both."
+ },
+ {
+  "who": "mat",
+  "fr": "Avec une nette préférence pour l'un des deux.",
+  "en": "With a clear preference for one of them.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "Que j'ai, bien sûr, oublié de préciser.",
+  "en": "Which, of course, I forgot to mention.",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Et personne d'autre n'avait envie",
+  "en": "And nobody else wanted"
+ },
+ {
+  "who": "lea",
+  "fr": "de s'occuper de la salle.",
+  "en": "to look after the hall."
+ },
+ {
+  "who": "mat",
+  "fr": "Si. Enfin, c'est ce que j'ai appris",
+  "en": "Yes, actually. Well, that's what I found out"
+ },
+ {
+  "who": "mat",
+  "fr": "la semaine dernière.",
+  "en": "last week."
+ },
+ {
+  "who": "mat",
+  "fr": "Il y a une dame, Mireille,",
+  "en": "There's a lady, Mireille,"
+ },
+ {
+  "who": "mat",
+  "fr": "qui aurait bien voulu [s'en charger.]",
+  "en": "who would have liked to take it on."
+ },
+ {
+  "who": "lea",
+  "fr": "Alors pourquoi elle n'a rien dit ?",
+  "en": "So why didn't she say anything?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je te laisse deviner.",
+  "en": "I'll let you guess."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle a cru que tu y tenais ?",
+  "en": "She thought you really wanted it?"
+ },
+ {
+  "who": "mat",
+  "fr": "Elle m'a dit « Vous aviez l'air tellement content",
+  "en": "She said, \"You looked so happy"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'on vous confie les clés ! »",
+  "en": "to be given the keys!\""
+ },
+ {
+  "who": "lea",
+  "fr": "Oh, c'est magnifique.",
+  "en": "Oh, that's wonderful.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Vous avez passé trois mois",
+  "en": "You spent three months"
+ },
+ {
+  "who": "lea",
+  "fr": "à vous faire plaisir mutuellement.",
+  "en": "trying to please each other."
+ },
+ {
+  "who": "mat",
+  "fr": "Et personne n'est content.",
+  "en": "And nobody's happy.",
+  "emote": "triste"
+ },
+ {
+  "who": "lea",
+  "fr": "Attends, tu souris quand on te donne les clés ?",
+  "en": "Wait, you smile when someone gives you keys?"
+ },
+ {
+  "who": "mat",
+  "fr": "Bien sûr, je souris",
+  "en": "Of course I smile"
+ },
+ {
+  "who": "mat",
+  "fr": "quand on me donne quelque chose.",
+  "en": "when someone gives me something."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu voulais que je fasse quelle tête ?",
+  "en": "What face did you want me to make?"
+ },
+ {
+  "who": "lea",
+  "fr": "Je comprends mieux Mireille.",
+  "en": "I understand Mireille better now."
+ },
+ {
+  "who": "mat",
+  "fr": "Bon, je te [vois venir.]",
+  "en": "OK, I can see where you're going."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu vas me dire qu'il suffit qu'on échange.",
+  "en": "You'll tell me we just need to swap."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu lui as demandé ?",
+  "en": "Have you asked her?"
+ },
+ {
+  "who": "mat",
+  "fr": "Pas encore. Parce que j'ai donné ma parole.",
+  "en": "Not yet. Because I gave my word."
+ },
+ {
+  "who": "mat",
+  "fr": "Les gens se sont organisés en fonction de moi.",
+  "en": "People organised themselves around me."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais tu peux tenir parole jeudi prochain",
+  "en": "But you can keep your word next Thursday"
+ },
+ {
+  "who": "lea",
+  "fr": "et quand même demander à changer pour la suite.",
+  "en": "and still ask to change for later on."
+ },
+ {
+  "who": "mat",
+  "fr": "Sur le principe, oui.",
+  "en": "In principle, yes."
+ },
+ {
+  "who": "mat",
+  "fr": "Dans la pratique,",
+  "en": "In practice,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'ai peur qu'on me trouve un peu [pénible.]",
+  "en": "I'm afraid people will find me a bit of a pain."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu sais ce qui me frappe ?",
+  "en": "You know what strikes me?",
+  "board": {
+   "mode": "sort",
+   "bg": "craie",
+   "title": "Ce que je sais / ce que j'imagine",
+   "left": {
+    "head": "Je sais",
+    "sub": "on me l'a dit",
+    "sym": "✓"
+   },
+   "right": {
+    "head": "J'imagine",
+    "sub": "sans demander",
+    "sym": "?"
+   },
+   "items": [
+    {
+     "text": "l'avis de toute l'association",
+     "side": "r",
+     "at": 1
+    },
+    {
+     "text": "Mireille m'a parlé",
+     "side": "l",
+     "at": 4
+    },
+    {
+     "text": "elle pensait le contraire",
+     "side": "l",
+     "at": 5
+    }
+   ]
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "Tu connais déjà l'avis de tout le monde",
+  "en": "You already know everyone's opinion"
+ },
+ {
+  "who": "lea",
+  "fr": "dans cette association.",
+  "en": "in this association."
+ },
+ {
+  "who": "lea",
+  "fr": "Et tu as dû parler à combien de personnes ?",
+  "en": "And how many people have you talked to?"
+ },
+ {
+  "who": "mat",
+  "fr": "Une. Qui m'a d'ailleurs dit le contraire",
+  "en": "One. Who actually told me the opposite"
+ },
+ {
+  "who": "mat",
+  "fr": "de ce que je pensais.",
+  "en": "of what I thought.",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Je vais éviter de trop me moquer.",
+  "en": "I'll try not to tease you too much.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Il m'est arrivé un truc assez semblable",
+  "en": "Something quite similar happened to me"
+ },
+ {
+  "who": "lea",
+  "fr": "quand j'ai commencé",
+  "en": "when I started",
+  "illus": "travail",
+  "label": "la communication"
+ },
+ {
+  "who": "lea",
+  "fr": "à travailler dans la communication.",
+  "en": "working in communications."
+ },
+ {
+  "who": "mat",
+  "fr": "Toi aussi, tu avais une assiette à la main ?",
+  "en": "You had a plate in your hand too?"
+ },
+ {
+  "who": "lea",
+  "fr": "Non, moi, j'avais fait un très joli tableau.",
+  "en": "No, I'd made a very nice spreadsheet."
+ },
+ {
+  "who": "mat",
+  "fr": "Chacun son [point faible.]",
+  "en": "Everyone has their weak spot.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Une collègue était absente.",
+  "en": "A colleague was off."
+ },
+ {
+  "who": "lea",
+  "fr": "On attendait des réponses",
+  "en": "We were waiting for replies"
+ },
+ {
+  "who": "lea",
+  "fr": "de plusieurs partenaires pour un événement.",
+  "en": "from several partners for an event."
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai fait un tableau",
+  "en": "I made a spreadsheet"
+ },
+ {
+  "who": "lea",
+  "fr": "pour qu'on sache qui avait répondu,",
+  "en": "so we'd know who had replied,"
+ },
+ {
+  "who": "lea",
+  "fr": "qui il fallait rappeler...",
+  "en": "who we needed to call back..."
+ },
+ {
+  "who": "mat",
+  "fr": "Jusque-là, tu as eu une bonne idée.",
+  "en": "So far, you had a good idea."
+ },
+ {
+  "who": "lea",
+  "fr": "Très bonne.",
+  "en": "A very good one."
+ },
+ {
+  "who": "lea",
+  "fr": "Tellement bonne que,",
+  "en": "So good that,"
+ },
+ {
+  "who": "lea",
+  "fr": "dès qu'il y avait un événement,",
+  "en": "whenever there was an event,"
+ },
+ {
+  "who": "lea",
+  "fr": "on disait « Léa, tu peux nous refaire",
+  "en": "people said, \"Léa, could you redo"
+ },
+ {
+  "who": "lea",
+  "fr": "ton petit tableau ? »",
+  "en": "your little spreadsheet?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Le petit tableau.",
+  "en": "The little spreadsheet."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça prend combien de temps, un petit tableau ?",
+  "en": "How long does a little spreadsheet take?"
+ },
+ {
+  "who": "lea",
+  "fr": "Le faire, dix minutes.",
+  "en": "Making it, ten minutes."
+ },
+ {
+  "who": "lea",
+  "fr": "Relancer trente personnes",
+  "en": "Chasing thirty people"
+ },
+ {
+  "who": "lea",
+  "fr": "et tenir les informations à jour,",
+  "en": "and keeping the information up to date,"
+ },
+ {
+  "who": "lea",
+  "fr": "une bonne partie de la semaine.",
+  "en": "a good part of the week."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah oui, quand même.",
+  "en": "Oh yes, that's a lot.",
+  "emote": "surpris"
+ },
+ {
+  "who": "lea",
+  "fr": "Au bout de quelques mois,",
+  "en": "After a few months,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai regardé les articles qu'on avait publiés.",
+  "en": "I looked at the articles we'd published."
+ },
+ {
+  "who": "lea",
+  "fr": "Je [me suis aperçue] que je n'en avais écrit aucun",
+  "en": "I realised I hadn't written a single one"
+ },
+ {
+  "who": "lea",
+  "fr": "depuis le début de l'année.",
+  "en": "since the start of the year."
+ },
+ {
+  "who": "mat",
+  "fr": "Et c'était ça qui t'intéressait le plus ?",
+  "en": "And that's what interested you most?"
+ },
+ {
+  "who": "lea",
+  "fr": "J'adorais aller sur place,",
+  "en": "I loved going out on location,"
+ },
+ {
+  "who": "lea",
+  "fr": "discuter avec les gens,",
+  "en": "chatting with people,"
+ },
+ {
+  "who": "lea",
+  "fr": "trouver la petite phrase",
+  "en": "finding the little sentence"
+ },
+ {
+  "who": "lea",
+  "fr": "qui donne envie de lire la suite.",
+  "en": "that makes you want to read on."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça me manquait énormément.",
+  "en": "I missed it enormously.",
+  "emote": "triste"
+ },
+ {
+  "who": "mat",
+  "fr": "Tu en as parlé à ta responsable ?",
+  "en": "Did you talk to your manager about it?"
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai attendu mon entretien annuel.",
+  "en": "I waited for my annual review."
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais préparé tout un discours dans le métro.",
+  "en": "I'd prepared a whole speech on the metro."
+ },
+ {
+  "who": "lea",
+  "fr": "Et quand elle m'a demandé comment ça allait,",
+  "en": "And when she asked me how I was,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai dit « Très bien, merci. Et toi ? »",
+  "en": "I said, \"Very well, thanks. And you?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Bienvenue au club.",
+  "en": "Welcome to the club.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Heureusement, elle a insisté.",
+  "en": "Luckily, she pushed a bit."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle m'a demandé ce que j'aimerais",
+  "en": "She asked me what I'd like"
+ },
+ {
+  "who": "lea",
+  "fr": "faire de plus l'année suivante.",
+  "en": "to do more of the following year."
+ },
+ {
+  "who": "mat",
+  "fr": "Et cette fois, tu lui as dit ?",
+  "en": "And this time, you told her?"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. Elle a ouvert son agenda",
+  "en": "Yes. She opened her diary"
+ },
+ {
+  "who": "lea",
+  "fr": "et elle m'a dit",
+  "en": "and said,"
+ },
+ {
+  "who": "lea",
+  "fr": "« Il y a un portrait à faire vendredi.",
+  "en": "\"There's a profile to write on Friday."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu veux y aller ? »",
+  "en": "Do you want to go?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Aussi simple que ça ?",
+  "en": "As simple as that?"
+ },
+ {
+  "who": "lea",
+  "fr": "Pour le premier, oui.",
+  "en": "For the first one, yes."
+ },
+ {
+  "who": "lea",
+  "fr": "Trois semaines après,",
+  "en": "Three weeks later,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'avais de nouveau mon tableau et les articles,",
+  "en": "I had my spreadsheet again plus the articles,"
+ },
+ {
+  "who": "lea",
+  "fr": "je les écrivais le soir en rentrant chez moi.",
+  "en": "I wrote them in the evening when I got home."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah, ça change un peu la fin de l'histoire.",
+  "en": "Ah, that changes the end of the story a bit."
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais demandé à faire quelque chose en plus.",
+  "en": "I'd asked to do something extra."
+ },
+ {
+  "who": "lea",
+  "fr": "On m'avait donné quelque chose en plus.",
+  "en": "I'd been given something extra."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu aurais dû préciser",
+  "en": "You should have specified"
+ },
+ {
+  "who": "mat",
+  "fr": "ce que tu voulais faire en moins.",
+  "en": "what you wanted to do less of."
+ }
+]
