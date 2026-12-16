@@ -1,0 +1,425 @@
+[
+ {
+  "who": "lea",
+  "fr": "Je joue ton copain.",
+  "en": "I'll play your friend."
+ },
+ {
+  "who": "lea",
+  "fr": "Vas-y, je décroche.",
+  "en": "Go on, I'm picking up."
+ },
+ {
+  "who": "mat",
+  "fr": "« Salut ! Dis, ça te dirait de retourner",
+  "en": "\"Hi! Say, how about going back",
+  "board": {
+   "mode": "sketch",
+   "bg": "carnet",
+   "title": "En situation : l'invitation"
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "aux puces un samedi en janvier, comme avant ? »",
+  "en": "to the flea market one Saturday in January?\""
+ },
+ {
+  "who": "lea",
+  "fr": "« Ah, j'aimerais bien,",
+  "en": "\"Ah, I'd love to,"
+ },
+ {
+  "who": "lea",
+  "fr": "mais en janvier, je [bosse] tous les samedis. »",
+  "en": "but in January I work every Saturday.\""
+ },
+ {
+  "who": "mat",
+  "fr": "« Ah mince. Bon, bah... »",
+  "en": "\"Ah, shame. Well, um...\"",
+  "boardEnd": true,
+  "emote": "gene"
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce que vous répondriez, vous ?",
+  "en": "What would you answer?"
+ },
+ {
+  "who": "lea",
+  "fr": "Vous avez envie de le revoir,",
+  "en": "You want to see him again,"
+ },
+ {
+  "who": "lea",
+  "fr": "mais vous aimeriez bien qu'il propose",
+  "en": "but you'd like him to suggest"
+ },
+ {
+  "who": "lea",
+  "fr": "quelque chose à son tour.",
+  "en": "something for once."
+ },
+ {
+  "who": "mat",
+  "fr": "Prenez quelques secondes",
+  "en": "Take a few seconds"
+ },
+ {
+  "who": "mat",
+  "fr": "pour le dire à votre manière.",
+  "en": "to say it in your own way."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu veux entendre ce que j'aurais dit ?",
+  "en": "Do you want to hear what I'd have said?",
+  "board": {
+   "mode": "tone",
+   "bg": "craie",
+   "title": "Une invitation claire",
+   "low": "trop flou",
+   "high": "trop insistant",
+   "zone": "clair, et je laisse le choix",
+   "items": [
+    {
+     "text": "« Ça me ferait plaisir qu'on se voie. »",
+     "v": 50,
+     "at": 2
+    },
+    {
+     "text": "« Quand tu as une date, tu me fais signe ? »",
+     "v": 52,
+     "at": 4
+    },
+    {
+     "text": "« Oui, je te dirai. »",
+     "v": 12,
+     "at": 9
+    }
+   ]
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "Attends, j'essaye.",
+  "en": "Wait, let me try."
+ },
+ {
+  "who": "mat",
+  "fr": "« Ça me ferait plaisir qu'on se voie.",
+  "en": "\"I'd really like us to meet up."
+ },
+ {
+  "who": "mat",
+  "fr": "Quand tu as une date qui t'arrange,",
+  "en": "When you have a date that suits you,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu me [fais signe ? »]",
+  "en": "will you let me know?\""
+ },
+ {
+  "who": "lea",
+  "fr": "« Oui, tiens, tu fais quoi demain midi ?",
+  "en": "\"Yes, actually, what are you doing tomorrow lunch?"
+ },
+ {
+  "who": "lea",
+  "fr": "Je passe près de chez toi. »",
+  "en": "I'm passing near your place.\""
+ },
+ {
+  "who": "mat",
+  "fr": "« Demain ? Je suis libre. »",
+  "en": "\"Tomorrow? I'm free.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Et si je réponds juste",
+  "en": "And what if I just answer"
+ },
+ {
+  "who": "lea",
+  "fr": "« Oui, je te dirai » ?",
+  "en": "\"Yes, I'll let you know\"?",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Alors je te laisse me rappeler.",
+  "en": "Then I leave it to you to call me back."
+ },
+ {
+  "who": "mat",
+  "fr": "Je serai peut-être un peu déçu,",
+  "en": "I might be a bit disappointed,",
+  "emote": "triste"
+ },
+ {
+  "who": "mat",
+  "fr": "mais au moins, tu sais que j'ai envie de te voir.",
+  "en": "but at least you know I want to see you."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu sais, je trouve ça assez séduisant,",
+  "en": "You know, I find that quite attractive,",
+  "emote": "coeur"
+ },
+ {
+  "who": "lea",
+  "fr": "quelqu'un qui arrive à dire simplement",
+  "en": "someone who manages to say simply"
+ },
+ {
+  "who": "lea",
+  "fr": "« J'ai envie de te voir »",
+  "en": "\"I want to see you\""
+ },
+ {
+  "who": "lea",
+  "fr": "et qui te laisse le choix.",
+  "en": "and leaves you the choice."
+ },
+ {
+  "who": "mat",
+  "fr": "Plus séduisant qu'une chemise à sardines ?",
+  "en": "More attractive than a sardine shirt?"
+ },
+ {
+  "who": "lea",
+  "fr": "Les deux ensemble, c'est [redoutable.]",
+  "en": "The two together are lethal."
+ },
+ {
+  "who": "mat",
+  "fr": "D'ailleurs, cette fille au bal,",
+  "en": "By the way, that girl at the dance,"
+ },
+ {
+  "who": "mat",
+  "fr": "celle qui cherchait sa mère...",
+  "en": "the one looking for her mum..."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, je me demandais si tu allais y revenir.",
+  "en": "Ah, I was wondering if you'd come back to her."
+ },
+ {
+  "who": "mat",
+  "fr": "À la fin, elle m'a proposé",
+  "en": "At the end, she suggested"
+ },
+ {
+  "who": "mat",
+  "fr": "de revenir danser en janvier.",
+  "en": "we go dancing again in January."
+ },
+ {
+  "who": "mat",
+  "fr": "Et avant que tu poses la question,",
+  "en": "And before you ask,"
+ },
+ {
+  "who": "mat",
+  "fr": "oui, on a retrouvé sa mère.",
+  "en": "yes, we found her mum."
+ },
+ {
+  "who": "lea",
+  "fr": "Et toi, tu as répondu quoi ?",
+  "en": "And what did you answer?"
+ },
+ {
+  "who": "mat",
+  "fr": "« Avec plaisir. » Puis j'ai demandé la date.",
+  "en": "\"With pleasure.\" Then I asked for the date."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai [retenu la leçon.]",
+  "en": "I learnt my lesson."
+ },
+ {
+  "who": "lea",
+  "fr": "Tiens, ouvrez votre agenda",
+  "en": "So, open your diary"
+ },
+ {
+  "who": "lea",
+  "fr": "à la première semaine de janvier.",
+  "en": "at the first week of January.",
+  "board": {
+   "mode": "match",
+   "bg": "liege",
+   "title": "Quatre expressions à retenir",
+   "pairs": [
+    [
+     "rougir",
+     "to blush"
+    ],
+    [
+     "se faire la bise",
+     "to kiss on the cheek"
+    ],
+    [
+     "courir partout",
+     "to rush around"
+    ],
+    [
+     "faire signe",
+     "to let someone know"
+    ]
+   ]
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "Choisissez un jour pour faire un truc",
+  "en": "Choose a day to do something"
+ },
+ {
+  "who": "lea",
+  "fr": "qui vous tente depuis longtemps.",
+  "en": "you've wanted to do for a long time."
+ },
+ {
+  "who": "mat",
+  "fr": "Et donnez-lui une date,",
+  "en": "And give it a date,"
+ },
+ {
+  "who": "mat",
+  "fr": "même si c'est juste pour envoyer une invitation.",
+  "en": "even if it's just to send an invitation."
+ },
+ {
+  "who": "lea",
+  "fr": "En deux mille vingt-sept,",
+  "en": "In 2027,"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'est-ce que vous avez envie d'oser ?",
+  "en": "what do you want to dare to do?"
+ },
+ {
+  "who": "lea",
+  "fr": "Vous pouvez nous laisser",
+  "en": "You can leave us a sentence"
+ },
+ {
+  "who": "lea",
+  "fr": "une phrase en commentaire.",
+  "en": "in the comments."
+ },
+ {
+  "who": "lea",
+  "fr": "« Cette année, j'ose... »",
+  "en": "\"This year, I dare...\"",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, j'ose arriver tout seul à une soirée.",
+  "en": "I dare to arrive alone at a party."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça m'aiderait quand même qu'il y ait",
+  "en": "It would still help if there were"
+ },
+ {
+  "who": "mat",
+  "fr": "deux ou trois chaises à déplacer à l'entrée.",
+  "en": "two or three chairs to move at the door.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Et moi, j'ose mettre ce que j'aime,",
+  "en": "And I dare to wear what I like,"
+ },
+ {
+  "who": "lea",
+  "fr": "même un mardi où je n'ai rien de prévu.",
+  "en": "even on a Tuesday when I have nothing planned."
+ },
+ {
+  "who": "mat",
+  "fr": "Si vous avez envie de pratiquer avec nous,",
+  "en": "If you'd like to practise with us,"
+ },
+ {
+  "who": "mat",
+  "fr": "abonnez-vous à The Cozy French.",
+  "en": "subscribe to The Cozy French."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous pouvez réécouter notre coup de fil",
+  "en": "You can listen to our phone call again",
+  "illus": "telephone",
+  "label": "notre coup de fil"
+ },
+ {
+  "who": "mat",
+  "fr": "et remplacer le marché aux puces",
+  "en": "and replace the flea market"
+ },
+ {
+  "who": "mat",
+  "fr": "par une sortie qui vous tente.",
+  "en": "with an outing you fancy."
+ },
+ {
+  "who": "lea",
+  "fr": "Merci d'avoir passé ce moment avec nous.",
+  "en": "Thank you for spending this time with us."
+ },
+ {
+  "who": "lea",
+  "fr": "Prenez soin de vous, et à très bientôt !",
+  "en": "Take care, and see you very soon!"
+ },
+ {
+  "who": "mat",
+  "fr": "Et si vous voulez continuer à écouter,",
+  "en": "And if you want to keep listening,"
+ },
+ {
+  "who": "mat",
+  "fr": "on vous attend dans l'épisode suivant.",
+  "en": "we'll see you in the next episode."
+ },
+ {
+  "who": "lea",
+  "fr": "Au fait, mardi prochain,",
+  "en": "By the way, next Tuesday,"
+ },
+ {
+  "who": "lea",
+  "fr": "on s'habille comment ?",
+  "en": "what are we wearing?"
+ },
+ {
+  "who": "mat",
+  "fr": "Pourquoi ? Qu'est-ce qu'on fête ?",
+  "en": "Why? What are we celebrating?"
+ },
+ {
+  "who": "lea",
+  "fr": "Justement. On fête mardi.",
+  "en": "Exactly. We're celebrating Tuesday."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah, dans ce cas, je sors les sardines.",
+  "en": "Ah, in that case, I'm getting out the sardines.",
+  "emote": "rire"
+ }
+]

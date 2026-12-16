@@ -176,9 +176,15 @@ bubs.forEach((b, i) => {
 //   swap        = « Une phrase, plein de variantes » (ep51): a model sentence as coloured blocks; the alternatives fill a substitution table
 //                 under each block, row by row: { title?, parts: ["Je n'ai pas pu", "cette semaine,", "je reprends", "jeudi prochain."] (2–5),
 //                 alts: [[], ["samedi,"], ["je reviens"], ["lundi."]] (one array per part, 0–3 each), altAt?: [chunk offset per row], en?, note? }
+//   trust       = « cercles de confiance » (2026-12-14, ep50): concentric rings (rings[0] = the centre disc, e.g. « moi »), ring labels pop;
+//                 each item = a dot stamps on its ring, a dashed leader is drawn to a chip in the right column:
+//                 { title?, rings: ["moi", "ma sœur", "mes collègues"] (2–4, inside → out), items: [ { text, ring: index, at? } ] (1–6), note?, noteAt?: chunk offset }
+//   tone        = « Clair, mais pas froid » (ep50): a bar from « trop froid » (icy, left) to « trop flou » (fog, right) with a green sweet-spot zone;
+//                 each reply card rises with a number and its pin drops on the bar at v (0–100); same: true = the same answer again (pin ×2):
+//                 { title?, low?: "trop froid", high?: "trop flou", zone?: "clair et aimable", items: [ { text, v, at?, same? } ] (1–4) }
 // Item = "text" (appears automatically, evenly spread over the segment) or { "text": "…", "at": n } (appears with the n-th chunk of the segment, 0 = first).
 // segments less than 1.5 s apart share one board session (characters stay in the corners; the session keeps the first segment's bg).
-const BOARD_BG = ['liege', 'craie', 'carnet'], BOARD_MODES = ['word', 'sketch', 'compare', 'steps', 'conjug', 'mindmap', 'quiz', 'timeline', 'truefalse', 'fill', 'mistake', 'scale', 'idiom', 'order', 'gender', 'falsefriend', 'pronounce', 'register', 'match', 'formula', 'transform', 'family', 'dodont', 'fact', 'connect', 'starter', 'sort', 'innervoice', 'rescue', 'between', 'swap'];
+const BOARD_BG = ['liege', 'craie', 'carnet'], BOARD_MODES = ['word', 'sketch', 'compare', 'steps', 'conjug', 'mindmap', 'quiz', 'timeline', 'truefalse', 'fill', 'mistake', 'scale', 'idiom', 'order', 'gender', 'falsefriend', 'pronounce', 'register', 'match', 'formula', 'transform', 'family', 'dodont', 'fact', 'connect', 'starter', 'sort', 'innervoice', 'rescue', 'between', 'swap', 'trust', 'tone'];
 const segs = []; let curSeg = null;
 chunks.forEach((c, i) => {
   if (c.board) { if (curSeg) throw new Error(`chunk ${i}: board opens before chunk ${curSeg.a}'s board is closed`); curSeg = { ...c.board, a: i }; }
@@ -320,6 +326,12 @@ segs.forEach(sg => {
     if (!sg.nRows) throw new Error(`${where}: swap board needs at least one alternative`);
     if (sg.altAt !== undefined) need('altAt', x => Array.isArray(x) && x.length === sg.nRows, 'altAt: one chunk offset per row');
   }
+  else if (sg.mode === 'trust') {
+    need('rings', x => Array.isArray(x) && x.length >= 2 && x.length <= 4, 'rings: 2–4 labels (inside → out)');
+    need('items', x => Array.isArray(x) && x.length >= 1 && x.length <= 6 && x.every(it => it && it.text && it.ring >= 0 && it.ring < sg.rings.length), 'items: 1–6 { text, ring: index into rings }');
+    if (sg.noteAt !== undefined) chunkT(sg.noteAt);
+  }
+  else if (sg.mode === 'tone') need('items', x => Array.isArray(x) && x.length >= 1 && x.length <= 4 && x.every(it => it && it.text && it.v >= 0 && it.v <= 100), 'items: 1–4 { text, v: 0–100 }');
   // answer time for quiz-like modes: chunk "reveal" (offset in the segment) or the last chunk, never before the question had time to be read
   sg.revealAt = (minR, what) => {
     const R = sg.reveal !== undefined ? Math.max(minR, sg.times([{ at: sg.reveal }])[0]) : Math.max(minR, chunks[sg.b].show + 0.2);
@@ -496,6 +508,16 @@ sessions.forEach(ss => ss.segs.forEach((sg, j) => {
     rv.push(['L', ts[0] - 0.3, 'dim'], ['R', ts[0] - 0.3, 'dim'], ['Lx', ts[0] - 0.2, 'stamp'], ['Rx', ts[0] - 0.1, 'stamp'], ['ar', ts[0] - 0.1, 'draw']);
     ts.forEach((x, i) => rv.push(['i' + i, x, 'rise'], ['k' + i, x + 0.3, 'stamp']));
     if (sg.label) rv.push(['lb', ts.at(-1) + 0.8, 'fade']);
+  } else if (sg.mode === 'trust') {
+    if (sg.title) rv.push(['t', t0, 'drop']);
+    sg.rings.forEach((r, i) => rv.push(['r' + i, t0 + 0.3 + i * 0.35, i ? 'draw' : 'pop'], ['rl' + i, t0 + 0.5 + i * 0.35, 'pop']));
+    const ts = sg.times(sg.items, t0 + 0.9 + sg.rings.length * 0.35, end).map(x => Math.max(x, t0 + 0.6 + sg.rings.length * 0.35));
+    ts.forEach((x, i) => rv.push(['d' + i, x, 'stamp'], ['ld' + i, x + 0.15, 'draw'], ['i' + i, x + 0.35, 'slideL']));
+    if (sg.note) rv.push(['n', sg.noteAt !== undefined ? Math.max(ts.at(-1) + 0.8, sg.times([{ at: sg.noteAt }])[0]) : Math.min(ts.at(-1) + 1.2, Math.max(ts.at(-1) + 0.8, sg.e - 1.2)), 'pop']);
+  } else if (sg.mode === 'tone') {
+    if (sg.title) rv.push(['t', t0, 'drop']);
+    rv.push(['bar', t0 + 0.3, 'fade'], ['lo', t0 + 0.5, 'slide'], ['hi', t0 + 0.6, 'slideL'], ['z', t0 + 0.9, 'pop']);
+    sg.times(sg.items, t0 + 1.6, end).map(x => Math.max(x, t0 + 1.4)).forEach((x, i) => rv.push(['i' + i, x, 'rise'], ['p' + i, x + 0.35, 'drop'], ['k' + i, x + 0.7, 'stamp']));
   } else if (sg.mode === 'swap') {
     if (sg.title) rv.push(['t', t0, 'drop']);
     sg.parts.forEach((p, i) => { if (i) rv.push(['p' + i, t0 + 0.4 + i * 0.4, 'fade']); rv.push(['b' + i, t0 + 0.5 + i * 0.4, 'pop']); });
@@ -808,6 +830,32 @@ MODE_HTML.between = (sg, k) => `
         <svg class="bbta" viewBox="0 0 900 80" width="900" height="80"><path class="rv" id="bs${k}_ar" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M40 14 Q250 70 400 62 M400 62 l-26 -14 M400 62 l-24 14 M860 14 Q650 70 500 62 M500 62 l26 -14 M500 62 l24 14" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
         <div class="bbtm${sg.items.length > 2 ? ' many' : ''}">${sg.items.map((it, i) => `<div class="bbti pc rv" id="bs${k}_i${i}"><b class="bbtk rv" id="bs${k}_k${i}">✓</b><span>${esc(itemText(it))}</span></div>`).join('')}</div>
         ${sg.label ? `<div class="bbtlb rv" id="bs${k}_lb">${esc(sg.label)}</div>` : ''}`;
+MODE_HTML.trust = (sg, k) => {
+  const n = sg.rings.length, CX = 760, CY = 490, R0 = 78, RX = i => i ? Math.round(R0 + i * (270 / (n - 1))) : R0, RY = i => Math.round(RX(i) * .76);
+  const COL = ['#c8553d', '#b5832a', '#4f7a4b', '#2f4d7a'];
+  const rowY = i => (sg.items.length > 4 ? 250 : 290) + i * (sg.items.length > 4 ? 88 : 104);
+  const dot = (it, i) => { const ry = RY(it.ring), rx = RX(it.ring), y = rowY(i); const sn = Math.max(-.92, Math.min(.92, (y - CY) / ry)); return [Math.round(CX + rx * Math.sqrt(1 - sn * sn)), Math.round(CY + ry * sn)]; };
+  return `
+        ${titleHTML(sg, k, 'Cercles de confiance')}
+        <svg class="btrs" viewBox="0 0 1920 1080" width="1920" height="1080">${sg.rings.map((r, i) => i ? `<ellipse class="rv" id="bs${k}_r${i}" cx="${CX}" cy="${CY}" rx="${RX(i)}" ry="${RY(i)}" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" fill="none" stroke="${COL[i]}" stroke-width="6"/>` : '').join('')}
+          ${sg.items.map((it, i) => { const [x, y] = dot(it, i); return `<path class="rv" id="bs${k}_ld${i}" d="M${x} ${y} L1150 ${rowY(i)}" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" fill="none" stroke="${COL[it.ring]}" stroke-width="4" stroke-linecap="round"/>`; }).join('')}</svg>
+        <div class="btrc rv" id="bs${k}_r0" style="left:${CX}px;top:${CY}px;width:${R0 * 2}px;height:${R0 * 2}px"></div>
+        ${sg.rings.map((r, i) => `<div class="btrl${i ? '' : ' c'} rv" id="bs${k}_rl${i}" style="left:${CX}px;top:${i ? CY - RY(i) : CY}px;${i ? `border-color:${COL[i]}` : ''}">${esc(r)}</div>`).join('')}
+        ${sg.items.map((it, i) => { const [x, y] = dot(it, i); return `<i class="btrd rv" id="bs${k}_d${i}" style="left:${x}px;top:${y}px;background:${COL[it.ring]}"></i>
+          <div class="btri pc rv" id="bs${k}_i${i}" style="top:${rowY(i)}px;border-left-color:${COL[it.ring]}${sg.items.length > 4 ? ';font-size:30px;padding:8px 22px' : ''}">${esc(it.text)}</div>`; }).join('')}
+        ${sg.note ? `<div class="btrn pc rv" id="bs${k}_n"><i class="pin y"></i>${esc(sg.note)}</div>` : ''}`;
+};
+MODE_HTML.tone = (sg, k) => {
+  const X = v => Math.round(280 + v * 13.6), first = {};
+  const lab = sg.items.map((it, i) => { if (it.same) { const j = sg.items.findIndex((o, jj) => jj < i && o.text.replace(/^«\s*|\s*»$/g, '').toLowerCase().includes(it.text.replace(/^«\s*|\s*»$/g, '').replace(/^vraiment,\s*/i, '').toLowerCase().slice(0, 18))); return j >= 0 ? (j + 1) + ' ×2' : String(i + 1); } return String(i + 1); });
+  return `
+        ${titleHTML(sg, k, 'Clair, mais pas froid')}
+        <div class="btnb rv" id="bs${k}_bar"><div class="btnz" style="left:${X(35) - 280}px;width:${X(65) - X(35)}px"></div></div>
+        <div class="btne l rv" id="bs${k}_lo">❄ ${esc(sg.low || 'trop froid')}</div><div class="btne r rv" id="bs${k}_hi">${esc(sg.high || 'trop flou')} ☁</div>
+        <div class="btnzl rv" id="bs${k}_z" style="left:${X(50)}px">${esc(sg.zone || 'clair et aimable')}</div>
+        ${sg.items.map((it, i) => `<div class="btnp rv" id="bs${k}_p${i}" style="left:${X(it.v)}px;${it.same ? 'top:246px' : ''}"><b>${esc(lab[i])}</b></div>
+          <div class="btni pc rv" id="bs${k}_i${i}" style="top:${430 + i * (sg.items.length > 3 ? 92 : 108)}px"><b class="btnn">${esc(lab[i])}</b><span>${esc(it.text)}</span><b class="btnk ${it.v >= 30 && it.v <= 70 ? 'ok' : 'no'} rv" id="bs${k}_k${i}">${it.v >= 30 && it.v <= 70 ? '✓' : '✗'}</b></div>`).join('')}`;
+};
 MODE_HTML.swap = (sg, k) => `
         ${titleHTML(sg, k, 'Une phrase, plein de variantes')}
         <div class="bswr${sg.parts.join(' ').length > 48 ? ' sm' : ''}">${sg.parts.map((p, i) => `${i ? `<b class="bswp rv" id="bs${k}_p${i}">+</b>` : ''}<div class="bswc"><div class="bswb c${i % 5} rv" id="bs${k}_b${i}">${esc(p)}</div>
@@ -1248,6 +1296,26 @@ const talk = `<template>
     .brsp{position:relative;padding:22px 34px;border-radius:18px;font:800 40px/1.22 Nunito;color:var(--ink);border-left:14px solid #d9483b}
     .brsr.many .brsp{font-size:36px;padding:16px 30px}
     .brsp small{display:block;margin-bottom:6px;font:700 26px Nunito;color:var(--mut);letter-spacing:.02em}
+    /* trust + tone (ep50) */
+    .btrs{position:absolute;left:0;top:0;pointer-events:none;overflow:visible} .btrs .rv{opacity:1}
+    .btrc{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#c8553d22;border:6px solid #c8553d}
+    .th-craie .btrc{background:none}
+    .btrl{position:absolute;transform:translate(-50%,-50%);padding:4px 18px;border-radius:20px;background:var(--paper);border:4px solid var(--ink);font:800 30px Nunito;color:var(--ink);white-space:nowrap}
+    .btrl.c{border:none;background:none;font-size:36px;color:#c8553d} .th-craie .btrl{background:#2f4a3c}
+    .btrd{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:4px solid var(--ink)}
+    .btri{position:absolute;left:1150px;transform:translateY(-50%);padding:12px 26px;border-radius:14px;border-left:12px solid;font:800 34px/1.2 Nunito;color:var(--ink);white-space:nowrap}
+    .btrn{position:absolute;left:110px;top:540px;width:330px;padding:22px 26px;font:800 30px/1.25 Nunito;color:var(--ink);transform:rotate(-2deg)}
+    .btnb{position:absolute;left:280px;top:300px;width:1360px;height:34px;border-radius:17px;background:linear-gradient(90deg,#8fc3e3,#e9f1ea 30%,#e9f1ea 70%,#b9bcc2);border:4px solid var(--ink)}
+    .btnz{position:absolute;top:-10px;height:46px;border-radius:12px;background:#5f8a4a55;border:4px solid var(--okc)}
+    .btne{position:absolute;top:350px;font:800 34px Nunito;white-space:nowrap} .btne.l{left:250px;color:#3f7fae} .btne.r{right:250px;color:#7a7f88}
+    .th-craie .btne.l{color:#a9d3ea} .th-craie .btne.r{color:#c9ccd2}
+    .btnzl{position:absolute;top:355px;transform:translateX(-50%);font:700 italic 32px 'Playfair Display',serif;color:var(--okc);white-space:nowrap}
+    .btnp{position:absolute;top:292px;width:0;height:0}
+    .btnp b{position:absolute;left:0;top:0;transform:translate(-50%,-100%);padding:2px 12px;border-radius:12px;background:var(--acc);color:#fffaf0;font:900 28px Nunito;white-space:nowrap}
+    .btnp b::after{content:'';position:absolute;left:50%;bottom:-14px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--acc)}
+    .btni{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;padding:14px 30px;border-radius:16px;font:800 36px/1.2 Nunito;color:var(--ink);white-space:nowrap}
+    .btnn{flex:none;padding:0 12px;min-width:44px;height:48px;border-radius:24px;background:var(--acc);color:#fffaf0;font:900 28px/48px Nunito;text-align:center}
+    .btnk{flex:none;width:52px;height:52px;border-radius:50%;color:#fffaf0;font:900 30px/52px Nunito;text-align:center} .btnk.ok{background:var(--okc)} .btnk.no{background:var(--bad)}
     /* between + swap (ep51) */
     .bbtq{position:absolute;left:50%;top:190px;transform:translateX(-50%);padding:18px 40px;border-radius:40px;font:italic 800 42px Nunito;color:var(--ink);white-space:nowrap}
     .bbtl path.rv,.bbta path.rv{opacity:1}

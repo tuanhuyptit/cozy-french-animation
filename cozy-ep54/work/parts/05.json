@@ -1,0 +1,530 @@
+[
+ {
+  "who": "lea",
+  "fr": "Elle était assise sur un banc,",
+  "en": "She was sitting on a bench,"
+ },
+ {
+  "who": "lea",
+  "fr": "les yeux fermés, au soleil.",
+  "en": "eyes closed, in the sun."
+ },
+ {
+  "who": "mat",
+  "fr": "Qui avait pris la photo ?",
+  "en": "Who had taken the photo?"
+ },
+ {
+  "who": "lea",
+  "fr": "Sa fille.",
+  "en": "Her daughter.",
+  "emote": "coeur"
+ },
+ {
+  "who": "lea",
+  "fr": "On voyait le bout de son petit doigt",
+  "en": "You could see the tip of her little finger,"
+ },
+ {
+  "who": "lea",
+  "fr": "tout rose dans le coin.",
+  "en": "all pink, in the corner."
+ },
+ {
+  "who": "lea",
+  "fr": "Mon amie avait écrit en dessous",
+  "en": "My friend had written underneath"
+ },
+ {
+  "who": "lea",
+  "fr": "« Tiens, je me reconnais. »",
+  "en": "\"Well, I recognise myself.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Elle voulait dire quoi ?",
+  "en": "What did she mean?"
+ },
+ {
+  "who": "lea",
+  "fr": "Ça faisait des mois qu'elle [courait partout.]",
+  "en": "She'd been rushing around for months."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle avait repris le travail,",
+  "en": "She'd gone back to work,"
+ },
+ {
+  "who": "lea",
+  "fr": "sa fille venait d'entrer à l'école",
+  "en": "her daughter had just started school"
+ },
+ {
+  "who": "lea",
+  "fr": "et son compagnon travaillait souvent le samedi.",
+  "en": "and her partner often worked on Saturdays."
+ },
+ {
+  "who": "mat",
+  "fr": "Mmh.",
+  "en": "Mmh."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle m'a dit « Sur les dernières photos,",
+  "en": "She told me, \"In the latest photos,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'ai toujours un bras tendu vers quelqu'un.",
+  "en": "I've always got an arm reaching for someone."
+ },
+ {
+  "who": "lea",
+  "fr": "Je remonte une fermeture,",
+  "en": "I'm zipping something up,"
+ },
+ {
+  "who": "lea",
+  "fr": "je ramasse un truc, je tends une gourde. »",
+  "en": "picking something up, handing a water bottle.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Et sur le banc ?",
+  "en": "And on the bench?"
+ },
+ {
+  "who": "lea",
+  "fr": "Elle avait les bras posés sur le dossier.",
+  "en": "She had her arms resting on the backrest."
+ },
+ {
+  "who": "lea",
+  "fr": "Sa fille jouait avec son père.",
+  "en": "Her daughter was playing with her dad."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle avait fermé les yeux",
+  "en": "She'd closed her eyes"
+ },
+ {
+  "who": "lea",
+  "fr": "parce qu'elle aimait bien sentir le soleil",
+  "en": "because she liked feeling the sun",
+  "illus": "soleil",
+  "label": "le soleil"
+ },
+ {
+  "who": "lea",
+  "fr": "sur son nez.",
+  "en": "on her nose."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est ça qu'elle a reconnu ?",
+  "en": "Is that what she recognised?"
+ },
+ {
+  "who": "lea",
+  "fr": "Sa façon de s'installer au soleil.",
+  "en": "Her way of settling in the sun."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle faisait déjà ça dans la cour du lycée.",
+  "en": "She already did it in the school yard."
+ },
+ {
+  "who": "lea",
+  "fr": "On l'appelait le lézard.",
+  "en": "We called her the lizard.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "C'est drôle, cette petite chose",
+  "en": "It's funny, that little thing"
+ },
+ {
+  "who": "mat",
+  "fr": "qui revient après des années.",
+  "en": "coming back after years."
+ },
+ {
+  "who": "lea",
+  "fr": "Et tu sais ce que j'ai failli lui répondre ?",
+  "en": "And do you know what I nearly replied?",
+  "board": {
+   "mode": "between",
+   "bg": "craie",
+   "q": "Tiens, je me reconnais.",
+   "left": "un week-end toutes les deux",
+   "right": "ne rien proposer",
+   "items": [
+    {
+     "text": "« Je passe samedi avec le déjeuner ? »",
+     "at": 9
+    }
+   ],
+   "label": "quelque chose de simple"
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "« Il faut absolument qu'on s'organise",
+  "en": "\"We absolutely must plan"
+ },
+ {
+  "who": "lea",
+  "fr": "un week-end toutes les deux. »",
+  "en": "a weekend, just the two of us.\""
+ },
+ {
+  "who": "mat",
+  "fr": "J'aurais trouvé ça gentil.",
+  "en": "I'd have found that kind."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi aussi. Sauf que pour partir un week-end,",
+  "en": "Me too. Except to go away for a weekend,"
+ },
+ {
+  "who": "lea",
+  "fr": "elle avait un tas de choses à organiser.",
+  "en": "she had loads of things to organise."
+ },
+ {
+  "who": "lea",
+  "fr": "Et je lui avais déjà fait",
+  "en": "And I'd already made"
+ },
+ {
+  "who": "lea",
+  "fr": "cette proposition trois fois.",
+  "en": "that suggestion three times."
+ },
+ {
+  "who": "mat",
+  "fr": "Alors tu lui as proposé quoi ?",
+  "en": "So what did you suggest?"
+ },
+ {
+  "who": "lea",
+  "fr": "Je lui ai demandé si elle voulait",
+  "en": "I asked her if she wanted"
+ },
+ {
+  "who": "lea",
+  "fr": "que je passe le samedi avec le déjeuner.",
+  "en": "me to come on Saturday with lunch."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle m'a répondu « Oui, et si tu peux,",
+  "en": "She replied, \"Yes, and if you can,"
+ },
+ {
+  "who": "lea",
+  "fr": "apporte une grande cuillère. »",
+  "en": "bring a big spoon.\"",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Une grande cuillère ?",
+  "en": "A big spoon?",
+  "emote": "surpris"
+ },
+ {
+  "who": "lea",
+  "fr": "Sa fille avait enterré",
+  "en": "Her daughter had buried"
+ },
+ {
+  "who": "lea",
+  "fr": "les deux grandes cuillères de la maison",
+  "en": "the two big spoons of the house"
+ },
+ {
+  "who": "lea",
+  "fr": "dans le jardin.",
+  "en": "in the garden."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle se souvenait à peu près de l'endroit.",
+  "en": "She roughly remembered the spot."
+ },
+ {
+  "who": "mat",
+  "fr": "À peu près, ça promet.",
+  "en": "Roughly, that sounds promising."
+ },
+ {
+  "who": "lea",
+  "fr": "On a passé trois quarts d'heure à creuser.",
+  "en": "We spent three quarters of an hour digging."
+ },
+ {
+  "who": "lea",
+  "fr": "On en a retrouvé une.",
+  "en": "We found one."
+ },
+ {
+  "who": "lea",
+  "fr": "Et on a mangé dehors,",
+  "en": "And we ate outside,"
+ },
+ {
+  "who": "lea",
+  "fr": "en plein mois de novembre, avec nos manteaux.",
+  "en": "in the middle of November, in our coats."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle a eu [sa place au soleil ?]",
+  "en": "Did she get her place in the sun?"
+ },
+ {
+  "who": "lea",
+  "fr": "Bien sûr. Et moi aussi, d'ailleurs.",
+  "en": "Of course. And so did I, actually."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça faisait longtemps",
+  "en": "It had been a long time"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'on n'avait pas ri comme ça ensemble.",
+  "en": "since we'd laughed like that together.",
+  "emote": "coeur"
+ },
+ {
+  "who": "mat",
+  "fr": "Tu vois, si on me demande",
+  "en": "You see, if someone asks me"
+ },
+ {
+  "who": "mat",
+  "fr": "ce que j'aimerais retrouver l'année prochaine,",
+  "en": "what I'd like to find again next year,"
+ },
+ {
+  "who": "mat",
+  "fr": "je crois que c'est ça.",
+  "en": "I think it's that."
+ },
+ {
+  "who": "mat",
+  "fr": "Des gens avec qui je peux passer un après-midi",
+  "en": "People I can spend an afternoon with",
+  "illus": "amis",
+  "label": "des gens"
+ },
+ {
+  "who": "mat",
+  "fr": "sans avoir à prévoir grand-chose.",
+  "en": "without having to plan much."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu as quelqu'un en tête ?",
+  "en": "Do you have someone in mind?"
+ },
+ {
+  "who": "mat",
+  "fr": "Un copain qui habitait",
+  "en": "A friend who lived"
+ },
+ {
+  "who": "mat",
+  "fr": "juste au-dessus de chez moi.",
+  "en": "just above my flat."
+ },
+ {
+  "who": "mat",
+  "fr": "Il a déménagé à vingt minutes à vélo.",
+  "en": "He moved twenty minutes away by bike."
+ },
+ {
+  "who": "mat",
+  "fr": "Avant, on se voyait trois fois par semaine.",
+  "en": "Before, we saw each other three times a week."
+ },
+ {
+  "who": "lea",
+  "fr": "Et maintenant ?",
+  "en": "And now?"
+ },
+ {
+  "who": "mat",
+  "fr": "On s'envoie des messages pour se dire",
+  "en": "We send each other messages saying"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'il faut vraiment qu'on se voie.",
+  "en": "we really must meet up."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, je connais.",
+  "en": "Ah, I know that."
+ },
+ {
+  "who": "lea",
+  "fr": "« On se fait un truc bientôt ? »",
+  "en": "\"Shall we do something soon?\""
+ },
+ {
+  "who": "mat",
+  "fr": "« Avec plaisir ! »",
+  "en": "\"I'd love to!\""
+ },
+ {
+  "who": "lea",
+  "fr": "« On se tient au courant ! »",
+  "en": "\"Let's keep in touch!\""
+ },
+ {
+  "who": "mat",
+  "fr": "Et six mois passent",
+  "en": "And six months go by"
+ },
+ {
+  "who": "mat",
+  "fr": "dans la joie et la bonne humeur.",
+  "en": "in joy and good cheer."
+ },
+ {
+  "who": "lea",
+  "fr": "Si tu lui proposais quelque chose pour janvier,",
+  "en": "If you suggested something for January,"
+ },
+ {
+  "who": "lea",
+  "fr": "là, ce serait quoi ?",
+  "en": "right now, what would it be?"
+ },
+ {
+  "who": "mat",
+  "fr": "J'aimerais bien qu'on retourne",
+  "en": "I'd like us to go back"
+ },
+ {
+  "who": "mat",
+  "fr": "au marché aux puces.",
+  "en": "to the flea market.",
+  "illus": "courses",
+  "label": "le marché aux puces"
+ },
+ {
+  "who": "mat",
+  "fr": "On y allait souvent le samedi matin.",
+  "en": "We often went on Saturday mornings."
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce qui t'empêche de lui écrire ?",
+  "en": "What's stopping you from writing to him?"
+ },
+ {
+  "who": "mat",
+  "fr": "La dernière fois, c'est déjà moi qui ai proposé.",
+  "en": "Last time, I was the one who suggested it."
+ },
+ {
+  "who": "mat",
+  "fr": "Et la fois d'avant aussi.",
+  "en": "And the time before as well."
+ },
+ {
+  "who": "mat",
+  "fr": "Au bout d'un moment, tu te demandes",
+  "en": "After a while, you wonder"
+ },
+ {
+  "who": "mat",
+  "fr": "si tu ne [t'imposes] pas un peu.",
+  "en": "if you're imposing yourself a bit."
+ },
+ {
+  "who": "lea",
+  "fr": "Il est venu, les deux fois ?",
+  "en": "Did he come, both times?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Et il est resté jusqu'à la fermeture.",
+  "en": "Yes. And he stayed until closing time."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu pourrais lui en parler.",
+  "en": "You could talk to him about it."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, j'ai mis des années à comprendre",
+  "en": "It took me years to understand"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'une amie aurait aimé",
+  "en": "that a friend would have liked"
+ },
+ {
+  "who": "lea",
+  "fr": "que je l'invite plus souvent.",
+  "en": "me to invite her more often."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu ne pensais pas à elle ?",
+  "en": "You didn't think of her?",
+  "emote": "question"
+ },
+ {
+  "who": "lea",
+  "fr": "Si. Mais elle avait toujours plein de projets.",
+  "en": "I did. But she always had loads of plans."
+ },
+ {
+  "who": "lea",
+  "fr": "Je me disais qu'elle allait m'appeler",
+  "en": "I thought she'd call me",
+  "illus": "telephone",
+  "label": "m'appeler"
+ },
+ {
+  "who": "lea",
+  "fr": "dès qu'elle aurait un moment.",
+  "en": "as soon as she had a moment."
+ },
+ {
+  "who": "mat",
+  "fr": "Bon, d'accord. On va tenter quelque chose.",
+  "en": "Right, OK. Let's try something."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous aussi, si vous pensez",
+  "en": "You too, if you're thinking"
+ },
+ {
+  "who": "mat",
+  "fr": "à quelqu'un que vous aimeriez revoir,",
+  "en": "of someone you'd like to see again,"
+ },
+ {
+  "who": "mat",
+  "fr": "préparez une invitation avec nous.",
+  "en": "prepare an invitation with us."
+ }
+]
