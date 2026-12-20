@@ -10,6 +10,7 @@ Kênh chị em của The Cozy French: **chỉ có Léa**, nói về phát triể
 | `tools/build.mjs` | Dựng video HyperFrames của một tập: `node radio/tools/build.mjs radio/epNN` (Léa một mình, một cảnh cả tập, phụ đề karaoke, thẻ từ, màn ôn tập, nhạc nền, sfx). Quy trình đầy đủ: skill `cozy-radio-episode`. |
 | `tools/pick-setup.mjs` | Bốc ngẫu nhiên cảnh + trang phục của tập (không trùng 2 tập trước, tránh trùng tông): `node radio/tools/pick-setup.mjs radio/epNN --write` |
 | `tools/align-script.mjs`, `tools/chunk.mjs`, `tools/assemble.mjs` | Chạy trong `radio/epNN/`: sửa lời whisper theo script · chia phụ đề · ghép `episode.json` |
+| `tools/explain.mjs` | Bảng giải thích ("animation giải thích") dùng lại được: thẻ giấy hiện dưới cột chữ của cảnh chia đôi, mục hiện dần theo lời Léa. Kiểu `vs` (hai cột ≠), `list` (tick dần; `plain` = gạch đầu dòng), `phrase` (câu mẫu lớn + ví dụ), `path` (chặng đường từ điểm xuất phát lên đích). Khai báo trong `work/plan.json` → `"explain": [{ at, end, type, head, items:[{ t, at, open?, me? }] … }]`; vị trí lấy từ `ex: { x, y, w }` của cảnh. |
 | `tools/build-demo.mjs` | Dựng `radio-demo.html` từ `scenes.mjs` và hình Léa trong demo kênh chính. Chạy: `node radio/tools/build-demo.mjs` |
 | `epNN/` | Thư mục từng tập Radio (riêng, không dùng chung số tập với `cozy-epNN/`). |
 | `../skills/cozy-radio-episode/` | Skill riêng của Radio. Cài: `ln -s "$PWD/skills/cozy-radio-episode" ~/.claude/skills/cozy-radio-episode` (chạy ở gốc repo). |
@@ -33,6 +34,7 @@ Kênh chị em của The Cozy French: **chỉ có Léa**, nói về phát triể
 | `aube` | L'heure bleue | chuyển | `mariniere` | Léa trong khung cửa sổ vòm (trái), chữ lớn cột phải. Trời rạng đông sáng dần, mặt trời mọc chậm và đồng hồ báo thức chạy từ 5:00 theo thời gian thật suốt cả đoạn. Làm cho ep06 (5AM Mindset), dùng cả tập |
 | `polaroid` | Polaroïd du mot | chuyển | `rose` | Léa trong ảnh polaroid; bên phải chữ "mot du jour" thật lớn + IPA + nghĩa, câu ví dụ chạy chữ, tab 4 phần ở trên. Dành cho **Le mot du jour** |
 | `lettre` | Le courrier | chuyển | `foulard` | Léa trên con tem dán phong bì, dấu bưu điện; lá thư bên phải chữ viết tay (Caveat) với "Chère Léa," và tên người gửi. Dành cho **Le courrier** |
+| `agenda` | L'agenda à moi | chuyển | `pois` | Sổ kế hoạch mở trên bàn gỗ: Léa trong ảnh dán băng keo (trang trái), chữ lớn trang phải kẻ dòng, bảng giải thích hiện dưới chữ. Danh sách "Aujourd'hui" tự tick dần cả tập, ô cuối "un moment pour moi ♡" được tick + tô vàng gần cuối. Làm cho ep09 (Une place pour toi), dùng cả tập |
 
 ## Cách dùng cảnh trong một tập
 
@@ -67,7 +69,8 @@ Léa dùng chung bộ cử chỉ của kênh chính (`gestTL` trong khối GEST-
 | ep05 | Sois reconnaissant pour ce que tu as | `journal` (chủ kênh chọn layout Léa trái, chữ phải) | `trench` |
 | ep06 | L'esprit de 5 heures du matin | `aube` (cảnh mới, Léa trái, chữ phải) | `mariniere` |
 | ep07 | Ne te compare à personne | `matin` (bốc lại, lần đầu là `train`) | `camel` |
+| ep09 | Une place pour toi, chaque jour | `agenda` (cảnh mới theo yêu cầu: Léa một bên, chữ một bên + 11 bảng giải thích) | `pois` |
 
 ## Chưa làm
 
-- Bảng giải thích, bong bóng minh hoạ, biểu cảm cho Radio (kênh chính có, Radio chưa).
+- Bong bóng minh hoạ, biểu cảm cho Radio (bảng giải thích đã có từ ep09: `tools/explain.mjs`, chỉ hợp cảnh chia đôi `sub: 'kin'`).

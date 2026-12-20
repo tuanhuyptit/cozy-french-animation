@@ -15,6 +15,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { SCENES, PHONES } from '../scenes.mjs';
 import { renderSfx } from './sfx.mjs';
+import { EXPLAIN_CSS, explainHTML, explainJS, planBoards } from './explain.mjs';
 
 const RADIO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EPDIR = path.resolve(process.argv[2] || '.');
@@ -82,6 +83,11 @@ segs.forEach((g, k) => { g.e = k < segs.length - 1 ? segs[k + 1].s : TOTAL; g.k 
 const segAt = t => segs.findLast(g => g.s <= t + 1e-6) || segs[0];
 chunks.forEach(c => { c.seg = segAt(c.show + 0.16); });
 cards.forEach(c => { const g = segAt(c.s); if (g.S.kind !== 'host') console.warn(`warning: vocab "${c.word}" falls in the ${g.scene} interlude (cards only show well in host scenes)`); c.seg = g; });
+
+// explainer boards (radio/tools/explain.mjs): chunks under a board keep their kinetic text small enough to stay above it
+const boards = planBoards(EP.explain, chunks);
+boards.forEach(b => chunks.forEach(c => { if (c.show < b.e && c.hide > b.s) c.ex = true; }));
+boards.forEach((b, k) => { if (k && b.s < boards[k - 1].e) throw new Error(`explain ${k} overlaps explain ${k - 1}`); });
 
 /* ---------- Léa's motion plan (one speaker) ---------- */
 const DEFAULT_GEST = ['palm', 'up', 'count', 'think', 'beat', 'shrug'];
@@ -158,7 +164,8 @@ const subSize = c => { const n = c.toks.map(t => t.t).join(' ').length, inner = 
   return { n, px, need: Math.ceil(SUB_EM * n * px) + SUB_PAD + 16 }; };
 const subFit = c => { const { px } = subSize(c); return px < 50 ? ` style="font-size:${px}px"` : ''; };
 const boxFit = c => { const { need } = subSize(c); return need > SUB_MAX[c.kind] ? ` style="max-width:${Math.min(1840, need)}px"` : ''; };
-const kinFit = c => { const n = c.toks.map(t => t.t).join(' ').length; return n > 60 ? ` style="font-size:${Math.max(48, Math.floor((c.kind === 'hand' ? 76 : 66) * 60 / n))}px"` : ''; };
+const kinFit = c => { const n = c.toks.map(t => t.t).join(' ').length; let px = n > 60 ? Math.max(48, Math.floor((c.kind === 'hand' ? 76 : 66) * 60 / n)) : 0;
+  if (c.ex) px = Math.min(px || 99, c.kind === 'hand' ? 60 : 54); return px ? ` style="font-size:${px}px"` : ''; };
 const wordsHTML = c => c.toks.map(t => `<span class="w${t.v ? ' vocab' : ''}" id="${t.id}">${t.v ? '<i class="ul"></i>' : ''}<b class="tx">${esc(t.t)}</b></span>`).join(' ');
 const subsHTML = chunks.map((c, i) => { const K = c.seg.S.kin || { x: 990, y: 250, w: 820 };
   return c.kind === 'box' || c.kind === 'dark' ? `
@@ -170,6 +177,8 @@ const cardsHTML = cards.map((c, i) => `
     <div id="card${i}" class="clip cardWrap${c.seg.S.sub === 'kin' ? ' low' : ''}" data-start="${f(c.s)}" data-duration="${f(c.d)}" data-track-index="4">
       <div class="card"><span class="tag">${esc(c.tag)}</span><div class="word">${esc(c.word)}</div><div class="ipa">${esc(c.ipa)}</div>
       <div class="mean">${esc(c.mean)}</div><div class="ex">${esc(c.ex)}<i>${esc(c.exEn)}</i></div></div></div>`).join('');
+const EXPOS = segs[0].S.ex || { x: (segs[0].S.kin || { x: 990 }).x, y: 640, w: (segs[0].S.kin || { w: 820 }).w };
+const exHTML = explainHTML(boards, EXPOS);
 const CAVEAT = 'data:font/woff2;base64,' + fs.readFileSync(path.join(RADIO, 'assets/fonts/caveat-600-latin.woff2')).toString('base64');
 
 const comp = `<template>
@@ -214,6 +223,7 @@ const comp = `<template>
     .letterhead{position:absolute;left:1000px;top:170px;font:600 58px Caveat,cursive;color:#8a5e42} .sign{position:absolute;left:1380px;top:790px;font:600 46px Caveat,cursive;color:#8a5e42}
     .note{position:absolute;right:90px;top:60px;width:330px;background:#f3c96b;padding:22px 28px;transform:rotate(3deg);box-shadow:0 10px 0 #0000001c;color:#3a2e28}
     .note span{font:800 18px Nunito;letter-spacing:.1em;text-transform:uppercase} .note b{display:block;font:700 56px 'Playfair Display',serif;color:#b8552a} .note i{font-style:normal;font-weight:700;font-size:22px}
+${EXPLAIN_CSS}
     #recap{position:absolute;inset:0;background:#f6eddc;display:flex;flex-direction:column;align-items:center;justify-content:center}
     #recap h2{font:700 72px 'Playfair Display',serif;color:#3a2e28;margin:0 0 40px}
     #recap .grid{display:grid;grid-template-columns:repeat(2,640px);gap:28px}
@@ -228,6 +238,7 @@ const comp = `<template>
     ${segHTML}
     <div id="radio-grain"></div>
     ${subsHTML}
+    ${exHTML}
     ${cardsHTML}
     <div id="recap" class="clip${cards.length > 8 ? ' many' : ''}" data-start="${f(RECAP)}" data-duration="${f(RECAP_D)}" data-track-index="6">
       <h2 id="recap-title">Aujourd'hui, on a appris…</h2>
@@ -305,6 +316,10 @@ const comp = `<template>
       q(P+'.dayLight').forEach(el=>tl.fromTo(el,{opacity:.35},{opacity:1,duration:L*.85,ease:'none',immediateRender:false},S));
       q(P+'.clkM').forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)||'0 0'},0); tl.fromTo(el,{rotation:0},{rotation:L/10,duration:L,ease:'none',immediateRender:false},S); });
       q(P+'.clkH').forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)||'0 0'},0); tl.fromTo(el,{rotation:150},{rotation:150+L/120,duration:L,ease:'none',immediateRender:false},S); });
+      // agenda: the day's to-do list ticks itself off through the episode; the last box ("un moment pour moi") is ticked + highlighted near the end
+      const tk=q(P+'.tickDraw'); tk.forEach((el,i)=>{ const last=i===tk.length-1, t=S+L*(last?.9:.08+.5*i/Math.max(1,tk.length-2));
+        tl.set(el,{attr:{'stroke-dasharray':60,'stroke-dashoffset':60}},0); tl.fromTo(el,{attr:{'stroke-dashoffset':60}},{attr:{'stroke-dashoffset':0},duration:.6,ease:'power2.out',immediateRender:false},t); });
+      q(P+'.hilite').forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)||'0 0',scaleX:0},0); tl.fromTo(el,{scaleX:0},{scaleX:1,duration:.9,ease:'power2.out',immediateRender:false},S+L*.88); });
       q(P+'.prog').forEach(el=>{ const L0=el.getTotalLength?el.getTotalLength():800; tl.fromTo(el,{attr:{'stroke-dasharray':L0,'stroke-dashoffset':L0}},{attr:{'stroke-dashoffset':0},duration:1.4,ease:'power2.out',immediateRender:false},S+.3); });
       // interlude extras pop in
       q(P+'.note, '+P+'.mot, '+P+'.letterhead, '+P+'.sign').forEach((el,i)=>tl.fromTo(el,{opacity:0,y:-30},{opacity:1,y:0,duration:.5,ease:'back.out(1.8)',immediateRender:false},S+.35+i*.25));
@@ -350,6 +365,8 @@ const comp = `<template>
       tl.fromTo('#card'+i+' .ex',{opacity:0,y:10},{opacity:1,y:0,duration:.4},c.s+.5);
       tl.to(el,{y:-50,opacity:0,duration:.3,ease:'power2.in'},c.s+c.d-.35); });
 
+    ${explainJS(boards)}
+
     // ---- recap ----
     tl.fromTo('#recap',{opacity:0},{opacity:1,duration:.5},${RECAP});
     tl.fromTo('#recap-title',{y:30,opacity:0},{y:0,opacity:1,duration:.6,ease:'back.out(2)'},${RECAP}+.2);
@@ -377,6 +394,7 @@ if (!fs.existsSync(MUSIC) || (fs.existsSync(musicStamp) ? fs.readFileSync(musicS
 const sfxEv = [];
 segs.forEach((g, k) => { if (!k) return; sfxEv.push({ t: g.s, k: g.S.kind === 'host' ? 'swish' : g.scene === 'lettre' ? 'paper' : 'whoosh' }); });
 cards.forEach(c => sfxEv.push({ t: c.s, k: 'card' }));
+boards.forEach(b => { sfxEv.push({ t: b.s, k: 'paper' }); b.itemT.forEach((t, k) => sfxEv.push({ t: t + (b.type === 'list' && !b.allItems[k].open ? 0.45 : 0), k: 'tick' })); });
 sfxEv.push({ t: RECAP + 0.2, k: 'chime' });
 cards.forEach((c, i) => sfxEv.push({ t: RECAP + 0.7 + i * Math.min(0.35, (RECAP_D - 2.5) / Math.max(1, cards.length)), k: 'tick' }));
 const sfxN = renderSfx(sfxEv, TOTAL, path.join(EPDIR, 'assets/sfx.wav'), path.join(EPDIR, 'assets/sfx.mp3'), 1);
@@ -416,5 +434,5 @@ put('hyperframes.json', { $schema: 'https://hyperframes.heygen.com/schema/hyperf
 put('package.json', { name: `radio-${EPNAME}`, private: true, type: 'module', scripts: { dev: 'npx --yes hyperframes@0.9.16 preview', check: 'npx --yes hyperframes@0.9.16 check', render: 'npx --yes hyperframes@0.9.16 render' } });
 
 const count = o => Object.entries(o.reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), {})).map(([k, v]) => `${k} ${v}`).join(', ');
-console.log(`built ${EPNAME}: ${segs.length} segments (${count(segs.map(g => g.scene))}), ${chunks.length} subtitles, ${words.length} words, ${cards.length} cards, ${gests.length} gestures (${count(gests.map(g => g.p))}), ${nods.length} nods, ${sips.length} sips, ${sfxN} sounds, total ${TOTAL}s`);
+console.log(`built ${EPNAME}: ${segs.length} segments (${count(segs.map(g => g.scene))}), ${chunks.length} subtitles, ${words.length} words, ${cards.length} cards, ${boards.length} boards, ${gests.length} gestures (${count(gests.map(g => g.p))}), ${nods.length} nods, ${sips.length} sips, ${sfxN} sounds, total ${TOTAL}s`);
 console.log('segments: ' + segs.map(g => `${Math.floor(g.s / 60)}:${String(Math.floor(g.s % 60)).padStart(2, '0')} ${g.scene}`).join(' · '));

@@ -17,6 +17,6 @@ for (const s of P.scenes || []) { const { at, ...rest } = s; if (!chunks[at]) th
 const SETUP = fs.existsSync('work/setup.json') ? JSON.parse(fs.readFileSync('work/setup.json', 'utf8')) : {};
 const ep = { title: P.title, scene: SETUP.scene, ...(SETUP.ctx && { ctx: SETUP.ctx }), lea: SETUP.lea || P.lea, edition: P.edition, parts: P.parts, audio: 'assets/voice.mp3',
   audioEnd: +(W[W.length - 1].e + 0.6).toFixed(3), chunks,
-  vocab: P.vocab.map(({ at, phrase, ...v }) => v) };
+  vocab: P.vocab.map(({ at, phrase, ...v }) => v), ...(P.explain && { explain: P.explain }) };
 fs.writeFileSync('episode.json', JSON.stringify(ep, null, 1));
 console.log(`episode.json: ${chunks.length} chunks, ${ep.vocab.length} vocab, scene ${ep.scene}, Léa ${ep.lea}, audio ${ep.audioEnd}s`);
