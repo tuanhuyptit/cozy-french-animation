@@ -529,6 +529,70 @@ aube: {
  <text x="1000" y="276" font-family="Nunito" font-weight="800" font-size="24" fill="#8a7a6c" letter-spacing="4">UN MATIN AVEC LÉA</text>`;
   },
 },
+/* ---------------- agenda : an open planner on a desk — Léa in a taped photo (left page), big text on the right page;
+   the day's to-do list ticks itself off through the episode and "un moment pour moi" gets highlighted at the end ---------------- */
+agenda: {
+  label: "L'agenda à moi", kind: 'interlude', phones: false, outfit: 'pois', brand: 'light', sub: 'kin', tag: 'Un moment pour toi',
+  // photo window x 190..850, y 170..790 on screen → Léa's 360×480 box at (250,196) ×1.5
+  lea: { x: 250, y: 196, s: 1.5, clip: "path('M-40 -17.3 H400 V396 H-40 Z')" },
+  kin: { x: 1030, y: 250, w: 760 },
+  ex: { x: 1030, y: 615, w: 760 },   // explainer boards (tools/explain.mjs) sit under the text on the right page
+  gest: ['up', 'count', 'think', 'beat', 'palm', 'shrug'],
+  bg() {
+    const grain = range(26, i => `<path d="M0 ${20 + i * 42} C480 ${10 + i * 42} 1300 ${36 + i * 42} 1920 ${18 + i * 42}" stroke="#9a6a48" stroke-width="3" fill="none" opacity=".35"/>`);
+    const rules = range(15, i => `<path d="M1000 ${226 + i * 52} H1810" stroke="#d6dfe6" stroke-width="3"/>`);
+    return `<defs>
+  <linearGradient id="ag-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe7d6"/><stop offset="1" stop-color="#f3ead8"/></linearGradient>
+  <radialGradient id="ag-lamp" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 300) scale(1300 900)"><stop offset="0" stop-color="#fff1d6" stop-opacity=".6"/><stop offset="1" stop-color="#fff1d6" stop-opacity="0"/></radialGradient>
+  <clipPath id="ag-photo"><rect x="190" y="170" width="660" height="620"/></clipPath></defs>
+ <rect width="1920" height="1080" fill="#b9805a"/><g>${grain}</g>
+ <g filter="url(#pencil)">
+  <!-- planner: cover, two pages, spiral -->
+  <rect x="78" y="70" width="1780" height="970" rx="30" fill="#6f8f7a"/>
+  <path d="M110 96 H950 V1010 H140 Q110 1010 110 980Z" fill="#fbf6ec"/><path d="M970 96 H1828 V980 Q1828 1010 1798 1010 H970Z" fill="#fdf9f1"/>
+  <path d="M950 96 V1010 M970 96 V1010" stroke="#e6dccb" stroke-width="6"/>
+ </g>
+ <path d="M1000 96 V1010" stroke="#f0b9a8" stroke-width="3"/>
+ <g>${rules}</g>
+ <!-- the photo: a little room behind Léa -->
+ <g clip-path="url(#ag-photo)">
+  <rect x="190" y="170" width="660" height="620" fill="url(#ag-wall)"/>
+  <rect x="560" y="230" width="210" height="260" rx="10" fill="#fdf3df"/><path d="M665 230 V490 M560 360 H770" stroke="#b9a48a" stroke-width="10"/>
+  <rect class="cloud2" style="animation-duration:120s;animation-delay:-50s" x="600" y="290" width="70" height="20" rx="10" fill="#ffffff" opacity=".8"/>
+  <path d="M220 330 H420" stroke="#a8744f" stroke-width="10"/><rect x="236" y="276" width="34" height="54" rx="3" fill="#d9774b"/><rect x="274" y="286" width="28" height="44" rx="3" fill="#8fae8b"/><rect x="306" y="270" width="30" height="60" rx="3" fill="#e7b9a2"/>
+  <path d="M370 330 q-6 -30 10 -50 q10 22 4 50z" fill="#6f9a6a"/>
+  <rect class="lampLight" x="190" y="170" width="660" height="620" fill="url(#ag-lamp)"/>
+ </g>`;
+  },
+  fg() {
+    const rings = range(14, i => { const y = 130 + i * 62; return `<rect x="936" y="${y}" width="48" height="18" rx="9" fill="none" stroke="#8a8f96" stroke-width="7"/>`; });
+    const todo = ['les courses', 'le dossier', "l'appel", 'un moment pour moi'];
+    const items = todo.map((t, i) => { const y = 860 + i * 40, me = i === todo.length - 1;
+      return `${me ? `<rect class="hilite" x="214" y="${y - 24}" width="300" height="30" rx="8" fill="#f3c96b" opacity=".75" style="transform-origin:214px ${y}px"/>` : ''}
+   <rect x="170" y="${y - 22}" width="26" height="26" rx="5" fill="#fffaf0" stroke="#3a2e28" stroke-width="3"/>
+   <path class="tickDraw" d="M174 ${y - 9} l8 9 l16 -22" stroke="${me ? '#b8552a' : '#5f8a5a'}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <text x="214" y="${y}" font-family="Caveat" font-weight="600" font-size="34" fill="${me ? '#b8552a' : '#5a4a3e'}">${t}${me ? ' ♡' : ''}</text>`; }).join('');
+    return `<g filter="url(#pencil)">
+  <!-- photo border + washi tape -->
+  <rect x="190" y="170" width="660" height="620" fill="none" stroke="#fffaf0" stroke-width="22"/>
+  <rect x="176" y="156" width="688" height="648" fill="none" stroke="#3a2e28" stroke-width="4"/>
+  <rect x="760" y="140" width="150" height="40" fill="#e7b9a2" opacity=".85" transform="rotate(24 835 160)"/>
+  <rect x="130" y="770" width="150" height="40" fill="#a9c4b0" opacity=".85" transform="rotate(24 205 790)"/>
+  <!-- bookmark ribbon -->
+  <g class="sway3" style="transform-origin:1700px 96px"><path d="M1686 70 V250 l14 -16 l14 16 V70Z" fill="#d9774b"/></g>
+  ${rings}
+  <!-- the day's list (left page, under the photo) -->
+  <text x="170" y="830" font-family="Nunito" font-weight="800" font-size="22" fill="#8a7a6c" letter-spacing="4">AUJOURD'HUI</text>
+ </g>
+ <g>${items}</g>
+ <!-- desk props: pencil + cup -->
+ <g filter="url(#pencil)">
+  <g class="floaty" style="transform-origin:1700px 1000px"><path d="M1520 1052 L1840 962 l22 18 l-312 96z" fill="#f3c96b"/><path d="M1840 962 l22 18 l26 -16z" fill="#e7b9a2"/><path d="M1520 1052 l-26 18 l30 4z" fill="#3a2e28"/></g>
+ </g>
+ <path d="M1030 200 H1480" stroke="#b8552a" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 18"/>
+ <text x="1030" y="176" font-family="Nunito" font-weight="800" font-size="24" fill="#8a7a6c" letter-spacing="4">MON AGENDA · UNE PLACE POUR MOI</text>`;
+  },
+},
 };
 
 // Headphones drawn on Léa's head (her 360×480 viewBox), inserted before the face-fx layer.
@@ -575,6 +639,8 @@ export const SCENE_CSS = `
 .dayLight{animation:dayl 30s linear infinite} @keyframes dayl{from{opacity:.35}to{opacity:1}}
 .clkM{animation:clkm 30s linear infinite} @keyframes clkm{to{transform:rotate(132deg)}}
 .clkH{animation:clkh 30s linear infinite} @keyframes clkh{to{transform:rotate(161deg)}}
+.tickDraw{stroke-dasharray:60;animation:tickd 30s ease-out infinite} @keyframes tickd{0%,20%{stroke-dashoffset:60}28%,to{stroke-dashoffset:0}}
+.hilite{animation:hil 30s ease-out infinite} @keyframes hil{0%,85%{transform:scaleX(0)}92%,to{transform:scaleX(1)}}
 .bulb{animation:bulb 2.4s ease-in-out infinite} @keyframes bulb{50%{fill:#f7c46b}}
 .rame{animation:rame 7s ease-in-out infinite} @keyframes rame{0%,15%{transform:translateX(0)}60%,100%{transform:translateX(var(--dx,410px))}}
 .press circle+circle{transform-box:fill-box;transform-origin:center;animation:press 1.6s ease-out infinite} @keyframes press{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}

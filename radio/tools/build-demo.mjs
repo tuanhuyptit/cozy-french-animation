@@ -36,6 +36,8 @@ const LEA = {};
 for (const o of OUTFITS) LEA[o] = { p: lea(o, true), n: lea(o, false) };
 
 const LINES = {
+  agenda: [["Nous savons souvent très bien ce que nous devons faire.", "We often know very well what we have to do.", ["devons"]],
+           ["Ça me ferait du bien de ne rien prévoir pour dimanche.", "It would do me good to plan nothing for Sunday.", ["prévoir"]]],
   studio: [["Bonsoir, ici Léa, et vous écoutez Cozy French Radio.", "Good evening, this is Léa, and you're listening to Cozy French Radio.", ["Bonsoir,"]],
            ["Ce soir, on parle d'une chose difficile : apprendre à dire non.", "Tonight, we talk about something hard: learning to say no.", ["difficile"]]],
   grenier: [["Prenez votre thé, installez-vous confortablement…", "Grab your tea, get comfortable…", ["installez-vous"]],
@@ -152,7 +154,7 @@ const LEA=${JSON.stringify(LEA)}, LINES=${JSON.stringify(LINES)};
 function fit(){document.querySelectorAll('.wrap').forEach(w=>{w.querySelector('.frame').style.transform='scale('+(w.clientWidth/1920)+')'})}
 addEventListener('resize',fit);fit();
 document.getElementById('outfit').onchange=e=>document.querySelectorAll('.char').forEach(c=>{const o=e.target.value||c.dataset.outfit;c.innerHTML=LEA[o][c.dataset.phones==='1'?'p':'n'];animateHands(c)});
-document.querySelectorAll('[data-k]').forEach(el=>{const L=LINES[el.dataset.k],en=el.parentNode.querySelector('.en');let li=0;
+document.querySelectorAll('[data-k]').forEach(el=>{const L=LINES[el.dataset.k],en=el.parentNode.querySelector('.en');let li=0;if(!L)return;
  function play(){const [fr,tr,voc]=L[li%L.length];el.innerHTML=fr.split(' ').map(w=>'<span class="w'+(voc.includes(w)?' vocab':'')+'">'+w+'</span>').join(' ');en.textContent=tr;
   const ws=[...el.querySelectorAll('.w')];ws.forEach((w,i)=>setTimeout(()=>w.classList.add('on'),400+i*320));setTimeout(()=>{li++;play()},400+ws.length*320+1800)}
  play()});
