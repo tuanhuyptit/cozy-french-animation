@@ -1,0 +1,1121 @@
+[
+ {
+  "c": [
+   0,
+   4
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 0,
+    "w": "Léa",
+    "do": "title",
+    "text": "Rappeler hier à 17 h 12 ?",
+    "y": 200,
+    "mark": "hier"
+   },
+   {
+    "c": 1,
+    "w": "dix-sept",
+    "do": "clock",
+    "x": 540,
+    "y": 490,
+    "d": 3.5
+   },
+   {
+    "c": 4,
+    "w": "refasse",
+    "do": "stamp",
+    "text": "On refait tout !",
+    "x": 1320,
+    "y": 500,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   6,
+   10
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 6,
+    "w": "Ah",
+    "do": "vs",
+    "left": {
+     "icon": "argent",
+     "label": "2 000 €"
+    },
+    "right": {
+     "icon": "sport",
+     "label": "2 000 m"
+    },
+    "mid": "≠"
+   },
+   {
+    "c": 10,
+    "w": "attention",
+    "do": "stamp",
+    "text": "Toute ton attention !",
+    "x": 960,
+    "y": 650,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   12,
+   16
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 12,
+    "w": "Bonjour",
+    "do": "title",
+    "text": "Bienvenue sur The Cozy French",
+    "y": 180,
+    "mark": "Cozy"
+   },
+   {
+    "c": 14,
+    "w": "ton",
+    "do": "draw",
+    "icon": "cafe",
+    "x": 960,
+    "y": 420,
+    "label": "ton petit coin tranquille"
+   },
+   {
+    "c": 15,
+    "w": "pour",
+    "do": "write",
+    "text": "le français vrai",
+    "x": 960,
+    "y": 650,
+    "size": 52,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   18,
+   22
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 18,
+    "w": "Aujourd'hui",
+    "do": "title",
+    "text": "Être un peu plus heureux",
+    "y": 210,
+    "mark": "heureux"
+   },
+   {
+    "c": 20,
+    "w": "quotidien",
+    "do": "heart",
+    "x": 560,
+    "y": 490,
+    "label": "au quotidien"
+   },
+   {
+    "c": 22,
+    "w": "deuxième",
+    "do": "stamp",
+    "text": "2e chance !",
+    "x": 1320,
+    "y": 490,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   28,
+   31
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 28,
+    "w": "Vous",
+    "do": "list",
+    "title": "Dans cet épisode",
+    "x": 960,
+    "y": 410,
+    "items": [
+     {
+      "text": "réagir à une bonne nouvelle",
+      "icon": "b:heart",
+      "c": 28,
+      "w": "exemple"
+     },
+     {
+      "text": "ce qu'il vaut mieux éviter",
+      "icon": "x:warning",
+      "c": 29,
+      "w": "éviter"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   33,
+   44
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 33,
+    "w": "Hier",
+    "do": "call",
+    "who": "Léa",
+    "icon": "telephone",
+    "color": "#4f7a4b",
+    "sub": "appel de la piscine…",
+    "acceptAt": {
+     "c": 34,
+     "w": "J'entends"
+    }
+   },
+   {
+    "c": 39,
+    "w": "Mathieu",
+    "do": "quote",
+    "text": "J'ai fait deux mille mètres !",
+    "x": 1400,
+    "y": 270
+   },
+   {
+    "c": 43,
+    "w": "colis",
+    "do": "stamp",
+    "text": "Et mon colis ?",
+    "x": 1400,
+    "y": 540,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   63,
+   66
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 63,
+    "w": "voyais",
+    "do": "count",
+    "labels": [
+     "74",
+     "76",
+     "78",
+     "80"
+    ],
+    "x": 520,
+    "y": 420,
+    "d": 4
+   },
+   {
+    "c": 63,
+    "w": "horloge",
+    "do": "clock",
+    "x": 1360,
+    "y": 390,
+    "d": 4
+   },
+   {
+    "c": 65,
+    "w": "fermeture",
+    "do": "write",
+    "text": "avant la fermeture du bassin",
+    "x": 960,
+    "y": 650,
+    "size": 46,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   75,
+   81
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 75,
+    "w": "Non",
+    "do": "bars",
+    "title": "Le compte des longueurs",
+    "x": 960,
+    "y": 390,
+    "items": [
+     {
+      "label": "Léa : 80",
+      "v": 95
+     },
+     {
+      "label": "La dame : 78",
+      "v": 90
+     },
+     {
+      "label": "+2 au cas où = 2 050 m",
+      "v": 100
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   85,
+   91
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 85,
+    "w": "serré",
+    "do": "quote",
+    "text": "« Bravo, madame. »",
+    "x": 960,
+    "y": 250
+   },
+   {
+    "c": 87,
+    "w": "chefs",
+    "do": "stamp",
+    "text": "Chefs d'État !",
+    "x": 520,
+    "y": 520,
+    "color": "#2f4d7a"
+   },
+   {
+    "c": 90,
+    "w": "plaisir",
+    "do": "write",
+    "text": "« Tout le plaisir est pour moi. »",
+    "x": 1280,
+    "y": 540,
+    "size": 44,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   107,
+   113
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 107,
+    "w": "Oui",
+    "do": "title",
+    "text": "Noter son bonheur chaque soir",
+    "y": 190,
+    "mark": "noter"
+   },
+   {
+    "c": 111,
+    "w": "mardi",
+    "do": "calendar",
+    "labels": [
+     "lun.",
+     "mar."
+    ],
+    "x": 560,
+    "y": 490,
+    "d": 2
+   },
+   {
+    "c": 113,
+    "w": "Mardi",
+    "do": "stamp",
+    "text": "Commencé mardi !",
+    "x": 1320,
+    "y": 490,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   115,
+   123
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 115,
+    "w": "carnet",
+    "do": "moodline",
+    "title": "Le carnet de Mathieu (mardi soir)",
+    "low": "5 / 10",
+    "high": "10 / 10",
+    "points": [
+     {
+      "label": "7 / 10",
+      "v": 74,
+      "text": "bonne humeur",
+      "c": 116,
+      "w": "sept"
+     },
+     {
+      "label": "−1",
+      "v": 60,
+      "text": "un mail oublié",
+      "c": 121,
+      "w": "mail"
+     },
+     {
+      "label": "−1",
+      "v": 46,
+      "text": "remarque à midi",
+      "c": 122,
+      "w": "remarque"
+     },
+     {
+      "label": "5 / 10",
+      "v": 42,
+      "text": "lumière éteinte",
+      "c": 123,
+      "w": "cinq"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   128,
+   136
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 128,
+    "w": "sœur",
+    "do": "title",
+    "text": "La visite de sa sœur",
+    "y": 190
+   },
+   {
+    "c": 128,
+    "w": "plat",
+    "do": "icons",
+    "y": 470,
+    "items": [
+     {
+      "icon": "repas",
+      "label": "plat à gratin",
+      "c": 128,
+      "w": "plat"
+     },
+     {
+      "icon": "musique",
+      "label": "jeu à la radio",
+      "c": 134,
+      "w": "radio"
+     },
+     {
+      "icon": "temps",
+      "label": "en 2 secondes !",
+      "c": 136,
+      "w": "secondes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   141,
+   145
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 141,
+    "w": "paroles",
+    "do": "quote",
+    "text": "Un couplet sur mon torchon à carreaux !",
+    "x": 960,
+    "y": 310
+   },
+   {
+    "c": 143,
+    "w": "couplet",
+    "do": "burst",
+    "icons": [
+     "♪",
+     "♫",
+     "★"
+    ],
+    "x": 960,
+    "y": 540
+   }
+  ]
+ },
+ {
+  "c": [
+   171,
+   178
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 171,
+    "w": "trois",
+    "do": "tug",
+    "title": "Sur le chemin du retour…",
+    "left": {
+     "label": "Nager ensemble",
+     "icon": "sport",
+     "color": "#4f7a4b"
+    },
+    "right": {
+     "label": "Les travaux & fuites",
+     "icon": "pluie",
+     "color": "#c8553d"
+    },
+    "steps": [
+     {
+      "v": 0.7,
+      "c": 172,
+      "w": "voisin"
+     },
+     {
+      "v": -0.4,
+      "c": 176,
+      "w": "nager"
+     },
+     {
+      "v": 0.85,
+      "c": 178,
+      "w": "heure"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   195,
+   204
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 195,
+    "w": "copain",
+    "do": "list",
+    "title": "« Donne-moi 3 bonnes nouvelles »",
+    "x": 960,
+    "y": 410,
+    "items": [
+     {
+      "text": "préparer ses réponses dans le métro",
+      "icon": "voyage",
+      "c": 201,
+      "w": "métro"
+     },
+     {
+      "text": "« J'ai changé de mutuelle ! »",
+      "icon": "sante",
+      "c": 203,
+      "w": "mutuelle"
+     },
+     {
+      "text": "vu le prix de tes lunettes…",
+      "icon": "k:lunettes",
+      "c": 204,
+      "w": "excellente"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   243,
+   251
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 243,
+    "w": "trois",
+    "do": "sprout",
+    "title": "Les fraises du balcon",
+    "steps": [
+     {
+      "text": "3 fraises !",
+      "c": 243,
+      "w": "trois"
+     },
+     {
+      "text": "regarder chaque matin",
+      "c": 244,
+      "w": "matins"
+     },
+     {
+      "text": "par le petit trou du volet",
+      "c": 246,
+      "w": "trou"
+     },
+     {
+      "text": "devenues rouges !",
+      "c": 247,
+      "w": "rouges"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   253,
+   261
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 253,
+    "w": "trois",
+    "do": "vs",
+    "left": {
+     "icon": "temps",
+     "label": "12 secondes à manger"
+    },
+    "right": {
+     "icon": "nature",
+     "label": "depuis avril à attendre"
+    },
+    "mid": "vs"
+   },
+   {
+    "c": 260,
+    "w": "trois",
+    "do": "count",
+    "labels": [
+     "×1",
+     "×2",
+     "×3 photos"
+    ],
+    "x": 960,
+    "y": 650,
+    "d": 2
+   }
+  ]
+ },
+ {
+  "c": [
+   274,
+   283
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 274,
+    "w": "mardi",
+    "do": "title",
+    "text": "Le mardi, au cinéma avec Sami",
+    "y": 190,
+    "mark": "cinéma"
+   },
+   {
+    "c": 276,
+    "w": "séance",
+    "do": "icons",
+    "y": 470,
+    "items": [
+     {
+      "icon": "amis",
+      "label": "même salle",
+      "c": 276,
+      "w": "salle"
+     },
+     {
+      "icon": "x:question",
+      "label": "film au hasard",
+      "c": 277,
+      "w": "film"
+     },
+     {
+      "icon": "temps",
+      "label": "3 h en mer du Nord",
+      "c": 280,
+      "w": "documentaire"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   286,
+   293
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 286,
+    "w": "seize",
+    "do": "chat",
+    "title": "Sami · 16 h",
+    "x": 960,
+    "y": 420,
+    "msgs": [
+     {
+      "text": "🐟",
+      "who": "Sami",
+      "c": 288,
+      "w": "poisson"
+     },
+     {
+      "text": "C'est toujours bon pour ce soir ?",
+      "who": "Sami",
+      "c": 291,
+      "w": "soir"
+     },
+     {
+      "text": "🐟 !",
+      "me": true,
+      "hearts": 1,
+      "heartsAt": {
+       "c": 293,
+       "w": "content"
+      },
+      "c": 292,
+      "w": "renvoyais"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   307,
+   315
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 307,
+    "w": "Une",
+    "do": "chat",
+    "title": "Sami",
+    "x": 960,
+    "y": 420,
+    "msgs": [
+     {
+      "text": "Nos soirées ciné me manquent.",
+      "me": true,
+      "c": 307,
+      "w": "Une"
+     },
+     {
+      "text": "Tu sais ce qui me manque ? Dormir.",
+      "who": "Sami",
+      "c": 309,
+      "w": "Dormir"
+     },
+     {
+      "text": "📷 La petite dort sur moi",
+      "who": "Sami",
+      "c": 311,
+      "w": "photo"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   330,
+   338
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 330,
+    "w": "meilleure",
+    "do": "quote",
+    "text": "« Ça me ferait plaisir de pouvoir vous dire non moi-même. »",
+    "x": 960,
+    "y": 340
+   },
+   {
+    "c": 338,
+    "w": "souvenir",
+    "do": "heart",
+    "x": 960,
+    "y": 620,
+    "label": "Continuer d'inviter"
+   }
+  ]
+ },
+ {
+  "c": [
+   365,
+   374
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 365,
+    "w": "raclette",
+    "do": "seats",
+    "title": "La raclette d'anniversaire",
+    "chairs": 6,
+    "guests": [
+     {
+      "text": "grippe",
+      "c": 367,
+      "w": "grippe"
+     },
+     {
+      "text": "grippe",
+      "c": 368,
+      "w": "deux"
+     },
+     {
+      "text": "11 prévus…",
+      "c": 370,
+      "w": "Onze"
+     }
+    ],
+    "keepAt": {
+     "c": 373,
+     "w": "l'appareil"
+    },
+    "keepText": "l'appareil !"
+   }
+  ]
+ },
+ {
+  "c": [
+   382,
+   389
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 382,
+    "w": "facile",
+    "do": "vs",
+    "left": {
+     "icon": "k:fromage",
+     "label": "2 kilos de fromage"
+    },
+    "right": {
+     "icon": "x:e-sad",
+     "label": "« J'étais triste »"
+    },
+    "mid": "≠"
+   },
+   {
+    "c": 389,
+    "w": "culpabiliser",
+    "do": "note",
+    "text": "Ne pas faire culpabiliser ses amis",
+    "x": 960,
+    "y": 650
+   }
+  ]
+ },
+ {
+  "c": [
+   391,
+   400
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 391,
+    "w": "vidéo",
+    "do": "zoomout",
+    "icon": "k:assiette",
+    "label": "cadrée de très près !",
+    "tag": "« Alors, l'ambiance ? »",
+    "center": {
+     "icon": "k:fromage",
+     "label": "tout seul devant la télé"
+    },
+    "outAt": {
+     "c": 400,
+     "w": "près"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   442,
+   451
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 442,
+    "w": "groupes",
+    "do": "fete",
+    "day": "Anniversaire",
+    "plain": "moi en cuisine…",
+    "partyAt": {
+     "c": 445,
+     "w": "gâteau"
+    },
+    "text": "Être sur la photo !"
+   }
+  ]
+ },
+ {
+  "c": [
+   453,
+   459
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 453,
+    "w": "frigo",
+    "do": "fridge",
+    "title": "Dans le frigo",
+    "openAt": {
+     "c": 453,
+     "w": "frigo"
+    },
+    "items": [
+     {
+      "icon": "k:gateau",
+      "label": "le gâteau",
+      "c": 453,
+      "w": "frigo"
+     },
+     {
+      "icon": "k:fromage",
+      "label": "2 kg de fromage",
+      "c": 456,
+      "w": "avait"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   473,
+   481
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 473,
+    "w": "carottes",
+    "do": "title",
+    "text": "En épluchant des carottes…",
+    "y": 200,
+    "mark": "carottes"
+   },
+   {
+    "c": 474,
+    "w": "mètre",
+    "do": "note",
+    "text": "Maman & Mamie à 1 mètre",
+    "x": 540,
+    "y": 490
+   },
+   {
+    "c": 479,
+    "w": "cartes",
+    "do": "write",
+    "text": "« encore des cartes postales »",
+    "x": 1320,
+    "y": 500,
+    "size": 46,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   491,
+   499
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 491,
+    "w": "frigo",
+    "do": "vs",
+    "left": {
+     "icon": "x:no",
+     "label": "Sur le frigo : 0 carte"
+    },
+    "right": {
+     "icon": "x:letter",
+     "label": "Dans le tiroir : toute la pile !"
+    },
+    "mid": "≠"
+   },
+   {
+    "c": 499,
+    "w": "neuf",
+    "do": "stamp",
+    "text": "depuis ses 9 ans",
+    "x": 960,
+    "y": 650,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   501,
+   506
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 501,
+    "w": "Chère",
+    "do": "letter",
+    "width": 640,
+    "to": "Chère Mamie,",
+    "lines": [
+     {
+      "text": "La mer est froide.",
+      "c": 501,
+      "w": "mer"
+     },
+     {
+      "text": "J'ai acheté une gomme.",
+      "c": 502,
+      "w": "gomme"
+     },
+     {
+      "text": "(Elle sent la pomme.)",
+      "c": 504,
+      "w": "pomme"
+     }
+    ],
+    "sign": "Léa, 9 ans"
+   }
+  ]
+ },
+ {
+  "c": [
+   520,
+   526
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 520,
+    "w": "retiens",
+    "do": "title",
+    "text": "Faire plaisir → savoir que ça plaît",
+    "y": 210,
+    "mark": "plaisir"
+   },
+   {
+    "c": 525,
+    "w": "photo",
+    "do": "draw",
+    "icon": "lecture",
+    "x": 560,
+    "y": 490,
+    "label": "le livre offert"
+   },
+   {
+    "c": 526,
+    "w": "offert",
+    "do": "heart",
+    "x": 1320,
+    "y": 490,
+    "label": "envoyer un retour"
+   }
+  ]
+ },
+ {
+  "c": [
+   531,
+   538
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 531,
+    "w": "arrives",
+    "do": "quote",
+    "text": "« Qui a tué le pharmacien ? »",
+    "x": 960,
+    "y": 260
+   },
+   {
+    "c": 534,
+    "w": "meurt",
+    "do": "stamp",
+    "text": "SPOILER !",
+    "x": 520,
+    "y": 530,
+    "color": "#c8553d"
+   },
+   {
+    "c": 536,
+    "w": "deuxième",
+    "do": "write",
+    "text": "Il vient d'ouvrir une 2e pharmacie…",
+    "x": 1320,
+    "y": 540,
+    "size": 42,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   544,
+   551
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 544,
+    "w": "merci",
+    "do": "list",
+    "title": "Dès ce soir…",
+    "x": 960,
+    "y": 410,
+    "items": [
+     {
+      "text": "Dire merci à « Bravo, madame »",
+      "icon": "sport",
+      "c": 545,
+      "w": "piscine"
+     },
+     {
+      "text": "Ressortir le petit poisson 🐟",
+      "icon": "telephone",
+      "c": 551,
+      "w": "poisson"
+     }
+    ]
+   }
+  ]
+ }
+]

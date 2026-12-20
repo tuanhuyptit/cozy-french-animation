@@ -1,0 +1,517 @@
+[
+ {
+  "who": "mat",
+  "fr": "Léa, est-ce que je peux te rappeler hier",
+  "en": "Léa, can I call you back yesterday"
+ },
+ {
+  "who": "mat",
+  "fr": "à dix-sept heures douze ?",
+  "en": "at 5:12 p.m.?"
+ },
+ {
+  "who": "lea",
+  "fr": "Tu veux dire demain ?",
+  "en": "You mean tomorrow?",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "Non, hier.",
+  "en": "No, yesterday."
+ },
+ {
+  "who": "mat",
+  "fr": "J'aimerais bien qu'on refasse notre conversation.",
+  "en": "I'd love to redo our conversation."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai été nul.",
+  "en": "I was terrible.",
+  "emote": "gene"
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, tu parles des deux mille euros ?",
+  "en": "Oh, you mean the two thousand euros?"
+ },
+ {
+  "who": "mat",
+  "fr": "Des deux mille euros ?",
+  "en": "Two thousand euros?"
+ },
+ {
+  "who": "mat",
+  "fr": "Tu m'as dit deux mille mètres !",
+  "en": "You said two thousand meters!"
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, pour les euros, là,",
+  "en": "Oh, for euros, right away,"
+ },
+ {
+  "who": "lea",
+  "fr": "tout de suite, j'ai toute ton attention.",
+  "en": "I have your full attention."
+ },
+ {
+  "who": "mat",
+  "fr": "Bon, je l'ai mérité.",
+  "en": "Fair enough, I deserved that."
+ },
+ {
+  "who": "lea",
+  "fr": "Bonjour à toutes et à tous et bienvenue",
+  "en": "Hello everyone and welcome"
+ },
+ {
+  "who": "lea",
+  "fr": "sur The Cozy French,",
+  "en": "to The Cozy French,"
+ },
+ {
+  "who": "lea",
+  "fr": "ton petit coin tranquille",
+  "en": "your cozy little corner"
+ },
+ {
+  "who": "lea",
+  "fr": "pour apprendre le français vrai.",
+  "en": "to learn real French."
+ },
+ {
+  "who": "lea",
+  "fr": "Moi, c'est Léa.",
+  "en": "I'm Léa."
+ },
+ {
+  "who": "mat",
+  "fr": "Et moi, c'est Mathieu.",
+  "en": "And I'm Mathieu."
+ },
+ {
+  "who": "mat",
+  "fr": "Aujourd'hui, on se demande comment",
+  "en": "Today, we're wondering how"
+ },
+ {
+  "who": "mat",
+  "fr": "être un peu plus heureux",
+  "en": "to be a bit happier"
+ },
+ {
+  "who": "mat",
+  "fr": "au quotidien.",
+  "en": "in daily life."
+ },
+ {
+  "who": "mat",
+  "fr": "Et apparemment, je vais avoir droit",
+  "en": "And apparently, I'm going to get"
+ },
+ {
+  "who": "mat",
+  "fr": "à une deuxième chance.",
+  "en": "a second chance."
+ },
+ {
+  "who": "lea",
+  "fr": "Si vous avez un niveau B1 ou B2 en français,",
+  "en": "If you have a B1 or B2 level in French,"
+ },
+ {
+  "who": "lea",
+  "fr": "installez-vous avec nous.",
+  "en": "settle in with us."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous allez entendre, [entre autres,]",
+  "en": "You'll hear, among other things,"
+ },
+ {
+  "who": "lea",
+  "fr": "comment réagir",
+  "en": "how to react"
+ },
+ {
+  "who": "lea",
+  "fr": "quand quelqu'un vous annonce une bonne nouvelle.",
+  "en": "when someone shares good news."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous allez même avoir un exemple",
+  "en": "You'll even get an example"
+ },
+ {
+  "who": "mat",
+  "fr": "de ce qu'il vaut mieux éviter.",
+  "en": "of what's best to avoid."
+ },
+ {
+  "who": "mat",
+  "fr": "Je vous raconte ?",
+  "en": "Shall I tell them?"
+ },
+ {
+  "who": "lea",
+  "fr": "Je t'en prie.",
+  "en": "Go ahead."
+ },
+ {
+  "who": "lea",
+  "fr": "Je suis très curieuse d'entendre ta version.",
+  "en": "I'm very curious to hear your version.",
+  "emote": "idee"
+ },
+ {
+  "who": "mat",
+  "fr": "Hier, Léa m'appelle.",
+  "en": "Yesterday, Léa calls me."
+ },
+ {
+  "who": "mat",
+  "fr": "J'entends très mal,",
+  "en": "I can barely hear,"
+ },
+ {
+  "who": "mat",
+  "fr": "il y a des enfants qui crient,",
+  "en": "kids are shouting,"
+ },
+ {
+  "who": "mat",
+  "fr": "un bruit de sèche-cheveux…",
+  "en": "there's a hairdryer buzzing…"
+ },
+ {
+  "who": "lea",
+  "fr": "J'étais à la piscine, près des cabines.",
+  "en": "I was at the pool, near the lockers."
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais encore une chaussure à la main.",
+  "en": "I was still holding a shoe in my hand."
+ },
+ {
+  "who": "mat",
+  "fr": "Et tu me dis, toute contente, « Mathieu,",
+  "en": "And you tell me, so happy, \"Mathieu,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'ai fait deux mille mètres ! »",
+  "en": "I swam two thousand meters!\""
+ },
+ {
+  "who": "mat",
+  "fr": "Et moi, j'ai répondu…",
+  "en": "And I answered…"
+ },
+ {
+  "who": "lea",
+  "fr": "« Tu sais jusqu'à quelle",
+  "en": "\"Do you know until what time"
+ },
+ {
+  "who": "lea",
+  "fr": "heure ils prennent les colis,",
+  "en": "they take parcels"
+ },
+ {
+  "who": "lea",
+  "fr": "au tabac en face ? »",
+  "en": "at the shop across the street?\""
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai quand même dit « Ah, super » avant.",
+  "en": "I did say \"Oh, great\" first.",
+  "emote": "gene"
+ },
+ {
+  "who": "lea",
+  "fr": "C'est vrai.",
+  "en": "True."
+ },
+ {
+  "who": "lea",
+  "fr": "Et après, je suis allée voir pour ton colis.",
+  "en": "And then I went to check on your parcel."
+ },
+ {
+  "who": "mat",
+  "fr": "Et t'as bien fait, d'ailleurs.",
+  "en": "And good thing you did, by the way."
+ },
+ {
+  "who": "mat",
+  "fr": "Ça ferme à dix-huit heures le mercredi.",
+  "en": "It closes at six on Wednesdays."
+ },
+ {
+  "who": "lea",
+  "fr": "Mathieu !",
+  "en": "Mathieu!",
+  "emote": "surpris"
+ },
+ {
+  "who": "mat",
+  "fr": "Pardon. Allez, je décroche. Allô, Léa ?",
+  "en": "Sorry. Come on, I pick up. Hello, Léa?",
+  "board": {
+   "mode": "sketch",
+   "bg": "liege",
+   "title": "En situation : rappeler Léa"
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "Tu sais quoi ?",
+  "en": "Guess what?"
+ },
+ {
+  "who": "lea",
+  "fr": "Je viens de nager deux kilomètres sans m'arrêter !",
+  "en": "I just swam two kilometers nonstop!"
+ },
+ {
+  "who": "mat",
+  "fr": "Mais attends, la dernière fois",
+  "en": "Wait, last time"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'on y est allés ensemble,",
+  "en": "we went together,"
+ },
+ {
+  "who": "mat",
+  "fr": "au bout de quatre longueurs,",
+  "en": "after four laps,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu t'accrochais à la petite échelle.",
+  "en": "you were clinging to the little ladder."
+ },
+ {
+  "who": "lea",
+  "fr": "Parce que j'avais avalé de l'eau.",
+  "en": "Because I had swallowed water."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça va, tu peux faire mieux.",
+  "en": "Come on, you can do better."
+ },
+ {
+  "who": "mat",
+  "fr": "D'accord. À quel moment tu t'es dit",
+  "en": "Okay. At what point did you think"
+ },
+ {
+  "who": "mat",
+  "fr": "que t'allais pouvoir aller jusqu'au bout ?",
+  "en": "you'd be able to go all the way?",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Oh… Il me restait six longueurs.",
+  "en": "Oh… I had six laps left."
+ },
+ {
+  "who": "lea",
+  "fr": "Je voyais l'heure sur la grosse horloge au mur",
+  "en": "I saw the time on the big wall clock"
+ },
+ {
+  "who": "lea",
+  "fr": "et j'ai pensé que même en allant tout doucement,",
+  "en": "and thought even going very slowly,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'avais le temps avant la fermeture du bassin.",
+  "en": "I had time before the pool closed."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu les comptes dans ta tête, les longueurs ?",
+  "en": "Do you count the laps in your head?"
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, à sept, huit,",
+  "en": "Me, by seven or eight,"
+ },
+ {
+  "who": "mat",
+  "fr": "je [sais déjà plus où j'en suis.]",
+  "en": "I've already lost track.",
+  "emote": "question"
+ },
+ {
+  "who": "lea",
+  "fr": "D'habitude, oui.",
+  "en": "Usually, yes."
+ },
+ {
+  "who": "lea",
+  "fr": "Là, il y avait une dame dans ma ligne",
+  "en": "There was a lady in my lane"
+ },
+ {
+  "who": "lea",
+  "fr": "qui faisait exactement la même chose que moi.",
+  "en": "doing the exact same thing as me."
+ },
+ {
+  "who": "lea",
+  "fr": "On s'était [mises d'accord]",
+  "en": "We had agreed"
+ },
+ {
+  "who": "lea",
+  "fr": "pour compter chacune de notre côté.",
+  "en": "to each count on our own."
+ },
+ {
+  "who": "mat",
+  "fr": "Et vous êtes arrivées au même résultat ?",
+  "en": "And did you get the same number?"
+ },
+ {
+  "who": "lea",
+  "fr": "Non ! À la fin, moi,",
+  "en": "No! At the end, I"
+ },
+ {
+  "who": "lea",
+  "fr": "j'étais à quatre-vingts et elle,",
+  "en": "was at eighty and she"
+ },
+ {
+  "who": "lea",
+  "fr": "à soixante-dix-huit.",
+  "en": "was at seventy-eight."
+ },
+ {
+  "who": "lea",
+  "fr": "Du coup, on en a fait deux de plus,",
+  "en": "So we did two extra ones,"
+ },
+ {
+  "who": "lea",
+  "fr": "au cas où.",
+  "en": "just in case."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah mais alors,",
+  "en": "Oh, then maybe"
+ },
+ {
+  "who": "mat",
+  "fr": "t'as peut-être fait deux mille cinquante mètres !",
+  "en": "you swam two thousand and fifty meters!"
+ },
+ {
+  "who": "lea",
+  "fr": "C'est ce qu'elle m'a dit !",
+  "en": "That's what she told me!"
+ },
+ {
+  "who": "lea",
+  "fr": "Et tu sais ce qu'elle a fait en sortant",
+  "en": "And you know what she did getting out"
+ },
+ {
+  "who": "lea",
+  "fr": "de l'eau ?",
+  "en": "of the water?"
+ },
+ {
+  "who": "lea",
+  "fr": "Elle m'a serré la main.",
+  "en": "She shook my hand."
+ },
+ {
+  "who": "lea",
+  "fr": "Très sérieusement. « Bravo, madame. »",
+  "en": "Very seriously. \"Well done, madam.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Comme deux chefs d'État en maillot de bain.",
+  "en": "Like two heads of state in swimsuits.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Exactement. Et moi,",
+  "en": "Exactly. And I"
+ },
+ {
+  "who": "lea",
+  "fr": "je lui ai répondu",
+  "en": "replied to her,"
+ },
+ {
+  "who": "lea",
+  "fr": "« Tout le plaisir est pour moi. »",
+  "en": "\"The pleasure is all mine.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Je sais pas d'où c'est sorti.",
+  "en": "I don't know where that came from."
+ },
+ {
+  "who": "mat",
+  "fr": "Je vois ton sourire, là.",
+  "en": "I can see your smile right now."
+ },
+ {
+  "who": "mat",
+  "fr": "Hier, ce sourire,",
+  "en": "Yesterday, that smile,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'ai dû le couper en plein milieu",
+  "en": "I must have cut it right off"
+ },
+ {
+  "who": "mat",
+  "fr": "avec mon histoire de colis.",
+  "en": "with my parcel question."
+ },
+ {
+  "who": "lea",
+  "fr": "Un peu, oui.",
+  "en": "A bit, yes."
+ },
+ {
+  "who": "lea",
+  "fr": "Enfin, j'étais quand même très contente",
+  "en": "Well, I was still very happy"
+ },
+ {
+  "who": "lea",
+  "fr": "dans le bus en rentrant.",
+  "en": "on the bus ride home.",
+  "illus": "voyage",
+  "label": "dans le bus"
+ },
+ {
+  "who": "lea",
+  "fr": "Mais là, en te racontant la poignée de main,",
+  "en": "But now, telling you about the handshake,"
+ }
+]

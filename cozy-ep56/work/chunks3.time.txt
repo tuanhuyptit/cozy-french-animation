@@ -1,0 +1,583 @@
+000    0.1-   2.7 mat | Léa, est-ce que je peux te rappeler hier
+001    2.7-   3.9 mat | à dix-sept heures douze ?
+002    3.9-   5.0 lea | Tu veux dire demain ?
+003    5.2-   7.1 mat | Non, hier.
+004    7.1-  10.1 mat | J'aimerais bien qu'on refasse notre conversation.
+005   10.1-  11.6 mat | J'ai été nul.
+006   11.6-  13.8 lea | Ah, tu parles des deux mille euros ?
+007   14.1-  15.1 mat | Des deux mille euros ?
+008   15.3-  17.1 mat | Tu m'as dit deux mille mètres !
+009   17.4-  18.9 lea | Ah, pour les euros, là,
+010   18.9-  21.7 lea | tout de suite, j'ai toute ton attention.
+011   21.7-  24.0 mat | Bon, je l'ai mérité.
+012   24.0-  26.8 lea | Bonjour à toutes et à tous et bienvenue
+013   26.8-  28.3 lea | sur The Cozy French,
+014   28.5-  30.2 lea | ton petit coin tranquille
+015   30.2-  32.6 lea | pour apprendre le français vrai.
+016   32.6-  34.0 lea | Moi, c'est Léa.
+017   34.0-  35.6 mat | Et moi, c'est Mathieu.
+018   35.6-  37.6 mat | Aujourd'hui, on se demande comment
+019   37.6-  39.0 mat | être un peu plus heureux
+020   39.0-  40.0 mat | au quotidien.
+021   40.0-  42.3 mat | Et apparemment, je vais avoir droit
+022   42.3-  44.0 mat | à une deuxième chance.
+023   44.0-  48.1 lea | Si vous avez un niveau B1 ou B2 en français,
+024   48.1-  49.5 lea | installez-vous avec nous.
+025   49.5-  51.6 lea | Vous allez entendre, entre autres,
+026   51.6-  52.9 lea | comment réagir
+027   52.9-  55.7 lea | quand quelqu'un vous annonce une bonne nouvelle.
+028   56.0-  57.7 mat | Vous allez même avoir un exemple
+029   57.7-  59.8 mat | de ce qu'il vaut mieux éviter.
+030   59.8-  60.7 mat | Je vous raconte ?
+031   60.7-  61.6 lea | Je t'en prie.
+032   61.6-  64.5 lea | Je suis très curieuse d'entendre ta version.
+033   64.5-  67.1 mat | Hier, Léa m'appelle.
+034   67.1-  68.6 mat | J'entends très mal,
+035   68.6-  70.3 mat | il y a des enfants qui crient,
+036   70.3-  72.1 mat | un bruit de sèche-cheveux…
+037   72.1-  74.6 lea | J'étais à la piscine, près des cabines.
+038   74.6-  76.8 lea | J'avais encore une chaussure à la main.
+039   76.8-  79.5 mat | Et tu me dis, toute contente, « Mathieu,
+040   79.5-  81.8 mat | j'ai fait deux mille mètres ! »
+041   81.8-  83.4 mat | Et moi, j'ai répondu…
+042   83.5-  84.6 lea | « Tu sais jusqu'à quelle
+043   84.6-  86.1 lea | heure ils prennent les colis,
+044   86.1-  87.0 lea | au tabac en face ? »
+045   87.3-  90.5 mat | J'ai quand même dit « Ah, super » avant.
+046   90.5-  91.4 lea | C'est vrai.
+047   91.4-  94.0 lea | Et après, je suis allée voir pour ton colis.
+048   94.0-  95.6 mat | Et t'as bien fait, d'ailleurs.
+049   95.6-  98.1 mat | Ça ferme à dix-huit heures le mercredi.
+050   98.1-  99.0 lea | Mathieu !
+051   99.5- 103.6 mat | Pardon. Allez, je décroche. Allô, Léa ?
+052  103.8- 104.6 lea | Tu sais quoi ?
+053  104.8- 108.4 lea | Je viens de nager deux kilomètres sans m'arrêter !
+054  108.5- 110.3 mat | Mais attends, la dernière fois
+055  110.3- 111.9 mat | qu'on y est allés ensemble,
+056  111.9- 113.5 mat | au bout de quatre longueurs,
+057  113.5- 115.7 mat | tu t'accrochais à la petite échelle.
+058  115.7- 117.5 lea | Parce que j'avais avalé de l'eau.
+059  117.5- 119.2 lea | Ça va, tu peux faire mieux.
+060  119.2- 121.7 mat | D'accord. À quel moment tu t'es dit
+061  121.7- 123.7 mat | que t'allais pouvoir aller jusqu'au bout ?
+062  123.9- 126.7 lea | Oh… Il me restait six longueurs.
+063  126.7- 129.8 lea | Je voyais l'heure sur la grosse horloge au mur
+064  129.8- 132.9 lea | et j'ai pensé que même en allant tout doucement,
+065  132.9- 135.7 lea | j'avais le temps avant la fermeture du bassin.
+066  135.7- 137.9 mat | Tu les comptes dans ta tête, les longueurs ?
+067  138.3- 140.4 mat | Moi, à sept, huit,
+068  140.4- 142.2 mat | je sais déjà plus où j'en suis.
+069  142.2- 143.8 lea | D'habitude, oui.
+070  143.8- 145.9 lea | Là, il y avait une dame dans ma ligne
+071  145.9- 148.8 lea | qui faisait exactement la même chose que moi.
+072  148.8- 150.4 lea | On s'était mises d'accord
+073  150.4- 152.8 lea | pour compter chacune de notre côté.
+074  152.8- 154.8 mat | Et vous êtes arrivées au même résultat ?
+075  155.1- 157.5 lea | Non ! À la fin, moi,
+076  157.5- 160.0 lea | j'étais à quatre-vingts et elle,
+077  160.0- 161.2 lea | à soixante-dix-huit.
+078  161.2- 163.5 lea | Du coup, on en a fait deux de plus,
+079  163.5- 164.4 lea | au cas où.
+080  164.5- 165.4 mat | Ah mais alors,
+081  165.4- 168.2 mat | t'as peut-être fait deux mille cinquante mètres !
+082  168.2- 169.4 lea | C'est ce qu'elle m'a dit !
+083  169.4- 171.2 lea | Et tu sais ce qu'elle a fait en sortant
+084  171.2- 171.5 lea | de l'eau ?
+085  171.8- 173.2 lea | Elle m'a serré la main.
+086  173.2- 175.8 lea | Très sérieusement. « Bravo, madame. »
+087  175.8- 178.4 mat | Comme deux chefs d'État en maillot de bain.
+088  178.4- 180.2 lea | Exactement. Et moi,
+089  180.2- 181.7 lea | je lui ai répondu
+090  181.7- 183.6 lea | « Tout le plaisir est pour moi. »
+091  183.6- 185.2 lea | Je sais pas d'où c'est sorti.
+092  185.2- 187.3 mat | Je vois ton sourire, là.
+093  187.3- 188.7 mat | Hier, ce sourire,
+094  188.7- 190.9 mat | j'ai dû le couper en plein milieu
+095  190.9- 193.1 mat | avec mon histoire de colis.
+096  193.2- 194.3 lea | Un peu, oui.
+097  194.3- 196.6 lea | Enfin, j'étais quand même très contente
+098  196.6- 198.5 lea | dans le bus en rentrant.
+099  198.5- 201.5 lea | Mais là, en te racontant la poignée de main,
+100  201.5- 204.2 lea | j'y suis de nouveau, au bord du bassin.
+101  204.2- 206.2 mat | Et moi aussi, un peu.
+102  206.2- 210.0 mat | Alors qu'hier, j'ai juste retenu une distance.
+103  210.0- 211.4 lea | Tiens, d'ailleurs,
+104  211.4- 213.9 lea | quand on a choisi le sujet de cet épisode,
+105  213.9- 214.7 lea | tu te souviens
+106  214.7- 216.6 lea | de la première idée que t'as proposée ?
+107  216.9- 219.5 mat | Oui. J'ai proposé qu'on demande aux gens
+108  219.5- 221.2 mat | de noter tous les soirs
+109  221.3- 224.3 mat | à quel point ils ont été heureux dans la journée.
+110  224.3- 225.2 lea | Et t'as essayé ?
+111  225.5- 227.5 mat | J'ai tenu jusqu'à mardi.
+112  227.5- 228.4 lea | T'avais commencé quand ?
+113  228.6- 232.4 mat | Mardi. Mais attends, il y a une raison.
+114  232.4- 234.8 mat | Je me suis couché plutôt de bonne humeur.
+115  234.8- 236.3 mat | J'ai pris mon carnet
+116  236.3- 239.1 mat | et je me suis mis un sept sur dix.
+117  239.1- 240.7 lea | C'est honorable.
+118  240.9- 244.4 mat | Oui, sauf qu'après, j'ai passé un quart d'heure
+119  244.4- 248.0 mat | à chercher où j'avais perdu les trois points.
+120  248.0- 250.1 lea | Oh, je te reconnais tellement.
+121  250.2- 253.3 mat | J'ai repensé à un mail auquel j'avais pas répondu,
+122  253.3- 256.4 mat | à une remarque qui m'avait un peu vexé à midi…
+123  256.4- 259.6 mat | J'ai éteint la lumière, j'étais à cinq.
+124  259.6- 261.3 lea | Tu t'es demandé ce qui t'avait mis
+125  261.3- 262.6 lea | de bonne humeur au départ ?
+126  262.9- 265.1 mat | Même pas. Attends…
+127  265.1- 267.0 mat | Mardi, c'était le jour
+128  267.0- 269.7 mat | où ma sœur est passée récupérer son plat
+129  269.7- 270.7 mat | à gratin.
+130  270.7- 273.2 lea | Celui que tu gardais en otage depuis Noël ?
+131  273.5- 275.4 mat | Il était très bien chez moi.
+132  275.4- 277.0 mat | Elle est passée cinq minutes et,
+133  277.0- 278.6 mat | pendant qu'elle était là,
+134  278.7- 280.6 mat | il y a eu un jeu à la radio.
+135  280.6- 282.5 mat | Il fallait reconnaître une chanson
+136  282.5- 283.6 mat | en deux secondes.
+137  283.6- 285.1 lea | Ah, j'adore ça.
+138  285.1- 286.6 lea | Je connais jamais le titre,
+139  286.6- 288.8 lea | mais je peux chanter toute la suite.
+140  288.8- 290.1 mat | Elle aussi.
+141  290.1- 291.9 mat | Et quand elle connaît pas les paroles,
+142  291.9- 294.3 mat | elle chante ce qu'elle voit dans la pièce.
+143  294.3- 296.2 mat | J'ai eu droit à tout un couplet
+144  296.2- 298.0 mat | sur mon torchon à carreaux.
+145  298.0- 299.9 lea | Tu pourrais nous en faire un petit bout ?
+146  300.1- 302.0 mat | Non, parce que certains d'entre
+147  302.0- 303.0 mat | vous nous écoutent
+148  303.0- 304.4 mat | avec des écouteurs
+149  304.4- 306.5 mat | et que je tiens beaucoup à vous.
+150  306.6- 309.0 lea | Donc si je t'avais appelée mardi soir
+151  309.0- 310.3 lea | et que je t'avais demandé
+152  310.3- 312.2 lea | comment s'était passée ta journée,
+153  312.2- 313.9 lea | tu m'aurais parlé de ta sœur ?
+154  314.2- 317.4 mat | Franchement ? Je t'aurais raconté le truc
+155  317.4- 318.1 mat | du midi.
+156  318.1- 320.2 mat | La remarque qui m'a vexé.
+157  320.2- 320.9 lea | Pourquoi ?
+158  321.2- 323.6 mat | Parce que j'aurais voulu savoir comment toi,
+159  323.6- 324.7 mat | tu l'aurais prise.
+160  324.7- 326.7 mat | J'avais besoin d'un avis.
+161  326.7- 329.7 mat | L'histoire du torchon, elle était terminée.
+162  329.7- 331.7 lea | Pourtant, c'est celle que j'ai envie
+163  331.7- 333.6 lea | de raconter ce soir en rentrant.
+164  333.8- 336.2 mat | Tu vas raconter à qui que ma sœur chante
+165  336.2- 339.0 mat | des chansons sur mon linge de cuisine ?
+166  339.0- 340.3 lea | À ma voisine.
+167  340.3- 342.6 lea | On va à la piscine ensemble le jeudi.
+168  342.6- 344.5 lea | Et là, je viens de penser
+169  344.5- 346.7 lea | à un truc qui va pas te plaire.
+170  346.7- 348.4 mat | Encore une histoire de colis ?
+171  348.7- 352.1 lea | Non. Ça fait trois mois qu'on y va ensemble.
+172  352.1- 355.6 lea | Je sais absolument tout de son voisin du dessus,
+173  355.6- 358.8 lea | de ses travaux, de sa douche qui fuit chez elle…
+174  358.8- 360.2 mat | Et tu sais pas ce qu'elle aime
+175  360.2- 361.1 mat | faire dans la vie ?
+176  361.3- 363.6 lea | Si, elle adore nager.
+177  363.6- 364.7 lea | C'est quand même fou,
+178  364.7- 366.4 lea | on passe une heure à faire un truc
+179  366.4- 368.7 lea | qu'on aime toutes les deux et sur le chemin
+180  368.7- 371.5 lea | du retour, on parle d'un dégât des eaux.
+181  371.5- 374.5 mat | Bah, si t'avais de l'eau qui coulait du plafond,
+182  374.5- 377.0 mat | je pense que tu m'en parlerais aussi.
+183  377.0- 378.6 lea | Bien sûr. Mais moi,
+184  378.6- 381.6 lea | dès que je la vois, je lui demande « Alors,
+185  381.6- 383.6 lea | il est enfin passé, le plombier ? »
+186  383.8- 386.6 lea | Même quand elle arrive toute souriante.
+187  386.6- 388.5 mat | Et qu'est-ce que tu voudrais lui demander
+188  388.5- 389.0 mat | à la place ?
+189  389.3- 391.4 mat | « Alors, qu'est-ce qui te rend heureuse
+190  391.4- 392.1 mat | en ce moment ? »
+191  392.4- 394.9 lea | Ouh là, si tu me poses cette question
+192  394.9- 396.9 lea | à la sortie de la piscine,
+193  396.9- 399.8 lea | je vais faire semblant d'avoir oublié mon bonnet.
+194  399.8- 401.4 mat | Tu vois le problème.
+195  401.4- 404.4 mat | Moi, j'ai un copain qui, pendant un temps,
+196  404.4- 406.2 mat | à chaque fois qu'on se voyait,
+197  406.2- 407.7 mat | me disait « Allez,
+198  407.7- 409.7 mat | donne-moi trois bonnes nouvelles. »
+199  409.7- 410.7 lea | À chaque fois ?
+200  411.0- 414.0 mat | Oui. Je savais qu'il allait me le demander,
+201  414.0- 417.2 mat | alors dans le métro, je préparais mes réponses.
+202  417.2- 418.8 mat | Un jour, je lui ai annoncé
+203  418.8- 421.0 mat | que j'avais changé de mutuelle.
+204  421.2- 423.9 lea | Bah, ça peut être une excellente nouvelle,
+205  423.9- 425.9 lea | vu le prix de tes lunettes.
+206  425.9- 428.0 mat | Il a accepté la réponse.
+207  428.0- 430.3 mat | Mais ça me faisait un drôle d'effet,
+208  430.3- 432.6 mat | d'avoir à prouver que tout allait bien
+209  432.6- 434.8 mat | pour qu'on puisse commencer à discuter.
+210  434.8- 436.6 lea | Ah oui, je vois.
+211  436.6- 437.5 lea | En fait, hier,
+212  437.5- 439.8 lea | tu savais que j'avais un truc à fêter.
+213  439.8- 441.6 lea | Je venais de te le dire.
+214  441.6- 443.0 mat | Et avec ta voisine,
+215  443.0- 445.3 mat | si tu la laissais commencer, pour une fois ?
+216  445.7- 447.8 lea | Faudrait que je me taise tout le long
+217  447.8- 449.2 lea | du trajet entre la porte
+218  449.2- 451.5 lea | de l'immeuble et l'arrêt de bus.
+219  451.5- 452.4 mat | Il est loin ?
+220  452.7- 454.3 lea | Il est juste devant.
+221  454.3- 457.2 mat | Courage, Léa. On est tous avec toi.
+222  457.2- 458.1 lea | Vous savez quoi ?
+223  458.3- 460.4 lea | On va essayer un truc ensemble.
+224  460.4- 463.5 lea | Je vais vous annoncer une bonne nouvelle et vous,
+225  463.5- 465.2 lea | réagissez en français,
+226  465.2- 467.2 lea | comme si on était au téléphone.
+227  467.2- 469.0 mat | Et si vous cherchez vos mots,
+228  469.0- 471.2 mat | vous pouvez juste reprendre un détail
+229  471.2- 472.8 mat | de ce que Léa vous dit.
+230  472.8- 475.4 mat | Ça vous laisse un peu de temps pour la suite.
+231  475.5- 476.8 lea | Bon, ça y est,
+232  476.8- 478.8 lea | j'ai enfin réussi à faire pousser
+233  478.8- 481.2 lea | des fraises sur mon balcon !
+234  481.2- 482.1 mat | À vous.
+235  482.1- 484.5 mat | Qu'est-ce que vous avez envie de lui demander ?
+236  484.7- 486.4 lea | Alors ? Moi,
+237  486.4- 489.6 lea | j'aurais peut-être dit « Des fraises ?
+238  489.6- 492.1 lea | Sur ton tout petit balcon ? »
+239  492.5- 494.2 mat | Moi, ce qui m'intéresse,
+240  494.2- 495.8 mat | c'est combien t'en as eues.
+241  496.1- 498.9 mat | Est-ce qu'on est sur un pot de confiture ou est-ce
+242  498.9- 501.2 mat | qu'il va falloir couper une fraise en quatre ?
+243  501.4- 503.1 lea | J'en ai eu trois.
+244  503.2- 506.1 lea | Et pendant une semaine, tous les matins,
+245  506.1- 508.6 lea | avant d'ouvrir les volets en grand,
+246  508.6- 510.6 lea | j'ai regardé par le petit trou
+247  510.6- 513.2 lea | pour voir si elles étaient devenues rouges.
+248  513.2- 515.7 mat | Mais pourquoi par le petit trou ?
+249  516.0- 518.2 lea | Parce qu'en ouvrant le volet de gauche,
+250  518.2- 520.8 lea | je risquais de faire tomber le pot.
+251  520.8- 523.3 lea | J'avais très mal choisi l'endroit.
+252  523.3- 525.8 mat | Tu sais ce que j'aime dans cette histoire ?
+253  526.0- 527.9 mat | T'as mangé trois fraises,
+254  527.9- 530.6 mat | ça a dû te prendre douze secondes.
+255  530.8- 534.2 mat | Par contre, t'as passé une semaine à les attendre.
+256  534.2- 535.8 lea | Ah, plus que ça.
+257  536.2- 537.5 lea | La première fleur,
+258  537.5- 540.6 lea | je l'ai prise en photo au mois d'avril.
+259  540.6- 542.2 lea | J'ai dû l'envoyer à ma grand-mère
+260  542.2- 543.8 lea | au moins trois fois,
+261  543.8- 545.9 lea | sous trois angles différents.
+262  545.9- 548.8 mat | Ce côté « j'ai hâte », moi,
+263  548.8- 551.3 mat | ça me manque un peu en ce moment.
+264  551.3- 552.2 lea | Ah bon ?
+265  552.7- 554.1 lea | Tu pars pas quelques jours
+266  554.1- 555.4 lea | avec tes copains, bientôt ?
+267  555.7- 557.9 mat | Si, en mai.
+268  557.9- 559.8 mat | C'est dans longtemps, mai.
+269  560.0- 562.6 mat | Je te parle du petit truc auquel tu penses
+270  562.6- 563.9 mat | en te brossant les dents
+271  563.9- 566.9 mat | et qui te fait dire « Ah oui, c'est ce soir ! »
+272  567.4- 569.1 lea | Il y a un truc que tu faisais
+273  569.1- 571.6 lea | avant et qui te donnait cette sensation ?
+274  571.8- 574.2 mat | Le mardi, avec mon pote Sami,
+275  574.2- 576.0 mat | on allait au cinéma.
+276  576.0- 578.4 mat | Même séance, même salle,
+277  578.4- 579.9 mat | on choisissait le film
+278  579.9- 582.0 mat | une fois devant les affiches.
+279  582.0- 583.4 lea | C'est risqué, ça.
+280  583.7- 586.9 mat | On a vu un documentaire de presque trois heures
+281  586.9- 589.5 mat | sur la pêche en mer du Nord.
+282  589.7- 591.2 mat | On en parle encore.
+283  591.2- 593.0 mat | Et toi, tu vas rire,
+284  593.0- 596.2 mat | mon moment préféré, c'était vers seize heures.
+285  596.2- 598.0 lea | La séance était à quelle heure ?
+286  598.2- 601.1 mat | Vingt heures. Mais vers seize heures,
+287  601.1- 604.4 mat | je recevais toujours le même message de Sami.
+288  604.4- 606.0 mat | Un petit poisson.
+289  606.0- 607.9 lea | En souvenir du documentaire ?
+290  608.2- 610.2 mat | Oui. Ça voulait dire
+291  610.2- 612.3 mat | « C'est toujours bon pour ce soir ? »
+292  612.6- 615.1 mat | Je renvoyais un poisson et voilà,
+293  615.1- 618.0 mat | j'étais content pour le reste de l'après-midi.
+294  618.0- 619.2 lea | Qu'est-ce qui s'est passé ?
+295  619.6- 621.0 lea | Vous vous êtes disputés ?
+296  621.3- 624.1 mat | Non, il a eu une petite fille.
+297  624.1- 626.7 mat | Au début, on décalait tout le temps.
+298  626.7- 627.8 mat | Et puis un jour,
+299  627.8- 630.5 mat | on a dit « On se tient au courant. »
+300  630.5- 633.8 lea | Aïe. « On se tient au courant. »
+301  633.8- 635.8 lea | J'ai des amis avec qui je me tiens
+302  635.8- 637.8 lea | au courant depuis deux ans.
+303  637.8- 639.0 mat | T'as remarqué ?
+304  639.4- 642.0 mat | On est très sincères quand on le dit.
+305  642.0- 646.0 mat | Et puis la semaine passe, le mois passe…
+306  646.0- 647.9 lea | Tu lui as dit que ça te manquait ?
+307  648.3- 649.8 mat | Une fois.
+308  649.8- 653.0 mat | Il m'a répondu « Tu sais ce qui me manque,
+309  653.0- 654.9 mat | à moi ? Dormir. »
+310  654.9- 656.7 lea | Ah. Bon.
+311  656.7- 658.7 mat | Après, il m'a envoyé une photo
+312  658.7- 660.2 mat | de la petite qui dormait
+313  660.2- 661.6 mat | sur lui et j'ai trouvé
+314  661.6- 663.3 mat | que c'était un peu ridicule
+315  663.3- 665.8 mat | de venir réclamer ma soirée cinéma.
+316  665.8- 667.6 lea | Moi, je trouve ça dommage
+317  667.6- 669.1 lea | que t'aies décidé tout seul
+318  669.1- 670.7 lea | que ça l'intéressait plus.
+319  670.7- 673.5 mat | Il venait quand même de me dire assez clairement
+320  673.5- 674.9 mat | qu'il était crevé.
+321  674.9- 677.2 lea | Oui, ce soir-là.
+322  677.3- 679.6 lea | Elle a quel âge, sa fille, maintenant ?
+323  679.8- 682.2 mat | Elle vient de rentrer en maternelle.
+324  682.2- 684.6 lea | Ah oui, t'as vraiment pris le temps
+325  684.6- 686.5 lea | de le laisser se reposer.
+326  686.5- 687.7 mat | On se voit, hein !
+327  688.0- 690.6 mat | Je vais chez eux, on mange ensemble,
+328  690.6- 693.4 mat | je connais les prénoms de toutes les peluches.
+329  693.4- 696.5 mat | Mais c'est vrai qu'on se voit plus tous les deux.
+330  696.5- 699.5 lea | Tu sais, quand ma meilleure amie a eu son fils,
+331  699.5- 700.8 lea | les gens ont arrêté
+332  700.8- 703.0 lea | de l'inviter à plein de choses.
+333  703.0- 705.7 lea | Ils pensaient tous lui rendre service.
+334  705.8- 707.2 mat | Et elle l'a mal pris ?
+335  707.5- 710.6 lea | Elle m'a dit un jour « Ça me ferait plaisir,
+336  710.6- 711.7 lea | de temps en temps,
+337  711.7- 714.2 lea | de pouvoir vous dire non moi-même. »
+338  714.2- 717.9 mat | Ah oui. Ça, je vais m'en souvenir.
+339  717.9- 720.8 lea | Du coup, tu lui enverrais quoi, à Sami ?
+340  721.1- 722.6 mat | Un poisson.
+341  722.6- 724.5 lea | Après trois ans ? Il va croire
+342  724.5- 727.4 lea | que t'as posé ton coude sur le téléphone.
+343  727.4- 728.6 mat | Bon, alors…
+344  728.6- 732.2 mat | « Dis, ça me manque, nos soirées ciné.
+345  732.2- 733.7 mat | T'es libre mardi prochain ? »
+346  734.1- 735.6 lea | En tant que personne
+347  735.6- 738.5 lea | qui a déjà reçu un « T'es libre mardi ? »
+348  738.7- 741.4 lea | à vingt-trois heures le lundi,
+349  741.4- 743.4 lea | j'apprécie beaucoup le délai.
+350  743.4- 746.7 mat | Et s'il peut pas, je lui propose un midi.
+351  746.7- 748.7 mat | On travaille à deux rues l'un de l'autre.
+352  748.7- 750.6 mat | Même si on a que quarante minutes,
+353  750.6- 752.2 mat | on peut aller manger un bout.
+354  752.2- 754.2 lea | Du poisson, évidemment.
+355  754.2- 757.2 mat | Évidemment. Mais tu sais,
+356  757.2- 758.4 mat | il y a un risque
+357  758.4- 761.3 mat | avec cette idée de se réjouir à l'avance.
+358  761.4- 764.0 mat | Moi, quand j'attends un truc toute la semaine
+359  764.0- 765.4 mat | et que ça tombe à l'eau,
+360  765.4- 767.1 mat | je le vis assez mal.
+361  767.1- 768.3 lea | Quand ça tombe à l'eau,
+362  768.3- 770.1 lea | quand c'est annulé au dernier moment,
+363  770.1- 770.7 lea | tu veux dire ?
+364  771.0- 773.5 mat | Oui. L'hiver dernier,
+365  773.5- 775.3 mat | j'avais organisé une raclette
+366  775.3- 776.9 mat | pour mon anniversaire.
+367  776.9- 779.0 mat | Il y a eu une vague de grippe.
+368  779.0- 781.7 mat | À dix-neuf heures, on était deux.
+369  781.7- 785.1 lea | Oh non… Vous étiez censés être combien ?
+370  785.4- 787.5 mat | Onze. J'avais demandé
+371  787.5- 789.5 mat | à chacun d'apporter une chaise.
+372  789.7- 790.8 mat | Le seul qui est venu,
+373  790.8- 793.8 mat | c'est celui qui devait apporter l'appareil.
+374  793.8- 796.6 lea | Dans ton malheur, t'as eu un peu de chance.
+375  796.6- 799.8 mat | Oui, enfin, on a mangé devant la télé.
+376  799.8- 801.6 mat | Mon copain est parti tôt.
+377  801.6- 804.1 mat | Je me suis retrouvé avec deux kilos
+378  804.1- 807.3 mat | de fromage et j'avais vraiment le cafard.
+379  807.3- 809.3 lea | Tu m'en avais jamais parlé.
+380  809.3- 811.6 lea | Enfin, si, du fromage.
+381  811.6- 814.2 lea | Je savais que t'en avais congelé une partie.
+382  814.3- 816.9 mat | C'est plus facile de faire rire les gens
+383  816.9- 818.7 mat | avec la quantité de fromage
+384  818.7- 820.9 mat | que de dire « J'étais triste le soir
+385  820.9- 822.2 mat | de mon anniversaire. »
+386  822.6- 823.5 lea | Même à nous ?
+387  823.8- 826.0 mat | Surtout à vous.
+388  826.0- 828.3 mat | Vous étiez plusieurs à être malades.
+389  828.3- 830.8 mat | J'allais pas vous faire culpabiliser en plus.
+390  830.8- 833.8 lea | Moi, j'étais chez mes parents, je me souviens.
+391  833.8- 835.2 lea | Je t'ai envoyé une vidéo
+392  835.2- 837.7 lea | de mon père qui jouait de l'accordéon.
+393  837.8- 840.0 mat | Oui. Et j'ai passé un temps fou
+394  840.0- 841.0 mat | à te répondre
+395  841.0- 843.1 mat | parce que tu m'avais écrit
+396  843.1- 844.6 mat | « Alors, l'ambiance ? »
+397  845.0- 845.7 lea | Oh mince.
+398  845.9- 848.6 lea | Je crois que tu m'as envoyé une photo
+399  848.6- 850.1 lea | de ton assiette.
+400  850.1- 853.6 mat | Voilà. Cadrée de très, très près.
+401  853.6- 854.8 lea | J'aurais bien aimé
+402  854.8- 856.9 lea | que tu me dises ce qui se passait.
+403  856.9- 858.4 lea | Je t'aurais appelé.
+404  858.4- 860.6 mat | Tu sais ce que j'avais peur d'entendre ?
+405  860.9- 861.6 mat | « Oh, ça va,
+406  861.6- 865.0 mat | c'est qu'un anniversaire, vous remettrez ça. »
+407  865.2- 865.5 mat | Je dis ça
+408  865.5- 867.8 mat | parce que c'est exactement ce que j'aurais dit
+409  867.8- 868.7 mat | à quelqu'un.
+410  868.7- 871.2 lea | C'est possible que je t'aie dit ça aussi.
+411  871.2- 873.9 lea | J'ai beaucoup de mal à savoir quoi dire
+412  873.9- 875.1 lea | quand quelqu'un est déçu
+413  875.1- 877.0 lea | et que je peux rien y faire.
+414  877.0- 879.9 mat | Ma sœur, le lendemain, elle a trouvé.
+415  879.9- 882.2 mat | Je lui ai dit que j'avais eu le cafard.
+416  882.2- 884.1 mat | Elle m'a répondu « Ah bah oui,
+417  884.1- 886.4 mat | t'avais même repassé la nappe. »
+418  886.4- 889.0 lea | Elle savait que tu t'étais donné du mal.
+419  889.2- 891.5 mat | Oui. Chez moi, le fer à repasser,
+420  891.5- 893.3 mat | il sort pour les mariages
+421  893.3- 895.4 mat | et les grandes occasions.
+422  895.4- 896.4 mat | Elle avait compris
+423  896.4- 898.2 mat | que c'était important pour moi.
+424  898.2- 900.3 lea | Et vous en avez reparlé, après ?
+425  900.6- 903.2 mat | On est restés un bon moment au téléphone.
+426  903.2- 906.0 mat | Et à la fin, elle m'a demandé si je voulais
+427  906.0- 907.7 mat | qu'on organise autre chose.
+428  907.7- 909.0 mat | J'ai dit non.
+429  909.0- 910.9 lea | T'avais peur que ça recommence ?
+430  911.3- 914.6 mat | Un peu. Et puis onze personnes dans mon salon,
+431  914.6- 915.9 mat | pour être honnête,
+432  915.9- 919.1 mat | ça m'arrangeait presque de plus avoir à le faire.
+433  919.1- 922.2 lea | Tu peux être déçu que les gens soient pas venus
+434  922.2- 925.0 lea | et soulagé de récupérer ton salon.
+435  925.0- 927.7 lea | Les deux, je comprends très bien.
+436  927.7- 929.1 mat | Moi, j'ai mis du temps
+437  929.1- 931.8 mat | à comprendre pourquoi j'avais autant tenu
+438  931.8- 933.4 mat | à réunir tout le monde.
+439  933.4- 935.7 mat | J'avais envie, pour une fois,
+440  935.7- 937.4 mat | d'être sur la photo.
+441  937.4- 938.3 lea | Quelle photo ?
+442  938.8- 941.0 mat | Tu sais, dans les groupes de copains,
+443  941.0- 943.9 mat | il y en a toujours un qui fête son anniversaire.
+444  943.9- 945.3 mat | On éteint la lumière,
+445  945.3- 947.5 mat | quelqu'un arrive avec le gâteau,
+446  947.5- 949.2 mat | tout le monde chante faux.
+447  949.2- 951.4 lea | Et on prend la photo juste au moment
+448  951.4- 954.6 lea | où la personne gonfle les joues pour souffler.
+449  954.6- 958.8 mat | Oui. Ben, depuis des années, dans notre bande,
+450  958.8- 961.8 mat | c'est moi qui vais chercher le gâteau en cuisine.
+451  961.8- 965.4 mat | Et ce soir-là, j'avais envie qu'on me l'apporte.
+452  965.4- 966.9 lea | T'avais acheté un gâteau ?
+453  967.3- 969.8 mat | Oui. Je l'ai laissé dans le frigo.
+454  969.8- 971.4 mat | Le copain qui était là,
+455  971.4- 972.8 mat | je lui ai même pas dit
+456  972.8- 974.2 mat | qu'il y en avait un.
+457  974.2- 975.3 lea | Oh, Mathieu…
+458  975.3- 977.9 lea | T'aurais aimé qu'il y pense tout seul ?
+459  978.2- 981.8 mat | Oui, voilà. Et je sais que c'est un peu bête.
+460  981.8- 983.0 lea | Bah non.
+461  983.0- 985.1 lea | Si je dois te dire « Est-ce
+462  985.1- 987.8 lea | que tu peux me faire une surprise jeudi
+463  987.8- 988.4 lea | à vingt heures ? »,
+464  988.7- 990.8 lea | ça perd un peu de son charme.
+465  990.8- 993.5 mat | Merci ! Parce qu'on me dit souvent
+466  993.5- 996.0 mat | « T'as qu'à demander ce qui te ferait plaisir. »
+467  996.1- 998.7 mat | Des fois, ce qui me ferait plaisir,
+468  998.7-1002.1 mat | c'est justement de pas avoir à le demander.
+469 1002.1-1004.2 lea | Là-dessus, j'ai changé d'avis depuis
+470 1004.2-1006.7 lea | que j'ai surpris une conversation entre ma mère
+471 1006.7-1007.8 lea | et ma grand-mère.
+472 1007.8-1009.5 mat | Tu écoutais aux portes ?
+473 1009.5-1011.4 lea | J'épluchais des carottes.
+474 1011.4-1014.2 lea | Elles parlaient de moi à un mètre de moi,
+475 1014.2-1015.9 lea | elles ont dû penser qu'une carotte,
+476 1015.9-1017.5 lea | ça faisait beaucoup de bruit.
+477 1017.5-1018.4 mat | Et alors ?
+478 1018.8-1021.4 lea | Ma grand-mère disait qu'elle aurait bien aimé
+479 1021.4-1024.2 lea | que je lui envoie encore des cartes postales.
+480 1024.3-1025.3 lea | Ma mère lui a demandé
+481 1025.3-1027.2 lea | pourquoi elle me le disait pas.
+482 1027.2-1028.2 mat | Et elle a dit
+483 1028.2-1030.9 mat | « Elle devrait y penser toute seule. »
+484 1030.9-1034.5 lea | Presque. Elle a dit « Si je lui dis, après,
+485 1034.5-1036.0 lea | elle va se sentir obligée
+486 1036.0-1037.8 lea | de le faire à chaque fois. »
+487 1037.8-1040.1 mat | C'est vrai que t'en serais capable.
+488 1040.1-1041.0 lea | Sauf que moi,
+489 1041.0-1041.9 lea | j'avais arrêté
+490 1041.9-1044.6 lea | parce que je les voyais jamais chez elle.
+491 1044.6-1046.8 lea | Sur son frigo, il y avait les dessins
+492 1046.8-1049.9 lea | de mes cousins et le numéro de la pharmacie.
+493 1049.9-1051.4 lea | Aucune carte.
+494 1051.4-1052.8 mat | Elle en faisait quoi ?
+495 1053.2-1054.8 lea | Elle les gardait dans le tiroir
+496 1054.8-1056.1 lea | de sa table de nuit.
+497 1056.1-1057.9 lea | Elle m'a montré la pile.
+498 1057.9-1060.8 lea | Il y en avait une que je lui avais envoyée
+499 1060.8-1063.0 lea | de classe de mer à neuf ans.
+500 1063.0-1064.4 mat | T'avais écrit quoi ?
+501 1064.7-1067.1 lea | « Chère Mamie, la mer est froide.
+502 1067.1-1069.8 lea | J'ai acheté une gomme. » Et derrière,
+503 1069.8-1071.0 lea | en tout petit,
+504 1071.0-1074.1 lea | j'avais ajouté « Elle sent la pomme. »
+505 1074.6-1076.5 mat | Ça, c'est de l'information.
+506 1076.5-1079.4 mat | J'aurais voulu savoir pour la gomme, moi aussi.
+507 1079.4-1082.6 lea | Depuis, de temps en temps, je lui en envoie une.
+508 1082.7-1085.8 lea | Et tu sais quel plaisir j'ai à choisir la carte
+509 1085.8-1088.5 lea | en sachant qu'elle va finir dans ce tiroir ?
+510 1088.9-1091.0 mat | D'accord, mais ta grand-mère,
+511 1091.0-1092.1 mat | elle a quand même réussi
+512 1092.1-1093.1 mat | à te le faire savoir
+513 1093.1-1095.3 mat | sans te demander directement.
+514 1095.3-1097.0 lea | Tu crois qu'elle savait très bien
+515 1097.0-1098.0 lea | que je l'entendais ?
+516 1098.2-1099.8 mat | Elle a quel âge, ta grand-mère ?
+517 1100.0-1103.2 mat | Elle a déjà épluché une carotte dans sa vie ?
+518 1103.5-1106.5 lea | Bon. Je vais lui poser la question dimanche,
+519 1106.5-1107.4 lea | je te dirai.
+520 1107.6-1108.8 mat | Ce que je retiens, moi,
+521 1108.8-1110.4 mat | c'est que ça t'a fait plaisir
+522 1110.4-1113.4 mat | d'apprendre que tu pouvais lui faire plaisir.
+523 1113.4-1116.6 mat | Ça, j'y pense rarement dans l'autre sens.
+524 1116.6-1117.5 lea | Comment ça ?
+525 1117.8-1120.0 mat | Quand Sami m'envoie une photo de sa fille
+526 1120.0-1122.2 mat | avec le livre que je lui ai offert,
+527 1122.2-1123.6 mat | je suis ravi.
+528 1123.6-1125.9 mat | Moi, quand on m'offre un livre,
+529 1125.9-1129.5 mat | je dis merci le jour même et puis c'est fini.
+530 1129.5-1132.0 lea | Alors que tu pourrais m'envoyer un petit mot
+531 1132.0-1133.2 lea | quand t'arrives enfin
+532 1133.2-1134.9 lea | à la page où on découvre
+533 1134.9-1136.4 lea | qui a tué le pharmacien.
+534 1136.9-1139.6 mat | Attends. Le pharmacien meurt ?
+535 1139.6-1140.4 lea | T'en es où ?
+536 1140.7-1143.0 mat | Il vient d'ouvrir une deuxième pharmacie.
+537 1143.0-1145.0 mat | Tout va très bien pour lui.
+538 1145.0-1149.1 lea | Oh non… Je parle peut-être d'un autre livre.
+539 1149.1-1151.0 mat | Léa, laisse tomber.
+540 1151.0-1152.6 mat | On va dire que pour aujourd'hui,
+541 1152.6-1156.4 mat | entre le colis et le pharmacien, on est quittes.
+542 1156.4-1158.3 lea | Tu sais, en t'écoutant,
+543 1158.3-1159.7 lea | j'ai pensé à quelqu'un
+544 1159.7-1162.5 lea | à qui j'ai très envie de dire merci.
+545 1162.6-1164.2 lea | La dame de la piscine.
+546 1164.2-1166.9 lea | J'espère qu'elle sera là ce soir.
+547 1166.9-1168.8 mat | Tu sais comment elle s'appelle, au moins ?
+548 1169.0-1172.2 lea | Non. On est encore à « Bravo, madame ».
+549 1172.2-1174.7 lea | Mais j'aimerais bien lui dire que, sans elle,
+550 1174.7-1177.8 lea | je me serais arrêtée à mille cinq cents mètres.
+551 1177.8-1181.0 mat | Et moi, je vais ressortir le petit poisson.
+552 1181.0-1182.3 mat | Rien que de penser à la tête
+553 1182.3-1184.3 mat | que va faire Sami en le voyant,
+554 1184.3-1186.6 mat | ça me fait marrer.
+555 1186.6-1188.2 lea | Et vous, il y a quelque chose
+556 1188.2-1189.7 lea | qui vous fait déjà sourire
+557 1189.7-1191.6 lea | quand vous pensez aux prochains jours ?
+558 1192.1-1194.6 lea | Essayez de finir cette phrase en français.
+559 1194.6-1196.6 lea | « J'ai hâte de… »
+560 1196.6-1198.6 mat | Si rien ne vous vient aujourd'hui,
+561 1198.6-1200.1 mat | vous pouvez aussi nous dire
+562 1200.1-1201.8 mat | ce qui vous ferait plaisir.
+563 1201.8-1203.1 mat | Moi, par exemple,
+564 1203.1-1204.4 mat | ça me ferait plaisir
+565 1204.4-1207.4 mat | qu'on m'apporte un gâteau avec des bougies.
+566 1207.4-1208.8 lea | C'est entendu.
+567 1208.8-1210.7 lea | Vous pouvez nous laisser votre phrase
+568 1210.7-1212.8 lea | en commentaire et vous abonner
+569 1212.8-1214.0 lea | à The Cozy French
+570 1214.0-1217.0 lea | pour retrouver nos conversations régulièrement.
+571 1217.1-1219.3 mat | Pour travailler votre français,
+572 1219.3-1221.9 mat | réécoutez le début avec les sous-titres
+573 1221.9-1224.7 mat | et prenez ma place quand Léa appelle.
+574 1224.7-1227.4 mat | Vous avez deux essais, comme moi.
+575 1227.4-1229.8 lea | Et si vous voulez continuer à écouter,
+576 1229.8-1232.6 lea | on vous attend dans l'épisode suivant.
+577 1232.6-1234.5 mat | Au fait, Léa, tu fais quoi,
+578 1234.5-1236.0 mat | là, avec ton téléphone ?
+579 1236.3-1238.9 lea | Je note la date de ton anniversaire.
+580 1238.9-1240.9 mat | Ah. T'as entendu, alors ?
+581 1241.2-1242.4 lea | Bah oui, Mathieu.
+582 1242.4-1244.5 lea | J'épluchais pas des carottes.

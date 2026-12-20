@@ -1,0 +1,546 @@
+[
+ {
+  "who": "lea",
+  "fr": "j'y suis de nouveau, au bord du bassin.",
+  "en": "I'm right back there, by the pool."
+ },
+ {
+  "who": "mat",
+  "fr": "Et moi aussi, un peu.",
+  "en": "And me too, a little."
+ },
+ {
+  "who": "mat",
+  "fr": "Alors qu'hier, j'ai juste retenu une distance.",
+  "en": "Whereas yesterday, I just heard a number."
+ },
+ {
+  "who": "lea",
+  "fr": "Tiens, d'ailleurs,",
+  "en": "Hey, by the way,"
+ },
+ {
+  "who": "lea",
+  "fr": "quand on a choisi le sujet de cet épisode,",
+  "en": "when we picked the topic for this episode,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu te souviens",
+  "en": "do you remember"
+ },
+ {
+  "who": "lea",
+  "fr": "de la première idée que t'as proposée ?",
+  "en": "the first idea you suggested?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. J'ai proposé qu'on demande aux gens",
+  "en": "Yes. I suggested we ask people"
+ },
+ {
+  "who": "mat",
+  "fr": "de noter tous les soirs",
+  "en": "to rate every evening"
+ },
+ {
+  "who": "mat",
+  "fr": "à quel point ils ont été heureux dans la journée.",
+  "en": "how happy they were that day."
+ },
+ {
+  "who": "lea",
+  "fr": "Et t'as essayé ?",
+  "en": "And did you try it?"
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai tenu jusqu'à mardi.",
+  "en": "I lasted until Tuesday."
+ },
+ {
+  "who": "lea",
+  "fr": "T'avais commencé quand ?",
+  "en": "When did you start?",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "Mardi. Mais attends, il y a une raison.",
+  "en": "Tuesday. Wait, there's a reason."
+ },
+ {
+  "who": "mat",
+  "fr": "Je me suis couché plutôt de bonne humeur.",
+  "en": "I went to bed in a pretty good mood."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai pris mon carnet",
+  "en": "I took my notebook"
+ },
+ {
+  "who": "mat",
+  "fr": "et je me suis mis un sept sur dix.",
+  "en": "and gave myself a seven out of ten."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est honorable.",
+  "en": "That's respectable."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, sauf qu'après, j'ai passé un quart d'heure",
+  "en": "Yes, except then I spent fifteen minutes"
+ },
+ {
+  "who": "mat",
+  "fr": "à chercher où j'avais perdu les trois points.",
+  "en": "looking for where I'd lost three points."
+ },
+ {
+  "who": "lea",
+  "fr": "Oh, je te reconnais tellement.",
+  "en": "Oh, that is so you."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai repensé à un mail auquel j'avais pas répondu,",
+  "en": "I thought of an email I hadn't answered,"
+ },
+ {
+  "who": "mat",
+  "fr": "à une remarque qui m'avait un peu vexé à midi…",
+  "en": "a remark that stung a bit at lunch…"
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai éteint la lumière, j'étais à cinq.",
+  "en": "I turned off the light, I was at five."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu t'es demandé ce qui t'avait mis",
+  "en": "Did you ask yourself what had put you"
+ },
+ {
+  "who": "lea",
+  "fr": "de bonne humeur au départ ?",
+  "en": "in a good mood in the first place?"
+ },
+ {
+  "who": "mat",
+  "fr": "Même pas. Attends…",
+  "en": "Not even. Wait…"
+ },
+ {
+  "who": "mat",
+  "fr": "Mardi, c'était le jour",
+  "en": "Tuesday was the day"
+ },
+ {
+  "who": "mat",
+  "fr": "où ma sœur est passée récupérer son plat",
+  "en": "my sister stopped by for her gratin"
+ },
+ {
+  "who": "mat",
+  "fr": "à gratin.",
+  "en": "dish."
+ },
+ {
+  "who": "lea",
+  "fr": "Celui que tu gardais en otage depuis Noël ?",
+  "en": "The one you held hostage since Christmas?",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Il était très bien chez moi.",
+  "en": "It was very happy at my place."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle est passée cinq minutes et,",
+  "en": "She stopped by for five minutes and,"
+ },
+ {
+  "who": "mat",
+  "fr": "pendant qu'elle était là,",
+  "en": "while she was there,"
+ },
+ {
+  "who": "mat",
+  "fr": "il y a eu un jeu à la radio.",
+  "en": "there was a game on the radio."
+ },
+ {
+  "who": "mat",
+  "fr": "Il fallait reconnaître une chanson",
+  "en": "You had to guess a song"
+ },
+ {
+  "who": "mat",
+  "fr": "en deux secondes.",
+  "en": "in two seconds."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, j'adore ça.",
+  "en": "Oh, I love that."
+ },
+ {
+  "who": "lea",
+  "fr": "Je connais jamais le titre,",
+  "en": "I never know the title,"
+ },
+ {
+  "who": "lea",
+  "fr": "mais je peux chanter toute la suite.",
+  "en": "but I can sing the whole rest of it."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle aussi.",
+  "en": "Her too."
+ },
+ {
+  "who": "mat",
+  "fr": "Et quand elle connaît pas les paroles,",
+  "en": "And when she doesn't know the lyrics,"
+ },
+ {
+  "who": "mat",
+  "fr": "elle chante ce qu'elle voit dans la pièce.",
+  "en": "she sings whatever she sees in the room."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai eu droit à tout un couplet",
+  "en": "I got a whole verse"
+ },
+ {
+  "who": "mat",
+  "fr": "sur mon torchon à carreaux.",
+  "en": "about my checkered tea towel."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu pourrais nous en faire un petit bout ?",
+  "en": "Could you sing us a little bit of it?"
+ },
+ {
+  "who": "mat",
+  "fr": "Non, parce que certains d'entre",
+  "en": "No, because some of you",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "vous nous écoutent",
+  "en": "are listening to us"
+ },
+ {
+  "who": "mat",
+  "fr": "avec des écouteurs",
+  "en": "with headphones on"
+ },
+ {
+  "who": "mat",
+  "fr": "et que je tiens beaucoup à vous.",
+  "en": "and I care about you a lot."
+ },
+ {
+  "who": "lea",
+  "fr": "Donc si je t'avais appelée mardi soir",
+  "en": "So if I'd called you Tuesday night"
+ },
+ {
+  "who": "lea",
+  "fr": "et que je t'avais demandé",
+  "en": "and asked you",
+  "illus": "telephone",
+  "label": "mardi soir"
+ },
+ {
+  "who": "lea",
+  "fr": "comment s'était passée ta journée,",
+  "en": "how your day had gone,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu m'aurais parlé de ta sœur ?",
+  "en": "would you have told me about your sister?"
+ },
+ {
+  "who": "mat",
+  "fr": "Franchement ? Je t'aurais raconté le truc",
+  "en": "Honestly? I'd have told you about"
+ },
+ {
+  "who": "mat",
+  "fr": "du midi.",
+  "en": "lunchtime."
+ },
+ {
+  "who": "mat",
+  "fr": "La remarque qui m'a [vexé.]",
+  "en": "The remark that stung me."
+ },
+ {
+  "who": "lea",
+  "fr": "Pourquoi ?",
+  "en": "Why?"
+ },
+ {
+  "who": "mat",
+  "fr": "Parce que j'aurais voulu savoir comment toi,",
+  "en": "Because I'd have wanted to know how you"
+ },
+ {
+  "who": "mat",
+  "fr": "tu l'aurais prise.",
+  "en": "would have taken it."
+ },
+ {
+  "who": "mat",
+  "fr": "J'avais besoin d'un avis.",
+  "en": "I needed an opinion."
+ },
+ {
+  "who": "mat",
+  "fr": "L'histoire du torchon, elle était terminée.",
+  "en": "The tea towel story was already over."
+ },
+ {
+  "who": "lea",
+  "fr": "Pourtant, c'est celle que j'ai envie",
+  "en": "Yet that's the one I feel like",
+  "emote": "idee"
+ },
+ {
+  "who": "lea",
+  "fr": "de raconter ce soir en rentrant.",
+  "en": "telling tonight when I get home."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu vas raconter à qui que ma sœur chante",
+  "en": "Who are you going to tell that my sister"
+ },
+ {
+  "who": "mat",
+  "fr": "des chansons sur mon linge de cuisine ?",
+  "en": "sings songs about my kitchen linen?"
+ },
+ {
+  "who": "lea",
+  "fr": "À ma voisine.",
+  "en": "My neighbor."
+ },
+ {
+  "who": "lea",
+  "fr": "On va à la piscine ensemble le jeudi.",
+  "en": "We go to the pool together on Thursdays.",
+  "illus": "sport",
+  "label": "la piscine"
+ },
+ {
+  "who": "lea",
+  "fr": "Et là, je viens de penser",
+  "en": "And now I just thought"
+ },
+ {
+  "who": "lea",
+  "fr": "à un truc qui va pas te plaire.",
+  "en": "of something you won't like."
+ },
+ {
+  "who": "mat",
+  "fr": "Encore une histoire de colis ?",
+  "en": "Another parcel story?",
+  "emote": "question"
+ },
+ {
+  "who": "lea",
+  "fr": "Non. Ça fait trois mois qu'on y va ensemble.",
+  "en": "No. We've been going for three months."
+ },
+ {
+  "who": "lea",
+  "fr": "Je sais absolument tout de son voisin du dessus,",
+  "en": "I know everything about her upstairs"
+ },
+ {
+  "who": "lea",
+  "fr": "de ses travaux, de sa douche qui fuit chez elle…",
+  "en": "neighbor, his renovations, her leak…"
+ },
+ {
+  "who": "mat",
+  "fr": "Et tu sais pas ce qu'elle aime",
+  "en": "And you don't know what she likes"
+ },
+ {
+  "who": "mat",
+  "fr": "faire dans la vie ?",
+  "en": "doing in life?"
+ },
+ {
+  "who": "lea",
+  "fr": "Si, elle adore nager.",
+  "en": "I do, she loves swimming."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est quand même fou,",
+  "en": "It's crazy though,"
+ },
+ {
+  "who": "lea",
+  "fr": "on passe une heure à faire un truc",
+  "en": "we spend an hour doing something"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'on aime toutes les deux et sur le chemin",
+  "en": "we both love, and on the way"
+ },
+ {
+  "who": "lea",
+  "fr": "du retour, on parle d'un [dégât des eaux.]",
+  "en": "back, we talk about water damage."
+ },
+ {
+  "who": "mat",
+  "fr": "Bah, si t'avais de l'eau qui coulait du plafond,",
+  "en": "Well, if you had water leaking from the"
+ },
+ {
+  "who": "mat",
+  "fr": "je pense que tu m'en parlerais aussi.",
+  "en": "ceiling, you'd tell me about it too."
+ },
+ {
+  "who": "lea",
+  "fr": "Bien sûr. Mais moi,",
+  "en": "Of course. But I,"
+ },
+ {
+  "who": "lea",
+  "fr": "dès que je la vois, je lui demande « Alors,",
+  "en": "as soon as I see her, I ask, \"So,",
+  "board": {
+   "mode": "compare",
+   "bg": "carnet",
+   "title": "Deux questions après la piscine",
+   "left": {
+    "head": "Le problème",
+    "sub": "réflexe habituel",
+    "items": [
+     {
+      "text": "« Il est passé, le plombier ? »",
+      "at": 1
+     },
+     {
+      "text": "le dégât des eaux",
+      "at": 2
+     }
+    ]
+   },
+   "right": {
+    "head": "Trop direct !",
+    "sub": "un peu gênant",
+    "items": [
+     {
+      "text": "« Qu'est-ce qui te rend heureuse ? »",
+      "at": 5
+     },
+     {
+      "text": "envie de fuir !",
+      "at": 9
+     }
+    ]
+   }
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "il est enfin passé, le plombier ? »",
+  "en": "did the plumber finally come?\""
+ },
+ {
+  "who": "lea",
+  "fr": "Même quand elle arrive toute souriante.",
+  "en": "Even when she arrives smiling brightly.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "Et qu'est-ce que tu voudrais lui demander",
+  "en": "And what would you rather ask her"
+ },
+ {
+  "who": "mat",
+  "fr": "à la place ?",
+  "en": "instead?"
+ },
+ {
+  "who": "mat",
+  "fr": "« Alors, qu'est-ce qui te rend heureuse",
+  "en": "\"So, what's making you happy"
+ },
+ {
+  "who": "mat",
+  "fr": "en ce moment ? »",
+  "en": "right now?\""
+ },
+ {
+  "who": "lea",
+  "fr": "Ouh là, si tu me poses cette question",
+  "en": "Whoa, if you ask me that question"
+ },
+ {
+  "who": "lea",
+  "fr": "à la sortie de la piscine,",
+  "en": "leaving the pool,"
+ },
+ {
+  "who": "lea",
+  "fr": "je vais faire semblant d'avoir oublié mon bonnet.",
+  "en": "I'll pretend I forgot my swim cap.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Tu vois le problème.",
+  "en": "You see the problem."
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, j'ai un copain qui, pendant un temps,",
+  "en": "I have a friend who, for a while,"
+ },
+ {
+  "who": "mat",
+  "fr": "à chaque fois qu'on se voyait,",
+  "en": "every time we met up,"
+ },
+ {
+  "who": "mat",
+  "fr": "me disait « Allez,",
+  "en": "would say, \"Come on,"
+ },
+ {
+  "who": "mat",
+  "fr": "donne-moi trois bonnes nouvelles. »",
+  "en": "give me three pieces of good news.\""
+ },
+ {
+  "who": "lea",
+  "fr": "À chaque fois ?",
+  "en": "Every single time?"
+ }
+]

@@ -1,0 +1,540 @@
+[
+ {
+  "who": "mat",
+  "fr": "Voilà. Cadrée de très, très près.",
+  "en": "Right. Cropped very, very close."
+ },
+ {
+  "who": "lea",
+  "fr": "J'aurais bien aimé",
+  "en": "I really wish"
+ },
+ {
+  "who": "lea",
+  "fr": "que tu me dises ce qui se passait.",
+  "en": "you'd told me what was going on."
+ },
+ {
+  "who": "lea",
+  "fr": "Je t'aurais appelé.",
+  "en": "I would have called you."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu sais ce que j'avais peur d'entendre ?",
+  "en": "You know what I was afraid to hear?",
+  "board": {
+   "mode": "mistake",
+   "bg": "liege",
+   "title": "Quand quelqu'un est déçu",
+   "wrong": "« C'est qu'un anniversaire, vous remettrez ça. »",
+   "right": "« Ah bah oui, t'avais même repassé la nappe. »",
+   "rightAt": 12,
+   "note": "reconnaître que c'était important"
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "« Oh, ça va,",
+  "en": "\"Oh, come on,"
+ },
+ {
+  "who": "mat",
+  "fr": "c'est qu'un anniversaire, vous remettrez ça. »",
+  "en": "it's just a birthday, you'll reschedule.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Je dis ça",
+  "en": "I say that"
+ },
+ {
+  "who": "mat",
+  "fr": "parce que c'est exactement ce que j'aurais dit",
+  "en": "because it's exactly what I would have"
+ },
+ {
+  "who": "mat",
+  "fr": "à quelqu'un.",
+  "en": "told someone."
+ },
+ {
+  "who": "lea",
+  "fr": "C'est possible que je t'aie dit ça aussi.",
+  "en": "I might have said that too."
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai beaucoup de mal à savoir quoi dire",
+  "en": "I have a really hard time knowing"
+ },
+ {
+  "who": "lea",
+  "fr": "quand quelqu'un est déçu",
+  "en": "what to say when someone's disappointed"
+ },
+ {
+  "who": "lea",
+  "fr": "et que je peux rien y faire.",
+  "en": "and I can't fix it."
+ },
+ {
+  "who": "mat",
+  "fr": "Ma sœur, le lendemain, elle a trouvé.",
+  "en": "My sister, the next day, figured it out.",
+  "emote": "idee"
+ },
+ {
+  "who": "mat",
+  "fr": "Je lui ai dit que j'avais eu le cafard.",
+  "en": "I told her I'd had the blues."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle m'a répondu « Ah bah oui,",
+  "en": "She answered, \"Of course,"
+ },
+ {
+  "who": "mat",
+  "fr": "t'avais même repassé la nappe. »",
+  "en": "you'd even ironed the tablecloth.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Elle savait que tu t'étais donné du mal.",
+  "en": "She knew you'd gone to a lot of trouble.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Chez moi, le fer à repasser,",
+  "en": "Yes. At my place, the iron"
+ },
+ {
+  "who": "mat",
+  "fr": "il sort pour les mariages",
+  "en": "only comes out for weddings"
+ },
+ {
+  "who": "mat",
+  "fr": "et les grandes occasions.",
+  "en": "and big occasions."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle avait compris",
+  "en": "She understood"
+ },
+ {
+  "who": "mat",
+  "fr": "que c'était important pour moi.",
+  "en": "that it mattered to me."
+ },
+ {
+  "who": "lea",
+  "fr": "Et vous en avez reparlé, après ?",
+  "en": "And did you talk about it afterward?"
+ },
+ {
+  "who": "mat",
+  "fr": "On est restés un bon moment au téléphone.",
+  "en": "We stayed on the phone for a long time.",
+  "illus": "telephone",
+  "label": "au téléphone"
+ },
+ {
+  "who": "mat",
+  "fr": "Et à la fin, elle m'a demandé si je voulais",
+  "en": "And at the end, she asked if I wanted"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'on organise autre chose.",
+  "en": "us to plan something else."
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai dit non.",
+  "en": "I said no."
+ },
+ {
+  "who": "lea",
+  "fr": "T'avais peur que ça recommence ?",
+  "en": "Were you afraid it'd happen again?"
+ },
+ {
+  "who": "mat",
+  "fr": "Un peu. Et puis onze personnes dans mon salon,",
+  "en": "A bit. And eleven people in my living"
+ },
+ {
+  "who": "mat",
+  "fr": "pour être honnête,",
+  "en": "room, to be honest,"
+ },
+ {
+  "who": "mat",
+  "fr": "ça m'arrangeait presque de plus avoir à le faire.",
+  "en": "I was almost glad not to host them."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu peux être déçu que les gens soient pas venus",
+  "en": "You can be sad people didn't come",
+  "board": {
+   "mode": "between",
+   "bg": "craie",
+   "q": "Anniversaire annulé : tu ressens quoi ?",
+   "left": "Uniquement déçu",
+   "right": "Aucun regret",
+   "items": [
+    {
+     "text": "Déçu que les gens soient pas venus",
+     "at": 0
+    },
+    {
+     "text": "… et soulagé de récupérer son salon",
+     "at": 1
+    }
+   ],
+   "label": "les deux en même temps"
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "et soulagé de récupérer ton salon.",
+  "en": "and relieved to have your room back."
+ },
+ {
+  "who": "lea",
+  "fr": "Les deux, je comprends très bien.",
+  "en": "Both, I completely understand.",
+  "emote": "coeur"
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, j'ai mis du temps",
+  "en": "It took me a while",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "à comprendre pourquoi j'avais autant tenu",
+  "en": "to figure out why I'd wanted so badly"
+ },
+ {
+  "who": "mat",
+  "fr": "à réunir tout le monde.",
+  "en": "to gather everyone."
+ },
+ {
+  "who": "mat",
+  "fr": "J'avais envie, pour une fois,",
+  "en": "I wanted, for once,"
+ },
+ {
+  "who": "mat",
+  "fr": "d'être sur la photo.",
+  "en": "to be in the photo."
+ },
+ {
+  "who": "lea",
+  "fr": "Quelle photo ?",
+  "en": "What photo?"
+ },
+ {
+  "who": "mat",
+  "fr": "Tu sais, dans les groupes de copains,",
+  "en": "You know, in friend groups,"
+ },
+ {
+  "who": "mat",
+  "fr": "il y en a toujours un qui fête son anniversaire.",
+  "en": "someone's always having a birthday."
+ },
+ {
+  "who": "mat",
+  "fr": "On éteint la lumière,",
+  "en": "We turn off the lights,"
+ },
+ {
+  "who": "mat",
+  "fr": "quelqu'un arrive avec le gâteau,",
+  "en": "someone walks in with the cake,"
+ },
+ {
+  "who": "mat",
+  "fr": "tout le monde chante faux.",
+  "en": "everyone sings off-key."
+ },
+ {
+  "who": "lea",
+  "fr": "Et on prend la photo juste au moment",
+  "en": "And we snap the photo right as"
+ },
+ {
+  "who": "lea",
+  "fr": "où la personne gonfle les joues pour souffler.",
+  "en": "the person puffs their cheeks to blow."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Ben, depuis des années, dans notre bande,",
+  "en": "Yes. Well, for years, in our group,"
+ },
+ {
+  "who": "mat",
+  "fr": "c'est moi qui vais chercher le gâteau en cuisine.",
+  "en": "I'm the one who fetches the cake."
+ },
+ {
+  "who": "mat",
+  "fr": "Et ce soir-là, j'avais envie qu'on me l'apporte.",
+  "en": "And that night, I wanted it brought to me."
+ },
+ {
+  "who": "lea",
+  "fr": "T'avais acheté un gâteau ?",
+  "en": "Had you bought a cake?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Je l'ai laissé dans le frigo.",
+  "en": "Yes. I left it in the fridge."
+ },
+ {
+  "who": "mat",
+  "fr": "Le copain qui était là,",
+  "en": "The friend who was there,"
+ },
+ {
+  "who": "mat",
+  "fr": "je lui ai même pas dit",
+  "en": "I didn't even tell him"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'il y en avait un.",
+  "en": "there was one."
+ },
+ {
+  "who": "lea",
+  "fr": "Oh, Mathieu…",
+  "en": "Oh, Mathieu…",
+  "emote": "triste"
+ },
+ {
+  "who": "lea",
+  "fr": "T'aurais aimé qu'il y pense tout seul ?",
+  "en": "You wish he'd thought of it himself?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, voilà. Et je sais que c'est un peu bête.",
+  "en": "Yes, exactly. And I know it's silly."
+ },
+ {
+  "who": "lea",
+  "fr": "Bah non.",
+  "en": "Not at all."
+ },
+ {
+  "who": "lea",
+  "fr": "Si je dois te dire « Est-ce",
+  "en": "If I have to tell you, \"Can you"
+ },
+ {
+  "who": "lea",
+  "fr": "que tu peux me faire une surprise jeudi",
+  "en": "throw me a surprise Thursday"
+ },
+ {
+  "who": "lea",
+  "fr": "à vingt heures ? »,",
+  "en": "at eight p.m.?\",",
+  "illus": "rendezvous",
+  "label": "une surprise"
+ },
+ {
+  "who": "lea",
+  "fr": "ça perd un peu de son charme.",
+  "en": "it loses a bit of its charm."
+ },
+ {
+  "who": "mat",
+  "fr": "Merci ! Parce qu'on me dit souvent",
+  "en": "Thank you! Because people often tell me,",
+  "emote": "coeur"
+ },
+ {
+  "who": "mat",
+  "fr": "« T'as qu'à demander ce qui te ferait plaisir. »",
+  "en": "\"Just ask for what would make you happy.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Des fois, ce qui me ferait plaisir,",
+  "en": "Sometimes, what would make me happy"
+ },
+ {
+  "who": "mat",
+  "fr": "c'est justement de pas avoir à le demander.",
+  "en": "is precisely not having to ask."
+ },
+ {
+  "who": "lea",
+  "fr": "Là-dessus, j'ai changé d'avis depuis",
+  "en": "On that, I changed my mind after"
+ },
+ {
+  "who": "lea",
+  "fr": "que j'ai [surpris une conversation] entre ma mère",
+  "en": "overhearing a chat between my mom"
+ },
+ {
+  "who": "lea",
+  "fr": "et ma grand-mère.",
+  "en": "and my grandma."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu écoutais aux portes ?",
+  "en": "Were you eavesdropping?"
+ },
+ {
+  "who": "lea",
+  "fr": "J'épluchais des carottes.",
+  "en": "I was peeling carrots."
+ },
+ {
+  "who": "lea",
+  "fr": "Elles parlaient de moi à un mètre de moi,",
+  "en": "They talked about me a meter away,"
+ },
+ {
+  "who": "lea",
+  "fr": "elles ont dû penser qu'une carotte,",
+  "en": "they must have thought a carrot"
+ },
+ {
+  "who": "lea",
+  "fr": "ça faisait beaucoup de bruit.",
+  "en": "made a lot of noise."
+ },
+ {
+  "who": "mat",
+  "fr": "Et alors ?",
+  "en": "And?"
+ },
+ {
+  "who": "lea",
+  "fr": "Ma grand-mère disait qu'elle aurait bien aimé",
+  "en": "My grandma said she would have loved"
+ },
+ {
+  "who": "lea",
+  "fr": "que je lui envoie encore des cartes postales.",
+  "en": "for me to still send her postcards."
+ },
+ {
+  "who": "lea",
+  "fr": "Ma mère lui a demandé",
+  "en": "My mom asked her"
+ },
+ {
+  "who": "lea",
+  "fr": "pourquoi elle me le disait pas.",
+  "en": "why she didn't just tell me."
+ },
+ {
+  "who": "mat",
+  "fr": "Et elle a dit",
+  "en": "And she said,"
+ },
+ {
+  "who": "mat",
+  "fr": "« Elle devrait y penser toute seule. »",
+  "en": "\"She should think of it herself.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Presque. Elle a dit « Si je lui dis, après,",
+  "en": "Almost. She said, \"If I tell her, then"
+ },
+ {
+  "who": "lea",
+  "fr": "elle va se sentir obligée",
+  "en": "she'll feel obligated"
+ },
+ {
+  "who": "lea",
+  "fr": "de le faire à chaque fois. »",
+  "en": "to do it every time.\""
+ },
+ {
+  "who": "mat",
+  "fr": "C'est vrai que t'en serais capable.",
+  "en": "You really would be capable of that."
+ },
+ {
+  "who": "lea",
+  "fr": "Sauf que moi,",
+  "en": "Except I"
+ },
+ {
+  "who": "lea",
+  "fr": "j'avais arrêté",
+  "en": "had stopped"
+ },
+ {
+  "who": "lea",
+  "fr": "parce que je les voyais jamais chez elle.",
+  "en": "because I never saw them at her place."
+ },
+ {
+  "who": "lea",
+  "fr": "Sur son frigo, il y avait les dessins",
+  "en": "On her fridge, there were drawings"
+ },
+ {
+  "who": "lea",
+  "fr": "de mes cousins et le numéro de la pharmacie.",
+  "en": "by my cousins and the pharmacy's number."
+ },
+ {
+  "who": "lea",
+  "fr": "Aucune carte.",
+  "en": "Not a single postcard."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle en faisait quoi ?",
+  "en": "What did she do with them?",
+  "emote": "question"
+ },
+ {
+  "who": "lea",
+  "fr": "Elle les gardait dans le tiroir",
+  "en": "She kept them in the drawer"
+ },
+ {
+  "who": "lea",
+  "fr": "de sa table de nuit.",
+  "en": "of her nightstand."
+ },
+ {
+  "who": "lea",
+  "fr": "Elle m'a montré la pile.",
+  "en": "She showed me the stack."
+ },
+ {
+  "who": "lea",
+  "fr": "Il y en avait une que je lui avais envoyée",
+  "en": "There was one I had sent her"
+ },
+ {
+  "who": "lea",
+  "fr": "de classe de mer à neuf ans.",
+  "en": "from seaside school trip at age nine."
+ }
+]
