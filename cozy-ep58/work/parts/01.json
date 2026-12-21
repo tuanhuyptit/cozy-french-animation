@@ -1,0 +1,310 @@
+[
+  {
+    "who": "lea",
+    "fr": "Mathieu, est-ce que tu as déjà eu envie",
+    "en": "Mathieu, have you ever felt like"
+  },
+  {
+    "who": "lea",
+    "fr": "de changer de vie sans forcément changer de vie ?",
+    "en": "changing your life without really changing it?"
+  },
+  {
+    "who": "mat",
+    "fr": "Hmm… Attends, laisse-moi réfléchir à ta question,",
+    "en": "Hmm… Wait, let me think about your question,",
+    "emote": "question"
+  },
+  {
+    "who": "mat",
+    "fr": "parce que là…",
+    "en": "because right now…"
+  },
+  {
+    "who": "lea",
+    "fr": "Tu vois ce que je veux dire ?",
+    "en": "Do you see what I mean?"
+  },
+  {
+    "who": "mat",
+    "fr": "Euh… Changer de travail ?",
+    "en": "Uh… Changing jobs?"
+  },
+  {
+    "who": "lea",
+    "fr": "Non.",
+    "en": "No."
+  },
+  {
+    "who": "mat",
+    "fr": "Déménager ?",
+    "en": "Moving house?"
+  },
+  {
+    "who": "lea",
+    "fr": "Non plus.",
+    "en": "Not that either."
+  },
+  {
+    "who": "mat",
+    "fr": "Bon, bah, [apparemment,]",
+    "en": "Well, apparently,"
+  },
+  {
+    "who": "mat",
+    "fr": "je ne vois pas du",
+    "en": "I have no idea"
+  },
+  {
+    "who": "mat",
+    "fr": "tout ce que tu veux dire.",
+    "en": "what you mean at all."
+  },
+  {
+    "who": "lea",
+    "fr": "Tu aimes bien ta vie, mais parfois tu te dis…",
+    "en": "You like your life, but sometimes you think…"
+  },
+  {
+    "who": "lea",
+    "fr": "J'aimerais être plus courageux,",
+    "en": "I wish I were braver,"
+  },
+  {
+    "who": "lea",
+    "fr": "plus à l'aise avec les gens, plus spontané…",
+    "en": "more at ease with people, more spontaneous…"
+  },
+  {
+    "who": "mat",
+    "fr": "Ah oui. Oui, ça, je connais.",
+    "en": "Ah yes. Yes, I know that feeling."
+  },
+  {
+    "who": "lea",
+    "fr": "Et alors ?",
+    "en": "And then?"
+  },
+  {
+    "who": "mat",
+    "fr": "Bah, généralement, je me rendors.",
+    "en": "Well, usually, I go back to sleep."
+  },
+  {
+    "who": "lea",
+    "fr": "Mathieu !",
+    "en": "Mathieu!",
+    "emote": "rire",
+    "react": "rire"
+  },
+  {
+    "who": "mat",
+    "fr": "Non, mais sérieusement…",
+    "en": "No, seriously though…"
+  },
+  {
+    "who": "mat",
+    "fr": "Tu sais ce qui me fait un peu peur,",
+    "en": "You know what scares me a bit"
+  },
+  {
+    "who": "mat",
+    "fr": "moi, quand j'imagine ça ?",
+    "en": "when I imagine that?"
+  },
+  {
+    "who": "lea",
+    "fr": "Quoi ?",
+    "en": "What?"
+  },
+  {
+    "who": "mat",
+    "fr": "Que les gens autour de moi trouvent ça bizarre.",
+    "en": "That people around me will find it weird."
+  },
+  {
+    "who": "lea",
+    "fr": "Même moi ?",
+    "en": "Even me?"
+  },
+  {
+    "who": "mat",
+    "fr": "Oh, toi,",
+    "en": "Oh, you,"
+  },
+  {
+    "who": "mat",
+    "fr": "tu serais la première à faire une remarque.",
+    "en": "you'd be the first to make a comment."
+  },
+  {
+    "who": "lea",
+    "fr": "Ah bon ? Bon…",
+    "en": "Really? Well…",
+    "emote": "surpris"
+  },
+  {
+    "who": "lea",
+    "fr": "Alors là, je veux un exemple.",
+    "en": "Then I want an example."
+  },
+  {
+    "who": "mat",
+    "fr": "Tu vas l'avoir.",
+    "en": "You'll get one."
+  },
+  {
+    "who": "mat",
+    "fr": "Il y a même une photo.",
+    "en": "There's even a photo."
+  },
+  {
+    "who": "lea",
+    "fr": "Bonjour tout le monde",
+    "en": "Hello everyone"
+  },
+  {
+    "who": "lea",
+    "fr": "et bienvenue sur The Cozy French,",
+    "en": "and welcome to The Cozy French,"
+  },
+  {
+    "who": "lea",
+    "fr": "ton petit coin tranquille",
+    "en": "your quiet little corner"
+  },
+  {
+    "who": "lea",
+    "fr": "pour apprendre le français vrai.",
+    "en": "to learn real French.",
+    "illus": "etudes",
+    "label": "le français vrai"
+  },
+  {
+    "who": "lea",
+    "fr": "Moi, c'est Léa.",
+    "en": "I'm Léa."
+  },
+  {
+    "who": "mat",
+    "fr": "Et moi, c'est Mathieu.",
+    "en": "And I'm Mathieu."
+  },
+  {
+    "who": "mat",
+    "fr": "Où que vous soyez, dans le train,",
+    "en": "Wherever you are, on the train,"
+  },
+  {
+    "who": "mat",
+    "fr": "dans votre cuisine ou encore sous la couette",
+    "en": "in your kitchen, or under the duvet"
+  },
+  {
+    "who": "mat",
+    "fr": "à vous demander si vous allez changer de vie…",
+    "en": "wondering if you're going to change your life…"
+  },
+  {
+    "who": "lea",
+    "fr": "Ou vous rendormir…",
+    "en": "Or go back to sleep…",
+    "emote": "rire"
+  },
+  {
+    "who": "mat",
+    "fr": "Restez un peu avec nous.",
+    "en": "Stay with us for a bit."
+  },
+  {
+    "who": "mat",
+    "fr": "On va parler de ce que ça veut dire,",
+    "en": "We're going to talk about what it means"
+  },
+  {
+    "who": "mat",
+    "fr": "se réinventer, et de la façon",
+    "en": "to reinvent yourself, and how"
+  },
+  {
+    "who": "mat",
+    "fr": "de le faire sans se mettre la pression.",
+    "en": "to do it without putting pressure on yourself."
+  },
+  {
+    "who": "lea",
+    "fr": "Cette conversation s'adresse aux niveaux B1",
+    "en": "This conversation is for level B1"
+  },
+  {
+    "who": "lea",
+    "fr": "et B2.",
+    "en": "and B2."
+  },
+  {
+    "who": "lea",
+    "fr": "À la fin de cet épisode,",
+    "en": "By the end of this episode,"
+  },
+  {
+    "who": "lea",
+    "fr": "vous saurez [nuancer] la façon",
+    "en": "you'll know how to nuance"
+  },
+  {
+    "who": "lea",
+    "fr": "dont vous vous décrivez en français…",
+    "en": "the way you describe yourself in French…"
+  },
+  {
+    "who": "mat",
+    "fr": "Et répondre à cette petite phrase",
+    "en": "And respond to that little phrase"
+  },
+  {
+    "who": "mat",
+    "fr": "qui peut vous couper toute envie de continuer.",
+    "en": "that can kill your urge to keep going."
+  },
+  {
+    "who": "mat",
+    "fr": "« Tiens, depuis quand tu fais ça, toi ? »",
+    "en": "“Hey, since when do you do that?”"
+  },
+  {
+    "who": "lea",
+    "fr": "Si quelques mots vous échappent,",
+    "en": "If you miss a few words,"
+  },
+  {
+    "who": "lea",
+    "fr": "ce n'est pas grave.",
+    "en": "that's totally fine."
+  },
+  {
+    "who": "lea",
+    "fr": "Pour commencer, essayez juste",
+    "en": "To start, just try"
+  },
+  {
+    "who": "lea",
+    "fr": "de finir cette phrase.",
+    "en": "to finish this sentence."
+  },
+  {
+    "who": "lea",
+    "fr": "« Moi, je ne suis pas du genre à… »",
+    "en": "“Me, I'm not the type to…”"
+  },
+  {
+    "who": "mat",
+    "fr": "Oh, j'en ai plein.",
+    "en": "Oh, I have tons.",
+    "emote": "rire"
+  },
+  {
+    "who": "lea",
+    "fr": "Une seule, Mathieu.",
+    "en": "Just one, Mathieu."
+  }
+]

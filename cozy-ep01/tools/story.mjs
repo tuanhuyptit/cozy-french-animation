@@ -118,6 +118,9 @@ export const KICON = {
   bus: `<rect x="-36" y="-24" width="72" height="44" rx="8" fill="#6f8e6b"/><rect x="-30" y="-18" width="16" height="14" rx="2" fill="#cfe2ea"/><rect x="-10" y="-18" width="16" height="14" rx="2" fill="#cfe2ea"/><rect x="10" y="-18" width="20" height="14" rx="2" fill="#cfe2ea"/><circle cx="-20" cy="22" r="7" fill="#3a2e28"/><circle cx="20" cy="22" r="7" fill="#3a2e28"/><path d="M-36 4 H36" stroke="#f3c96b" stroke-width="4"/>`,
   verre: `<path d="M-20 -30 H20 L16 30 H-16Z" fill="#e6f1f4"/><path d="M-18 -6 H18 L16 30 H-16Z" fill="#8fb3c9"/><path d="M-12 -24 L-10 20" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/>`,
   frigo: `<rect x="-24" y="-36" width="48" height="72" rx="6" fill="#dfe9ee"/><path d="M-24 -8 H24" stroke="#3a2e28" stroke-width="3"/><rect x="12" y="-28" width="5" height="12" rx="2" fill="#8a8f94"/><rect x="12" y="0" width="5" height="16" rx="2" fill="#8a8f94"/><circle cx="-8" cy="18" r="5" fill="#f3c96b"/><rect x="-14" y="-26" width="12" height="9" fill="#e8907e"/>`,
+  // 2026-12-21, ep58 (réinvention kit)
+  poire: `<path d="M0 -24 C-10 -24 -12 -10 -18 0 C-26 14 -22 32 0 32 C22 32 26 14 18 0 C12 -10 10 -24 0 -24Z" fill="#c9d66b"/><path d="M0 -24 C2 -32 6 -36 10 -38" stroke="#6b4a36" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4 -28 C14 -36 22 -30 22 -26 C14 -22 8 -24 4 -28Z" fill="#6f8e6b"/>`,
+  fer: `<path d="M-32 16 H32 L26 24 H-32Z" fill="#a8a8b0"/><path d="M-30 16 C-26 -4 -8 -10 26 -10 L32 16Z" fill="#5b7398"/><path d="M-18 -10 V-22 H16 L22 -10" stroke="#3a2e28" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M-8 30 c-4 -4 4 -6 0 -10 M6 30 c-4 -4 4 -6 0 -10" stroke="#c9b48e" stroke-width="2.5" fill="none"/>`,
   buche: `<rect x="-34" y="-11" width="60" height="24" rx="11" fill="#9a6a44"/><ellipse cx="26" cy="1" rx="8" ry="12" fill="#e2c79a"/><circle cx="26" cy="1" r="4" fill="none" stroke="#9a6a44" stroke-width="2"/><path d="M-24 -3 H10 M-18 6 H4" stroke="#7a5034" stroke-width="2"/>`,
   graine: `<ellipse cx="0" cy="8" rx="15" ry="21" transform="rotate(20)" fill="#c9a06a"/><path d="M-5 -10 C3 2 3 14 -3 26" stroke="#9a7444" stroke-width="2" fill="none"/><path d="M2 -14 C8 -28 22 -30 28 -24 C20 -16 10 -14 2 -14Z" fill="#8fae8b"/>`,
   agenda: `<rect x="-28" y="-30" width="56" height="64" rx="5" fill="#b8552a"/><rect x="-22" y="-24" width="46" height="52" rx="2" fill="#fffaf0"/><path d="M-14 -12 H16 M-14 0 H16 M-14 12 H6" stroke="#c9b48e" stroke-width="3"/><path d="M-34 -18 H-24 M-34 -2 H-24 M-34 14 H-24" stroke="#3a2e28" stroke-width="4"/>`,
@@ -302,7 +305,7 @@ const FR = [[2.4, 51.05], [4.2, 50.1], [5.8, 49.5], [8.2, 49.0], [7.6, 47.6], [6
 export const CITIES = {
   Paris: [2.35, 48.86], Lyon: [4.84, 45.76], Marseille: [5.37, 43.3], Bordeaux: [-0.58, 44.84], Lille: [3.06, 50.63], Strasbourg: [7.75, 48.58], Nantes: [-1.55, 47.22],
   Nice: [7.27, 43.7], Toulouse: [1.44, 43.6], Rennes: [-1.68, 48.11], Brest: [-4.49, 48.39], Montpellier: [3.88, 43.61], Grenoble: [5.72, 45.19], Annecy: [6.13, 45.9],
-  Avignon: [4.8, 43.95], Arles: [4.63, 43.68], Caen: [-0.37, 49.18], Biarritz: [-1.56, 43.48], 'Mont-Saint-Michel': [-1.51, 48.64], Tours: [0.69, 47.39], Dijon: [5.04, 47.32], Reims: [4.03, 49.26],
+  Avignon: [4.8, 43.95], Arles: [4.63, 43.68], Caen: [-0.37, 49.18], Rouen: [1.10, 49.44], Biarritz: [-1.56, 43.48], 'Mont-Saint-Michel': [-1.51, 48.64], Tours: [0.69, 47.39], Dijon: [5.04, 47.32], Reims: [4.03, 49.26],
   Chamonix: [6.87, 45.92], 'La Rochelle': [-1.15, 46.16], Ajaccio: [8.74, 41.93], Bastia: [9.45, 42.7], Provence: [5.45, 43.75], Bretagne: [-2.8, 48.2], Normandie: [0.0, 49.2], Alsace: [7.4, 48.3],
 };
 const FR_PATH = 'M' + FR.map(([a, b]) => `${MX(a).toFixed(0)} ${MY(b).toFixed(0)}`).join(' L') + 'Z';
@@ -564,7 +567,8 @@ export const BEATS = ['face', 'hold', 'drop', 'bob', 'work', 'walk', 'droop', 'b
   'yet', 'brain', 'petitpas', 'toise', 'iceberg', 'lesson', 'zone', 'reframe', 'jar', 'spiral', 'shrink', 'load',
   'pathway', 'autopilot', 'inflate', 'boxed', 'keys', 'form', 'easel', 'slots', 'yearbar', 'excuse', 'later',
   'ripple', 'hops', 'profile', 'share',
-  'outfit', 'wardrobe', 'mirror', 'catch', 'bal', 'dig', 'fete'];
+  'outfit', 'wardrobe', 'mirror', 'catch', 'bal', 'dig', 'fete',
+  'peel', 'tryon', 'ticket'];
 
 
 // ctx: { chunks, ILLUS, OUT_LEA, OUT_MAT, lea, mat }
@@ -3638,6 +3642,72 @@ export function buildStories(list, ctx) {
             sfx.push({ t: ta, k: 'buzz' }, { t: ta + .6, k: 'ding' }); pv = ta + 1.1; }
           if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + .4)});`;
           out(); break; }
+        // ---------- réinvention kit (2026-12-21, ep58 — how to effortlessly reinvent yourself) ----------
+        // peel: a self-imposed label sticker stuck on a card; peelAt = corner curls & lifts to reveal a fresh handwritten line underneath;
+        // offAt = sticker peels further away + endText stamp
+        case 'peel': { usesCaveat = true;
+          const tp = b.peelAt ? +R2(wordT(k, b.peelAt, where)) : t + 1.4;
+          const toff = b.offAt ? +R2(wordT(k, b.offAt, where)) : null;
+          box(`<div class="st-rnp">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-rnpw">
+            <div class="st-rnpb"><small>${esc(b.underTag ?? 'En dessous')}</small><b id="${id}to">${esc(b.to ?? '')}</b>${b.icon ? `<span class="st-rnpi" id="${id}ic">${iconSVG(ILLUS, b.icon, 120)}</span>` : ''}</div>
+            <div class="st-rnps" id="${id}st"><span class="tag">${esc(b.tag ?? 'Étiquette')}</span><b>${esc(b.from ?? '')}</b><svg class="st-rnpc" id="${id}cr" viewBox="0 0 90 90" width="90" height="90"><path d="M90 0 L0 90 L90 90 Z" fill="#efe2c4" stroke="#3a2e28" stroke-width="3"/></svg></div>
+            ${b.endText ? `<div class="st-rnpe" id="${id}en">${esc(b.endText)}</div>` : ''}</div></div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); code += `tl.set('#${id}to,#${id}cr',{opacity:0},0);` + (b.endText ? `tl.set('#${id}en',{opacity:0},0);` : '');
+          if (b.icon) code += drawCode(`#${id}ic`, tp + .3, iconSVG(ILLUS, b.icon, 120), .6);
+          code += `tl.fromTo('#${id}cr',{opacity:0,scale:.2},{opacity:1,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},${R2(tp)});`
+            + `tl.to('#${id}st',{x:-90,y:28,rotation:-5,duration:.65,ease:'power2.out',immediateRender:false},${R2(tp + .1)});`
+            + `tl.fromTo('#${id}to',{opacity:0,y:14},{opacity:1,y:0,duration:.45,ease:'power2.out',immediateRender:false},${R2(tp + .25)});`;
+          sfx.push({ t: tp, k: 'rustle' }, { t: tp + .3, k: 'ding' });
+          let pv = tp + .8;
+          if (toff != null) {
+            code += `tl.to('#${id}st',{x:-340,y:90,rotation:-14,opacity:.18,duration:.7,ease:'power2.inOut',immediateRender:false},${R2(toff)});`;
+            sfx.push({ t: toff, k: 'whoosh' }); pv = toff + .6;
+          }
+          if (b.endText) { const te = b.endAt ? +R2(wordT(k, b.endAt, where)) : pv + .15;
+            code += `tl.fromTo('#${id}en',{opacity:0,scale:1.6,rotation:-4},{opacity:1,scale:1,rotation:-3,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(te)});`;
+            sfx.push({ t: te, k: 'stamp' }); }
+          out(); break; }
+        // tryon: trying something twice — Frame 1 ("1re fois", awkward/wobbly) → arrow draws → Frame 2 ("2e fois", steady ✓) + optional endText
+        case 'tryon': { usesCaveat = true;
+          const f1 = b.first || {}, f2 = b.second || {};
+          const t2 = b.secondAt ? +R2(wordT(k, b.secondAt, where)) : (f2.c !== undefined || f2.w !== undefined ? tAt(f2, t + 1.8) : t + 1.8);
+          box(`<div class="st-rnt">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-rntw">
+            <div class="st-rntc a" id="${id}a"><span class="tag">${esc(f1.label ?? '1re fois')}</span><div class="ic" id="${id}i1">${f1.icon ? iconSVG(ILLUS, f1.icon, 160) : ''}</div><b>${esc(f1.text ?? '')}</b>${f1.note ? `<em>${esc(f1.note)}</em>` : ''}</div>
+            <svg class="st-rnta" viewBox="0 0 180 80" width="180" height="80"><path id="${id}ar" d="M12 44 Q90 12 162 42 M146 28 L164 42 L144 54" fill="none" stroke="#b8552a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg>
+            <div class="st-rntc b" id="${id}b"><span class="tag g">${esc(f2.label ?? '2e fois')}</span><u id="${id}ck">✓</u><div class="ic" id="${id}i2">${f2.icon ? iconSVG(ILLUS, f2.icon, 160) : ''}</div><b>${esc(f2.text ?? '')}</b>${f2.note ? `<em>${esc(f2.note)}</em>` : ''}</div>
+            </div>${b.endText ? `<div class="st-rnte" id="${id}en">${esc(b.endText)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); code += `tl.set('#${id}b,#${id}ck',{opacity:0},0);` + (b.endText ? `tl.set('#${id}en',{opacity:0},0);` : '');
+          if (f1.icon) code += drawCode(`#${id}i1`, t + .15, iconSVG(ILLUS, f1.icon, 160), .65);
+          code += `tl.fromTo('#${id}a',{rotation:-2},{rotation:3,duration:.14,yoyo:true,repeat:5,ease:'sine.inOut',immediateRender:false},${R2(t + .35)});`;
+          code += `tl.to('#${id}ar',{strokeDashoffset:0,duration:.5,ease:'power2.out',immediateRender:false},${R2(t2 - .35)});`
+            + `tl.fromTo('#${id}b',{opacity:0,scale:.75,y:24},{opacity:1,scale:1,y:0,duration:.45,ease:'back.out(2)',immediateRender:false},${R2(t2)});`
+            + `tl.fromTo('#${id}ck',{opacity:0,scale:2},{opacity:1,scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},${R2(t2 + .35)});`;
+          if (f2.icon) code += drawCode(`#${id}i2`, t2 + .15, iconSVG(ILLUS, f2.icon, 160), .65);
+          sfx.push({ t: t2 - .35, k: 'scribble' }, { t: t2, k: 'pop' }, { t: t2 + .35, k: 'ding' });
+          if (b.endText) { const te = b.endAt ? +R2(wordT(k, b.endAt, where)) : t2 + .9;
+            code += `tl.fromTo('#${id}en',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(te)});`;
+            sfx.push({ t: te, k: 'stamp' }); }
+          out(); break; }
+        // ticket: vintage French train ticket (from → to, when); starts with hesitant sticky note `wait`,
+        // goAt = hesitant note flies off & `stamp` slams down; seatAt = seat/note line appears
+        case 'ticket': { usesCaveat = true;
+          const tg = b.goAt ? +R2(wordT(k, b.goAt, where)) : t + 1.5;
+          const ts = b.seatAt ? +R2(wordT(k, b.seatAt, where)) : tg + 1.0;
+          box(`<div class="st-rnk">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="st-rnkw">
+            <div class="st-rnkt"><div class="st-rnkh"><span id="${id}ic">${iconSVG(ILLUS, b.icon ?? 'k:train', 88)}</span><b>${esc(b.when ?? 'Demain')}</b></div>
+              <div class="st-rnkr"><strong>${esc(b.from ?? 'Paris')}</strong><i>➜</i><strong>${esc(b.to ?? 'Rouen')}</strong></div>
+              <div class="st-rnks" id="${id}se">${esc(b.seat ?? '')}</div></div>
+            ${b.wait ? `<div class="st-rnkn" id="${id}wt">${esc(b.wait)}</div>` : ''}
+            <div class="st-rnkst" id="${id}st">${esc(b.stamp ?? 'JE VIENS !')}</div></div>
+            ${b.note ? `<div class="st-talb" id="${id}nt">${esc(b.note)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 420);
+          popIn(); code += `tl.set('#${id}st,#${id}se',{opacity:0},0);` + (b.note ? `tl.set('#${id}nt',{opacity:0},0);` : '');
+          code += drawCode(`#${id}ic`, t + .1, iconSVG(ILLUS, b.icon ?? 'k:train', 88), .55);
+          if (b.wait) code += `tl.to('#${id}wt',{x:180,y:-120,rotation:22,opacity:0,duration:.5,ease:'power2.in',immediateRender:false},${R2(tg - .1)});`;
+          code += `tl.fromTo('#${id}st',{opacity:0,scale:2.2,rotation:-12},{opacity:1,scale:1,rotation:-6,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tg)});`;
+          sfx.push({ t: tg, k: 'stamp' });
+          if (b.seat) { code += `tl.fromTo('#${id}se',{opacity:0,y:12},{opacity:1,y:0,duration:.4,ease:'power2.out',immediateRender:false},${R2(ts)});`; sfx.push({ t: ts, k: 'ding' }); }
+          if (b.note) { code += `tl.fromTo('#${id}nt',{opacity:0,y:14},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.noteAt ? wordT(k, b.noteAt, where) : ts + .45)});`; }
+          out(); break; }
         // ---------- argent kit (2026-12-05, ep38 — save money or enjoy now) ----------
         // bank: a banking app on a phone — big balance on top; steps (1–5) = rows slide into the list (icon, text, +/− amount or a mark);
         // each amount makes the balance count to its new value (green flash for money in, red for money out) + coin / tap
@@ -4924,7 +4994,42 @@ export function buildStories(list, ctx) {
     .st-pnx,.st-pnv{position:absolute;top:20px;margin-left:148px;width:72px;height:72px;transform:translateX(-50%);border-radius:50%;border:4px solid #3a2e28;color:#fffaf0;font:900 44px/64px Nunito;text-align:center}
     .st-pnx{background:#c8553d} .st-pnv{background:#5f8a4a}
     .st-pns{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px}
-    .st-pns b{font:700 52px Caveat;color:#2f4d7a;white-space:nowrap}`
+    .st-pns b{font:700 52px Caveat;color:#2f4d7a;white-space:nowrap}
+    /* réinvention kit (ep58) */
+    .st-rnp,.st-rnt,.st-rnk{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px}
+    .st-rnp h3,.st-rnt h3,.st-rnk h3{margin:0 0 6px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
+    .st-rnpw{position:relative;width:1060px;height:420px;display:flex;align-items:center;justify-content:center}
+    .st-rnpb{position:relative;width:820px;min-height:260px;padding:34px 44px;box-sizing:border-box;background:#e6f0dc;border:5px solid #5f8a4a;border-radius:18px;box-shadow:8px 10px 0 rgba(58,46,40,.14);display:flex;flex-direction:column;justify-content:center;gap:10px}
+    .st-rnpb small{font:800 24px Nunito;letter-spacing:.08em;text-transform:uppercase;color:#4f7a4b}
+    .st-rnpb b{font:700 58px/1.15 Caveat;color:#2f5a2b}
+    .st-rnpi{position:absolute;right:28px;top:50%;transform:translateY(-50%)}
+    .st-rnps{position:absolute;left:120px;top:80px;width:820px;min-height:260px;padding:34px 44px;box-sizing:border-box;background:#f6e3a6;border:5px solid #3a2e28;border-radius:12px;box-shadow:10px 12px 0 rgba(58,46,40,.18);display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+    .st-rnps .tag{align-self:flex-start;padding:4px 16px;background:#c8553d;color:#fffaf0;border-radius:20px;font:800 22px Nunito;letter-spacing:.08em;text-transform:uppercase}
+    .st-rnps b{font:800 44px/1.2 Nunito;color:#3a2e28}
+    .st-rnpc{position:absolute;right:0;bottom:0;pointer-events:none}
+    .st-rnpe{position:absolute;right:30px;bottom:-12px;padding:10px 26px;background:#fffaf0;border:6px solid #5f8a4a;border-radius:14px;font:900 38px Nunito;color:#3f6a36;white-space:nowrap;box-shadow:6px 8px 0 rgba(58,46,40,.14)}
+    .st-rntw{display:flex;align-items:center;gap:24px}
+    .st-rntc{position:relative;width:460px;min-height:360px;padding:28px 32px;box-sizing:border-box;background:#fffaf0;border:5px solid #3a2e28;border-radius:18px;box-shadow:8px 10px 0 rgba(58,46,40,.15);display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+    .st-rntc.b{background:#eef6e8;border-color:#5f8a4a}
+    .st-rntc .tag{padding:5px 18px;border-radius:20px;background:#f3c96b;border:3px solid #3a2e28;font:900 26px Nunito;color:#3a2e28}
+    .st-rntc .tag.g{background:#8fae8b;color:#fffaf0;border-color:#3a2e28}
+    .st-rntc u{position:absolute;right:-20px;top:-20px;width:62px;height:62px;border-radius:50%;background:#5f8a4a;border:4px solid #3a2e28;color:#fffaf0;font:900 38px/54px Nunito;text-decoration:none}
+    .st-rntc .ic{height:130px;display:flex;align-items:center;justify-content:center}
+    .st-rntc b{font:800 34px/1.22 Nunito;color:#3a2e28}
+    .st-rntc em{font:700 42px/1.1 Caveat;font-style:normal;color:#5b7398}
+    .st-rntc.b em{color:#3f6a36}
+    .st-rnta{flex:0 0 180px}
+    .st-rnte{margin-top:6px;padding:10px 28px;background:#f6e3a6;border:4px solid #3a2e28;border-radius:14px;font:900 36px Nunito;color:#3a2e28}
+    .st-rnkw{position:relative;width:960px;height:360px;display:flex;align-items:center;justify-content:center}
+    .st-rnkt{width:880px;padding:28px 44px;box-sizing:border-box;background:#fbf4e2;border:5px solid #3a2e28;border-radius:20px;box-shadow:10px 12px 0 rgba(58,46,40,.16);display:flex;flex-direction:column;gap:18px;background-image:repeating-linear-gradient(90deg,transparent 0 28px,rgba(184,85,42,.08) 28px 30px)}
+    .st-rnkh{display:flex;align-items:center;justify-content:space-between;border-bottom:3px dashed #b89f78;padding-bottom:12px}
+    .st-rnkh b{font:800 32px Nunito;color:#b8552a;letter-spacing:.06em;text-transform:uppercase}
+    .st-rnkr{display:flex;align-items:center;justify-content:center;gap:28px}
+    .st-rnkr strong{font:900 54px "Playfair Display";color:#3a2e28}
+    .st-rnkr i{font-style:normal;font:900 46px Nunito;color:#b8552a}
+    .st-rnks{text-align:center;font:700 46px Caveat;color:#2f4d7a}
+    .st-rnkn{position:absolute;right:20px;top:-18px;padding:16px 26px;background:#f6e3a6;border:4px solid #3a2e28;border-radius:8px;transform:rotate(6deg);font:700 42px Caveat;color:#3a2e28;box-shadow:6px 8px 0 rgba(58,46,40,.16)}
+    .st-rnkst{position:absolute;right:-10px;bottom:-24px;padding:10px 26px;border:6px solid #5f8a4a;border-radius:14px;background:rgba(230,240,220,.96);font:900 44px Nunito;color:#3f6a36;white-space:nowrap;box-shadow:6px 8px 0 rgba(58,46,40,.14)}`
   return { html, css, js, sfx, wins };
 }
 function faceCode(C, face, t) {

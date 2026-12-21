@@ -1,0 +1,344 @@
+[
+  {
+    "who": "mat",
+    "fr": "Elle a dit quoi ?",
+    "en": "What did she say?"
+  },
+  {
+    "who": "lea",
+    "fr": "« Côté fenêtre ou côté couloir ? »",
+    "en": "“Window or aisle?”"
+  },
+  {
+    "who": "mat",
+    "fr": "C'est tout ?",
+    "en": "That's it?",
+    "emote": "surpris"
+  },
+  {
+    "who": "lea",
+    "fr": "C'est tout. Et le lendemain, dans le train,",
+    "en": "That's it. And the next day, on the train,"
+  },
+  {
+    "who": "lea",
+    "fr": "elle m'a dit",
+    "en": "she told me"
+  },
+  {
+    "who": "lea",
+    "fr": "qu'elle avait failli ne pas me proposer de venir.",
+    "en": "she had almost not invited me to come."
+  },
+  {
+    "who": "mat",
+    "fr": "Parce qu'elle savait que tu dirais non ?",
+    "en": "Because she knew you'd say no?"
+  },
+  {
+    "who": "lea",
+    "fr": "Oui. Enfin, elle croyait que ça m'agaçait",
+    "en": "Yes. Well, she thought it annoyed me"
+  },
+  {
+    "who": "lea",
+    "fr": "qu'on me prévienne la veille.",
+    "en": "to be asked the day before."
+  },
+  {
+    "who": "lea",
+    "fr": "Je lui ai demandé d'où elle sortait ça.",
+    "en": "I asked her where she got that from.",
+    "board": {
+      "mode": "compare",
+      "bg": "liege",
+      "title": "Les consignes données aux autres",
+      "left": {
+        "head": "Ce qu'elle croyait",
+        "sub": "répété 15 fois",
+        "items": [
+          {
+            "text": "« Ça m’agace la veille »",
+            "at": 1
+          },
+          {
+            "text": "« Elle va dire non »",
+            "at": 3
+          }
+        ]
+      },
+      "right": {
+        "head": "Ce que Léa voulait",
+        "sub": "en réalité",
+        "items": [
+          {
+            "text": "« Continue à me proposer »",
+            "at": 5
+          },
+          {
+            "text": "« Même si je refuse souvent »",
+            "at": 7
+          }
+        ]
+      }
+    }
+  },
+  {
+    "who": "mat",
+    "fr": "Et ?",
+    "en": "And?"
+  },
+  {
+    "who": "lea",
+    "fr": "« Léa, tu me l'as dit au moins quinze fois. »",
+    "en": "“Léa, you've told me at least fifteen times.”"
+  },
+  {
+    "who": "mat",
+    "fr": "On parle du regard des autres, mais là,",
+    "en": "We talk about how others see us, but here,"
+  },
+  {
+    "who": "mat",
+    "fr": "tu lui as donné des consignes assez claires.",
+    "en": "you gave her pretty clear instructions."
+  },
+  {
+    "who": "lea",
+    "fr": "Oui. J'aimerais bien qu'elle continue",
+    "en": "Yes. I'd like her to keep"
+  },
+  {
+    "who": "lea",
+    "fr": "à me proposer des trucs,",
+    "en": "inviting me to things,"
+  },
+  {
+    "who": "lea",
+    "fr": "même si je refuse souvent.",
+    "en": "even if I often say no.",
+    "boardEnd": true
+  },
+  {
+    "who": "mat",
+    "fr": "Tu as réussi",
+    "en": "You managed"
+  },
+  {
+    "who": "mat",
+    "fr": "à te coller une étiquette toute seule.",
+    "en": "to stick a label on yourself all alone."
+  },
+  {
+    "who": "mat",
+    "fr": "Maintenant, il faut prévenir les gens",
+    "en": "Now you have to let people know"
+  },
+  {
+    "who": "mat",
+    "fr": "que tu l'as décollée.",
+    "en": "that you peeled it off."
+  },
+  {
+    "who": "lea",
+    "fr": "Enfin, j'ai décollé un coin.",
+    "en": "Well, I peeled off a corner."
+  },
+  {
+    "who": "lea",
+    "fr": "J'avais quand même imprimé le plan de Rouen.",
+    "en": "I still printed out a map of Rouen."
+  },
+  {
+    "who": "mat",
+    "fr": "Tu as une imprimante ?",
+    "en": "You have a printer?"
+  },
+  {
+    "who": "lea",
+    "fr": "Non, je suis passée chez le monsieur",
+    "en": "No, I stopped by the guy"
+  },
+  {
+    "who": "lea",
+    "fr": "qui fait les photocopies.",
+    "en": "who does photocopies.",
+    "illus": "travail",
+    "label": "les photocopies"
+  },
+  {
+    "who": "mat",
+    "fr": "Le samedi soir ?",
+    "en": "On Saturday night?",
+    "emote": "surpris"
+  },
+  {
+    "who": "lea",
+    "fr": "Il ferme à dix-neuf heures.",
+    "en": "He closes at 7 p.m."
+  },
+  {
+    "who": "lea",
+    "fr": "Et toi, ta photo ?",
+    "en": "And you, your photo?"
+  },
+  {
+    "who": "mat",
+    "fr": "Attends, je la cherche… Voilà.",
+    "en": "Wait, I'm looking for it… Here."
+  },
+  {
+    "who": "mat",
+    "fr": "Tu vois quelque chose de particulier ?",
+    "en": "Notice anything special?"
+  },
+  {
+    "who": "lea",
+    "fr": "Oh, la belle chemise !",
+    "en": "Oh, what a nice shirt!"
+  },
+  {
+    "who": "lea",
+    "fr": "Tu allais où comme ça ?",
+    "en": "Where were you going like that?"
+  },
+  {
+    "who": "mat",
+    "fr": "Voilà.",
+    "en": "There you go."
+  },
+  {
+    "who": "lea",
+    "fr": "Quoi ?",
+    "en": "What?"
+  },
+  {
+    "who": "mat",
+    "fr": "Tu viens de le faire.",
+    "en": "You just did it."
+  },
+  {
+    "who": "lea",
+    "fr": "Oh… Ah oui. Mince.",
+    "en": "Oh… Ah yes. Oops.",
+    "emote": "gene"
+  },
+  {
+    "who": "mat",
+    "fr": "C'est exactement ce que m'a dit un copain",
+    "en": "That's exactly what a friend told me"
+  },
+  {
+    "who": "mat",
+    "fr": "quand je suis arrivé au café.",
+    "en": "when I got to the café."
+  },
+  {
+    "who": "mat",
+    "fr": "Enfin, lui, c'était : « Oh là là, monsieur !",
+    "en": "Well, he said: “Whoa, look at you, sir!"
+  },
+  {
+    "who": "mat",
+    "fr": "Tu [passes un entretien] ou quoi ? »",
+    "en": "Going to a job interview or what?”"
+  },
+  {
+    "who": "lea",
+    "fr": "Mais moi, je la trouve vraiment jolie.",
+    "en": "But I think it's really nice."
+  },
+  {
+    "who": "lea",
+    "fr": "Ce bleu, avec tes lunettes rondes,",
+    "en": "That blue, with your round glasses,"
+  },
+  {
+    "who": "lea",
+    "fr": "ça te va super bien.",
+    "en": "it suits you really well."
+  },
+  {
+    "who": "mat",
+    "fr": "Je sais que tu me fais un compliment.",
+    "en": "I know you're giving me a compliment."
+  },
+  {
+    "who": "mat",
+    "fr": "Seulement, tu m'as demandé où j'allais.",
+    "en": "Only, you asked me where I was going.",
+    "illus": "cafe",
+    "label": "au café"
+  },
+  {
+    "who": "mat",
+    "fr": "Comme s'il fallait",
+    "en": "As if I needed"
+  },
+  {
+    "who": "mat",
+    "fr": "que j'aie une bonne raison de la mettre.",
+    "en": "a good reason to wear it."
+  },
+  {
+    "who": "lea",
+    "fr": "Hmm… Tu as raison.",
+    "en": "Hmm… You're right."
+  },
+  {
+    "who": "lea",
+    "fr": "Et tu allais où ?",
+    "en": "And where were you going?"
+  },
+  {
+    "who": "mat",
+    "fr": "Léa !",
+    "en": "Léa!",
+    "emote": "rire"
+  },
+  {
+    "who": "lea",
+    "fr": "Non, je veux dire…",
+    "en": "No, I mean…"
+  },
+  {
+    "who": "lea",
+    "fr": "C'était juste",
+    "en": "Was it just"
+  },
+  {
+    "who": "lea",
+    "fr": "pour retrouver tes copains au café ?",
+    "en": "to meet your friends at the café?"
+  },
+  {
+    "who": "mat",
+    "fr": "Oui ! Je l'avais achetée le matin.",
+    "en": "Yes! I had bought it that morning."
+  },
+  {
+    "who": "mat",
+    "fr": "Je suis rentré, je l'ai mise,",
+    "en": "I got home, put it on,"
+  },
+  {
+    "who": "mat",
+    "fr": "je me suis regardé dans la glace et j'ai pensé :",
+    "en": "looked at myself in the mirror and thought:"
+  },
+  {
+    "who": "mat",
+    "fr": "« Tiens, je me plais bien comme ça. »",
+    "en": "“Hey, I like how I look like this.”"
+  },
+  {
+    "who": "lea",
+    "fr": "Et quand ton copain a fait sa blague ?",
+    "en": "And when your friend made his joke?"
+  },
+  {
+    "who": "mat",
+    "fr": "J'ai répondu : « Oui,",
+    "en": "I answered: “Yes,"
+  }
+]

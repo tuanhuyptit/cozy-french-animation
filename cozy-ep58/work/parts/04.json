@@ -1,0 +1,326 @@
+[
+  {
+    "who": "mat",
+    "fr": "je viens pour le poste de serveur.",
+    "en": "I'm here for the waiter job."
+  },
+  {
+    "who": "mat",
+    "fr": "Qu'est-ce que je vous sers ? »",
+    "en": "What can I get you?”"
+  },
+  {
+    "who": "mat",
+    "fr": "Tout le monde a rigolé.",
+    "en": "Everyone laughed.",
+    "emote": "rire"
+  },
+  {
+    "who": "mat",
+    "fr": "Moi aussi.",
+    "en": "Me too."
+  },
+  {
+    "who": "lea",
+    "fr": "Et ensuite ?",
+    "en": "And then?"
+  },
+  {
+    "who": "mat",
+    "fr": "Ensuite, on a parlé d'autre chose.",
+    "en": "Then we talked about other things."
+  },
+  {
+    "who": "mat",
+    "fr": "Mais la semaine d'après, pour aller les voir,",
+    "en": "But the next week, to go see them,"
+  },
+  {
+    "who": "mat",
+    "fr": "j'ai mis mon vieux pull gris.",
+    "en": "I wore my old grey sweater."
+  },
+  {
+    "who": "lea",
+    "fr": "Celui qui a un petit trou ici ?",
+    "en": "The one with a little hole here?"
+  },
+  {
+    "who": "mat",
+    "fr": "Maintenant, il en a deux.",
+    "en": "Now it has two."
+  },
+  {
+    "who": "lea",
+    "fr": "Attends… Il s'est vraiment moqué",
+    "en": "Wait… Did your friend really",
+    "emote": "question"
+  },
+  {
+    "who": "lea",
+    "fr": "de toi, ton copain ?",
+    "en": "make fun of you?"
+  },
+  {
+    "who": "mat",
+    "fr": "Non, enfin… Un peu. Mais gentiment.",
+    "en": "No, well… A little. Kindly though."
+  },
+  {
+    "who": "mat",
+    "fr": "Si ça avait été lui,",
+    "en": "If it had been him,"
+  },
+  {
+    "who": "mat",
+    "fr": "j'aurais probablement fait la même blague.",
+    "en": "I'd probably have made the same joke."
+  },
+  {
+    "who": "lea",
+    "fr": "Alors, qu'est-ce qui t'a dérangé ?",
+    "en": "So what bothered you?"
+  },
+  {
+    "who": "mat",
+    "fr": "Hmm… Je crois que j'aurais préféré",
+    "en": "Hmm… I think I'd have preferred",
+    "board": {
+      "mode": "innervoice",
+      "bg": "craie",
+      "voice": "Si personne ne remarque, personne ne verra si j’échoue.",
+      "replies": [
+        {
+          "text": "Essayer ≠ contrat à vie",
+          "at": 3
+        },
+        {
+          "text": "On peut tester sans pression",
+          "at": 5
+        }
+      ],
+      "end": "Se donner le droit"
+    }
+  },
+  {
+    "who": "mat",
+    "fr": "qu'il ne remarque rien.",
+    "en": "him not to notice anything."
+  },
+  {
+    "who": "lea",
+    "fr": "Pourquoi ?",
+    "en": "Why?"
+  },
+  {
+    "who": "mat",
+    "fr": "Parce que si personne ne remarque",
+    "en": "Because if nobody notices"
+  },
+  {
+    "who": "mat",
+    "fr": "que j'essaie de changer,",
+    "en": "that I'm trying to change,"
+  },
+  {
+    "who": "mat",
+    "fr": "personne ne remarquera",
+    "en": "nobody will notice"
+  },
+  {
+    "who": "mat",
+    "fr": "non plus si je n'y arrive pas.",
+    "en": "if I don't keep it up either.",
+    "boardEnd": true
+  },
+  {
+    "who": "lea",
+    "fr": "Mais… Ne pas y arriver,",
+    "en": "But… Not keeping it up,"
+  },
+  {
+    "who": "lea",
+    "fr": "ça veut dire quoi, pour une chemise ?",
+    "en": "what does that mean for a shirt?"
+  },
+  {
+    "who": "mat",
+    "fr": "Oui, dit comme ça, c'est ridicule.",
+    "en": "Yes, put like that, it's ridiculous.",
+    "emote": "gene"
+  },
+  {
+    "who": "lea",
+    "fr": "Non, je te demande vraiment.",
+    "en": "No, I'm really asking."
+  },
+  {
+    "who": "mat",
+    "fr": "Bah… J'avais envie",
+    "en": "Well… I wanted"
+  },
+  {
+    "who": "mat",
+    "fr": "de prendre un peu plus soin de moi.",
+    "en": "to take a bit more care of myself.",
+    "illus": "sante",
+    "label": "prendre soin de soi"
+  },
+  {
+    "who": "mat",
+    "fr": "Et j'imaginais déjà le jour où j'allais arriver",
+    "en": "And I already pictured the day I'd show up"
+  },
+  {
+    "who": "mat",
+    "fr": "avec mon pull et où quelqu'un allait dire :",
+    "en": "in my sweater and someone would say:"
+  },
+  {
+    "who": "mat",
+    "fr": "« Bah alors, c'est déjà fini ? »",
+    "en": "“Well then, is it already over?”"
+  },
+  {
+    "who": "lea",
+    "fr": "Ah, comme si en mettant ta chemise une fois,",
+    "en": "Ah, as if wearing your shirt once"
+  },
+  {
+    "who": "lea",
+    "fr": "tu avais annoncé à tout le monde que [désormais…]",
+    "en": "announced to everyone that from now on…"
+  },
+  {
+    "who": "mat",
+    "fr": "J'allais repasser mes vêtements jusqu'à ma mort.",
+    "en": "I'd iron my clothes until the day I die."
+  },
+  {
+    "who": "lea",
+    "fr": "Et tu sais repasser ?",
+    "en": "And do you know how to iron?",
+    "emote": "question"
+  },
+  {
+    "who": "mat",
+    "fr": "Je sais repasser la partie qui dépasse du pull.",
+    "en": "I can iron the part that sticks out of the sweater."
+  },
+  {
+    "who": "lea",
+    "fr": "Ça me fait penser à une amie.",
+    "en": "That reminds me of a friend."
+  },
+  {
+    "who": "lea",
+    "fr": "Sauf qu'elle, le rôle",
+    "en": "Except the role"
+  },
+  {
+    "who": "lea",
+    "fr": "qu'elle en avait assez de jouer,",
+    "en": "she was tired of playing,"
+  },
+  {
+    "who": "lea",
+    "fr": "tout le monde l'adorait.",
+    "en": "everyone loved it."
+  },
+  {
+    "who": "mat",
+    "fr": "Quel rôle ?",
+    "en": "Which role?"
+  },
+  {
+    "who": "lea",
+    "fr": "Celle qui s'occupe de tout.",
+    "en": "The one who handles everything."
+  },
+  {
+    "who": "lea",
+    "fr": "Pour les anniversaires, par exemple,",
+    "en": "For birthdays, for example,"
+  },
+  {
+    "who": "lea",
+    "fr": "c'est elle qui trouve le resto,",
+    "en": "she's the one who finds the restaurant,"
+  },
+  {
+    "who": "lea",
+    "fr": "qui appelle",
+    "en": "who calls"
+  },
+  {
+    "who": "lea",
+    "fr": "pour savoir si on peut apporter un gâteau,",
+    "en": "to ask if we can bring a cake,"
+  },
+  {
+    "who": "lea",
+    "fr": "qui achète la carte…",
+    "en": "who buys the card…"
+  },
+  {
+    "who": "mat",
+    "fr": "Et qui se balade avec un stylo toute la soirée",
+    "en": "And walks around with a pen all evening"
+  },
+  {
+    "who": "mat",
+    "fr": "pour que tout le monde signe.",
+    "en": "so everyone signs it."
+  },
+  {
+    "who": "lea",
+    "fr": "Un soir,",
+    "en": "One night,"
+  },
+  {
+    "who": "lea",
+    "fr": "elle m'a demandé si je savais ce qu'elle faisait",
+    "en": "she asked me if I knew what she was doing"
+  },
+  {
+    "who": "lea",
+    "fr": "pendant qu'on chantait « Joyeux anniversaire ».",
+    "en": "while we were singing “Happy Birthday”."
+  },
+  {
+    "who": "mat",
+    "fr": "Elle filmait ?",
+    "en": "She was filming?"
+  },
+  {
+    "who": "lea",
+    "fr": "Elle comptait les manteaux.",
+    "en": "She was counting the coats."
+  },
+  {
+    "who": "mat",
+    "fr": "Les manteaux ?",
+    "en": "The coats?",
+    "emote": "surpris"
+  },
+  {
+    "who": "lea",
+    "fr": "Pour [partager l'addition.]",
+    "en": "To split the bill."
+  },
+  {
+    "who": "lea",
+    "fr": "Elle m'a dit :",
+    "en": "She told me:"
+  },
+  {
+    "who": "lea",
+    "fr": "« J'aimerais bien voir la tête de la personne",
+    "en": "“I'd like to see the person's face"
+  },
+  {
+    "who": "lea",
+    "fr": "quand le gâteau arrive, moi aussi. »",
+    "en": "when the cake arrives, too.”"
+  }
+]
