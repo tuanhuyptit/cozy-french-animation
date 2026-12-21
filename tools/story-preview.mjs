@@ -176,6 +176,19 @@ const PRESETS = {
     { c: [25, 32], place: 'papier', beats: [
       { c: 25, do: 'load', title: 'Ce qu’elle devait porter', items: ['le travail', { text: 'son père', c: 26 }, { text: 'les messages', c: 27 }, { text: 'les rendez-vous', c: 28 }], shareAt: { c: 30 }, share: [{ text: 'sa famille', icon: 'famille' }, { text: 'ses proches', icon: 'amis' }], endText: 'les tâches réparties ✓' } ] },
   ], drop: [12, 24] },
+  // lock-in kit (ep58): crossing · sidequest · rummage · reschedule · recorder — on ep17's audio
+  lockin: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 5], place: 'papier', beats: [
+      { c: 1, do: 'crossing', title: 'Traverser la rue', from: { text: 'le café', icon: 'cafe' }, to: { text: 'la fleuriste', icon: 'k:jardin' }, hesitate: ['un deuxième café…', { text: 'pas maintenant', c: 2 }], crossAt: { c: 4 }, crossText: 'j\'y vais ✓' } ] },
+    { c: [8, 14], place: 'papier', beats: [
+      { c: 8, do: 'sidequest', title: 'Partir dans tous les sens', goal: { text: 'enregistrer le quartier', icon: 'musique' }, steps: [{ text: 'bleue ou verte ?', time: '9 h 10' }, { text: 'il manque un accent', c: 9, time: '9 h 40' }, { text: 'je refais l\'affiche', c: 10, time: '10 h 30' }, { text: 'et l\'autre aussi', c: 11, time: '11 h 20' }], lookAt: { c: 13 }, lookText: 'presque midi !' } ] },
+    { c: [18, 24], place: 'papier', beats: [
+      { c: 18, do: 'rummage', title: 'Au gymnase', items: [{ text: 'ma gourde', icon: 'k:gourde' }, { text: 'une chaussette', icon: 'k:chaussette', c: 19 }, { text: 'mes clés', icon: 'k:clef', c: 20 }], invite: { text: '« Tu viens ? Il nous manque quelqu\'un. »', c: 22 }, inviteText: 'j\'ai une place ✓' } ] },
+    { c: [27, 33], place: 'papier', beats: [
+      { c: 27, do: 'reschedule', title: 'Le mercredi… de préférence', item: 'la mission', itemSub: '9 h – 12 h', note: 'de préférence ?', noteAt: { c: 28 }, moveAt: { c: 30 }, keep: { text: 'mon projet', icon: 'musique' } } ] },
+    { c: [38, 46], place: 'papier', beats: [
+      { c: 38, do: 'recorder', title: 'Les bruits du quartier', sounds: [{ text: 'le rideau en métal', icon: 'b:question' }, { text: 'les caisses', icon: 'courses', c: 40 }, { text: 'le sécateur', icon: 'k:jardin', c: 43 }] } ] },
+  ], drop: Array.from({ length: 65 }, (_, i) => i) },
   // neuroplasticité kit (ep46): pathway · autopilot · inflate · boxed · keys — on ep17's audio
   rewire: { ep: 'cozy-ep17', c: [0, 64], stories: [
     { c: [1, 6], place: 'papier', beats: [

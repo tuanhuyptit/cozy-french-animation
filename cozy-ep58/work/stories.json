@@ -1,0 +1,1132 @@
+[
+ {
+  "c": [
+   0,
+   4
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 0,
+    "w": "Mathieu",
+    "do": "title",
+    "text": "Le 31 décembre 2027",
+    "y": 220,
+    "mark": "2027"
+   },
+   {
+    "c": 3,
+    "w": "aimerais",
+    "do": "dream",
+    "icon": "x:e-star",
+    "label": "Qu'est-ce que tu aimerais me dire ?",
+    "x": 960,
+    "y": 520
+   },
+   {
+    "c": 4,
+    "w": "incroyable",
+    "do": "stamp",
+    "text": "une année incroyable !",
+    "x": 1300,
+    "y": 640,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   7,
+   11
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 7,
+    "w": "Ah…",
+    "do": "draw",
+    "icon": "k:gateau",
+    "x": 420,
+    "y": 380,
+    "label": "mon dessert de 2027…"
+   },
+   {
+    "c": 9,
+    "w": "Pourquoi",
+    "do": "write",
+    "text": "→ aujourd'hui ?",
+    "x": 1450,
+    "y": 330,
+    "size": 56,
+    "color": "#c8553d"
+   },
+   {
+    "c": 10,
+    "w": "là",
+    "do": "note",
+    "text": "c'est là que ça se joue",
+    "x": 1450,
+    "y": 560
+   }
+  ]
+ },
+ {
+  "c": [
+   18,
+   21
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 18,
+    "w": "Où",
+    "do": "icons",
+    "y": 380,
+    "items": [
+     {
+      "icon": "voyage",
+      "label": "dans le métro",
+      "c": 18,
+      "w": "métro"
+     },
+     {
+      "icon": "x:home",
+      "label": "chez vous",
+      "c": 18,
+      "w": "chez"
+     },
+     {
+      "icon": "travail",
+      "label": "au travail",
+      "c": 19,
+      "w": "travail"
+     },
+     {
+      "icon": "x:headphones",
+      "label": "un seul écouteur",
+      "c": 19,
+      "w": "écouteur"
+     }
+    ]
+   },
+   {
+    "c": 21,
+    "w": "précis",
+    "do": "stamp",
+    "text": "précis !",
+    "x": 1450,
+    "y": 640,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   23,
+   27
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 23,
+    "w": "Aujourd'hui",
+    "do": "title",
+    "text": "2027 : la meilleure année de sa vie",
+    "y": 260,
+    "mark": "meilleure"
+   },
+   {
+    "c": 26,
+    "w": "conversation",
+    "do": "write",
+    "text": "niveau B1 → B2",
+    "x": 960,
+    "y": 540,
+    "size": 60,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   29,
+   35
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 29,
+    "w": "fin",
+    "do": "list",
+    "title": "À la fin de l'épisode",
+    "x": 960,
+    "y": 380,
+    "items": [
+     {
+      "text": "expliquer ce qui m'empêche d'avancer",
+      "icon": "x:target",
+      "c": 30,
+      "w": "expliquer"
+     },
+     {
+      "text": "dire non, gentiment",
+      "icon": "x:no",
+      "c": 33,
+      "w": "gentiment"
+     },
+     {
+      "text": "… même à soi-même",
+      "icon": "x:e-happy",
+      "c": 35,
+      "w": "quelqu'un"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   43,
+   45
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 43,
+    "w": "arrêter",
+    "do": "draw",
+    "icon": "k:reveil",
+    "x": 460,
+    "y": 400,
+    "label": "mes meilleures heures"
+   },
+   {
+    "c": 45,
+    "w": "gens",
+    "do": "arrow",
+    "from": [
+     680,
+     420
+    ],
+    "to": [
+     1220,
+     420
+    ],
+    "color": "#c8553d"
+   },
+   {
+    "c": 45,
+    "w": "demandées",
+    "do": "draw",
+    "icon": "x:question",
+    "x": 1450,
+    "y": 400,
+    "label": "… qui ne les ont pas demandées"
+   }
+  ]
+ },
+ {
+  "c": [
+   49,
+   56
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 49,
+    "w": "café",
+    "do": "draw",
+    "icon": "cafe",
+    "x": 420,
+    "y": 360,
+    "label": "le petit café près du marché"
+   },
+   {
+    "c": 50,
+    "w": "livres",
+    "do": "draw",
+    "icon": "lecture",
+    "x": 1450,
+    "y": 340,
+    "label": "des livres à vendre"
+   },
+   {
+    "c": 56,
+    "w": "emprunter",
+    "do": "stamp",
+    "text": "à vendre !",
+    "x": 1450,
+    "y": 620,
+    "color": "#c8553d"
+   },
+   {
+    "c": 56,
+    "w": "emprunter",
+    "do": "write",
+    "text": "pas à emprunter…",
+    "x": 420,
+    "y": 640,
+    "size": 48,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   62,
+   69
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 62,
+    "w": "enregistrer",
+    "do": "recorder",
+    "title": "Les bruits de mon quartier",
+    "sounds": [
+     {
+      "text": "le rideau de la boulangerie",
+      "icon": "k:clef",
+      "c": 65,
+      "w": "rideau"
+     },
+     {
+      "text": "les tables qu'on déplie",
+      "icon": "courses",
+      "c": 66,
+      "w": "déplient"
+     },
+     {
+      "text": "les caisses sur les pavés",
+      "icon": "k:carton",
+      "c": 67,
+      "w": "caisses"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   78,
+   89
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 78,
+    "w": "collègue",
+    "do": "sidequest",
+    "title": "Le mercredi matin de Léa",
+    "goal": {
+     "text": "demander à la fleuriste",
+     "icon": "k:jardin"
+    },
+    "steps": [
+     {
+      "text": "bleue ou verte ?",
+      "c": 78,
+      "w": "affiche",
+      "time": "9 h 10"
+     },
+     {
+      "text": "il manque un accent",
+      "c": 83,
+      "w": "accent",
+      "time": "9 h 30"
+     },
+     {
+      "text": "j'ouvre le fichier",
+      "c": 84,
+      "w": "fichier",
+      "time": "9 h 45"
+     },
+     {
+      "text": "je refais l'affiche",
+      "c": 87,
+      "w": "refait",
+      "time": "10 h 40"
+     },
+     {
+      "text": "… et l'autre aussi",
+      "c": 89,
+      "w": "deux",
+      "time": "11 h 30"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   96,
+   103
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 96,
+    "w": "levé",
+    "do": "crossing",
+    "title": "Traverser la rue ?",
+    "from": {
+     "text": "le café",
+     "icon": "cafe"
+    },
+    "to": {
+     "text": "la fleuriste",
+     "icon": "k:jardin"
+    },
+    "hesitate": [
+     {
+      "text": "elle rentre ses seaux",
+      "c": 97,
+      "w": "seaux"
+     },
+     {
+      "text": "la camionnette passe",
+      "c": 98,
+      "w": "camionnette"
+     },
+     {
+      "text": "presque midi…",
+      "c": 99,
+      "w": "midi"
+     },
+     {
+      "text": "un deuxième café",
+      "c": 103,
+      "w": "deuxième"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   123,
+   125
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 123,
+    "w": "silencieux",
+    "do": "draw",
+    "icon": "x:smartphone",
+    "x": 460,
+    "y": 400,
+    "label": "déjà en silencieux"
+   },
+   {
+    "c": 125,
+    "w": "Trois",
+    "do": "count",
+    "labels": [
+     "1 fois",
+     "2 fois",
+     "3 fois"
+    ],
+    "x": 1400,
+    "y": 400,
+    "d": 1.2
+   }
+  ]
+ },
+ {
+  "c": [
+   135,
+   143
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 135,
+    "w": "sac",
+    "do": "draw",
+    "icon": "sport",
+    "x": 420,
+    "y": 380,
+    "label": "le sac de sport"
+   },
+   {
+    "c": 139,
+    "w": "octobre",
+    "do": "calendar",
+    "labels": [
+     "octobre",
+     "novembre",
+     "décembre"
+    ],
+    "x": 1450,
+    "y": 380,
+    "d": 2
+   },
+   {
+    "c": 142,
+    "w": "quitté",
+    "do": "stamp",
+    "text": "pas quitté le sac",
+    "x": 960,
+    "y": 640,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   145,
+   148
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 145,
+    "w": "badminton",
+    "do": "draw",
+    "icon": "sport",
+    "x": 420,
+    "y": 380,
+    "label": "le badminton, le jeudi soir"
+   },
+   {
+    "c": 146,
+    "w": "gymnase",
+    "do": "write",
+    "text": "au gymnase municipal",
+    "x": 1400,
+    "y": 300,
+    "size": 50,
+    "color": "#2f4d7a"
+   },
+   {
+    "c": 148,
+    "w": "excellente",
+    "do": "stamp",
+    "text": "excellente soirée",
+    "x": 1400,
+    "y": 560,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   168,
+   173
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 169,
+    "w": "message",
+    "do": "notif",
+    "text": "Tu viens ? Il nous manque quelqu'un pour faire deux équipes.",
+    "title": "Badminton du jeudi",
+    "time": "18:20",
+    "x": 620
+   },
+   {
+    "c": 173,
+    "w": "vingt-deux",
+    "do": "write",
+    "text": "18 h 22 → dehors !",
+    "x": 1450,
+    "y": 420,
+    "size": 56,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "c": [
+   188,
+   197
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 188,
+    "w": "gymnase",
+    "do": "rummage",
+    "title": "Quand tout le monde joue déjà",
+    "items": [
+     {
+      "text": "ma gourde",
+      "icon": "k:gourde",
+      "c": 190,
+      "w": "sac"
+     },
+     {
+      "text": "une chaussette",
+      "icon": "k:chaussette",
+      "c": 191,
+      "w": "semblant"
+     },
+     {
+      "text": "mes clés",
+      "icon": "k:clef",
+      "c": 194,
+      "w": "voit"
+     }
+    ],
+    "invite": {
+     "text": "« Tu viens ? Il nous manque quelqu'un. »",
+     "c": 196,
+     "w": "message"
+    },
+    "inviteText": "tu avais une place ✓"
+   }
+  ]
+ },
+ {
+  "c": [
+   206,
+   210
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 206,
+    "w": "écrire",
+    "do": "chat",
+    "title": "Badminton du jeudi",
+    "x": 620,
+    "msgs": [
+     {
+      "text": "Qui veut faire un double à sept heures ?",
+      "me": true,
+      "c": 207,
+      "w": "Qui"
+     }
+    ]
+   },
+   {
+    "c": 208,
+    "w": "moi",
+    "do": "stamp",
+    "text": "c'est moi qui propose",
+    "x": 1400,
+    "y": 360,
+    "color": "#4f7a4b"
+   },
+   {
+    "c": 210,
+    "w": "fouiller",
+    "do": "draw",
+    "icon": "sport",
+    "x": 1400,
+    "y": 600,
+    "label": "plus besoin de fouiller dans son sac"
+   }
+  ]
+ },
+ {
+  "c": [
+   217,
+   223
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 217,
+    "w": "carton",
+    "do": "draw",
+    "icon": "k:carton",
+    "x": 420,
+    "y": 400,
+    "label": "une annonce : cours de photo"
+   },
+   {
+    "c": 220,
+    "w": "dos",
+    "do": "letter",
+    "lines": [
+     {
+      "text": "Appeler pour le cours.",
+      "c": 221,
+      "w": "Appeler"
+     },
+     {
+      "text": "Emmener papa à la mer.",
+      "c": 222,
+      "w": "Emmener"
+     },
+     {
+      "text": "Prendre mes vendredis après-midi.",
+      "c": 223,
+      "w": "Prendre"
+     }
+    ],
+    "width": 620,
+    "x": 1300,
+    "y": 400
+   }
+  ]
+ },
+ {
+  "c": [
+   225,
+   227
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 225,
+    "w": "cinq",
+    "do": "count",
+    "labels": [
+     "1 an",
+     "2 ans",
+     "3 ans",
+     "4 ans",
+     "5 ans"
+    ],
+    "x": 460,
+    "y": 400,
+    "d": 1.4
+   },
+   {
+    "c": 227,
+    "w": "vacances",
+    "do": "draw",
+    "icon": "x:calendar",
+    "x": 1400,
+    "y": 400,
+    "label": "les dates des vacances scolaires"
+   }
+  ]
+ },
+ {
+  "c": [
+   241,
+   244
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 242,
+    "w": "sable",
+    "do": "draw",
+    "icon": "voyage",
+    "x": 460,
+    "y": 380,
+    "label": "marcher dans le sable"
+   },
+   {
+    "c": 244,
+    "w": "pieds",
+    "do": "write",
+    "text": "pieds nus, à marée basse",
+    "x": 1400,
+    "y": 380,
+    "size": 50,
+    "color": "#2f4d7a"
+   }
+  ]
+ },
+ {
+  "c": [
+   258,
+   259
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 258,
+    "w": "ressemble",
+    "do": "quote",
+    "text": "Ça ressemble à quoi, pour toi, quand ça va mieux ?",
+    "by": "— son père",
+    "mark": "mieux",
+    "x": 960,
+    "y": 400
+   }
+  ]
+ },
+ {
+  "c": [
+   263,
+   268
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 263,
+    "w": "Dieppe",
+    "do": "map",
+    "x": 520,
+    "y": 400,
+    "s": 0.85,
+    "pins": [
+     {
+      "city": "Dieppe",
+      "label": "Dieppe, en novembre",
+      "c": 263,
+      "w": "Dieppe"
+     }
+    ]
+   },
+   {
+    "c": 265,
+    "w": "cornets",
+    "do": "draw",
+    "icon": "repas",
+    "x": 1400,
+    "y": 340,
+    "label": "deux cornets de frites"
+   },
+   {
+    "c": 267,
+    "w": "sien",
+    "do": "heart",
+    "label": "le sien et celui de sa fille",
+    "x": 1400,
+    "y": 600
+   }
+  ]
+ },
+ {
+  "c": [
+   282,
+   286
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 282,
+    "w": "mercredi",
+    "do": "reschedule",
+    "title": "Une mission pour janvier",
+    "item": "la mission",
+    "itemSub": "bien payée",
+    "note": "pendant trois mois",
+    "noteAt": {
+     "c": 286,
+     "w": "trois"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   318,
+   322
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 318,
+    "w": "regarder",
+    "do": "reschedule",
+    "title": "Le mercredi… de préférence",
+    "item": "la mission",
+    "note": "de préférence",
+    "noteAt": {
+     "c": 321,
+     "w": "préférence"
+    },
+    "moveAt": {
+     "c": 322,
+     "w": "préférence"
+    },
+    "keep": {
+     "text": "mon projet",
+     "icon": "musique"
+    }
+   }
+  ]
+ },
+ {
+  "c": [
+   350,
+   353
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 350,
+    "w": "jeudi",
+    "do": "vs",
+    "left": {
+     "icon": "x:home",
+     "label": "le Mathieu qui veut rester chez lui"
+    },
+    "right": {
+     "icon": "sport",
+     "label": "celui qui arrive à l'heure"
+    },
+    "mid": "vs"
+   }
+  ]
+ },
+ {
+  "c": [
+   385,
+   387
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 385,
+    "w": "raquette",
+    "do": "draw",
+    "icon": "k:casserole",
+    "x": 420,
+    "y": 400,
+    "label": "une raquette… comme une poêle"
+   },
+   {
+    "c": 386,
+    "w": "Une",
+    "do": "stamp",
+    "text": "une seule fois !",
+    "x": 1450,
+    "y": 500,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   409,
+   417
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 409,
+    "w": "enregistre",
+    "do": "voice",
+    "me": true,
+    "dur": "0:20",
+    "x": 560,
+    "y": 360
+   },
+   {
+    "c": 413,
+    "w": "deuxième",
+    "do": "write",
+    "text": "2e écoute : des opinions…",
+    "x": 1400,
+    "y": 300,
+    "size": 46,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   430,
+   433
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 430,
+    "w": "traverser",
+    "do": "crossing",
+    "title": "Le lendemain",
+    "from": {
+     "text": "le café",
+     "icon": "cafe"
+    },
+    "to": {
+     "text": "la fleuriste",
+     "icon": "k:jardin"
+    },
+    "crossAt": {
+     "c": 431,
+     "w": "traversée"
+    },
+    "crossText": "traversée ✓"
+   }
+  ]
+ },
+ {
+  "c": [
+   435,
+   437
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 435,
+    "w": "Trois",
+    "do": "count",
+    "labels": [
+     "1 bouquet",
+     "2 bouquets",
+     "3 bouquets"
+    ],
+    "x": 460,
+    "y": 400,
+    "d": 1.4
+   },
+   {
+    "c": 437,
+    "w": "fleurs",
+    "do": "draw",
+    "icon": "k:jardin",
+    "x": 1400,
+    "y": 400,
+    "label": "… et je ressortais avec des fleurs"
+   }
+  ]
+ },
+ {
+  "c": [
+   439,
+   442
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 439,
+    "w": "matin-là",
+    "do": "recorder",
+    "title": "Le bruit des tiges",
+    "sounds": [
+     {
+      "text": "quand vous coupez les tiges",
+      "icon": "k:jardin",
+      "c": 442,
+      "w": "coupez"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   450,
+   455
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 450,
+    "w": "Mercredi",
+    "do": "draw",
+    "icon": "x:headphones",
+    "x": 420,
+    "y": 380,
+    "label": "une minute de son"
+   },
+   {
+    "c": 455,
+    "w": "fleurs",
+    "do": "stamp",
+    "text": "des fleurs ?",
+    "x": 1450,
+    "y": 500,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "c": [
+   466,
+   476
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 466,
+    "w": "trente",
+    "do": "title",
+    "text": "Le 31 décembre 2027",
+    "y": 200,
+    "mark": "2027"
+   },
+   {
+    "c": 471,
+    "w": "bruits",
+    "do": "draw",
+    "icon": "musique",
+    "x": 420,
+    "y": 460,
+    "label": "les bruits de mon quartier"
+   },
+   {
+    "c": 475,
+    "w": "fleuriste",
+    "do": "heart",
+    "label": "il y avait la fleuriste",
+    "x": 1450,
+    "y": 460
+   }
+  ]
+ },
+ {
+  "c": [
+   478,
+   481
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 478,
+    "w": "badminton",
+    "do": "streak",
+    "title": "Presque tous les jeudis",
+    "days": [
+     "jeu.",
+     "jeu.",
+     "jeu.",
+     "jeu.",
+     "jeu.",
+     "jeu."
+    ],
+    "marks": [
+     {
+      "v": "ok"
+     },
+     {
+      "v": "ok"
+     },
+     {
+      "v": "rest"
+     },
+     {
+      "v": "ok"
+     },
+     {
+      "v": "ok"
+     },
+     {
+      "v": "ok"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "c": [
+   491,
+   492
+  ],
+  "place": "papier",
+  "beats": [
+   {
+    "c": 491,
+    "w": "message",
+    "do": "draw",
+    "icon": "x:smartphone",
+    "x": 460,
+    "y": 400,
+    "label": "envoyer un message"
+   },
+   {
+    "c": 492,
+    "w": "traverser",
+    "do": "write",
+    "text": "… ou traverser la rue",
+    "x": 1400,
+    "y": 400,
+    "size": 54,
+    "color": "#4f7a4b"
+   }
+  ]
+ }
+]

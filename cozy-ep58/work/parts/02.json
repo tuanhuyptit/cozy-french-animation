@@ -1,0 +1,576 @@
+[
+ {
+  "who": "mat",
+  "fr": "Mais tu pouvais encore traverser la rue.",
+  "en": "But you could still cross the street."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui.",
+  "en": "Yes."
+ },
+ {
+  "who": "mat",
+  "fr": "Alors ?",
+  "en": "So?"
+ },
+ {
+  "who": "lea",
+  "fr": "Bah… j'ai commandé un deuxième café.",
+  "en": "Well… I ordered a second coffee."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu avais peur qu'elle te dise non ?",
+  "en": "Were you afraid she'd say no?"
+ },
+ {
+  "who": "lea",
+  "fr": "Hmm… Si elle me disait non, au moins,",
+  "en": "Hmm… If she said no, at least,",
+  "board": {
+   "mode": "compare",
+   "bg": "craie",
+   "title": "Peur du non… ou peur du oui ?",
+   "left": {
+    "head": "si elle dit non",
+    "sub": "c'est confortable",
+    "items": [
+     {
+      "text": "je rentre chez moi",
+      "at": 1
+     },
+     {
+      "text": "« au moins, j'ai essayé »",
+      "at": 2
+     }
+    ]
+   },
+   "right": {
+    "head": "si elle dit oui",
+    "sub": "ça fait peur",
+    "items": [
+     {
+      "text": "« où je peux écouter ? »",
+      "at": 6
+     },
+     {
+      "text": "trois semaines…",
+      "at": 13
+     },
+     {
+      "text": "… et trouver ça mauvais",
+      "at": 14
+     }
+    ]
+   }
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "je pouvais rentrer chez moi",
+  "en": "I could go home"
+ },
+ {
+  "who": "lea",
+  "fr": "en me disant que j'avais essayé.",
+  "en": "telling myself I'd tried."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu avais peur qu'elle dise oui ?",
+  "en": "Were you afraid she'd say yes?"
+ },
+ {
+  "who": "lea",
+  "fr": "Un peu.",
+  "en": "A little."
+ },
+ {
+  "who": "lea",
+  "fr": "Parce qu'après, elle allait sûrement me demander",
+  "en": "Because then, she'd surely ask me"
+ },
+ {
+  "who": "lea",
+  "fr": "où elle pourrait écouter le résultat.",
+  "en": "where she could listen to the result."
+ },
+ {
+  "who": "lea",
+  "fr": "Et moi, je…",
+  "en": "And I…"
+ },
+ {
+  "who": "lea",
+  "fr": "Je ne sais même pas si je suis capable",
+  "en": "I don't even know if I'm able",
+  "emote": "triste"
+ },
+ {
+  "who": "lea",
+  "fr": "de faire un truc qui s'écoute.",
+  "en": "to make something worth listening to."
+ },
+ {
+  "who": "mat",
+  "fr": "Alors que l'affiche, ça, tu sais faire.",
+  "en": "Whereas the poster, that you know how to do."
+ },
+ {
+  "who": "lea",
+  "fr": "En vingt minutes, j'ai un merci.",
+  "en": "In twenty minutes, I get a thank-you."
+ },
+ {
+  "who": "lea",
+  "fr": "De l'autre côté de la rue,",
+  "en": "On the other side of the street,"
+ },
+ {
+  "who": "lea",
+  "fr": "je risque de passer trois semaines",
+  "en": "I might spend three weeks"
+ },
+ {
+  "who": "lea",
+  "fr": "sur quelque chose et de trouver ça mauvais.",
+  "en": "on something and think it's bad.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Tu vois, quand tu m'as parlé",
+  "en": "You know, when you told me"
+ },
+ {
+  "who": "mat",
+  "fr": "de tes meilleures heures,",
+  "en": "about your best hours,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'allais te conseiller de couper ton téléphone.",
+  "en": "I was going to advise you to switch off your phone."
+ },
+ {
+  "who": "lea",
+  "fr": "Il était déjà en silencieux.",
+  "en": "It was already on silent."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah, c'est toi qui es allée voir ?",
+  "en": "Ah, so you went and checked it?",
+  "emote": "surpris"
+ },
+ {
+  "who": "lea",
+  "fr": "Trois fois.",
+  "en": "Three times."
+ },
+ {
+  "who": "mat",
+  "fr": "Bon, bah… je range mon conseil.",
+  "en": "Right, well… I'll put my advice away."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça vous arrive, en français,",
+  "en": "Does it happen to you, in French,"
+ },
+ {
+  "who": "lea",
+  "fr": "de vérifier dix fois un mot avant d'oser parler ?",
+  "en": "to check a word ten times before daring to speak?"
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, j'aurais une question pour toi.",
+  "en": "I'd have a question for you."
+ },
+ {
+  "who": "mat",
+  "fr": "Le lendemain,",
+  "en": "The next day,"
+ },
+ {
+  "who": "mat",
+  "fr": "quand tu es repassée devant la boutique…",
+  "en": "when you walked past the shop again…"
+ },
+ {
+  "who": "lea",
+  "fr": "Qui t'a dit que j'y étais repassée ?",
+  "en": "Who told you I walked past it again?"
+ },
+ {
+  "who": "mat",
+  "fr": "Tu viens de sourire.",
+  "en": "You just smiled."
+ },
+ {
+  "who": "lea",
+  "fr": "Je te raconte après.",
+  "en": "I'll tell you later."
+ },
+ {
+  "who": "lea",
+  "fr": "D'abord, ton sac de sport.",
+  "en": "First, your sports bag."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça fait combien de temps",
+  "en": "How long"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'il est dans l'entrée ?",
+  "en": "has it been in the hallway?"
+ },
+ {
+  "who": "mat",
+  "fr": "Il faut que j'arrête de t'inviter chez moi.",
+  "en": "I need to stop inviting you over.",
+  "emote": "gene"
+ },
+ {
+  "who": "lea",
+  "fr": "C'est le même sac depuis octobre ?",
+  "en": "Is it the same bag since October?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, mais les affaires sont propres.",
+  "en": "Yes, but the stuff inside is clean."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, tu les as lavées !",
+  "en": "Oh, you washed it!"
+ },
+ {
+  "who": "mat",
+  "fr": "Euh… Elles n'ont pas quitté le sac",
+  "en": "Er… It hasn't left the bag"
+ },
+ {
+  "who": "mat",
+  "fr": "depuis le dernier lavage.",
+  "en": "since the last wash."
+ },
+ {
+  "who": "lea",
+  "fr": "Oh, Mathieu !",
+  "en": "Oh, Mathieu!",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Je me suis inscrit au badminton le jeudi soir,",
+  "en": "I signed up for badminton on Thursday evenings,"
+ },
+ {
+  "who": "mat",
+  "fr": "au gymnase municipal.",
+  "en": "at the local sports hall."
+ },
+ {
+  "who": "mat",
+  "fr": "La première fois, j'arrive, on joue en double,",
+  "en": "The first time, I arrive, we play doubles,"
+ },
+ {
+  "who": "mat",
+  "fr": "je passe une excellente soirée. Vraiment.",
+  "en": "I have an excellent evening. Really."
+ },
+ {
+  "who": "lea",
+  "fr": "Et après ?",
+  "en": "And then?"
+ },
+ {
+  "who": "mat",
+  "fr": "Le jeudi suivant, à six heures et quart,",
+  "en": "The next Thursday, at quarter past six,"
+ },
+ {
+  "who": "mat",
+  "fr": "je me dis que [j'ai largement le temps.]",
+  "en": "I tell myself I've got plenty of time.",
+  "board": {
+   "mode": "timeline",
+   "bg": "carnet",
+   "title": "Le jeudi suivant",
+   "items": [
+    {
+     "label": "18 h 15",
+     "text": "j'ai largement le temps",
+     "at": 0
+    },
+    {
+     "label": "18 h 30",
+     "text": "j'ai faim : un bout de comté",
+     "at": 1
+    },
+    {
+     "label": "ensuite",
+     "text": "encore le temps de partir",
+     "at": 6
+    },
+    {
+     "label": "?",
+     "text": "« On ira jeudi. »",
+     "at": 10
+    }
+   ]
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "À six heures et demie, je commence à avoir faim.",
+  "en": "At half past six, I start getting hungry."
+ },
+ {
+  "who": "mat",
+  "fr": "Je coupe un bout de comté…",
+  "en": "I cut a bit of Comté…"
+ },
+ {
+  "who": "lea",
+  "fr": "Je connais la suite.",
+  "en": "I know what comes next."
+ },
+ {
+  "who": "mat",
+  "fr": "Non, parce que cette fois,",
+  "en": "No, because this time,"
+ },
+ {
+  "who": "mat",
+  "fr": "le fromage n'y est pour rien.",
+  "en": "the cheese has nothing to do with it.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "J'avais encore le temps de partir.",
+  "en": "I still had time to leave."
+ },
+ {
+  "who": "mat",
+  "fr": "Et là, je me suis entendu dire,",
+  "en": "And then I heard myself say,"
+ },
+ {
+  "who": "mat",
+  "fr": "tout haut, dans mon entrée…",
+  "en": "out loud, in my hallway…"
+ },
+ {
+  "who": "lea",
+  "fr": "Quoi ?",
+  "en": "What?"
+ },
+ {
+  "who": "mat",
+  "fr": "« On ira jeudi. »",
+  "en": "\"We'll go on Thursday.\"",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "On ?",
+  "en": "We?"
+ },
+ {
+  "who": "mat",
+  "fr": "Voilà. Je vis [un grand moment de solitude] et,",
+  "en": "Exactly. I'm having a really awkward moment and,"
+ },
+ {
+  "who": "mat",
+  "fr": "pour prendre la décision,",
+  "en": "when it comes to making the decision,"
+ },
+ {
+  "who": "mat",
+  "fr": "d'un coup, on est plusieurs.",
+  "en": "suddenly, there are several of us."
+ },
+ {
+  "who": "lea",
+  "fr": "Et le jeudi d'après, même chose ?",
+  "en": "And the Thursday after, same thing?"
+ },
+ {
+  "who": "mat",
+  "fr": "À peu près.",
+  "en": "More or less."
+ },
+ {
+  "who": "mat",
+  "fr": "Sauf qu'un soir, à six heures vingt,",
+  "en": "Except one evening, at twenty past six,"
+ },
+ {
+  "who": "mat",
+  "fr": "je reçois un message.",
+  "en": "I get a message."
+ },
+ {
+  "who": "mat",
+  "fr": "« Tu viens ?",
+  "en": "\"Are you coming?"
+ },
+ {
+  "who": "mat",
+  "fr": "Il nous manque quelqu'un",
+  "en": "We're one person short"
+ },
+ {
+  "who": "mat",
+  "fr": "pour faire deux équipes. »",
+  "en": "to make two teams.\""
+ },
+ {
+  "who": "mat",
+  "fr": "À six heures vingt-deux, j'étais dehors.",
+  "en": "At twenty-two past six, I was out the door."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu avais mangé ?",
+  "en": "Had you eaten?"
+ },
+ {
+  "who": "mat",
+  "fr": "Même pas.",
+  "en": "Not even.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Donc, si quelqu'un compte sur toi,",
+  "en": "So, if someone's counting on you,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu arrives à tenir parole.",
+  "en": "you manage to keep your word."
+ },
+ {
+  "who": "mat",
+  "fr": "Bah, je n'avais rien promis à ce type.",
+  "en": "Well, I hadn't promised that guy anything."
+ },
+ {
+  "who": "lea",
+  "fr": "À toi, si.",
+  "en": "You had, to yourself."
+ },
+ {
+  "who": "mat",
+  "fr": "Hmm… Attends.",
+  "en": "Hmm… Wait."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu crois que j'y suis allé",
+  "en": "You think I went"
+ },
+ {
+  "who": "mat",
+  "fr": "pour lui rendre service ?",
+  "en": "to do him a favour?"
+ },
+ {
+  "who": "lea",
+  "fr": "C'est ce que j'ai compris, oui.",
+  "en": "That's what I understood, yes."
+ },
+ {
+  "who": "mat",
+  "fr": "Moi aussi, au début. Sauf que…",
+  "en": "So did I, at first. Except…"
+ },
+ {
+  "who": "mat",
+  "fr": "tu sais ce que je déteste, au badminton ?",
+  "en": "you know what I hate about badminton?"
+ },
+ {
+  "who": "lea",
+  "fr": "Perdre ?",
+  "en": "Losing?"
+ },
+ {
+  "who": "mat",
+  "fr": "Ça, j'ai l'habitude.",
+  "en": "That, I'm used to."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est quand tu rentres dans le gymnase",
+  "en": "It's when you walk into the sports hall"
+ },
+ {
+  "who": "mat",
+  "fr": "et que tout le monde joue déjà.",
+  "en": "and everyone's already playing."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu poses ton sac.",
+  "en": "You put your bag down."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu fais semblant de chercher un truc dedans.",
+  "en": "You pretend to look for something in it."
+ },
+ {
+  "who": "lea",
+  "fr": "Le temps que quelqu'un te propose de jouer ?",
+  "en": "Until someone asks you to play?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Et plus tu attends,",
+  "en": "Yes. And the longer you wait,"
+ },
+ {
+  "who": "mat",
+  "fr": "plus tu as l'impression que tout le monde voit",
+  "en": "the more you feel like everyone can see"
+ },
+ {
+  "who": "mat",
+  "fr": "que personne ne t'a proposé de jouer.",
+  "en": "that nobody's asked you to play."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah… Le message,",
+  "en": "Ah… The message,",
+  "emote": "idee"
+ },
+ {
+  "who": "lea",
+  "fr": "il te disait que tu avais une place.",
+  "en": "it was telling you that you had a place."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Et ça, tu vois,",
+  "en": "Yes. And you know,"
+ },
+ {
+  "who": "mat",
+  "fr": "je viens de le comprendre en te le racontant.",
+  "en": "I've only just realised that telling you.",
+  "emote": "idee"
+ }
+]

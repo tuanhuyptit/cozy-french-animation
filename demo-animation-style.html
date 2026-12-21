@@ -2640,6 +2640,138 @@ const SCENES={
   ${TABLE('#e7d3a8','#c4a876')}</svg>`;},
   anim(tl){ sitAmb(tl); }},
 
+ baie:{label:'57. Maison à la baie vitrée (Bretagne)', html:()=>{
+   // Mathieu's dream house between Lorient and Quimper (ep56 — visualize the life you want): a huge bay window on the beach — sky with clouds
+   // (#clouds), gulls (.bird), sea with sparkles (.ripple) and rolling foam (.wave), a little sailboat (.boat), the rocks on the right (the tide
+   // game rock circled in red), wet sand; a fine rain on the glass (.drop) and salt spots on the panes (running gag « qui nettoie les vitres ? »);
+   // left: coat hooks with a yellow raincoat (.flag), rubber boots, a bucket + squeegee with a post-it « Les vitres : qui ?? »; right: a shelf
+   // with the tide table « Horaires des marées », the photo of a pebble circled in red « 17 h 12 », a jar of shells, Léa's orchid with one new
+   // leaf, a bread board with toast and salted butter; hanging lamp (.glow), light oak floor + braided rug
+   const T=(x,y,s,txt,c='#3a2e28',w=800,f='Nunito')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${f}" font-weight="${w}" font-size="${s}" fill="${c}">${txt}</text>`;
+   const X0=330,X1=1590,Y0=110,Y1=600;
+   return `<svg class="bg" viewBox="0 0 1920 1080"><defs>${lampGrad}${gradV('bvsky','#a8cde3','#eef3ee')}${gradV('bvsea','#3b7fa0','#62a6bd')}${gradV('bvsand','#e6d3a8','#cdb586')}
+    <clipPath id="bvwin"><rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}"/></clipPath></defs>
+  <rect width="1920" height="1080" fill="#f4eee2"/>
+  ${range(30,()=>`<ellipse cx="${rnd(0,1920)}" cy="${rnd(60,700)}" rx="${rnd(30,70)}" ry="${rnd(8,18)}" fill="#ebe3d3" opacity=".7"/>`)}
+  <!-- the bay window: beach view -->
+  <g clip-path="url(#bvwin)"><rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" fill="url(#bvsky)"/>
+    <g id="clouds">${range(6,k=>`<g transform="translate(${400+k*230} ${150+(k%3)*28})"><ellipse rx="70" ry="22" fill="#fff" opacity=".92"/><ellipse cx="38" cy="-12" rx="44" ry="20" fill="#fff" opacity=".92"/><ellipse cx="-36" cy="-6" rx="34" ry="16" fill="#fff" opacity=".85"/></g>`)}${range(3,k=>`<g transform="translate(${1800+k*240} 170)"><ellipse rx="70" ry="22" fill="#fff" opacity=".9"/></g>`)}</g>
+    ${range(4,i=>`<path class="bird" d="M${-80-i*110} ${190+i*26} q14 -12 28 0 q14 -12 28 0" stroke="#3a4a58" stroke-width="4" fill="none" stroke-linecap="round"/>`)}
+    <!-- far headland + tiny lighthouse -->
+    <path d="M${X0} 330 q120 -30 260 -6 q60 8 120 16 L${X0} 350Z" fill="#7d9a86"/><rect x="420" y="282" width="14" height="36" fill="#fbf6ea"/><rect x="420" y="290" width="14" height="8" fill="#c8443a"/><path d="M416 282 h22 l-11 -12Z" fill="#3a2e28"/>
+    <rect x="${X0}" y="330" width="${X1-X0}" height="150" fill="url(#bvsea)"/>
+    ${range(22,()=>`<rect class="ripple" x="${rnd(X0+10,X1-40)}" y="${rnd(340,460)}" width="${rnd(18,40)}" height="3.5" rx="1.75" fill="#e8f6fb" opacity=".75"/>`)}
+    <g class="boat"><path d="M1000 368 h56 l-8 12 h-40Z" fill="#fbf6ea"/><path d="M1028 366 V322 L1052 364Z" fill="#fbf6ea"/><path d="M1026 366 V328 L1006 364Z" fill="#c8553d"/></g>
+    <!-- foam rolling on the beach -->
+    ${range(3,k=>`<path class="wave" d="M${X0-80} ${474+k*14} ${range(14,j=>`q${50} ${-12} 100 0`)} " stroke="#f6fbfc" stroke-width="${7-k*2}" fill="none" opacity=".9"/>`)}
+    <path d="M${X0} 478 q300 -10 640 4 q340 12 620 -6 V${Y1} H${X0}Z" fill="url(#bvsand)"/>
+    ${range(26,()=>`<circle cx="${rnd(X0,X1)}" cy="${rnd(500,595)}" r="${rnd(1.5,3)}" fill="#b89c6a" opacity=".7"/>`)}
+    <!-- rocks on the right; the tide-game rock circled in red -->
+    <path d="M1330 520 q20 -70 90 -78 q60 -4 90 50 q40 -20 80 10 V600 H1320Z" fill="#7a7870" stroke="#55534c" stroke-width="4"/><path d="M1360 500 q40 -30 70 -10 M1460 506 q30 -20 60 4" stroke="#9a978e" stroke-width="5" fill="none"/>
+    <path d="M1080 566 q14 -34 48 -34 q30 2 36 34Z" fill="#8a877e" stroke="#55534c" stroke-width="3"/><ellipse cx="1122" cy="552" rx="62" ry="40" fill="none" stroke="#c8443a" stroke-width="5" stroke-dasharray="14 8"/>
+    <!-- fine rain on the glass + salt spots -->
+    ${range(34,()=>`<rect class="drop" x="${rnd(X0,X1)}" y="${rnd(40,140)}" width="2.5" height="${rnd(14,24)}" rx="1.5" fill="#f0f5fa" opacity=".45"/>`)}
+    ${range(60,()=>`<circle cx="${rnd(X0+10,X1-10)}" cy="${rnd(Y0+10,Y1-10)}" r="${rnd(2,5)}" fill="#ffffff" opacity="${rnd(.25,.55)}"/>`)}</g>
+  <!-- window frame: 4 panes -->
+  <rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" fill="none" stroke="#f7f3ea" stroke-width="16"/>
+  ${[645,960,1275].map(x=>`<path d="M${x} ${Y0} V${Y1}" stroke="#f7f3ea" stroke-width="12"/>`).join('')}<rect x="${X0-30}" y="${Y1+4}" width="${X1-X0+60}" height="20" rx="6" fill="#e3d8c2"/>
+  <!-- curtains -->
+  ${[[X0-90,0],[X1-10,1]].map(([x])=>`<g class="curtain"><path d="M${x} 90 h100 v560 q-50 14 -100 0Z" fill="#dbe6ea" stroke="#a9bcc4" stroke-width="3"/>${range(4,k=>`<path d="M${x+18+k*22} 96 v548" stroke="#c4d4da" stroke-width="3"/>`)}</g>`).join('')}
+  <rect x="200" y="80" width="1520" height="14" rx="7" fill="#9a7a58"/>
+  <!-- lamp -->
+  <path d="M960 0 V40" stroke="#3a2e28" stroke-width="3"/><circle class="glow" cx="960" cy="78" r="140" fill="url(#lg)" opacity=".45"/><path d="M918 76 q42 -58 84 0Z" fill="#2f4d7a" stroke="#3a2e28" stroke-width="3"/><ellipse cx="960" cy="78" rx="18" ry="7" fill="#ffe6a3"/>
+  <!-- left: raincoat on a hook, boots, bucket + squeegee + post-it -->
+  <path d="M60 170 h170" stroke="#7a5434" stroke-width="12" stroke-linecap="round"/>${[100,190].map(x=>`<path d="M${x} 170 v18 q0 10 10 10" stroke="#3a2e28" stroke-width="5" fill="none"/>`).join('')}
+  <g class="flag"><path d="M100 186 q-30 6 -44 60 l-20 210 h128 l-20 -210 q-14 -54 -44 -60Z" fill="#f3c03a" stroke="#3a2e28" stroke-width="4"/><path d="M100 196 v250" stroke="#c99a1a" stroke-width="4"/>${range(4,k=>`<circle cx="112" cy="${240+k*52}" r="6" fill="#3a2e28"/>`)}<path d="M76 200 q24 24 48 0" fill="#e0ac22" stroke="#3a2e28" stroke-width="3"/></g>
+  <g class="flag"><path d="M190 186 q-24 10 -24 60 v120 h48 v-120 q0 -50 -24 -60Z" fill="#2f4d7a" stroke="#3a2e28" stroke-width="4"/></g>
+  ${[[70,0],[132,1]].map(([x])=>`<path d="M${x} 590 v100 q0 20 20 20 h44 q12 0 12 -12 v-12 h-26 v-96Z" fill="#3f6b4a" stroke="#3a2e28" stroke-width="4"/><path d="M${x} 600 h50" stroke="#5c8a66" stroke-width="5"/>`).join('')}
+  <g transform="translate(214 620)"><path d="M0 0 h86 l-10 90 h-66Z" fill="#8aa0ae" stroke="#3a2e28" stroke-width="4"/><path d="M6 6 q37 -40 74 0" stroke="#3a2e28" stroke-width="4" fill="none"/><path d="M70 -10 L120 -90" stroke="#7a5434" stroke-width="8" stroke-linecap="round"/><rect x="96" y="-112" width="70" height="16" rx="4" fill="#3a3f48" transform="rotate(-58 120 -90)"/></g>
+  <g transform="translate(206 470) rotate(-6)"><rect width="128" height="88" fill="#f7e27a" stroke="#d9c25a" stroke-width="2"/>${T(64,36,26,'Les vitres :','#3a2e28',700,'Caveat')}${T(64,72,30,'qui ??','#c8443a',700,'Caveat')}</g>
+  <!-- right: shelf with tide table, pebble photo, shells, orchid, toast -->
+  <rect x="1630" y="390" width="270" height="14" rx="4" fill="#9a6a40"/><path d="M1650 404 l14 22 M1880 404 l-14 22" stroke="#7a5434" stroke-width="6"/>
+  <g transform="translate(1640 150) rotate(2)"><rect width="128" height="150" fill="#fbf6ea" stroke="#3a2e2855" stroke-width="2"/><rect width="128" height="30" fill="#2f4d7a"/>${T(64,21,14,'Horaires des','#fbf6ea',900)}${T(64,48,14,'marées','#2f4d7a',900)}
+    ${range(4,k=>`${T(36,74+k*20,13,['6 h 02','12 h 15','18 h 31','0 h 44'][k],'#3a2e28',800)}${T(96,74+k*20,13,['PM','BM','PM','BM'][k],k%2?'#c8443a':'#4f7a4b',900)}`)}<circle cx="64" cy="6" r="5" fill="#c8443a"/></g>
+  <g transform="translate(1786 166) rotate(-4)"><rect width="104" height="128" fill="#fbf6ea" stroke="#3a2e28" stroke-width="2"/><rect x="8" y="8" width="88" height="80" fill="#9fb7c0"/><path d="M8 66 q44 -12 88 0 V88 H8Z" fill="#d9c49a"/><ellipse cx="52" cy="70" rx="20" ry="12" fill="#8a877e"/><ellipse cx="52" cy="70" rx="30" ry="20" fill="none" stroke="#c8443a" stroke-width="3.5"/>${T(52,114,20,'17 h 12','#c8443a',700,'Caveat')}</g>
+  <g transform="translate(1670 330)"><rect x="0" y="10" width="44" height="50" rx="8" fill="#dfeef2" opacity=".85" stroke="#7a9aa6" stroke-width="3"/>${range(5,k=>`<path d="M${8+k*7} ${48-(k%2)*10} q6 -10 12 0Z" fill="${['#f4c9b0','#fbf6ea','#e8b98f','#f4dcc6','#d9a07a'][k]}"/>`)}</g>
+  <g transform="translate(1830 330)"><path d="M-22 60 h44 l-6 -30 h-32Z" fill="#c2674a" stroke="#3a2e28" stroke-width="3"/><g class="tige"><path d="M0 30 q-30 -6 -36 -20 q24 -4 36 18Z" fill="#4f7a4b" stroke="#3a2e28" stroke-width="2"/><path d="M2 30 q24 -2 30 -16 q-20 -6 -30 14Z" fill="#5f8f5a" stroke="#3a2e28" stroke-width="2"/><path d="M0 28 q6 -22 -2 -54" stroke="#6a5a3a" stroke-width="3" fill="none"/></g></g>
+  <g transform="translate(1660 640)"><rect x="0" y="40" width="210" height="18" rx="6" fill="#b88a5a" stroke="#3a2e28" stroke-width="3"/>${range(2,k=>`<path d="M${20+k*70} 40 q0 -34 30 -34 q30 0 30 34Z" fill="#e0a860" stroke="#3a2e28" stroke-width="3"/><path d="M${30+k*70} 30 q20 -18 40 0" stroke="#c98a3a" stroke-width="3" fill="none"/>`)}<rect x="160" y="18" width="42" height="22" rx="4" fill="#f6e7a6" stroke="#3a2e28" stroke-width="3"/>${T(181,34,10,'SALÉ','#2f4d7a',900)}</g>
+  ${range(10,()=>`<circle class="mote" cx="${rnd(600,1400)}" cy="${rnd(200,560)}" r="${rnd(1.5,3.5)}" fill="#fff7d8"/>`)}
+  <!-- floor: light oak + braided rug -->
+  <rect y="716" width="1920" height="364" fill="#d8bf94"/>${range(9,k=>`<path d="M0 ${740+k*40} H1920" stroke="#c6aa7c" stroke-width="3"/>`)}${range(24,k=>`<path d="M${k*90+(k%2)*45} ${740+(k%8)*40} v40" stroke="#c6aa7c" stroke-width="3"/>`)}
+  <ellipse cx="960" cy="930" rx="640" ry="110" fill="#c9d6da" stroke="#8aa0ae" stroke-width="6"/><ellipse cx="960" cy="930" rx="560" ry="86" fill="none" stroke="#e8eef0" stroke-width="10"/><ellipse cx="960" cy="930" rx="470" ry="66" fill="none" stroke="#8aa0ae" stroke-width="6"/>
+  ${TABLE('#e9dcc0','#c4ad84')}</svg>`;},
+  anim(tl){ sitAmb(tl); }},
+
+ cafelivres:{label:'58. Café-librairie près du marché', html:()=>{
+   // Léa's little café near the market (ep58 — lock in 2027): through the big shop window, across the cobbled street, the florist's shop
+   // (green awning « FLEURS », buckets of tulips on the pavement, the florist's chalkboard « Bouquet du jour »), the bakery next door with its
+   // metal shutter half up, pigeons (.bird) and a delivery van parked by the kerb; inside: left wall of second-hand books with price tags and
+   // the sign « Livres à vendre — pas à emprunter ! » (running gag: Mathieu thought you could borrow them), a « 2 € » crate; right: zinc
+   // counter, espresso machine steaming (.vapeur), chalkboard « Café 1,80 · Crème 2,50 · Tarte du jour », cups; wall clock near noon
+   // (.clockhand), pendant lamps (.glow), a hanging fern (.tige), dust motes (.mote), black & white tiled floor
+   const T=(x,y,s,txt,c='#3a2e28',w=800,f='Nunito')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${f}" font-weight="${w}" font-size="${s}" fill="${c}">${txt}</text>`;
+   const X0=420,X1=1500,Y0=120,Y1=600;
+   const TUL=['#e04a4a','#f3c96b','#e88fb0','#f08a3a','#fbf6ea','#b5a2c9'];
+   const bucket=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M-26 0 h52 l-6 46 h-40Z" fill="#9aa4ad" stroke="#3a2e28" stroke-width="3"/>${range(7,k=>`<path d="M${-18+k*6} 2 q${rnd(-8,8)} -30 ${rnd(-10,10)} -${rnd(36,52)}" stroke="#4f7a4b" stroke-width="3" fill="none"/>`)}${range(7,k=>`<ellipse cx="${-20+k*6.5+rnd(-3,3)}" cy="${-36-rnd(0,14)}" rx="6" ry="9" fill="${c}" stroke="#3a2e28" stroke-width="1.5"/>`)}</g>`;
+   const book=(x,y,h,c)=>`<rect x="${x}" y="${y-h}" width="${rnd(16,26)}" height="${h}" fill="${c}" stroke="#3a2e28" stroke-width="2"/>`;
+   const BC=['#b8552a','#2f4d7a','#8fae8b','#f3c96b','#7a5a8a','#c8443a','#5f7f9a','#d9c49a','#6b4a36','#e8907e'];
+   const shelfRow=(x0,x1,y)=>{let s='',x=x0;while(x<x1-26){const w=rnd(16,26),h=rnd(64,92);s+=`<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${pick(BC)}" stroke="#3a2e28" stroke-width="2"/>`;x+=w+1;}return s+`<rect x="${x0-10}" y="${y}" width="${x1-x0+20}" height="14" fill="#7a5434"/>`;};
+   return `<svg class="bg" viewBox="0 0 1920 1080"><defs>${lampGrad}${gradV('clsky','#bcd9e6','#eef2ea')}${gradV('clwall','#e8d2bc','#dcc0a6')}
+    <clipPath id="clwin"><rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}"/></clipPath></defs>
+  <rect width="1920" height="1080" fill="url(#clwall)"/>
+  ${range(26,()=>`<ellipse cx="${rnd(0,1920)}" cy="${rnd(40,700)}" rx="${rnd(30,70)}" ry="${rnd(8,18)}" fill="#e2c8ae" opacity=".6"/>`)}
+  <!-- shop window: the street and the florist's across the road -->
+  <g clip-path="url(#clwin)"><rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" fill="url(#clsky)"/>
+    ${range(3,i=>`<path class="bird" d="M${-60-i*120} ${160+i*24} q12 -10 24 0 q12 -10 24 0" stroke="#4a4f58" stroke-width="4" fill="none" stroke-linecap="round"/>`)}
+    <!-- facades -->
+    <rect x="${X0}" y="150" width="380" height="330" fill="#d9cdb4"/>${range(2,k=>`<rect x="${X0+40+k*170}" y="176" width="90" height="70" fill="#7f97a8" stroke="#fbf6ea" stroke-width="6"/>`)}
+    <rect x="${X0+380}" y="130" width="700" height="350" fill="#efe4cf"/>${range(4,k=>`<rect x="${X0+420+k*165}" y="160" width="86" height="74" fill="#8aa3b3" stroke="#fbf6ea" stroke-width="6"/><path d="M${X0+412+k*165} 238 h102" stroke="#3a3f48" stroke-width="5"/>${range(5,j=>`<path d="M${X0+418+k*165+j*20} 238 v-16" stroke="#3a3f48" stroke-width="3"/>`)}`)}
+    <!-- bakery: metal shutter half up -->
+    <rect x="${X0+40}" y="290" width="300" height="190" fill="#3a3f48"/><rect x="${X0+40}" y="290" width="300" height="110" fill="#aeb4ba"/>${range(9,k=>`<path d="M${X0+40} ${298+k*12} h300" stroke="#8a9096" stroke-width="3"/>`)}
+    <rect x="${X0+30}" y="262" width="320" height="30" fill="#b8552a"/>${T(X0+190,284,22,'BOULANGERIE','#fbf6ea',900)}
+    <!-- florist: green awning, door, window full of flowers -->
+    <rect x="${X0+420}" y="300" width="620" height="180" fill="#3f6b5a"/>
+    <path d="M${X0+400} 262 h660 l-20 54 h-620Z" fill="#4f8a5e" stroke="#2f4a3e" stroke-width="4"/>${range(11,k=>`<path d="M${X0+420+k*60} 316 q30 16 60 0" fill="#fbf6ea" stroke="#2f4a3e" stroke-width="2"/>`)}${T(X0+730,300,30,'FLEURS','#fbf6ea',900,'Playfair Display')}
+    <rect x="${X0+450}" y="334" width="300" height="140" fill="#cfe4e6" stroke="#2f4a3e" stroke-width="6"/>${range(14,()=>`<circle cx="${X0+470+rnd(0,260)}" cy="${rnd(380,460)}" r="${rnd(9,15)}" fill="${pick(TUL)}" opacity=".9"/>`)}
+    <rect x="${X0+790}" y="334" width="110" height="146" fill="#2f4a3e"/><rect x="${X0+802}" y="346" width="86" height="70" fill="#cfe4e6"/><circle cx="${X0+880}" cy="420" r="5" fill="#f3c96b"/>
+    <g transform="translate(${X0+960} 400) rotate(3)"><path d="M-40 70 L0 -10 L40 70" stroke="#6b4a36" stroke-width="6" fill="none"/><rect x="-44" y="-4" width="88" height="70" fill="#2b2f33" stroke="#6b4a36" stroke-width="5"/>${T(0,20,14,'Bouquet','#fbf6ea',700,'Caveat')}${T(0,40,14,'du jour','#fbf6ea',700,'Caveat')}${T(0,58,14,'12 €','#f3c96b',700,'Caveat')}</g>
+    <!-- pavement + buckets of tulips -->
+    <rect x="${X0}" y="478" width="${X1-X0}" height="26" fill="#c9c0b0"/>${range(5,k=>bucket(X0+470+k*62,486,TUL[k]))}
+    <!-- cobbled street -->
+    <rect x="${X0}" y="504" width="${X1-X0}" height="96" fill="#9a9084"/>${range(60,k=>`<ellipse cx="${X0+(k%20)*56+((k/20|0)%2)*28}" cy="${520+(k/20|0)*28}" rx="24" ry="10" fill="${pick(['#b5aca0','#a69c90','#c0b8ac'])}"/>`)}
+    <!-- delivery van parked on the left -->
+    <g transform="translate(${X0+20} 470)"><rect x="0" y="0" width="200" height="96" rx="12" fill="#fbf6ea" stroke="#3a2e28" stroke-width="4"/><path d="M200 30 h46 l30 36 v30 h-76Z" fill="#fbf6ea" stroke="#3a2e28" stroke-width="4"/><path d="M206 38 h36 l22 26 h-58Z" fill="#9cc0d8"/>${T(100,56,22,'Livraisons','#4f8a5e',900)}${[46,226].map(x=>`<circle cx="${x}" cy="98" r="22" fill="#3a3f48"/><circle cx="${x}" cy="98" r="9" fill="#c9c9cf"/>`).join('')}</g>
+    <!-- reflection on the glass + painted shop lettering -->
+    <path d="M${X0+60} ${Y0} l140 ${Y1-Y0} h40 l-140 -${Y1-Y0}Z M${X1-300} ${Y0} l140 ${Y1-Y0} h22 l-140 -${Y1-Y0}Z" fill="#ffffff" opacity=".14"/></g>
+  <rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" fill="none" stroke="#2f4a3e" stroke-width="18"/><path d="M960 ${Y0} V${Y1}" stroke="#2f4a3e" stroke-width="12"/>
+  ${T(960,Y0-24,40,'Café · Livres','#2f4a3e',900,'Playfair Display')}
+  <path d="M${X0-30} ${Y0-70} h${X1-X0+60}" stroke="#2f4a3e" stroke-width="6"/>
+  <!-- pendant lamps -->
+  ${[700,1220].map(x=>`<path d="M${x} 0 V50" stroke="#3a2e28" stroke-width="3"/><circle class="glow" cx="${x}" cy="84" r="150" fill="url(#lg)" opacity=".42"/><path d="M${x-36} 82 q36 -52 72 0Z" fill="#b8552a" stroke="#3a2e28" stroke-width="3"/><ellipse cx="${x}" cy="82" rx="14" ry="6" fill="#ffe6a3"/>`).join('')}
+  <!-- left: wall of second-hand books -->
+  <rect x="20" y="110" width="360" height="600" fill="#8a6440" stroke="#5a3e28" stroke-width="6"/><rect x="34" y="124" width="332" height="572" fill="#6b4a30"/>
+  ${shelfRow(44,356,236)}${shelfRow(44,356,356)}${shelfRow(44,356,476)}${shelfRow(44,356,596)}
+  ${range(6,k=>`<g transform="translate(${70+(k%3)*104} ${[236,356,476][k/3|0]+(k>2?120:0)-12}) rotate(${rnd(-8,8)})"><rect x="-14" y="-10" width="30" height="20" rx="3" fill="#fbf6ea" stroke="#3a2e28" stroke-width="1.5"/>${T(1,5,12,['2 €','3 €','1 €','2 €','5 €','2 €'][k],'#c8443a',900)}</g>`)}
+  <g transform="translate(200 84) rotate(-2)"><rect x="-170" y="-34" width="340" height="62" fill="#fbf6ea" stroke="#3a2e28" stroke-width="3"/>${T(0,-6,24,'Livres à vendre','#3a2e28',900)}${T(0,20,24,'— pas à emprunter !','#c8443a',700,'Caveat')}</g>
+  <g transform="translate(110 620)"><rect x="0" y="0" width="150" height="80" fill="#c99a62" stroke="#3a2e28" stroke-width="4"/>${range(7,k=>`<rect x="${10+k*19}" y="${-rnd(20,40)}" width="16" height="${rnd(40,60)}" fill="${pick(BC)}" stroke="#3a2e28" stroke-width="2"/>`)}<rect x="0" y="20" width="150" height="60" fill="#c99a62" stroke="#3a2e28" stroke-width="4"/>${T(75,62,28,'tout à 2 €','#fbf6ea',700,'Caveat')}</g>
+  <!-- hanging fern by the window -->
+  <path d="M${X0-60} 0 V150" stroke="#6b4a36" stroke-width="3"/><g class="tige"><path d="M${X0-84} 150 h48 l-8 34 h-32Z" fill="#c2674a" stroke="#3a2e28" stroke-width="3"/>${range(7,k=>`<path d="M${X0-60} 156 q${-60+k*20} ${30+k*6} ${-50+k*17} ${80+(k%3)*20}" stroke="#4f7a4b" stroke-width="6" fill="none" stroke-linecap="round"/>`)}</g>
+  <!-- right: counter, coffee machine, chalkboard menu, clock -->
+  <g transform="translate(1620 120)"><circle r="46" fill="#fbf6ea" stroke="#3a2e28" stroke-width="6"/>${range(12,k=>`<path d="M${(Math.sin(k*Math.PI/6)*36).toFixed(1)} ${(-Math.cos(k*Math.PI/6)*36).toFixed(1)} L${(Math.sin(k*Math.PI/6)*42).toFixed(1)} ${(-Math.cos(k*Math.PI/6)*42).toFixed(1)}" stroke="#3a2e28" stroke-width="3"/>`)}</g>
+  <line class="clockhand" x1="1620" y1="120" x2="1612" y2="92" stroke="#3a2e28" stroke-width="7" stroke-linecap="round"/><line class="clockhand" x1="1620" y1="120" x2="1620" y2="84" stroke="#c8443a" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(1590 200) rotate(1)"><rect width="290" height="200" rx="6" fill="#2b2f33" stroke="#7a5434" stroke-width="10"/>${T(145,42,30,'La carte','#f3c96b',700,'Caveat')}
+    ${[['Café','1,80'],['Crème','2,50'],['Thé','2,20'],['Tarte du jour','3,90']].map(([a,b],k)=>`<text x="24" y="${84+k*32}" font-family="Caveat" font-weight="700" font-size="26" fill="#fbf6ea">${a}</text><text x="266" y="${84+k*32}" text-anchor="end" font-family="Caveat" font-weight="700" font-size="26" fill="#fbf6ea">${b}</text>`).join('')}</g>
+  <rect x="1560" y="520" width="360" height="200" fill="#7a5434" stroke="#3a2e28" stroke-width="4"/><rect x="1550" y="506" width="380" height="20" rx="4" fill="#b9bcc0" stroke="#3a2e28" stroke-width="3"/>
+  <g transform="translate(1640 420)"><rect x="0" y="0" width="150" height="88" rx="8" fill="#c9ccd0" stroke="#3a2e28" stroke-width="4"/><rect x="10" y="-22" width="130" height="24" rx="6" fill="#b8552a" stroke="#3a2e28" stroke-width="3"/><circle cx="40" cy="36" r="12" fill="#3a3f48"/><circle cx="110" cy="36" r="12" fill="#3a3f48"/><rect x="62" y="56" width="26" height="14" fill="#3a3f48"/><rect x="64" y="72" width="22" height="16" rx="3" fill="#fbf6ea" stroke="#3a2e28" stroke-width="2"/>
+    ${range(3,k=>`<path class="vapeur" d="M${62+k*12} -30 q-8 -12 0 -24 q8 -12 0 -24" stroke="#fbf6ea" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`)}</g>
+  ${range(4,k=>`<path d="M${1820+(k%2)*8} ${502-k*16} h40 l-4 14 h-32Z" fill="#fbf6ea" stroke="#3a2e28" stroke-width="2"/>`)}
+  <g transform="translate(1600 470)"><rect x="0" y="0" width="70" height="36" rx="4" fill="#e9d6b0" stroke="#3a2e28" stroke-width="3"/><path d="M6 10 q28 -18 58 0" fill="#e0a860" stroke="#3a2e28" stroke-width="2"/>${range(4,k=>`<circle cx="${14+k*14}" cy="${10-((k%2)*4)}" r="5" fill="#c8443a"/>`)}</g>
+  ${range(10,()=>`<circle class="mote" cx="${rnd(500,1420)}" cy="${rnd(180,560)}" r="${rnd(1.5,3.5)}" fill="#fff7d8"/>`)}
+  <!-- floor: black & white tiles -->
+  <rect y="716" width="1920" height="364" fill="#e9e2d2"/>${range(16,i=>range(5,j=>(i+j)%2?`<path d="M${i*120+j*30-60} ${730+j*70} h120 l30 70 h-120Z" fill="#3a3f48" opacity=".85"/>`:''))}
+  ${TABLE('#d8c6a4','#b5996c')}</svg>`;},
+  anim(tl){ sitAmb(tl); }},
+
  /* ---------------- 5 cảnh đi bộ mới ---------------- */
  canal:{label:'25. Canal Saint-Martin (đi dạo)', walk:true, html:()=>{
    let mid='';
