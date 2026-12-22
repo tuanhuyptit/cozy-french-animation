@@ -64,6 +64,17 @@ function iconSVG(ILLUS, n, w = 150) {
 }
 // "k:<name>" — everyday objects drawn for the channel (2026-11-24, ep27), same -40..40 box and palette as the Books icons, traced on like them
 export const KICON = {
+  // 2026-12-22, Radio ep10 (apprendre kit) — also used by radio/tools/explain.mjs
+  voiture: `<path d="M-38 12 V-2 C-38 -8 -30 -8 -24 -8 L-14 -24 H12 L24 -8 C34 -8 38 -4 38 4 V12Z" fill="#d9774b"/><path d="M-17 -8 L-10 -19 H-1 V-8Z M4 -8 V-19 H10 L18 -8Z" fill="#cfe2ea"/><circle cx="-20" cy="14" r="9" fill="#3a2e28"/><circle cx="20" cy="14" r="9" fill="#3a2e28"/>`,
+  notes: `<path d="M-14 18 V-22 L20 -30 V10" stroke="#3a2e28" stroke-width="5" fill="none"/><ellipse cx="-22" cy="20" rx="10" ry="8" fill="#b8552a"/><ellipse cx="12" cy="12" rx="10" ry="8" fill="#b8552a"/>`,
+  oiseau: `<path d="M-34 4 C-22 -20 6 -22 16 -8 L34 -2 L16 6 C8 26 -16 24 -34 4Z" fill="#8fb3c9"/><path d="M-12 2 C-4 18 -18 26 -28 28 C-26 18 -22 8 -12 2Z" fill="#5b7398"/><circle cx="10" cy="-6" r="2.5" fill="#3a2e28"/><path d="M-4 20 V34 M6 18 V34" stroke="#d9774b" stroke-width="3"/>`,
+  oreille: `<path d="M-16 -6 C-20 -36 26 -38 24 -8 C23 8 10 10 8 22 C6 36 -14 36 -14 20" fill="#f2d3b8"/><path d="M-6 -6 C-6 -22 14 -22 13 -8 C12 0 2 2 2 10" stroke="#b8855f" stroke-width="4" fill="none"/>`,
+  coeur: `<path d="M0 30 C-46 4 -36 -30 -14 -28 C-4 -27 0 -18 0 -14 C0 -18 4 -27 14 -28 C36 -30 46 4 0 30Z" fill="#e8907e"/>`,
+  loupe: `<path d="M12 12 L32 32" stroke="#6b4a36" stroke-width="9" stroke-linecap="round"/><circle cx="-6" cy="-6" r="24" fill="#cfe2ea"/><path d="M-20 -8 C-18 -18 -10 -20 -6 -20" stroke="#fffaf0" stroke-width="4" fill="none"/>`,
+  cinema: `<rect x="-34" y="-10" width="68" height="40" rx="4" fill="#5a5a68"/><path d="M-34 -12 L30 -28 L33 -16 L-32 -1Z" fill="#fffaf0"/><path d="M-20 -15 L-12 -6 M0 -20 L8 -11 M18 -25 L26 -16" stroke="#3a2e28" stroke-width="5"/>`,
+  aiguille: `<path d="M26 -32 L-22 28" stroke="#a8a8b0" stroke-width="5" stroke-linecap="round"/><path d="M22 -28 C-8 -40 -36 -8 -8 0 C16 6 30 20 0 32" stroke="#b8552a" stroke-width="4" fill="none"/>`,
+  etoile: `<path d="M0 -34 L9 -11 L34 -10 L14 6 L21 30 L0 17 L-21 30 L-14 6 L-34 -10 L-9 -11Z" fill="#f3c96b"/>`,
+  question: `<circle r="32" fill="#f3c96b"/><path d="M-11 -9 C-11 -26 13 -26 13 -9 C13 2 0 2 0 11" stroke="#3a2e28" stroke-width="6" fill="none" stroke-linecap="round"/><circle cy="20" r="3" fill="#3a2e28"/>`,
   bol: `<path d="M-32 -6 H32 C30 18 16 28 0 28 C-16 28 -30 18 -32 -6Z" fill="#5b7398"/><ellipse cx="0" cy="-6" rx="32" ry="7" fill="#8fb3c9"/><path d="M-12 27 H12 V32 H-12Z" fill="#3f557a"/>`,
   bolpenche: `<g transform="rotate(-11)"><path d="M-32 -6 H32 C30 18 16 28 0 28 C-16 28 -30 18 -32 -6Z" fill="#5b7398"/><ellipse cx="0" cy="-6" rx="32" ry="7" fill="#8fb3c9"/><path d="M-12 27 H12 V32 H-12Z" fill="#3f557a"/></g><path d="M-38 34 H38" stroke="#3a2e28" stroke-width="3"/>`,
   manteau: `<path d="M-14 -30 L-30 -22 L-34 30 H-4 L0 -8 L4 30 H34 L30 -22 L14 -30 L0 -14Z" fill="#c9a77c"/><path d="M-27 6 H-11 V18 H-27Z" fill="#b08a5c"/><path d="M-24 6 L-22 -4 H-14 L-15 6Z" fill="#fffaf0"/><circle cx="-3" cy="2" r="2.5" fill="#6b4a36"/><circle cx="-3" cy="14" r="2.5" fill="#6b4a36"/>`,

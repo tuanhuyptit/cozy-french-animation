@@ -12,6 +12,7 @@
 //   sub      — 'box' (light card) | 'dark' (dark card) | 'kin' (big kinetic text, right column)
 //   tag      — small line under the logo
 //   gest     — Léa's hand gestures for this scene (keys of GEST_ELBOW in the demo); default palm,up,count,think,beat,shrug,wave. Pick ones whose hand stays inside lea.clip
+//   card     — { x, y } of the vocab card when the default (110, 560 under a split scene) would cover Léa's face
 //   kin      — interludes only: { x, y, w, cls } box of the big kinetic sentence (cls 'hand' = handwritten); default right column
 //   bg(), fg() — SVG markup (inside <svg viewBox="0 0 1920 1080">)
 //   html()   — extra HTML overlays (optional)
@@ -43,7 +44,7 @@ const STEAM = (x, y) => `<g class="steam2" stroke="#fffaf0" stroke-width="5" fil
 // Episode context passed to bg(c) / fg(c) / html(c) by the video build (the demo passes nothing → defaults below).
 //   parts   — names of the episode's parts (progress bars, dial, métro line); part = index of the current one
 //   edition — newspaper issue line (journal) · mot = { word, ipa, mean, head } (polaroid) · note = { head, word, sub } (carnet)
-//   letter  = { head, sign } (lettre)
+//   letter  = { head, sign } (lettre) · board = { head, icons:[≤5 keys of CHALK] } (ardoise)
 const DEF_PARTS = ['Le thème', 'Le mot du jour', 'Le courrier', 'La question'];
 const ctx = (c, part) => ({ parts: DEF_PARTS, part, edition: 'ÉDITION DU SOIR · N° 01',
   mot: { head: 'Le mot du jour', word: 'oser', ipa: '/o.ze/ · verbe · to dare' },
@@ -51,6 +52,22 @@ const ctx = (c, part) => ({ parts: DEF_PARTS, part, edition: 'ÉDITION DU SOIR �
   letter: { head: 'Chère Léa,', sign: '— Marco, Italie' }, ...(c || {}) });
 const spread = (n, x0, x1) => Array.from({ length: n }, (_, i) => n === 1 ? (x0 + x1) / 2 : x0 + i * (x1 - x0) / (n - 1));
 const escT = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+// chalk doodles (stroke paths in a -34..34 box) for the blackboard of the scene « ardoise »
+export const CHALK = {
+  note: ['M-14 20 a10 8 0 1 0 0.1 0 M-4 14 V-26 L22 -32 V8', 'M12 14 a10 8 0 1 0 0.1 0'],
+  oiseau: ['M-34 16 L-20 2 C-16 -14 -2 -16 6 -12 C8 -28 28 -28 28 -12 L38 -8 L28 -4 C26 16 -2 24 -20 12Z', 'M-8 0 C0 12 10 8 14 -2', 'M18 -14 h.5', 'M0 18 V32 M10 16 V32'],
+  bouton: ['M0 -28 a28 28 0 1 1 -0.1 0', 'M0 -19 a19 19 0 1 1 -0.1 0', 'M-6 -6 L6 6 M6 -6 L-6 6'],
+  aiguille: ['M24 -28 L-18 22', 'M20 -28 q10 -4 8 6', 'M24 -24 C-4 -34 -30 -6 -8 2 C14 10 24 22 -2 30'],
+  etoile: ['M0 -30 L8 -9 L30 -8 L13 6 L19 28 L0 16 L-19 28 L-13 6 L-30 -8 L-8 -9Z'],
+  porte: ['M-20 30 V-30 H20 V30', 'M-20 -30 L6 -20 V36 L-20 30', 'M-2 8 h.5', 'M-32 30 H32'],
+  livre: ['M0 -16 C-10 -26 -26 -24 -32 -20 V20 C-24 16 -10 16 0 24 C10 16 24 16 32 20 V-20 C26 -24 10 -26 0 -16 V24'],
+  coeur: ['M0 26 C-34 4 -30 -24 -12 -24 C-4 -24 0 -16 0 -12 C0 -16 4 -24 12 -24 C30 -24 34 4 0 26Z'],
+  question: ['M-14 -14 C-14 -34 16 -34 16 -14 C16 0 0 0 0 14', 'M0 28 h.5'],
+  ampoule: ['M-8 16 C-8 6 -20 2 -20 -12 C-20 -38 20 -38 20 -12 C20 2 8 6 8 16Z', 'M-7 24 H7 M-4 31 H4'],
+  plante: ['M-14 12 H14 L10 32 H-10Z', 'M0 12 V-22', 'M0 -4 C-8 -18 -24 -16 -26 -14 C-22 -2 -10 0 0 -4', 'M0 -12 C6 -28 22 -28 26 -26 C24 -12 10 -8 0 -12'],
+};
+const DEF_BOARD = { head: "Il n'est jamais trop tard", icons: ['note', 'livre', 'oiseau', 'bouton', 'porte'] };
 
 export const SCENES = {
 
@@ -529,6 +546,77 @@ aube: {
  <text x="1000" y="276" font-family="Nunito" font-weight="800" font-size="24" fill="#8a7a6c" letter-spacing="4">UN MATIN AVEC LÉA</text>`;
   },
 },
+/* ---------------- miroir : Léa in an oval vanity mirror (left), big text (right); the plant grows all episode ---------------- */
+miroir: {
+  label: 'Le miroir des pensées', kind: 'interlude', phones: false, outfit: 'rose', brand: 'flat', sub: 'kin', tag: 'Ce que tu penses',
+  // oval glass centre (510,520) rx 270 ry 340 on screen → Léa's 360×480 box at (231,190) ×1.55
+  lea: { x: 231, y: 196, s: 1.55, clip: "ellipse(172px 222px at 180px 209px)" },
+  kin: { x: 1010, y: 360, w: 820 },
+  gest: ['up', 'count', 'think', 'beat', 'palm'],
+  bg() {
+    const g = mk(81);
+    const dots = range(16, r => range(14, c => `<circle cx="${1000 + c * 66 + (r % 2) * 33}" cy="${40 + r * 66}" r="3.2" fill="#cfd6bd"/>`));
+    return `<defs>
+  <linearGradient id="mi-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3d9ee"/><stop offset=".55" stop-color="#efe3e2"/><stop offset="1" stop-color="#f6e7d4"/></linearGradient>
+  <radialGradient id="mi-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(510 470) scale(1100 820)"><stop offset="0" stop-color="#fff1d6" stop-opacity=".65"/><stop offset="1" stop-color="#fff1d6" stop-opacity="0"/></radialGradient>
+  <clipPath id="mi-oval"><ellipse cx="510" cy="520" rx="270" ry="340"/></clipPath></defs>
+ <rect width="1920" height="1080" fill="#e8ebdb"/>
+ ${range(13, i => `<rect x="${i * 76}" y="0" width="38" height="1080" fill="#e2e6d2"/>`)}
+ <g>${dots}</g>
+ <rect class="lampLight" width="1920" height="1080" fill="url(#mi-glow)"/>
+ <rect x="0" y="960" width="1920" height="120" fill="#c9b08e"/><path d="M0 960 H1920" stroke="#a88a66" stroke-width="8"/>
+ <g filter="url(#pencil)">
+  <ellipse cx="510" cy="520" rx="300" ry="370" fill="#8a6238"/>
+  <g clip-path="url(#mi-oval)">
+   <rect x="230" y="170" width="560" height="700" fill="url(#mi-glass)"/>
+   <!-- reflected room: a window with soft light + a lamp -->
+   <rect x="560" y="250" width="180" height="250" rx="10" fill="#f8efe0"/><path d="M650 250 V500 M560 372 H740" stroke="#c9b6a0" stroke-width="10"/>
+   <path d="M600 250 l-30 260 h40z" fill="#fff8ea" opacity=".6"/>
+   <path d="M300 300 h80 l-14 -56 h-52z" fill="#e7b9a2"/><path d="M340 300 V420" stroke="#8a6238" stroke-width="6"/>
+   <path d="M240 600 C380 560 640 560 800 610 V870 H240Z" fill="#d7c7dc" opacity=".55"/>
+   <path d="M270 210 L360 170 M300 250 L420 190" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity=".45"/>
+  </g>
+ </g>`;
+  },
+  fg() {
+    const g = mk(82);
+    // the plant: one stem with leaves that unfold one by one through the episode (.grow / .leafPop), a flower at the end (.bloom)
+    const leaves = [[884, 820, -1], [872, 780, 1], [888, 740, -1], [874, 700, 1], [886, 660, -1], [876, 622, 1], [884, 590, -1]];
+    const leaf = ([x, y, s], i) => `<path class="leafPop" style="transform-origin:${x}px ${y}px" d="M${x} ${y} q${s * 34} -26 ${s * 64} -6 q${s * -30} 30 ${s * -64} 6Z" fill="${i % 2 ? '#7fa874' : '#6f9a6a'}"/>`;
+    const thoughts = [[812, 330, 9, 0], [836, 300, 13, 2.6], [800, 280, 7, 5.1], [852, 350, 10, 7.4]];
+    return `<g filter="url(#pencil)">
+  <ellipse cx="510" cy="520" rx="300" ry="370" fill="none" stroke="#5e4128" stroke-width="10"/>
+  <ellipse cx="510" cy="520" rx="276" ry="346" fill="none" stroke="#c99a5e" stroke-width="12"/>
+  <!-- sticky note on the frame -->
+  <g class="floaty" style="transform-origin:300px 250px"><rect x="214" y="196" width="170" height="130" rx="4" fill="#f7e08a" transform="rotate(-8 300 260)"/>
+   <text x="300" y="262" text-anchor="middle" font-family="Caveat" font-weight="600" font-size="40" fill="#5a3d2c" transform="rotate(-8 300 260)">pas encore…</text>
+   <path d="M246 288 q50 10 104 -6" stroke="#b8552a" stroke-width="4" fill="none" stroke-linecap="round" transform="rotate(-8 300 260)"/></g>
+  <!-- dresser -->
+  <rect x="90" y="868" width="860" height="40" rx="10" fill="#a8744f"/>
+  <rect x="120" y="908" width="800" height="172" fill="#9c6b4a"/>
+  <path d="M520 908 V1080 M120 990 H920" stroke="#80553a" stroke-width="6"/>
+  <circle cx="320" cy="950" r="10" fill="#f3c96b"/><circle cx="720" cy="950" r="10" fill="#f3c96b"/><circle cx="320" cy="1034" r="10" fill="#f3c96b"/><circle cx="720" cy="1034" r="10" fill="#f3c96b"/>
+  <!-- books + cup -->
+  <rect x="150" y="836" width="160" height="32" rx="4" fill="#8fae8b"/><rect x="162" y="806" width="140" height="30" rx="4" fill="#d9774b"/><path d="M174 821 H286" stroke="#fffaf0" stroke-width="4"/>
+  ${TEA(196, 734, '#e7b9a2')}
+  <!-- pot -->
+  <path d="M836 868 l-12 -70 h120 l-12 70z" fill="#c9765a"/><rect x="818" y="790" width="132" height="18" rx="6" fill="#b8664c"/>
+ </g>
+ ${STEAM(222, 724)}
+ <g class="grow" style="transform-origin:880px 792px">
+  <path d="M880 792 C876 720 890 660 880 570" stroke="#5f8a5a" stroke-width="9" fill="none" stroke-linecap="round"/>
+  ${leaves.map(leaf).join('')}
+  <g class="bloom" style="transform-origin:880px 560px"><circle cx="880" cy="560" r="16" fill="#f3c96b"/>${range(6, i => { const a = i * Math.PI / 3; return `<circle cx="${(880 + Math.cos(a) * 22).toFixed(1)}" cy="${(560 + Math.sin(a) * 22).toFixed(1)}" r="13" fill="#ef9fa0"/>`; })}<circle cx="880" cy="560" r="11" fill="#f3c96b"/></g>
+ </g>
+ <!-- thought bubbles rising from the mirror -->
+ <g fill="#fffaf0" stroke="#b9a7c9" stroke-width="3">${thoughts.map(([x, y, r, d]) => `<circle class="thought" cx="${x}" cy="${y}" r="${r}" style="animation-delay:-${d}s"/>`).join('')}</g>
+ <!-- paper clouds hanging top-right -->
+ ${[[1560, 120, 0], [1700, 170, 1.3], [1830, 100, 2.1]].map(([x, len, d]) => `<g class="sway3" style="transform-origin:${x}px 0px;animation-delay:-${d}s"><path d="M${x} 0 V${len}" stroke="#a88a66" stroke-width="3"/>
+  <path d="M${x - 52} ${len + 46} q-6 -36 30 -40 q14 -30 46 -16 q34 -8 36 26 q24 10 6 30Z" fill="#fffaf0" stroke="#b9a7c9" stroke-width="4" filter="url(#pencil)"/></g>`).join('')}
+ <path d="M1010 300 H1450" stroke="#9a86b4" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 18"/>
+ <text x="1010" y="276" font-family="Nunito" font-weight="800" font-size="24" fill="#8a7a6c" letter-spacing="4">CE QUE TU PENSES · CE QUE TU DEVIENS</text>`;
+  },
+},
 /* ---------------- agenda : an open planner on a desk — Léa in a taped photo (left page), big text on the right page;
    the day's to-do list ticks itself off through the episode and "un moment pour moi" gets highlighted at the end ---------------- */
 agenda: {
@@ -593,6 +681,71 @@ agenda: {
  <text x="1030" y="176" font-family="Nunito" font-weight="800" font-size="24" fill="#8a7a6c" letter-spacing="4">MON AGENDA · UNE PLACE POUR MOI</text>`;
   },
 },
+/* ---------------- ardoise : Léa at a table in front of a double door (left), big chalk text on a blackboard (right);
+   the door opens little by little through the episode, the garden light comes in, chalk doodles draw themselves on the board.
+   ctx.board = { head, icons:[…] } — chalk title + 5 doodles (keys of CHALK) ---------------- */
+ardoise: {
+  label: "La porte et l'ardoise", kind: 'interlude', phones: false, outfit: 'fleurs', brand: 'light', sub: 'kin', tag: "Il n'est jamais trop tard",
+  lea: { x: 178, y: 196, s: 1.6 },
+  card: { x: 110, y: 624 },          // vocab card: over the table, under Léa's chin
+  kin: { x: 978, y: 226, w: 820, cls: 'chalk' },
+  ex: { x: 972, y: 560, w: 830 },   // explainer boards (tools/explain.mjs) are pinned on the lower half of the blackboard
+  bg(c) {
+    const B = { ...DEF_BOARD, ...(c?.board || {}) }, g = mk(93);
+    const leafs = range(34, () => `<circle cx="${g.R(200, 760).toFixed(0)}" cy="${g.R(470, 640).toFixed(0)}" r="${g.R(22, 48).toFixed(0)}" fill="${['#8fb585', '#7fa874', '#a3c295'][Math.floor(g.R(0, 3))]}"/>`);
+    const flowers = range(26, () => `<circle cx="${g.R(215, 745).toFixed(0)}" cy="${g.R(650, 830).toFixed(0)}" r="${g.R(5, 9).toFixed(0)}" fill="${['#ef9fa0', '#f3c96b', '#fffaf0', '#d9774b'][Math.floor(g.R(0, 4))]}"/>`);
+    const dust = range(16, () => `<path d="M${g.R(960, 1700).toFixed(0)} ${g.R(180, 940).toFixed(0)} q${g.R(60, 160).toFixed(0)} ${g.R(-26, 26).toFixed(0)} ${g.R(180, 320).toFixed(0)} 0" stroke="#fffaf0" stroke-width="${g.R(14, 34).toFixed(0)}" fill="none" stroke-linecap="round" opacity=".025"/>`);
+    // one door leaf, hinge at x = hx, opening towards the room (scaleX around the hinge)
+    const leaf = (cls, hx, s) => { const x = s > 0 ? hx : hx - 270, k = s > 0 ? hx + 244 : hx - 244;
+      return `<g class="${cls}" style="transform-origin:${hx}px 600px"><path d="M${x} 200 H${x + 270} V930 H${x}Z" fill="#4f7f86"/>
+   <rect x="${x + 34}" y="240" width="202" height="250" rx="8" fill="#cfe2ea" opacity=".9"/><path d="M${x + 135} 240 V490 M${x + 34} 365 H${x + 236}" stroke="#4f7f86" stroke-width="12"/>
+   <rect x="${x + 34}" y="540" width="202" height="150" rx="8" fill="#5f9098"/><rect x="${x + 34}" y="720" width="202" height="170" rx="8" fill="#5f9098"/>
+   <circle cx="${k}" cy="590" r="13" fill="#f3c96b"/><path d="M${x} 200 H${x + 270} V930 H${x}Z" fill="none" stroke="#38606a" stroke-width="7"/></g>`; };
+    const doodles = B.icons.slice(0, 5).map((n, i) => `<g transform="translate(${1440 + i * 84} 142)" fill="none" stroke="${['#fffaf0', '#f3c96b', '#f2b8a8', '#bfe0d0', '#cfe2ea'][i]}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">${(CHALK[n] || CHALK.etoile).map(d => `<path class="chalkDraw" data-g="${i}" pathLength="100" d="${d}"/>`).join('')}</g>`).join('');
+    return `<defs>
+  <linearGradient id="ar-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dcc0"/><stop offset="1" stop-color="#e9c3a0"/></linearGradient>
+  <linearGradient id="ar-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ea"/><stop offset=".6" stop-color="#fbe9c4"/><stop offset="1" stop-color="#fbe3b0"/></linearGradient>
+  <linearGradient id="ar-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#345247"/><stop offset="1" stop-color="#2a443b"/></linearGradient>
+  <radialGradient id="ar-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(480 520) scale(720 760)"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+  <clipPath id="ar-door"><rect x="210" y="200" width="540" height="730"/></clipPath></defs>
+ <rect width="1920" height="1080" fill="url(#ar-wall)"/>
+ ${range(12, i => `<path d="M${40 + i * 76} 0 V930" stroke="#dcae86" stroke-width="3" opacity=".35"/>`)}
+ <rect y="930" width="1920" height="150" fill="#b9805a"/><path d="M0 930 H1920 M0 985 H1920 M0 1040 H1920" stroke="#96613f" stroke-width="5"/>
+ <g filter="url(#pencil)">
+  <!-- the garden behind the door -->
+  <g clip-path="url(#ar-door)"><rect x="210" y="200" width="540" height="730" fill="url(#ar-sky)"/>
+   <circle class="sun" cx="650" cy="310" r="46" fill="#ffd978"/>
+   <rect class="cloud2" style="animation-duration:140s;animation-delay:-60s" x="330" y="280" width="120" height="30" rx="15" fill="#ffffff" opacity=".85"/>
+   ${leafs}<rect x="210" y="620" width="540" height="310" fill="#a9c98f"/>
+   <path d="M420 930 C440 800 560 760 500 690 C480 660 500 640 510 620 H540 C540 650 560 670 580 700 C620 770 560 820 600 930Z" fill="#f3e0b8"/>${flowers}</g>
+  ${leaf('doorL', 210, 1)}${leaf('doorR', 750, -1)}
+  <path d="M182 930 V172 H778 V930" fill="none" stroke="#fffaf0" stroke-width="40"/><path d="M160 930 V150 H800 V930" fill="none" stroke="#c99a6e" stroke-width="5"/>
+  <!-- coat hook + satchel left of the door -->
+  <path d="M84 420 V446 q0 16 16 12" stroke="#8a5e42" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <g class="sway3" style="transform-origin:86px 440px"><path d="M86 446 L56 560 M86 446 L116 560" stroke="#8a5e42" stroke-width="7"/><rect x="36" y="556" width="104" height="84" rx="14" fill="#c9765a"/><path d="M36 590 H140" stroke="#8f4c36" stroke-width="5"/><rect x="78" y="582" width="20" height="22" rx="4" fill="#f3c96b"/></g>
+  <!-- blackboard -->
+  <rect x="884" y="56" width="996" height="980" rx="18" fill="#a8744f"/><rect x="884" y="56" width="996" height="980" rx="18" fill="none" stroke="#80553a" stroke-width="6"/>
+  <rect x="912" y="84" width="940" height="924" rx="6" fill="url(#ar-slate)"/>${dust}
+ </g>
+ <rect class="doorLight" x="0" y="0" width="900" height="1080" fill="url(#ar-glow)"/>
+ <text x="978" y="152" font-family="Caveat" font-weight="600" font-size="46" fill="#f3c96b">${escT(B.head)}</text>
+ <path class="chalkDraw" data-g="-1" pathLength="100" d="M978 174 C1080 166 1240 180 1380 170" stroke="#f3c96b" stroke-width="5" fill="none" stroke-linecap="round"/>
+ ${doodles}`;
+  },
+  fg() {
+    return `<g filter="url(#pencil)">
+  <!-- table -->
+  <path d="M40 872 H856 L890 1080 H6Z" fill="#c48f63"/><path d="M40 872 H856" stroke="#8a5e42" stroke-width="10" stroke-linecap="round"/><path d="M70 930 H330 M160 1050 H840" stroke="#a8744f" stroke-width="4" opacity=".7"/>
+  <!-- first tries: an open notebook, a pencil, a ball of yarn, books -->
+  <path d="M350 966 L520 956 L690 966 L712 1050 L520 1040 L328 1050Z" fill="#fffaf0"/><path d="M520 956 V1040" stroke="#d8c8b0" stroke-width="5"/><path d="M372 988 L496 981 M366 1008 L496 1001 M544 981 L668 988 M544 1001 L640 1007" stroke="#8fb3c9" stroke-width="4"/>
+  <rect x="86" y="838" width="170" height="34" rx="5" fill="#8fae8b"/><rect x="98" y="806" width="148" height="32" rx="5" fill="#d9774b"/><path d="M112 822 H230" stroke="#fffaf0" stroke-width="4"/>
+ </g>
+ <g filter="url(#pencil)"><g class="floaty" style="transform-origin:760px 1010px"><path d="M724 1030 L836 966 l12 16 l-112 66z" fill="#f3c96b"/><path d="M724 1030 l-18 22 l30 -4z" fill="#3a2e28"/></g>
+  <!-- chalk ledge -->
+  <rect x="900" y="1004" width="964" height="22" rx="8" fill="#8a5e42"/><rect x="1640" y="984" width="96" height="24" rx="6" fill="#e7b9a2"/><rect x="1500" y="994" width="56" height="12" rx="6" fill="#fffaf0"/><rect x="1566" y="994" width="44" height="12" rx="6" fill="#f3c96b"/></g>
+ <g fill="#ffe9b0">${[[250, 700, 0], [330, 560, 2.4], [690, 640, 4.8], [620, 480, 6.5], [180, 520, 8]].map(([x, y, d]) => `<circle class="mote" cx="${x}" cy="${y}" r="5" style="animation-duration:10s;animation-delay:-${d}s"/>`).join('')}</g>`;
+  },
+},
 };
 
 // Headphones drawn on Léa's head (her 360×480 viewBox), inserted before the face-fx layer.
@@ -639,8 +792,15 @@ export const SCENE_CSS = `
 .dayLight{animation:dayl 30s linear infinite} @keyframes dayl{from{opacity:.35}to{opacity:1}}
 .clkM{animation:clkm 30s linear infinite} @keyframes clkm{to{transform:rotate(132deg)}}
 .clkH{animation:clkh 30s linear infinite} @keyframes clkh{to{transform:rotate(161deg)}}
+.thought{animation:thought 10s ease-out infinite} @keyframes thought{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(70px,-240px);opacity:0}}
+.grow{animation:grow 30s ease-out infinite} @keyframes grow{from{transform:scale(.3)}to{transform:scale(1)}}
+.leafPop{animation:leafp 30s ease-out infinite} @keyframes leafp{from{transform:scale(0)}25%,to{transform:scale(1)}}
+.bloom{animation:bloom 30s ease-out infinite} @keyframes bloom{0%,80%{transform:scale(0)}90%,to{transform:scale(1)}}
 .tickDraw{stroke-dasharray:60;animation:tickd 30s ease-out infinite} @keyframes tickd{0%,20%{stroke-dashoffset:60}28%,to{stroke-dashoffset:0}}
 .hilite{animation:hil 30s ease-out infinite} @keyframes hil{0%,85%{transform:scaleX(0)}92%,to{transform:scaleX(1)}}
+.doorL,.doorR{animation:door 30s ease-in-out infinite} @keyframes door{from{transform:scaleX(.8)}85%,to{transform:scaleX(.16)}}
+.doorLight{animation:dlight 30s linear infinite} @keyframes dlight{from{opacity:.15}85%,to{opacity:1}}
+.chalkDraw{stroke-dasharray:100;animation:chalk 30s ease-out infinite} @keyframes chalk{0%,10%{stroke-dashoffset:100}40%,to{stroke-dashoffset:0}}
 .bulb{animation:bulb 2.4s ease-in-out infinite} @keyframes bulb{50%{fill:#f7c46b}}
 .rame{animation:rame 7s ease-in-out infinite} @keyframes rame{0%,15%{transform:translateX(0)}60%,100%{transform:translateX(var(--dx,410px))}}
 .press circle+circle{transform-box:fill-box;transform-origin:center;animation:press 1.6s ease-out infinite} @keyframes press{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}

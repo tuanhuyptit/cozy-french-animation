@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 const W = JSON.parse(fs.readFileSync('assets/words.json', 'utf8'));
 const END = /[.!?…]["» ]*$|[.!?…] ?»$/, SOFT = /[,;:]$|[,;:] ?»$/;
+const WEAK = /^(l[ea]s?|une?|de|des|du|d'une?|à|aux?|en|dans|sur|pour|par|avec|sans|chez|vers|entre|et|ou|mais|que?|qui|qu'(on|elles?|ils?|une?|en)|dont|où|si|c'est|ce|cet|cette|ces|[mts](on|a|es)|notre|nos|votre|vos|leurs?|je|tu|ils?|elles?|on|nous|vous|se|y|ne|n'(en|ai|a|es|est)|d'en|vas|été|avait|aurais|pensais|j'entends|pendant|a|as|ai|est|sont|ont|était|très|trop|peu|plus|tous|toutes?|tout|certaine?s|plusieurs|quelques?|nouvelles?|nouveau|nombreuses|grandes?|petite?s?|autres?|même|dix|vingt|cent|comme|quand|chaque|beaucoup|savoir|être|avoir|premi(er|ère))$/i;
 const chunks = []; let cur = [];
 const flush = () => { if (cur.length) chunks.push(cur); cur = []; };
 W.forEach((w, i) => {
@@ -16,7 +17,9 @@ W.forEach((w, i) => {
   if (END.test(t)) return flush();
   if (SOFT.test(t) && cur.length >= 4 && left >= 3) return flush();
   if (gap && cur.length >= 3) return flush();
-  if (cur.length >= 9 && left > 2) return flush();
+  if (cur.length >= 9 && left > 2) { // cap: hand small words that belong to what follows (le, de, que, tu as…) to the next line
+    const carry = []; if (/^(pas|plus|jamais)\b/.test(next.t)) carry.unshift(cur.pop()); while (cur.length > 5 && WEAK.test(cur[cur.length - 1].t)) carry.unshift(cur.pop());
+    flush(); cur = carry; return; }
   if (cur.length >= 12) return flush();
 });
 // glue lonely 1-word chunks onto a neighbour when that keeps it ≤ 11 words

@@ -133,7 +133,7 @@ chunks.forEach((c, i) => { if (i % 2 && tR() < 0.5) return; tilts.push({ t: +c.s
 
 /* ---------- HTML ---------- */
 const f = n => (+n).toFixed(3), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const ctxOf = g => ({ parts: PARTS, part: g.part, edition: EP.edition, ...(g.mot && { mot: g.mot }), ...(g.note && { note: g.note }), ...(g.letter && { letter: g.letter }) });
+const ctxOf = g => ({ parts: PARTS, part: g.part, edition: EP.edition, ...(g.mot && { mot: g.mot }), ...(g.note && { note: g.note }), ...(g.letter && { letter: g.letter }), ...(g.board && { board: g.board }) });
 // ids inside a scene's markup get a per-segment suffix (the same scene can appear several times)
 const scoped = (html, k) => { const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   for (const id of ids) html = html.split(`id="${id}"`).join(`id="${id}_${k}"`).split(`url(#${id})`).join(`url(#${id}_${k})`).split(`href="#${id}"`).join(`href="#${id}_${k}"`);
@@ -152,8 +152,8 @@ const segHTML = segs.map(g => { const S = g.S, c = ctxOf(g), L = S.lea;
     </div>`; }).join('');
 
 // subtitles: a card at the bottom in host scenes (box | dark), big kinetic text in interludes (kin)
-const ON = { box: ['#3a2e28', '#b8552a'], dark: ['#fffaf0', '#f3c96b'], kin: ['#3a2e28', '#b8552a'], light: ['#fffaf0', '#f3c96b'], hand: ['#5a3d2c', '#b8552a'] };
-chunks.forEach(c => { const S = c.seg.S; c.kind = S.sub === 'kin' ? (S.kin?.cls === 'light' ? 'light' : S.kin?.cls === 'hand' ? 'hand' : 'kin') : S.sub; c.on = ON[c.kind]; });
+const ON = { box: ['#3a2e28', '#b8552a'], dark: ['#fffaf0', '#f3c96b'], kin: ['#3a2e28', '#b8552a'], light: ['#fffaf0', '#f3c96b'], hand: ['#5a3d2c', '#b8552a'], chalk: ['#fffaf0', '#f3c96b'] };
+chunks.forEach(c => { const S = c.seg.S; c.kind = S.sub === 'kin' ? (['light', 'hand', 'chalk'].includes(S.kin?.cls) ? S.kin.cls : 'kin') : S.sub; c.on = ON[c.kind]; });
 // French line size for the box/dark subtitle. Nunito 800 ≈ 0.52 em per character (spaces included).
 // The dark box is narrower (1200 px vs 1400 px), so it shrinks earlier; a line still too wide at the
 // minimum size widens its box instead of spilling past the edge.
@@ -174,7 +174,7 @@ const subsHTML = chunks.map((c, i) => { const K = c.seg.S.kin || { x: 990, y: 25
     <div id="sub${i}" class="clip kinWrap ${c.kind}" data-start="${f(c.show)}" data-duration="${f(c.hide - c.show)}" data-track-index="3" style="left:${K.x}px;top:${K.y}px;width:${K.w}px">
       <div class="subBox"><div class="kinFr"${kinFit(c)}>${wordsHTML(c)}</div><div class="kinEn">${esc(c.en)}</div></div></div>`; }).join('');
 const cardsHTML = cards.map((c, i) => `
-    <div id="card${i}" class="clip cardWrap${c.seg.S.sub === 'kin' ? ' low' : ''}" data-start="${f(c.s)}" data-duration="${f(c.d)}" data-track-index="4">
+    <div id="card${i}" class="clip cardWrap${c.seg.S.sub === 'kin' ? ' low' : ''}" data-start="${f(c.s)}" data-duration="${f(c.d)}" data-track-index="4"${c.seg.S.card ? ` style="left:${c.seg.S.card.x}px;top:${c.seg.S.card.y}px"` : ''}>
       <div class="card"><span class="tag">${esc(c.tag)}</span><div class="word">${esc(c.word)}</div><div class="ipa">${esc(c.ipa)}</div>
       <div class="mean">${esc(c.mean)}</div><div class="ex">${esc(c.ex)}<i>${esc(c.exEn)}</i></div></div></div>`).join('');
 const EXPOS = segs[0].S.ex || { x: (segs[0].S.kin || { x: 990 }).x, y: 640, w: (segs[0].S.kin || { w: 820 }).w };
@@ -208,6 +208,7 @@ const comp = `<template>
     .kinFr{font:700 66px/1.18 'Playfair Display',serif;color:#cdbfae}
     .kinEn{font:700 30px Nunito;color:#8a7a6c;margin-top:22px}
     .kinWrap.light .kinFr{color:#8fa6c8} .kinWrap.light .kinEn{color:#dfe7f3}
+    .kinWrap.chalk .kinFr{color:#86a596} .kinWrap.chalk .kinEn{color:#cfe0d6} .chalk .w .ul{background:#d9774b88}
     .kinWrap.hand .kinFr{font:600 76px/1.08 Caveat,'Playfair Display',cursive;color:#c9b8a4} .kinWrap.hand .w .ul{bottom:10px}
     .cardWrap{position:absolute;left:1320px;top:60px;width:540px} .cardWrap.low{left:110px;top:560px;width:620px}
     .card{background:#fffaf0;border-radius:30px;padding:26px 32px;box-shadow:0 14px 0 #0000002a;border:4px solid #3a2e28}
@@ -249,7 +250,7 @@ ${EXPLAIN_CSS}
   <script>
   (function(){
     const tl=gsap.timeline({paused:true});
-    const TOTAL=${TOTAL}, R=(()=>{let a=99;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}})();
+    const TOTAL=${TOTAL}, RECAP_D=${RECAP_D}, R=(()=>{let a=99;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}})();
     const rnd=(a,b)=>a+R()*(b-a);
     const SEGS=${JSON.stringify(segs.map(g => ({ k: g.k, s: g.s, e: Math.min(TOTAL, g.e + 0.6), host: g.S.kind === 'host', id: g.scene })))};
     const WORDS=${JSON.stringify(words.map(w => ({ id: w.id, s: +w.s.toFixed(3), e: +w.e.toFixed(3), n: w.t.length, v: w.v ? 1 : 0, k: chunks[w.ci].seg.k, c: chunks[w.ci].on })))};
@@ -316,10 +317,21 @@ ${EXPLAIN_CSS}
       q(P+'.dayLight').forEach(el=>tl.fromTo(el,{opacity:.35},{opacity:1,duration:L*.85,ease:'none',immediateRender:false},S));
       q(P+'.clkM').forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)||'0 0'},0); tl.fromTo(el,{rotation:0},{rotation:L/10,duration:L,ease:'none',immediateRender:false},S); });
       q(P+'.clkH').forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)||'0 0'},0); tl.fromTo(el,{rotation:150},{rotation:150+L/120,duration:L,ease:'none',immediateRender:false},S); });
+      // miroir: thoughts rise from the mirror; the plant grows over the whole segment, leaves unfold one by one, a flower near the end
+      q(P+'.thought').forEach(el=>{ const d=10; tl.set(el,{opacity:0},0); const s=gsap.timeline({repeat:n(d,L)});
+        s.fromTo(el,{x:0,y:0,opacity:0},{x:12,y:-40,opacity:1,duration:d*.15,ease:'none',immediateRender:false}).to(el,{x:70,y:-240,opacity:0,duration:d*.85,ease:'sine.out'}); tl.add(s,S+((-dl(el))%d)); });
+      q(P+'.grow').forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)||'0 0'},0); tl.fromTo(el,{scale:.3},{scale:1,duration:L*.9,ease:'sine.out',immediateRender:false},S); });
+      const lv=q(P+'.leafPop'); lv.forEach((el,i)=>{ tl.set(el,{svgOrigin:pxOrigin(el)||'0 0',scale:0},0); tl.fromTo(el,{scale:0},{scale:1,duration:1.4,ease:'back.out(2)',immediateRender:false},S+L*(.03+.8*i/Math.max(1,lv.length-1))); });
+      q(P+'.bloom').forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)||'0 0',scale:0},0); tl.fromTo(el,{scale:0},{scale:1,duration:1.6,ease:'back.out(2.2)',immediateRender:false},S+L*.88); });
       // agenda: the day's to-do list ticks itself off through the episode; the last box ("un moment pour moi") is ticked + highlighted near the end
       const tk=q(P+'.tickDraw'); tk.forEach((el,i)=>{ const last=i===tk.length-1, t=S+L*(last?.9:.08+.5*i/Math.max(1,tk.length-2));
         tl.set(el,{attr:{'stroke-dasharray':60,'stroke-dashoffset':60}},0); tl.fromTo(el,{attr:{'stroke-dashoffset':60}},{attr:{'stroke-dashoffset':0},duration:.6,ease:'power2.out',immediateRender:false},t); });
       q(P+'.hilite').forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)||'0 0',scaleX:0},0); tl.fromTo(el,{scaleX:0},{scaleX:1,duration:.9,ease:'power2.out',immediateRender:false},S+L*.88); });
+      // ardoise: the double door opens little by little, the garden light comes in, one chalk doodle appears per fifth of the episode
+      q(P+'.doorL, '+P+'.doorR').forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)||'0 0'},0); tl.fromTo(el,{scaleX:.8},{scaleX:.16,duration:L*.92,ease:'sine.inOut',immediateRender:false},S); });
+      q(P+'.doorLight').forEach(el=>tl.fromTo(el,{opacity:.15},{opacity:.75,duration:L*.92,ease:'sine.inOut',immediateRender:false},S));
+      { const nth={}; q(P+'.chalkDraw').forEach(el=>{ const i=+el.dataset.g, k=nth[i]=(nth[i]??-1)+1, t=i<0?S+1.2:S+3+(L-RECAP_D-20)*[.004,.2,.42,.62,.9][i]+k*.7;
+        tl.set(el,{attr:{'stroke-dasharray':'100 100','stroke-dashoffset':100},opacity:0},0); tl.set(el,{opacity:1},t); tl.fromTo(el,{attr:{'stroke-dashoffset':100}},{attr:{'stroke-dashoffset':0},duration:.8,ease:'power1.inOut',immediateRender:false},t); }); }
       q(P+'.prog').forEach(el=>{ const L0=el.getTotalLength?el.getTotalLength():800; tl.fromTo(el,{attr:{'stroke-dasharray':L0,'stroke-dashoffset':L0}},{attr:{'stroke-dashoffset':0},duration:1.4,ease:'power2.out',immediateRender:false},S+.3); });
       // interlude extras pop in
       q(P+'.note, '+P+'.mot, '+P+'.letterhead, '+P+'.sign').forEach((el,i)=>tl.fromTo(el,{opacity:0,y:-30},{opacity:1,y:0,duration:.5,ease:'back.out(1.8)',immediateRender:false},S+.35+i*.25));

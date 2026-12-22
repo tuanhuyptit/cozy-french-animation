@@ -36,8 +36,12 @@ const LEA = {};
 for (const o of OUTFITS) LEA[o] = { p: lea(o, true), n: lea(o, false) };
 
 const LINES = {
+  ardoise: [["Tu as le droit d'être adulte et débutant en même temps.", "You're allowed to be an adult and a beginner at the same time.", ["débutant"]],
+            ["Certaines portes peuvent aussi s'ouvrir avec les années.", "Some doors can also open with the years.", ["s'ouvrir"]]],
   agenda: [["Nous savons souvent très bien ce que nous devons faire.", "We often know very well what we have to do.", ["devons"]],
            ["Ça me ferait du bien de ne rien prévoir pour dimanche.", "It would do me good to plan nothing for Sunday.", ["prévoir"]]],
+  miroir: [["Entre « je ne sais pas » et « je ne sais pas encore », un petit mot laisse la porte ouverte.", "Between \"I can't\" and \"I can't yet\", one small word keeps the door open.", ["encore","porte"]],
+           ["Une pensée peut être très présente sans être très juste.", "A thought can be very loud without being very true.", ["juste."]]],
   studio: [["Bonsoir, ici Léa, et vous écoutez Cozy French Radio.", "Good evening, this is Léa, and you're listening to Cozy French Radio.", ["Bonsoir,"]],
            ["Ce soir, on parle d'une chose difficile : apprendre à dire non.", "Tonight, we talk about something hard: learning to say no.", ["difficile"]]],
   grenier: [["Prenez votre thé, installez-vous confortablement…", "Grab your tea, get comfortable…", ["installez-vous"]],
@@ -122,6 +126,7 @@ ${SCENE_CSS}
 .kin .fr{font:700 66px/1.18 'Playfair Display';color:#cdbfae} .kin .w.on{color:var(--ink)} .kin .en{font:700 28px Nunito;color:var(--muted);margin-top:22px}
 .kin.hand .fr{font:600 76px/1.08 Caveat;color:#c9b8a4} .kin.hand .w.vocab::after{bottom:10px}
 .kin.light .fr{color:#9c8676} .kin.light .w.on{color:#fffaf0} .kin.light .en{color:#e6d3bd}
+.kin.chalk .fr{color:#86a596} .kin.chalk .w.on{color:#fffaf0} .kin.chalk .w.vocab.on{color:#f3c96b!important} .kin.chalk .w.vocab::after{background:#d9774b88} .kin.chalk .en{color:#cfe0d6}
 .mot{position:absolute;left:960px;top:150px;color:var(--ink)} .mot span{display:inline-block;font:800 20px Nunito;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--butter);padding:6px 16px;border-radius:20px}
 .mot b{display:block;font:700 150px/1 'Playfair Display';color:#b8552a;margin-top:18px} .mot.phrase b{font-size:96px;max-width:900px} .mot.phrase2 b{font-size:70px;line-height:1.1;max-width:900px} .mot i{display:block;font:700 30px Nunito;font-style:normal;color:var(--muted);margin-top:10px}
 .letterhead{position:absolute;left:1000px;top:170px;font:600 58px Caveat;color:#8a5e42} .sign{position:absolute;left:1430px;top:790px;font:600 46px Caveat;color:#8a5e42}

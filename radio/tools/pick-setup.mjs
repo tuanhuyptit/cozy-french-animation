@@ -23,6 +23,7 @@ const AVOID = {
   matin:    ['foulard', 'mariniere', 'torsade'],              // cream façade, blue shutters, light sky
   train:    ['lilas', 'rose', 'vichy', 'fleurs'],             // mauve / purple carriage
   cheminee: ['cardigan', 'vichy', 'pull', 'camel'],           // red-orange firelight
+  ardoise:  ['jean', 'mariniere', 'torsade'],                 // teal double door, green blackboard (graphic scene, owner's choice only)
 };
 const WINTER = ['cheminee'];
 
