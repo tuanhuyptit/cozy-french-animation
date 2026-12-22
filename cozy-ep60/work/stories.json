@@ -1,0 +1,1618 @@
+[
+ {
+  "place": "papier",
+  "c": [
+   0,
+   3
+  ],
+  "beats": [
+   {
+    "c": 0,
+    "w": "demain",
+    "do": "title",
+    "text": "Et si, demain matin…",
+    "y": 230,
+    "mark": "demain"
+   },
+   {
+    "c": 1,
+    "w": "même",
+    "do": "draw",
+    "icon": "x:home",
+    "x": 520,
+    "y": 430,
+    "label": "la même vie"
+   },
+   {
+    "c": 2,
+    "w": "penser",
+    "do": "draw",
+    "icon": "k:cerveau",
+    "x": 1400,
+    "y": 430,
+    "label": "une autre façon de penser"
+   },
+   {
+    "c": 3,
+    "w": "énormément",
+    "do": "write",
+    "text": "?",
+    "x": 960,
+    "y": 480,
+    "size": 160,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   5,
+   9
+  ],
+  "beats": [
+   {
+    "c": 5,
+    "w": "compte",
+    "do": "draw",
+    "icon": "argent",
+    "x": 420,
+    "y": 340,
+    "label": "son compte en banque ?"
+   },
+   {
+    "c": 6,
+    "w": "Non",
+    "do": "stamp",
+    "text": "non",
+    "x": 420,
+    "y": 620,
+    "color": "#c8553d"
+   },
+   {
+    "c": 7,
+    "w": "relations",
+    "do": "draw",
+    "icon": "amis",
+    "x": 960,
+    "y": 340,
+    "label": "ses relations ?"
+   },
+   {
+    "c": 8,
+    "w": "plus",
+    "do": "stamp",
+    "text": "non plus",
+    "x": 960,
+    "y": 620,
+    "color": "#c8553d"
+   },
+   {
+    "c": 9,
+    "w": "appartement",
+    "do": "draw",
+    "icon": "x:home",
+    "x": 1500,
+    "y": 340,
+    "label": "son appartement ?"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   13,
+   16
+  ],
+  "beats": [
+   {
+    "c": 13,
+    "w": "Tu",
+    "do": "samelife",
+    "title": "Tu gardes tout…",
+    "items": [
+     {
+      "text": "ton travail",
+      "icon": "travail",
+      "c": 13,
+      "w": "travail"
+     },
+     {
+      "text": "ton salaire",
+      "icon": "argent",
+      "c": 13,
+      "w": "salaire"
+     },
+     {
+      "text": "tes problèmes",
+      "icon": "stress",
+      "c": 14,
+      "w": "problèmes"
+     },
+     {
+      "text": "tes responsabilités",
+      "icon": "k:dossier",
+      "c": 14,
+      "w": "responsabilités"
+     }
+    ],
+    "changeAt": {
+     "c": 16,
+     "w": "façon"
+    },
+    "change": "ta façon de penser"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   22,
+   23
+  ],
+  "beats": [
+   {
+    "c": 22,
+    "w": "C'est",
+    "do": "write",
+    "text": "Je sais déjà…",
+    "x": 960,
+    "y": 300,
+    "size": 84,
+    "color": "#2f4d7a"
+   },
+   {
+    "c": 23,
+    "w": "ferais",
+    "do": "write",
+    "text": "… ce que je ferais.",
+    "x": 960,
+    "y": 480,
+    "size": 84,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   28,
+   31
+  ],
+  "beats": [
+   {
+    "c": 28,
+    "w": "Bonjour",
+    "do": "title",
+    "text": "The Cozy French",
+    "y": 240,
+    "mark": "Cozy"
+   },
+   {
+    "c": 30,
+    "w": "coin",
+    "do": "draw",
+    "icon": "cafe",
+    "x": 560,
+    "y": 480,
+    "label": "un petit coin tranquille"
+   },
+   {
+    "c": 31,
+    "w": "français",
+    "do": "draw",
+    "icon": "etudes",
+    "x": 1360,
+    "y": 480,
+    "label": "le français vrai"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   34,
+   37
+  ],
+  "beats": [
+   {
+    "c": 35,
+    "w": "gagner",
+    "do": "draw",
+    "icon": "x:home",
+    "x": 520,
+    "y": 360,
+    "label": "gagner un appartement ?"
+   },
+   {
+    "c": 36,
+    "w": "instant",
+    "do": "stamp",
+    "text": "perdu !",
+    "x": 520,
+    "y": 630,
+    "color": "#c8553d"
+   },
+   {
+    "c": 37,
+    "w": "question",
+    "do": "draw",
+    "icon": "x:question",
+    "x": 1400,
+    "y": 360,
+    "label": "une question désagréable"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   40,
+   42
+  ],
+  "beats": [
+   {
+    "c": 40,
+    "w": "Comment",
+    "do": "draw",
+    "icon": "x:e-star",
+    "x": 400,
+    "y": 380,
+    "label": "les gens qui réussissent"
+   },
+   {
+    "c": 42,
+    "w": "moi",
+    "do": "draw",
+    "icon": "x:e-worried",
+    "x": 1500,
+    "y": 430,
+    "label": "moi, coincée"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   45,
+   48
+  ],
+  "beats": [
+   {
+    "c": 45,
+    "w": "Retenez",
+    "do": "icons",
+    "y": 250,
+    "items": [
+     {
+      "icon": "x:pencil",
+      "label": "bleu",
+      "c": 45,
+      "w": "trois"
+     },
+     {
+      "icon": "x:pencil",
+      "label": "vert",
+      "c": 45,
+      "w": "stylos"
+     },
+     {
+      "icon": "x:pencil",
+      "label": "rouge",
+      "c": 46
+     }
+    ],
+    "until": {
+     "c": 47
+    }
+   },
+   {
+    "c": 47,
+    "do": "list",
+    "title": "À la fin de l'épisode",
+    "x": 960,
+    "y": 400,
+    "items": [
+     {
+      "text": "demander des précisions",
+      "icon": "x:question",
+      "c": 47,
+      "w": "demander"
+     },
+     {
+      "text": "réagir à un refus",
+      "icon": "x:mail",
+      "c": 48,
+      "w": "réagir"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   56,
+   58
+  ],
+  "beats": [
+   {
+    "c": 56,
+    "w": "première",
+    "do": "write",
+    "text": "La première personne…",
+    "x": 960,
+    "y": 230,
+    "size": 72,
+    "color": "#2f4d7a"
+   },
+   {
+    "c": 57,
+    "w": "dame",
+    "do": "draw",
+    "icon": "repas",
+    "x": 960,
+    "y": 480,
+    "label": "à la cantine d'une école"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   60,
+   65
+  ],
+  "beats": [
+   {
+    "c": 60,
+    "do": "title",
+    "text": "La mère d'une copine",
+    "y": 200,
+    "size": 84
+   },
+   {
+    "c": 62,
+    "do": "icons",
+    "y": 480,
+    "items": [
+     {
+      "icon": "famille",
+      "label": "ses petits-enfants",
+      "c": 62,
+      "w": "petits-enfants"
+     },
+     {
+      "icon": "musique",
+      "label": "deux chorales",
+      "c": 63,
+      "w": "chorales"
+     },
+     {
+      "icon": "k:velo",
+      "label": "quinze jours à vélo",
+      "c": 65,
+      "w": "vélo"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   87,
+   88
+  ],
+  "beats": [
+   {
+    "c": 87,
+    "do": "title",
+    "text": "Quelqu'un qui a réussi sa vie…",
+    "y": 280,
+    "mark": "réussi"
+   },
+   {
+    "c": 88,
+    "w": "pensez",
+    "do": "write",
+    "text": "… vous pensez à qui ?",
+    "x": 960,
+    "y": 520,
+    "size": 80,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   92,
+   99
+  ],
+  "beats": [
+   {
+    "c": 92,
+    "w": "affiches",
+    "do": "photo",
+    "src": "mediatheque.jpg",
+    "kind": "polaroid",
+    "x": 480,
+    "y": 370,
+    "width": 520,
+    "rot": -4,
+    "cap": "la médiathèque"
+   },
+   {
+    "c": 95,
+    "w": "mains",
+    "do": "write",
+    "text": "des mains pleines de peinture",
+    "x": 1370,
+    "y": 190,
+    "size": 50,
+    "color": "#2f4d7a"
+   },
+   {
+    "c": 97,
+    "w": "six",
+    "do": "count",
+    "labels": [
+     "×1",
+     "×2",
+     "×3",
+     "×4",
+     "×5",
+     "×6"
+    ],
+    "x": 1370,
+    "y": 310,
+    "d": 1.4
+   },
+   {
+    "c": 98,
+    "w": "pleuvait",
+    "do": "draw",
+    "icon": "pluie",
+    "x": 1370,
+    "y": 540,
+    "label": "dans des sacs-poubelle"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   106,
+   109
+  ],
+  "beats": [
+   {
+    "c": 106,
+    "w": "onze",
+    "do": "alarm",
+    "time": "10:55",
+    "x": 500,
+    "y": 330
+   },
+   {
+    "c": 106,
+    "w": "moins",
+    "do": "write",
+    "text": "10 h 55 : dans la rue",
+    "x": 500,
+    "y": 660,
+    "size": 60,
+    "color": "#c8553d"
+   },
+   {
+    "c": 108,
+    "w": "payé",
+    "do": "receipt",
+    "title": "STATIONNEMENT",
+    "x": 1380,
+    "y": 380,
+    "lines": [
+     {
+      "text": "payé jusqu'à",
+      "v": "12 h 30",
+      "c": 109,
+      "w": "midi"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   111,
+   113
+  ],
+  "beats": [
+   {
+    "c": 111,
+    "do": "steer",
+    "driver": "moi",
+    "riders": [
+     {
+      "text": "jamais assez bonne",
+      "face": "x:e-sad",
+      "c": 113
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   122,
+   125
+  ],
+  "beats": [
+   {
+    "c": 122,
+    "do": "call",
+    "who": "Une collègue",
+    "initial": "C",
+    "x": 430,
+    "acceptAt": {
+     "c": 123,
+     "w": "raconte"
+    }
+   },
+   {
+    "c": 124,
+    "w": "fallu",
+    "do": "write",
+    "text": "Qu'est-ce qu'il aurait fallu",
+    "x": 1270,
+    "y": 300,
+    "size": 62,
+    "color": "#2f4d7a"
+   },
+   {
+    "c": 125,
+    "w": "idée",
+    "do": "write",
+    "text": "changer ?",
+    "x": 1270,
+    "y": 420,
+    "size": 84,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   137,
+   142
+  ],
+  "beats": [
+   {
+    "c": 137,
+    "do": "affiche",
+    "head": "Ateliers de la médiathèque",
+    "word": "GRATUIT",
+    "farAt": {
+     "c": 138,
+     "w": "lire"
+    },
+    "farText": "on peut lire « gratuit » ?",
+    "missAt": {
+     "c": 141,
+     "w": "près"
+    },
+    "label": "le mot n'y est pas",
+    "labelAt": {
+     "c": 142,
+     "w": "était"
+    }
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   151,
+   158
+  ],
+  "beats": [
+   {
+    "c": 151,
+    "do": "affiche",
+    "head": "Ateliers de la médiathèque",
+    "word": "GRATUIT",
+    "missAt": {
+     "c": 152
+    },
+    "addAt": {
+     "c": 155,
+     "w": "payer"
+    },
+    "lines": [
+     {
+      "text": "sans payer",
+      "c": 155,
+      "w": "payer"
+     },
+     {
+      "text": "sans réserver",
+      "c": 156,
+      "w": "réserver"
+     },
+     {
+      "text": "sans avoir de carte",
+      "c": 156,
+      "w": "carte"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   163,
+   166
+  ],
+  "beats": [
+   {
+    "c": 164,
+    "w": "gratuit",
+    "do": "draw",
+    "icon": "x:question",
+    "x": 420,
+    "y": 380,
+    "label": "le mot « gratuit »"
+   },
+   {
+    "c": 165,
+    "w": "expliqué",
+    "do": "clock",
+    "x": 1300,
+    "y": 330,
+    "d": 3,
+    "turns": 0.3333333333333333
+   },
+   {
+    "c": 166,
+    "w": "vingt",
+    "do": "write",
+    "text": "20 minutes d'explications",
+    "x": 1300,
+    "y": 600,
+    "size": 58,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   170,
+   172
+  ],
+  "beats": [
+   {
+    "c": 170,
+    "w": "choix",
+    "do": "vs",
+    "left": {
+     "icon": "soleil",
+     "label": "profiter du moment"
+    },
+    "right": {
+     "icon": "x:flag",
+     "label": "préparer la suite"
+    }
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   176,
+   183
+  ],
+  "beats": [
+   {
+    "c": 176,
+    "w": "mardi",
+    "do": "draw",
+    "icon": "cafe",
+    "x": 420,
+    "y": 340,
+    "label": "un bar près du canal"
+   },
+   {
+    "c": 178,
+    "w": "sept",
+    "do": "write",
+    "text": "18 h 50…",
+    "x": 960,
+    "y": 330,
+    "size": 90,
+    "color": "#c8553d"
+   },
+   {
+    "c": 181,
+    "w": "vélos",
+    "do": "photo",
+    "src": "roue-velo.jpg",
+    "kind": "polaroid",
+    "x": 1470,
+    "y": 370,
+    "width": 460,
+    "rot": 4,
+    "cap": "réparer des vélos"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   187,
+   188
+  ],
+  "beats": [
+   {
+    "c": 187,
+    "do": "title",
+    "text": "« Allez, pour une fois…",
+    "y": 280
+   },
+   {
+    "c": 188,
+    "w": "peux",
+    "do": "write",
+    "text": "… tu peux bien rester ! »",
+    "x": 960,
+    "y": 520,
+    "size": 84,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "place": "books:rueNuit",
+  "c": [
+   198,
+   201
+  ],
+  "cast": [
+   {
+    "id": "m",
+    "who": "mat",
+    "x": 480
+   }
+  ],
+  "beats": [
+   {
+    "c": 198,
+    "do": "face",
+    "on": "m",
+    "face": "normal"
+   },
+   {
+    "c": 200,
+    "w": "séparer",
+    "do": "heart",
+    "x": 880,
+    "y": 190,
+    "broken": true
+   },
+   {
+    "c": 201,
+    "w": "voulait",
+    "do": "write",
+    "text": "il ne voulait pas rentrer",
+    "x": 900,
+    "y": 350,
+    "size": 52,
+    "color": "#fff6d6"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   204,
+   212
+  ],
+  "beats": [
+   {
+    "c": 204,
+    "do": "paralleles",
+    "title": "Tous les mardis",
+    "n": 5,
+    "every": 0.45,
+    "rows": [
+     {
+      "name": "Paul",
+      "sub": "décidé en septembre",
+      "icon": "k:velo",
+      "c": 209,
+      "w": "Paul",
+      "end": "de la mécanique",
+      "endAt": {
+       "c": 210,
+       "w": "mécanique"
+      }
+     },
+     {
+      "name": "moi",
+      "sub": "décidé à 18 h",
+      "icon": "repas",
+      "c": 205,
+      "end": "des frites à 22 h 30",
+      "endAt": {
+       "c": 207,
+       "w": "frites"
+      }
+     }
+    ],
+    "label": "… avec six personnes qui ont soif",
+    "labelAt": {
+     "c": 212,
+     "w": "six"
+    }
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   214,
+   217
+  ],
+  "beats": [
+   {
+    "c": 215,
+    "w": "à",
+    "do": "draw",
+    "icon": "x:microphone",
+    "x": 400,
+    "y": 380,
+    "label": "les réunions publiques"
+   },
+   {
+    "c": 217,
+    "w": "habitants",
+    "do": "draw",
+    "icon": "famille",
+    "x": 1520,
+    "y": 420,
+    "label": "les habitants du quartier"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   224,
+   228
+  ],
+  "beats": [
+   {
+    "c": 224,
+    "do": "chat",
+    "title": "La réunion de février",
+    "x": 560,
+    "msgs": [
+     {
+      "text": "Qui est intéressé pour animer la réunion ?",
+      "me": true,
+      "c": 224,
+      "w": "mail"
+     }
+    ]
+   },
+   {
+    "c": 227,
+    "w": "matins",
+    "do": "write",
+    "text": "tous les matins…",
+    "x": 1400,
+    "y": 260,
+    "size": 62,
+    "color": "#2f4d7a"
+   },
+   {
+    "c": 227,
+    "w": "matins",
+    "do": "calendar",
+    "labels": [
+     "LUN",
+     "MAR",
+     "MER",
+     "JEU",
+     "VEN"
+    ],
+    "x": 1400,
+    "y": 480,
+    "d": 2.4
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   233,
+   236
+  ],
+  "beats": [
+   {
+    "c": 233,
+    "do": "micro",
+    "title": "« Je serai très bref »",
+    "blah": [
+     {
+      "text": "Je serai très bref…",
+      "c": 234,
+      "w": "Je"
+     },
+     {
+      "text": "(on rentre chez soi…)",
+      "c": 236,
+      "w": "rentrer"
+     },
+     {
+      "text": "(on dîne…)",
+      "c": 236,
+      "w": "dîner"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   254,
+   258
+  ],
+  "beats": [
+   {
+    "c": 254,
+    "w": "mère",
+    "do": "write",
+    "text": "Ma mère, à une époque…",
+    "x": 960,
+    "y": 200,
+    "size": 66,
+    "color": "#2f4d7a"
+   },
+   {
+    "c": 258,
+    "w": "heure",
+    "do": "quote",
+    "text": "À l'heure où on me laissera partir.",
+    "mark": "laissera",
+    "x": 960,
+    "y": 450
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   269,
+   272
+  ],
+  "beats": [
+   {
+    "c": 269,
+    "do": "vs",
+    "left": {
+     "icon": "x:e-star",
+     "label": "réussir"
+    },
+    "right": {
+     "icon": "k:cerveau",
+     "label": "mieux penser"
+    },
+    "mid": "≠"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   299,
+   302
+  ],
+  "beats": [
+   {
+    "c": 299,
+    "do": "rewind",
+    "quote": "Un truc de travers ?",
+    "x": 960,
+    "title": "Chaque fois qu'on se voyait",
+    "replays": [
+     {
+      "stress": "truc",
+      "c": 300,
+      "w": "entretien"
+     },
+     {
+      "stress": "travers",
+      "c": 301
+     },
+     {
+      "stress": "truc",
+      "c": 302
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   308,
+   310
+  ],
+  "beats": [
+   {
+    "c": 309,
+    "w": "Qu'est-ce",
+    "do": "quote",
+    "text": "Qu'est-ce que j'aurais dû faire de plus ?",
+    "mark": "plus",
+    "x": 960,
+    "y": 330
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   314,
+   319
+  ],
+  "beats": [
+   {
+    "c": 315,
+    "do": "draw",
+    "icon": "k:etoile",
+    "x": 420,
+    "y": 360,
+    "label": "ma valeur"
+   },
+   {
+    "c": 316,
+    "w": "croire",
+    "do": "draw",
+    "icon": "k:clef",
+    "x": 1500,
+    "y": 360,
+    "label": "croire en moi"
+   },
+   {
+    "c": 319,
+    "w": "eux",
+    "do": "write",
+    "text": "C'est encore eux qui décident.",
+    "x": 960,
+    "y": 640,
+    "size": 64,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   333,
+   341
+  ],
+  "beats": [
+   {
+    "c": 333,
+    "do": "attente",
+    "title": "Lundi matin",
+    "page": "plannings ?",
+    "waitAt": {
+     "c": 336
+    },
+    "d": 4,
+    "dateAt": {
+     "c": 339,
+     "w": "mois"
+    },
+    "date": "fin du mois ✓",
+    "label": "… et sa pause déjeuner !",
+    "labelAt": {
+     "c": 340,
+     "w": "pause"
+    }
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   346,
+   349
+  ],
+  "beats": [
+   {
+    "c": 347,
+    "w": "spectaculaire",
+    "do": "draw",
+    "icon": "k:etoile",
+    "x": 480,
+    "y": 380,
+    "label": "un truc spectaculaire ?"
+   },
+   {
+    "c": 348,
+    "w": "récupéré",
+    "do": "calendar",
+    "labels": [
+     "LUN",
+     "MAR",
+     "MER",
+     "JEU",
+     "VEN"
+    ],
+    "x": 1400,
+    "y": 330,
+    "d": 2.5
+   },
+   {
+    "c": 349,
+    "w": "cinq",
+    "do": "write",
+    "text": "ses midis : ×5 par semaine",
+    "x": 1360,
+    "y": 590,
+    "size": 58,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   363,
+   365
+  ],
+  "beats": [
+   {
+    "c": 363,
+    "do": "write",
+    "text": "« Oui, t'as été pénible. »",
+    "x": 1330,
+    "y": 330,
+    "size": 60,
+    "color": "#c8553d"
+   },
+   {
+    "c": 364,
+    "w": "corbeille",
+    "do": "photo",
+    "src": "corbeille-pain.jpg",
+    "kind": "polaroid",
+    "x": 520,
+    "y": 380,
+    "width": 540,
+    "rot": -3,
+    "cap": "la corbeille de pain"
+   },
+   {
+    "c": 365,
+    "w": "signe",
+    "do": "stamp",
+    "text": "bon signe !",
+    "x": 1330,
+    "y": 540,
+    "color": "#4f7a4b"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   373,
+   382
+  ],
+  "beats": [
+   {
+    "c": 373,
+    "do": "quiproquo",
+    "word": "« la mobilité des équipes »",
+    "groups": [
+     {
+      "text": "se déplacer",
+      "icon": "x:arrow",
+      "c": 377,
+      "w": "déplacer"
+     },
+     {
+      "text": "louer un minibus",
+      "icon": "k:bus",
+      "c": 379,
+      "w": "louer"
+     },
+     {
+      "text": "changer de collègues",
+      "icon": "amis",
+      "c": 382,
+      "w": "changer"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   386,
+   393
+  ],
+  "beats": [
+   {
+    "c": 386,
+    "do": "stylos",
+    "title": "Des notes très sérieuses",
+    "text": "Mobilité des équipes",
+    "writeAt": {
+     "c": 388
+    },
+    "underAt": {
+     "c": 390,
+     "w": "souligné"
+    },
+    "tinyAt": {
+     "c": 391,
+     "w": "point"
+    },
+    "tinyLabel": "un tout petit « ? »",
+    "foundAt": {
+     "c": 393,
+     "w": "retrouver"
+    }
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   396,
+   400
+  ],
+  "beats": [
+   {
+    "c": 396,
+    "do": "quiproquo",
+    "word": "« Concrètement, qu'est-ce qui bouge ? »",
+    "groups": [
+     {
+      "text": "les gens",
+      "icon": "amis",
+      "c": 398,
+      "w": "gens"
+     },
+     {
+      "text": "les horaires",
+      "icon": "temps",
+      "c": 398,
+      "w": "horaires"
+     },
+     {
+      "text": "les tables",
+      "icon": "k:table",
+      "c": 398,
+      "w": "tables"
+     }
+    ],
+    "realAt": {
+     "c": 400,
+     "w": "tables"
+    },
+    "real": 2
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   402,
+   405
+  ],
+  "beats": [
+   {
+    "c": 402,
+    "w": "tables",
+    "do": "photo",
+    "src": "table-pliante.jpg",
+    "kind": "polaroid",
+    "x": 520,
+    "y": 380,
+    "width": 560,
+    "rot": -3,
+    "cap": "une table pliante"
+   },
+   {
+    "c": 405,
+    "w": "voiture",
+    "do": "draw",
+    "icon": "voiture",
+    "x": 1400,
+    "y": 380,
+    "label": "ça doit rentrer !"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   441,
+   444
+  ],
+  "beats": [
+   {
+    "c": 441,
+    "do": "chat",
+    "title": "Les trois copines",
+    "x": 960,
+    "msgs": [
+     {
+      "text": "C'est cher.",
+      "who": "1",
+      "c": 441,
+      "w": "cher"
+     },
+     {
+      "text": "Deux heures, c'est trop court.",
+      "who": "2",
+      "c": 442,
+      "w": "heures"
+     },
+     {
+      "text": "▶ Fabriquer des bols à la maison",
+      "who": "3",
+      "c": 443,
+      "w": "vidéo"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   447,
+   451
+  ],
+  "beats": [
+   {
+    "c": 447,
+    "do": "photo",
+    "src": "atelier-poterie.jpg",
+    "kind": "polaroid",
+    "x": 560,
+    "y": 380,
+    "width": 560,
+    "rot": -3,
+    "cap": "j'avais envie d'y aller"
+   },
+   {
+    "c": 449,
+    "w": "informée",
+    "do": "draw",
+    "icon": "x:info",
+    "x": 1400,
+    "y": 300,
+    "label": "très bien informée"
+   },
+   {
+    "c": 451,
+    "w": "toujours",
+    "do": "stamp",
+    "text": "0 poterie",
+    "x": 1400,
+    "y": 600,
+    "color": "#c8553d"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   463,
+   465
+  ],
+  "beats": [
+   {
+    "c": 463,
+    "w": "envie",
+    "do": "write",
+    "text": "« J'ai envie de faire de la poterie. »",
+    "x": 960,
+    "y": 200,
+    "size": 62,
+    "color": "#2f4d7a"
+   },
+   {
+    "c": 465,
+    "w": "super",
+    "do": "draw",
+    "icon": "k:bol",
+    "x": 960,
+    "y": 460,
+    "label": "un bol pour Mathieu"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   470,
+   480
+  ],
+  "beats": [
+   {
+    "c": 470,
+    "do": "micro",
+    "title": "Premier essai",
+    "blah": [
+     {
+      "text": "Je serai très brève.",
+      "c": 470,
+      "w": "je"
+     },
+     {
+      "text": "Le stationnement…",
+      "c": 471,
+      "w": "stationnement"
+     },
+     {
+      "text": "mon beau-frère…",
+      "c": 473,
+      "w": "beau-frère"
+     },
+     {
+      "text": "en 92, avec le chien…",
+      "c": 476
+     }
+    ],
+    "cut": "« Vous parlez depuis beaucoup trop longtemps. »",
+    "cutAt": {
+     "c": 479,
+     "w": "parlez"
+    },
+    "cutOk": false,
+    "cutMarkAt": {
+     "c": 480,
+     "w": "dérange"
+    }
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   483,
+   485
+  ],
+  "beats": [
+   {
+    "c": 483,
+    "do": "micro",
+    "title": "Le micro !",
+    "passAt": {
+     "c": 485,
+     "w": "passes"
+    },
+    "passText": "au monsieur derrière"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   497,
+   498
+  ],
+  "beats": [
+   {
+    "c": 497,
+    "do": "vs",
+    "left": {
+     "icon": "x:microphone",
+     "label": "demander le micro"
+    },
+    "right": {
+     "icon": "x:e-angry",
+     "label": "critiquer la personne"
+    }
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   527,
+   532
+  ],
+  "beats": [
+   {
+    "c": 527,
+    "do": "crossing",
+    "from": {
+     "text": "me demander",
+     "icon": "x:question"
+    },
+    "to": {
+     "text": "essayer",
+     "icon": "x:microphone"
+    },
+    "hesitate": [
+     {
+      "text": "suis-je capable ?",
+      "c": 528,
+      "w": "savoir"
+     }
+    ],
+    "crossAt": {
+     "c": 531
+    },
+    "crossText": "une vraie réponse"
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   534,
+   535
+  ],
+  "beats": [
+   {
+    "c": 534,
+    "do": "chat",
+    "title": "Ma collègue",
+    "x": 960,
+    "msgs": [
+     {
+      "text": "Salut, ça te dirait qu'on anime la réunion ensemble ?",
+      "me": true,
+      "c": 534
+     },
+     {
+      "text": "Je pourrais m'occuper des questions du public.",
+      "me": true,
+      "c": 535
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "place": "papier",
+  "c": [
+   554,
+   555
+  ],
+  "beats": [
+   {
+    "c": 554,
+    "do": "notif",
+    "title": "Ma collègue",
+    "text": "Tu es libre mardi à 18 h ?",
+    "time": "20:15",
+    "buzz": 1,
+    "flipAt": {
+     "c": 554,
+     "w": "demande"
+    },
+    "x": 960
+   }
+  ]
+ }
+]

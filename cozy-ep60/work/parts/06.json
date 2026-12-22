@@ -1,0 +1,342 @@
+[
+ {
+  "who": "lea",
+  "fr": "Quelle couleur ?",
+  "en": "What colour?",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Très drôle.",
+  "en": "Very funny."
+ },
+ {
+  "who": "lea",
+  "fr": "À vous, maintenant.",
+  "en": "Your turn now."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous venez de recevoir un mail.",
+  "en": "You've just received an email."
+ },
+ {
+  "who": "lea",
+  "fr": "Votre candidature n'a pas été retenue.",
+  "en": "Your application was not successful."
+ },
+ {
+  "who": "lea",
+  "fr": "Mathieu, première réaction ?",
+  "en": "Mathieu, first reaction?"
+ },
+ {
+  "who": "mat",
+  "fr": "Encore un refus.",
+  "en": "Another rejection.",
+  "board": {
+   "mode": "innervoice",
+   "bg": "carnet",
+   "voice": "Je ne suis pas fait pour ce genre de poste.",
+   "voiceLabel": "première réaction",
+   "replies": [
+    {
+     "text": "Pourriez-vous me dire ce qui manquait à ma candidature ?",
+     "at": 10
+    },
+    {
+     "text": "Je demanderai à quelqu'un de relire mon CV.",
+     "at": 13
+    }
+   ]
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "Je crois que je ne suis pas [fait]",
+  "en": "I don't think I'm cut out"
+ },
+ {
+  "who": "mat",
+  "fr": "pour ce genre de poste.",
+  "en": "for this kind of job."
+ },
+ {
+  "who": "lea",
+  "fr": "Et maintenant ?",
+  "en": "And now?"
+ },
+ {
+  "who": "mat",
+  "fr": "J'arrête de perdre mon temps.",
+  "en": "I stop wasting my time."
+ },
+ {
+  "who": "lea",
+  "fr": "On reprend. Vous êtes toujours déçu,",
+  "en": "Let's go again. You're still disappointed,"
+ },
+ {
+  "who": "lea",
+  "fr": "mais vous aimeriez comprendre leur décision.",
+  "en": "but you'd like to understand their decision."
+ },
+ {
+  "who": "lea",
+  "fr": "Quelle question pourriez-vous leur poser ?",
+  "en": "What question could you ask them?"
+ },
+ {
+  "who": "lea",
+  "fr": "Essayez à voix haute.",
+  "en": "Try it out loud."
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, j'écrirais : « Merci pour votre réponse.",
+  "en": "I would write: \"Thank you for your reply."
+ },
+ {
+  "who": "mat",
+  "fr": "Pourriez-vous me dire",
+  "en": "Could you tell me"
+ },
+ {
+  "who": "mat",
+  "fr": "ce qui manquait à ma candidature ? »",
+  "en": "what my application was missing?\""
+ },
+ {
+  "who": "lea",
+  "fr": "Et s'ils ne répondent pas ?",
+  "en": "And if they don't reply?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je demanderai à quelqu'un",
+  "en": "I'll ask someone"
+ },
+ {
+  "who": "mat",
+  "fr": "de relire mon CV avec moi.",
+  "en": "to go over my CV with me.",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Tu es toujours déçu ?",
+  "en": "Are you still disappointed?"
+ },
+ {
+  "who": "mat",
+  "fr": "Ah bah oui !",
+  "en": "Well, yes!",
+  "emote": "triste"
+ },
+ {
+  "who": "mat",
+  "fr": "Ça fait trente secondes, Léa !",
+  "en": "It's been thirty seconds, Léa!"
+ },
+ {
+  "who": "lea",
+  "fr": "Et ta réunion de février, alors ?",
+  "en": "And your February meeting, then?"
+ },
+ {
+  "who": "lea",
+  "fr": "Demain matin,",
+  "en": "Tomorrow morning,"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'est-ce que tu ferais différemment ?",
+  "en": "what would you do differently?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je passerais moins de temps",
+  "en": "I'd spend less time"
+ },
+ {
+  "who": "mat",
+  "fr": "à essayer de savoir si je suis capable",
+  "en": "trying to find out if I'm capable"
+ },
+ {
+  "who": "mat",
+  "fr": "de faire certaines choses.",
+  "en": "of doing certain things."
+ },
+ {
+  "who": "lea",
+  "fr": "Et à la place ?",
+  "en": "And instead?"
+ },
+ {
+  "who": "mat",
+  "fr": "J'essaierais.",
+  "en": "I'd try."
+ },
+ {
+  "who": "mat",
+  "fr": "Au moins, j'aurais une vraie réponse.",
+  "en": "At least I'd have a real answer."
+ },
+ {
+  "who": "mat",
+  "fr": "D'ailleurs… « Salut, ça te dirait",
+  "en": "Actually… \"Hi, how would you feel"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'on anime la réunion ensemble ?",
+  "en": "about us running the meeting together?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je pourrais m'occuper des questions du public. »",
+  "en": "I could handle questions from the audience.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Tu viens de lui écrire ?",
+  "en": "You've just written to her?",
+  "emote": "surpris"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Et tu sais quoi ?",
+  "en": "Yes. And you know what?"
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai eu un petit moment d'hésitation",
+  "en": "I hesitated for a little moment"
+ },
+ {
+  "who": "mat",
+  "fr": "avant d'appuyer sur « envoyer ».",
+  "en": "before pressing \"send\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu as appuyé ?",
+  "en": "Did you press it?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui.",
+  "en": "Yes."
+ },
+ {
+  "who": "lea",
+  "fr": "Je suis contente pour toi.",
+  "en": "I'm happy for you."
+ },
+ {
+  "who": "mat",
+  "fr": "Merci. Moi aussi. Enfin, pour l'instant.",
+  "en": "Thanks. Me too. Well, for now."
+ },
+ {
+  "who": "mat",
+  "fr": "On en reparle en février.",
+  "en": "We'll talk about it again in February."
+ },
+ {
+  "who": "lea",
+  "fr": "Et vous, repensez à la personne",
+  "en": "And you, think back to the person",
+  "board": {
+   "mode": "starter",
+   "bg": "liege",
+   "title": "À vous !",
+   "starters": [
+    "À sa place, je demanderais…"
+   ],
+   "examples": [
+    {
+     "lines": [
+      "… à quelle heure on sort vraiment."
+     ],
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "que vous avez choisie au début.",
+  "en": "you chose at the beginning."
+ },
+ {
+  "who": "lea",
+  "fr": "À sa place, quelle question",
+  "en": "In their place, what question"
+ },
+ {
+  "who": "lea",
+  "fr": "poseriez-vous aujourd'hui ?",
+  "en": "would you ask today?"
+ },
+ {
+  "who": "lea",
+  "fr": "Écrivez-la en français dans les commentaires.",
+  "en": "Write it in French in the comments.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Et si vous avez envie de continuer",
+  "en": "And if you'd like to keep on"
+ },
+ {
+  "who": "mat",
+  "fr": "à pratiquer votre français avec nous,",
+  "en": "practising your French with us,",
+  "illus": "etudes",
+  "label": "votre français"
+ },
+ {
+  "who": "mat",
+  "fr": "abonnez-vous à The Cozy French.",
+  "en": "subscribe to The Cozy French."
+ },
+ {
+  "who": "lea",
+  "fr": "Oh, ton téléphone… C'est elle ?",
+  "en": "Oh, your phone… Is it her?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Elle me demande si je suis libre mardi",
+  "en": "Yes. She's asking if I'm free on Tuesday"
+ },
+ {
+  "who": "mat",
+  "fr": "à dix-huit heures pour préparer la réunion.",
+  "en": "at six p.m. to prepare the meeting."
+ },
+ {
+  "who": "lea",
+  "fr": "Et tu vas décider avec qui ?",
+  "en": "And who are you going to decide with?"
+ },
+ {
+  "who": "mat",
+  "fr": "Sûrement pas avec six personnes qui ont soif.",
+  "en": "Definitely not with six thirsty people.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "À très bientôt sur The Cozy French !",
+  "en": "See you very soon on The Cozy French!"
+ },
+ {
+  "who": "mat",
+  "fr": "À bientôt !",
+  "en": "See you soon!"
+ }
+]

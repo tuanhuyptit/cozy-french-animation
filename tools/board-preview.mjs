@@ -53,6 +53,9 @@ const SAMPLES = {
   rescue: { kit: 'en cas de trou', phrases: [{ text: 'Excusez-moi, je reprends mon idée.', when: 'si je perds le fil' }, { text: 'Je vais le dire autrement.', when: 'si un mot me manque' }] },
   between: { q: 'Alors, le dessin ?', left: 'Très bien !', right: 'J’ai tout raté.', items: ['Je suis content d’être inscrit', 'et un peu nerveux à l’idée de revenir.'], label: 'un peu de place entre les deux' },
   swap: { parts: ['Je n’ai pas pu', 'cette semaine,', 'je reprends', 'jeudi prochain.'], alts: [['Je n’ai pas eu le temps'], ['samedi,', 'ce mois-ci,'], ['je reviens', 'je m’y remets'], ['la semaine prochaine.', 'lundi.']], en: 'I couldn’t this week, I’m starting again next Thursday.' },
+  precise: { vague: { q: 'Il y a souvent des heures supplémentaires ?', a: '« Ça dépend. »' }, sharp: { q: 'Mardi dernier, vous êtes rentrée chez vous à quelle heure ?', a: 'une vraie réponse' }, vagueAt: 0, sharpAt: 3, tip: 'un jour précis → une réponse précise' },
+  anatomy: { title: 'Interrompre poliment', parts: [{ text: '« Je vous interromps un instant. »', role: 'j’annonce' }, { text: '« Il nous reste cinq minutes… »', role: 'j’explique pourquoi' }, { text: '« Vous pouvez passer le micro, s’il vous plaît ? »', role: 'je demande' }] },
+  fork: { title: 'Un petit regret', start: 'un atelier de poterie', real: { head: 'ce que j’ai fait', text: 'J’ai demandé à trois copines.' }, other: { head: 'j’aurais mieux fait de…', text: '… me fier à mon jugement.' }, note: 'j’aurais mieux fait de + infinitif' },
 };
 const LINES = [
   ['lea', 'Alors, on regarde ça ensemble ?', 'So, shall we look at this together?'],

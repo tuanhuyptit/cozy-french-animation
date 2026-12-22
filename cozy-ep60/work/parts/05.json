@@ -1,0 +1,571 @@
+[
+ {
+  "who": "mat",
+  "fr": "Les tables.",
+  "en": "The tables."
+ },
+ {
+  "who": "lea",
+  "fr": "Non !",
+  "en": "No!"
+ },
+ {
+  "who": "mat",
+  "fr": "Il fallait des tables pliantes",
+  "en": "We needed folding tables"
+ },
+ {
+  "who": "mat",
+  "fr": "pour installer un stand sur les marchés.",
+  "en": "to set up a stand at the markets."
+ },
+ {
+  "who": "mat",
+  "fr": "Elles devaient rentrer",
+  "en": "They had to fit"
+ },
+ {
+  "who": "mat",
+  "fr": "dans la voiture de l'association.",
+  "en": "in the group's car."
+ },
+ {
+  "who": "lea",
+  "fr": "Mais pourquoi appeler ça",
+  "en": "But why call that"
+ },
+ {
+  "who": "lea",
+  "fr": "la mobilité des équipes ?",
+  "en": "team mobility?"
+ },
+ {
+  "who": "mat",
+  "fr": "Écoute, j'avais déjà rangé mes stylos.",
+  "en": "Look, I'd already put my pens away.",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "Je ne voulais pas relancer le débat.",
+  "en": "I didn't want to restart the debate.",
+  "illus": "etudes",
+  "label": "mes stylos"
+ },
+ {
+  "who": "lea",
+  "fr": "Tu aurais pu passer pour quelqu'un",
+  "en": "You could have come across as someone"
+ },
+ {
+  "who": "lea",
+  "fr": "de très intelligent en posant cette question",
+  "en": "very intelligent by asking that question"
+ },
+ {
+  "who": "lea",
+  "fr": "dès le début.",
+  "en": "right from the start."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, mais il aurait fallu accepter",
+  "en": "Yes, but I'd have had to accept"
+ },
+ {
+  "who": "mat",
+  "fr": "[d'avoir l'air bête] pendant les quelques secondes",
+  "en": "looking stupid for the few seconds"
+ },
+ {
+  "who": "mat",
+  "fr": "où j'étais le seul à dire",
+  "en": "when I was the only one saying"
+ },
+ {
+  "who": "mat",
+  "fr": "que je ne comprenais pas.",
+  "en": "that I didn't understand."
+ },
+ {
+  "who": "lea",
+  "fr": "Vous aussi, ça vous arrive",
+  "en": "You too, does it ever happen to you",
+  "board": {
+   "mode": "rescue",
+   "bg": "liege",
+   "kit": "pour faire préciser",
+   "phrases": [
+    {
+     "text": "Quand vous dites “mobilité”, vous pensez à quoi exactement ?",
+     "when": "un mot n'est pas clair",
+     "at": 3
+    },
+    {
+     "text": "Concrètement, ça change quoi pour nous ?",
+     "when": "encore plus court",
+     "at": 6
+    }
+   ]
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "de ne pas oser poser une question en français ?",
+  "en": "that you don't dare ask a question in French?"
+ },
+ {
+  "who": "lea",
+  "fr": "Essayez avec nous.",
+  "en": "Try it with us."
+ },
+ {
+  "who": "lea",
+  "fr": "« Quand vous dites mobilité,",
+  "en": "\"When you say mobility,"
+ },
+ {
+  "who": "lea",
+  "fr": "vous pensez à quoi exactement ? »",
+  "en": "what exactly are you thinking of?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Ou encore plus court.",
+  "en": "Or even shorter."
+ },
+ {
+  "who": "mat",
+  "fr": "« Concrètement, ça change quoi pour nous ? »",
+  "en": "\"In practical terms, what does it change for us?\"",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Tiens, concrètement,",
+  "en": "So, in practical terms,"
+ },
+ {
+  "who": "lea",
+  "fr": "ça change quoi pour ta réunion de février ?",
+  "en": "what does it change for your February meeting?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je pourrais lui demander",
+  "en": "I could ask her"
+ },
+ {
+  "who": "mat",
+  "fr": "comment elle interrompt les gens.",
+  "en": "how she interrupts people."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu veux jouer celui qui parle trop ?",
+  "en": "Do you want to play the one who talks too much?"
+ },
+ {
+  "who": "lea",
+  "fr": "Pardon ?",
+  "en": "Pardon?",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "Dans deux minutes.",
+  "en": "In two minutes."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu voulais dire quelque chose ?",
+  "en": "Did you want to say something?"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. Moi, cette semaine,",
+  "en": "Yes. Me, this week,",
+  "board": {
+   "mode": "fork",
+   "bg": "carnet",
+   "title": "Un petit regret",
+   "start": "un atelier de poterie",
+   "other": {
+    "head": "j'aurais mieux fait de…",
+    "text": "… me fier à mon jugement."
+   },
+   "real": {
+    "head": "ce que j'ai fait",
+    "text": "J'ai demandé à trois copines."
+   },
+   "otherAt": 1,
+   "realAt": 6,
+   "note": "j'aurais mieux fait de + infinitif"
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "j'aurais mieux fait de me [fier] à mon jugement.",
+  "en": "I should have trusted my own judgement."
+ },
+ {
+  "who": "mat",
+  "fr": "Qu'est-ce que tu as fait ?",
+  "en": "What did you do?"
+ },
+ {
+  "who": "lea",
+  "fr": "Rien. C'est bien le problème.",
+  "en": "Nothing. That's exactly the problem."
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai trouvé un atelier de poterie",
+  "en": "I found a pottery workshop"
+ },
+ {
+  "who": "lea",
+  "fr": "à côté de chez moi.",
+  "en": "near my place."
+ },
+ {
+  "who": "lea",
+  "fr": "J'ai demandé à trois copines",
+  "en": "I asked three friends"
+ },
+ {
+  "who": "lea",
+  "fr": "ce qu'elles en pensaient.",
+  "en": "what they thought of it.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Elles font de la poterie ?",
+  "en": "Do they do pottery?"
+ },
+ {
+  "who": "lea",
+  "fr": "Aucune. L'une m'a dit que c'était cher,",
+  "en": "None of them. One told me it was expensive,"
+ },
+ {
+  "who": "lea",
+  "fr": "l'autre que deux heures, c'était trop court.",
+  "en": "another that two hours was too short."
+ },
+ {
+  "who": "lea",
+  "fr": "La troisième m'a envoyé une vidéo",
+  "en": "The third one sent me a video"
+ },
+ {
+  "who": "lea",
+  "fr": "pour fabriquer des bols à la maison.",
+  "en": "on how to make bowls at home."
+ },
+ {
+  "who": "mat",
+  "fr": "Et avant de leur demander,",
+  "en": "And before asking them,"
+ },
+ {
+  "who": "mat",
+  "fr": "toi, tu en pensais quoi ?",
+  "en": "what did you think of it?"
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais envie d'y aller.",
+  "en": "I felt like going."
+ },
+ {
+  "who": "mat",
+  "fr": "Et maintenant ?",
+  "en": "And now?"
+ },
+ {
+  "who": "lea",
+  "fr": "Maintenant, je suis très bien informée.",
+  "en": "Now, I'm very well informed."
+ },
+ {
+  "who": "mat",
+  "fr": "Et ?",
+  "en": "And?",
+  "emote": "question"
+ },
+ {
+  "who": "lea",
+  "fr": "Et je n'ai toujours pas fait de poterie.",
+  "en": "And I still haven't done any pottery."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu voulais savoir quoi, au départ ?",
+  "en": "What did you want to know, at first?"
+ },
+ {
+  "who": "lea",
+  "fr": "Hmm… Si ça valait le prix.",
+  "en": "Hmm… If it was worth the price."
+ },
+ {
+  "who": "lea",
+  "fr": "Enfin… Je voulais surtout que quelqu'un me dise :",
+  "en": "Well… I mostly wanted someone to tell me:"
+ },
+ {
+  "who": "lea",
+  "fr": "« Vas-y, tu as le droit",
+  "en": "\"Go on, you're allowed"
+ },
+ {
+  "who": "lea",
+  "fr": "de dépenser cet argent pour toi. »",
+  "en": "to spend that money on yourself.\"",
+  "illus": "argent",
+  "label": "cet argent"
+ },
+ {
+  "who": "mat",
+  "fr": "Des fois, quand je te donne mon avis,",
+  "en": "Sometimes, when I give you my opinion,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu passes dix minutes",
+  "en": "you spend ten minutes"
+ },
+ {
+  "who": "mat",
+  "fr": "à remettre en question tout ce que je dis.",
+  "en": "questioning everything I say."
+ },
+ {
+  "who": "lea",
+  "fr": "Parce que tu ne choisis jamais la bonne réponse.",
+  "en": "Because you never pick the right answer.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Bah, donne-la-moi avant, on gagnera du temps.",
+  "en": "Well, give it to me first, we'll save time."
+ },
+ {
+  "who": "lea",
+  "fr": "Je vais essayer.",
+  "en": "I'll try."
+ },
+ {
+  "who": "lea",
+  "fr": "« Mathieu, j'ai envie de faire de la poterie.",
+  "en": "\"Mathieu, I feel like doing pottery."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu peux juste te réjouir avec moi ? »",
+  "en": "Can you just be happy with me?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Oh, super ! Tu vas pouvoir me faire un bol.",
+  "en": "Oh, great! You'll be able to make me a bowl.",
+  "emote": "coeur"
+ },
+ {
+  "who": "lea",
+  "fr": "Voilà. Parfait. À toi, maintenant.",
+  "en": "There. Perfect. Your turn now."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu as quatre-vingts personnes devant toi.",
+  "en": "You have eighty people in front of you."
+ },
+ {
+  "who": "lea",
+  "fr": "Je prends le micro.",
+  "en": "I'm taking the microphone."
+ },
+ {
+  "who": "mat",
+  "fr": "Je t'écoute.",
+  "en": "I'm listening."
+ },
+ {
+  "who": "lea",
+  "fr": "Alors, je serai très brève.",
+  "en": "So, I'll be very brief."
+ },
+ {
+  "who": "lea",
+  "fr": "Pour comprendre le problème du stationnement,",
+  "en": "To understand the parking problem,"
+ },
+ {
+  "who": "lea",
+  "fr": "il faut remonter à l'époque",
+  "en": "we have to go back to the time"
+ },
+ {
+  "who": "lea",
+  "fr": "où mon beau-frère a acheté sa première voiture.",
+  "en": "when my brother-in-law bought his first car."
+ },
+ {
+  "who": "lea",
+  "fr": "C'était en…",
+  "en": "That was in…"
+ },
+ {
+  "who": "mat",
+  "fr": "Excusez-moi, madame…",
+  "en": "Excuse me, madam…"
+ },
+ {
+  "who": "lea",
+  "fr": "En quatre-vingt-douze.",
+  "en": "In ninety-two."
+ },
+ {
+  "who": "lea",
+  "fr": "Non, on avait encore le chien, donc…",
+  "en": "No, we still had the dog, so…"
+ },
+ {
+  "who": "mat",
+  "fr": "Madame, je suis désolé,",
+  "en": "Madam, I'm sorry,"
+ },
+ {
+  "who": "mat",
+  "fr": "mais vous parlez depuis beaucoup trop longtemps.",
+  "en": "but you've been talking for far too long."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah bah, si je vous dérange, je m'en vais !",
+  "en": "Well, if I'm bothering you, I'll leave!"
+ },
+ {
+  "who": "mat",
+  "fr": "Oh là là… Tu vois ?",
+  "en": "Oh dear… You see?",
+  "emote": "gene"
+ },
+ {
+  "who": "mat",
+  "fr": "C'est exactement ce que je redoute.",
+  "en": "That's exactly what I dread."
+ },
+ {
+  "who": "lea",
+  "fr": "Attends, qu'est-ce que tu veux que je fasse,",
+  "en": "Wait, what do you want me to do"
+ },
+ {
+  "who": "lea",
+  "fr": "moi, avec mon micro ?",
+  "en": "with my microphone?"
+ },
+ {
+  "who": "mat",
+  "fr": "Que tu le passes au monsieur derrière toi.",
+  "en": "Pass it to the gentleman behind you."
+ },
+ {
+  "who": "lea",
+  "fr": "Alors dis-le-moi. On reprend.",
+  "en": "Then tell me that. Let's go again."
+ },
+ {
+  "who": "lea",
+  "fr": "C'était en quatre-vingt-douze…",
+  "en": "That was in ninety-two…"
+ },
+ {
+  "who": "mat",
+  "fr": "Je vous interromps un instant.",
+  "en": "I'm going to interrupt you for a moment.",
+  "board": {
+   "mode": "anatomy",
+   "bg": "craie",
+   "title": "Interrompre poliment",
+   "parts": [
+    {
+     "text": "« Je vous interromps un instant. »",
+     "role": "j'annonce",
+     "at": 0
+    },
+    {
+     "text": "« Il nous reste cinq minutes… »",
+     "role": "je dis pourquoi",
+     "at": 1
+    },
+    {
+     "text": "« Vous pouvez passer le micro, s'il vous plaît ? »",
+     "role": "je demande",
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "Il nous reste cinq minutes",
+  "en": "We have five minutes left"
+ },
+ {
+  "who": "mat",
+  "fr": "et trois personnes souhaitent encore parler.",
+  "en": "and three people would still like to speak."
+ },
+ {
+  "who": "mat",
+  "fr": "Vous pouvez passer le micro",
+  "en": "Could you pass the microphone"
+ },
+ {
+  "who": "mat",
+  "fr": "au monsieur derrière vous, s'il vous plaît ?",
+  "en": "to the gentleman behind you, please?",
+  "boardEnd": true
+ },
+ {
+  "who": "lea",
+  "fr": "Bien sûr. Tenez.",
+  "en": "Of course. Here you are."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah… Ça m'a fait du bien, là.",
+  "en": "Ah… That did me good."
+ },
+ {
+  "who": "lea",
+  "fr": "Et si tu devais tirer une leçon",
+  "en": "And if you had to draw a lesson"
+ },
+ {
+  "who": "lea",
+  "fr": "de ce premier essai ?",
+  "en": "from this first try?"
+ },
+ {
+  "who": "mat",
+  "fr": "Demander le micro",
+  "en": "Ask for the microphone"
+ },
+ {
+  "who": "mat",
+  "fr": "au lieu de critiquer la personne.",
+  "en": "instead of criticising the person."
+ },
+ {
+  "who": "mat",
+  "fr": "Passe-moi ton stylo, je note.",
+  "en": "Pass me your pen, I'm writing that down."
+ }
+]

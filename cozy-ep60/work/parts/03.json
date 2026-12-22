@@ -1,0 +1,551 @@
+[
+ {
+  "who": "mat",
+  "fr": "qui venait de se séparer.",
+  "en": "who had just gone through a break-up."
+ },
+ {
+  "who": "mat",
+  "fr": "Il ne voulait pas rentrer chez lui.",
+  "en": "He didn't want to go home."
+ },
+ {
+  "who": "mat",
+  "fr": "Je suis content d'avoir été là.",
+  "en": "I'm glad I was there."
+ },
+ {
+  "who": "lea",
+  "fr": "Alors, lesquels tu regrettes, de mardis ?",
+  "en": "So which Tuesdays do you regret?"
+ },
+ {
+  "who": "mat",
+  "fr": "Tous ceux où, vers six heures,",
+  "en": "All the ones when, around six o'clock,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'avais déjà envie de rentrer.",
+  "en": "I already felt like going home."
+ },
+ {
+  "who": "mat",
+  "fr": "Et où je finissais quand même",
+  "en": "And when I still ended up"
+ },
+ {
+  "who": "mat",
+  "fr": "par commander des frites à dix heures et demie.",
+  "en": "ordering chips at half past ten."
+ },
+ {
+  "who": "lea",
+  "fr": "Parce que tu avais faim.",
+  "en": "Because you were hungry.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Aussi. Paul avait décidé en septembre",
+  "en": "That too. Paul had decided in September"
+ },
+ {
+  "who": "mat",
+  "fr": "que le mardi, il faisait de la mécanique.",
+  "en": "that on Tuesdays he did mechanics."
+ },
+ {
+  "who": "mat",
+  "fr": "Moi, tous les mardis à six heures,",
+  "en": "Me, every Tuesday at six o'clock,"
+ },
+ {
+  "who": "mat",
+  "fr": "je décidais avec six personnes qui avaient soif.",
+  "en": "I'd decide with six thirsty people."
+ },
+ {
+  "who": "lea",
+  "fr": "Ça, c'est assez difficile à gagner comme débat.",
+  "en": "That's quite a hard debate to win."
+ },
+ {
+  "who": "mat",
+  "fr": "Et sur le long terme, moi, j'aimerais apprendre",
+  "en": "And in the long term, I'd like to learn"
+ },
+ {
+  "who": "mat",
+  "fr": "à [animer] des réunions publiques.",
+  "en": "to run public meetings."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu sais, les débats",
+  "en": "You know, debates"
+ },
+ {
+  "who": "mat",
+  "fr": "avec les habitants d'un quartier.",
+  "en": "with the people of a neighbourhood."
+ },
+ {
+  "who": "lea",
+  "fr": "Attends… C'est ça que tu ferais demain matin ?",
+  "en": "Wait… Is that what you'd do tomorrow morning?"
+ },
+ {
+  "who": "mat",
+  "fr": "Euh… Oui. Enfin, il y a une réunion en février.",
+  "en": "Er… Yes. Well, there's a meeting in February.",
+  "illus": "rendezvous",
+  "label": "une réunion"
+ },
+ {
+  "who": "mat",
+  "fr": "On cherche encore quelqu'un",
+  "en": "They're still looking for someone"
+ },
+ {
+  "who": "mat",
+  "fr": "pour l'animer à deux avec une collègue.",
+  "en": "to co-host it with a colleague."
+ },
+ {
+  "who": "lea",
+  "fr": "Et tu le sais depuis quand ?",
+  "en": "And how long have you known?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je peux te donner la date exacte.",
+  "en": "I can give you the exact date."
+ },
+ {
+  "who": "mat",
+  "fr": "C'est moi qui ai envoyé le mail",
+  "en": "I'm the one who sent the email"
+ },
+ {
+  "who": "mat",
+  "fr": "pour demander qui était intéressé.",
+  "en": "asking who was interested."
+ },
+ {
+  "who": "lea",
+  "fr": "Oh, Mathieu…",
+  "en": "Oh, Mathieu…",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Et tous les matins,",
+  "en": "And every morning,"
+ },
+ {
+  "who": "mat",
+  "fr": "je regarde si quelqu'un a répondu.",
+  "en": "I check whether anyone has replied."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu espères que quelqu'un va dire oui ?",
+  "en": "Are you hoping someone will say yes?"
+ },
+ {
+  "who": "mat",
+  "fr": "Ça dépend des matins.",
+  "en": "Depends on the morning."
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'est-ce qui te fait hésiter ?",
+  "en": "What's making you hesitate?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je connais les gens qui viennent à ces réunions.",
+  "en": "I know the people who come to these meetings."
+ },
+ {
+  "who": "mat",
+  "fr": "Il y en a un, notamment,",
+  "en": "There's one in particular"
+ },
+ {
+  "who": "mat",
+  "fr": "qui commence toujours par « Je serai très bref ».",
+  "en": "who always starts with \"I'll be very brief\"."
+ },
+ {
+  "who": "lea",
+  "fr": "Et là, tu as le temps",
+  "en": "And then you have time"
+ },
+ {
+  "who": "lea",
+  "fr": "de rentrer chez toi, de dîner…",
+  "en": "to go home, have dinner…"
+ },
+ {
+  "who": "mat",
+  "fr": "Et de revenir. Voilà.",
+  "en": "And come back. Exactly.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Comment je lui coupe la parole",
+  "en": "How do I cut him off",
+  "board": {
+   "mode": "idiom",
+   "bg": "craie",
+   "expr": "couper la parole (à qqn)",
+   "literal": "to cut the speech",
+   "meaning": "to interrupt",
+   "ex": "Désolé, je t'ai coupé la parole.",
+   "exEn": "Sorry, I interrupted you.",
+   "meaningAt": 2
+  }
+ },
+ {
+  "who": "mat",
+  "fr": "devant quatre-vingts personnes ?",
+  "en": "in front of eighty people?"
+ },
+ {
+  "who": "mat",
+  "fr": "J'ai peur de le vexer.",
+  "en": "I'm afraid of offending him."
+ },
+ {
+  "who": "mat",
+  "fr": "Ou de [me faire engueuler,]",
+  "en": "Or of getting told off,"
+ },
+ {
+  "who": "mat",
+  "fr": "pour être tout à fait honnête.",
+  "en": "to be completely honest."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu pourrais demander à ta collègue",
+  "en": "You could ask your colleague"
+ },
+ {
+  "who": "lea",
+  "fr": "comment elle fait.",
+  "en": "how she does it.",
+  "boardEnd": true
+ },
+ {
+  "who": "mat",
+  "fr": "Avant de lui en parler,",
+  "en": "Before I talk to her about it,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'aimerais savoir si j'en suis capable.",
+  "en": "I'd like to know if I'm capable of it."
+ },
+ {
+  "who": "lea",
+  "fr": "Et tu comptes l'apprendre comment ?",
+  "en": "And how do you plan to learn?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, bon…",
+  "en": "Yes, okay…"
+ },
+ {
+  "who": "mat",
+  "fr": "Tu peux me laisser un peu avec ma contradiction ?",
+  "en": "Can you leave me with my contradiction for a bit?"
+ },
+ {
+  "who": "lea",
+  "fr": "D'accord.",
+  "en": "All right."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu disais que la mère de ta copine",
+  "en": "You said your friend's mother"
+ },
+ {
+  "who": "mat",
+  "fr": "avait le choix entre deux postes.",
+  "en": "had the choice between two jobs."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui ?",
+  "en": "Yes?"
+ },
+ {
+  "who": "mat",
+  "fr": "Ma mère, à une époque,",
+  "en": "My mother, at one time,"
+ },
+ {
+  "who": "mat",
+  "fr": "si tu lui avais demandé",
+  "en": "if you had asked her"
+ },
+ {
+  "who": "mat",
+  "fr": "à quelle heure elle voulait finir le soir…",
+  "en": "what time she wanted to finish in the evening…"
+ },
+ {
+  "who": "mat",
+  "fr": "Elle t'aurait dit :",
+  "en": "She would have told you:"
+ },
+ {
+  "who": "mat",
+  "fr": "« À l'heure où on me laissera partir. »",
+  "en": "\"Whenever they let me leave.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Oui… Elle prenait ce qu'elle trouvait ?",
+  "en": "Yes… She took whatever she could find?"
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Quand tu as besoin de ton salaire",
+  "en": "Yes. When you need your salary"
+ },
+ {
+  "who": "mat",
+  "fr": "à la fin du mois,",
+  "en": "at the end of the month,"
+ },
+ {
+  "who": "mat",
+  "fr": "tu ne peux pas toujours te permettre de dire non.",
+  "en": "you can't always afford to say no.",
+  "illus": "argent",
+  "label": "le salaire"
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. Au début, je t'ai demandé de garder",
+  "en": "Yes. At the start, I asked you to keep"
+ },
+ {
+  "who": "lea",
+  "fr": "ton salaire, tes problèmes…",
+  "en": "your salary, your problems…"
+ },
+ {
+  "who": "lea",
+  "fr": "Comme si tout pouvait s'arranger",
+  "en": "As if everything could be sorted out"
+ },
+ {
+  "who": "lea",
+  "fr": "en réfléchissant mieux.",
+  "en": "by thinking better."
+ },
+ {
+  "who": "mat",
+  "fr": "Ce qui me gêne, c'est l'inverse, en fait.",
+  "en": "What bothers me is actually the opposite."
+ },
+ {
+  "who": "lea",
+  "fr": "Comment ça ?",
+  "en": "How so?",
+  "emote": "question"
+ },
+ {
+  "who": "mat",
+  "fr": "Si on dit que ceux qui réussissent",
+  "en": "If we say that the people who succeed"
+ },
+ {
+  "who": "mat",
+  "fr": "sont ceux qui pensent le mieux,",
+  "en": "are the ones who think best,"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'est-ce qu'on est en train de dire",
+  "en": "what are we saying"
+ },
+ {
+  "who": "mat",
+  "fr": "de ceux qui galèrent ?",
+  "en": "about the ones who struggle?"
+ },
+ {
+  "who": "lea",
+  "fr": "Hmm… Qu'ils s'y prennent mal.",
+  "en": "Hmm… That they're going about it the wrong way."
+ },
+ {
+  "who": "mat",
+  "fr": "Oui. Et ça,",
+  "en": "Yes. And that,"
+ },
+ {
+  "who": "mat",
+  "fr": "quand tu fais déjà tout ce que tu peux…",
+  "en": "when you're already doing all you can…"
+ },
+ {
+  "who": "lea",
+  "fr": "Tu n'as vraiment pas besoin de l'entendre.",
+  "en": "You really don't need to hear it."
+ },
+ {
+  "who": "lea",
+  "fr": "Je pense à une amie",
+  "en": "I'm thinking of a friend"
+ },
+ {
+  "who": "lea",
+  "fr": "à qui j'ai dit un truc dans ce genre.",
+  "en": "I said something like that to."
+ },
+ {
+  "who": "lea",
+  "fr": "Et je croyais l'encourager.",
+  "en": "And I thought I was encouraging her."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu lui as dit quoi ?",
+  "en": "What did you say to her?"
+ },
+ {
+  "who": "lea",
+  "fr": "« À un moment,",
+  "en": "\"At some point,"
+ },
+ {
+  "who": "lea",
+  "fr": "il faut que tu prennes tes responsabilités. »",
+  "en": "you have to take responsibility.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Ouh… Dans quel contexte ?",
+  "en": "Ooh… In what context?",
+  "emote": "surpris"
+ },
+ {
+  "who": "lea",
+  "fr": "Ça faisait des années",
+  "en": "She had been working"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'elle travaillait dans la même boîte.",
+  "en": "at the same company for years."
+ },
+ {
+  "who": "lea",
+  "fr": "Sa responsable partait à la retraite.",
+  "en": "Her manager was retiring.",
+  "board": {
+   "mode": "timeline",
+   "bg": "liege",
+   "title": "L'histoire de son amie",
+   "items": [
+    {
+     "label": "6 mois",
+     "text": "elle forme les nouveaux",
+     "at": 1
+    },
+    {
+     "label": "le poste",
+     "text": "elle pose sa candidature",
+     "at": 6
+    },
+    {
+     "label": "la réponse",
+     "text": "quelqu'un de l'extérieur",
+     "at": 7
+    },
+    {
+     "label": "vendredi",
+     "text": "« Tu peux lui expliquer ? »",
+     "at": 9
+    }
+   ]
+  }
+ },
+ {
+  "who": "lea",
+  "fr": "Pendant six mois,",
+  "en": "For six months,"
+ },
+ {
+  "who": "lea",
+  "fr": "c'est mon amie qui a formé les nouveaux",
+  "en": "it was my friend who trained the new people"
+ },
+ {
+  "who": "lea",
+  "fr": "et préparé les plannings.",
+  "en": "and prepared the schedules."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle faisait déjà une bonne partie",
+  "en": "She was already doing a good part"
+ },
+ {
+  "who": "mat",
+  "fr": "du boulot, quoi.",
+  "en": "of the job, then."
+ },
+ {
+  "who": "lea",
+  "fr": "Oui. Le poste se libère, elle [pose sa candidature.]",
+  "en": "Yes. The job opens up, she applies."
+ },
+ {
+  "who": "lea",
+  "fr": "Ils prennent quelqu'un de l'extérieur.",
+  "en": "They hire someone from outside."
+ },
+ {
+  "who": "lea",
+  "fr": "Et le vendredi, on lui demande",
+  "en": "And on the Friday, they ask her"
+ },
+ {
+  "who": "lea",
+  "fr": "si elle peut lui expliquer",
+  "en": "if she can explain to that person"
+ },
+ {
+  "who": "lea",
+  "fr": "comment faire les plannings.",
+  "en": "how to do the schedules."
+ },
+ {
+  "who": "mat",
+  "fr": "Oh non…",
+  "en": "Oh no…",
+  "boardEnd": true,
+  "emote": "triste"
+ },
+ {
+  "who": "lea",
+  "fr": "Si. Pendant des mois,",
+  "en": "Yes. For months,"
+ },
+ {
+  "who": "lea",
+  "fr": "chaque fois qu'on se voyait,",
+  "en": "every time we saw each other,"
+ }
+]

@@ -189,6 +189,27 @@ const PRESETS = {
     { c: [38, 46], place: 'papier', beats: [
       { c: 38, do: 'recorder', title: 'Les bruits du quartier', sounds: [{ text: 'le rideau en métal', icon: 'b:question' }, { text: 'les caisses', icon: 'courses', c: 40 }, { text: 'le sécateur', icon: 'k:jardin', c: 43 }] } ] },
   ], drop: Array.from({ length: 65 }, (_, i) => i) },
+  // « 1 % » kit (ep60): samelife · affiche · stylos · quiproquo · attente · micro · paralleles — on ep17's audio
+  onepct: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 5], place: 'papier', beats: [{ c: 1, do: 'samelife', title: 'Exactement la même vie', items: [{ text: 'mon travail', icon: 'travail' }, { text: 'mon salaire', icon: 'argent' }, { text: 'mon appart', icon: 'x:home' }, { text: 'mes problèmes', icon: 'stress' }], changeAt: { c: 4 }, change: 'ma façon de penser' }] },
+    { c: [7, 14], place: 'papier', beats: [{ c: 7, do: 'affiche', head: 'Ateliers de la médiathèque', word: 'GRATUIT', farAt: { c: 8 }, farText: 'lisible, de l’autre côté de la rue ?', missAt: { c: 10 }, lines: [{ text: 'sans payer', c: 11 }, 'sans réserver', 'sans carte'], addAt: { c: 13 } }] },
+    { c: [16, 23], place: 'papier', beats: [{ c: 16, do: 'stylos', title: 'Mes notes', text: 'Mobilité des équipes', underAt: { c: 18 }, tinyAt: { c: 19 }, tinyLabel: 'un tout petit « ? »', foundAt: { c: 21 } }] },
+    { c: [25, 32], place: 'papier', beats: [{ c: 25, do: 'quiproquo', word: '« la mobilité des équipes »', groups: [{ text: 'louer un minibus', icon: 'k:bus' }, { text: 'changer de collègues', icon: 'amis' }, { text: 'des tables pliantes', icon: 'k:table' }], realAt: { c: 30 }, real: 2 }] },
+    { c: [34, 40], place: 'papier', beats: [{ c: 34, do: 'attente', title: 'Sans rien dire…', waitAt: { c: 35 }, d: 4, dateAt: { c: 38 }, date: 'fin du mois ✓' }] },
+    { c: [42, 50], place: 'papier', beats: [{ c: 42, do: 'micro', title: 'Réunion publique', blah: ['Je serai très brève…', 'mon beau-frère…', 'sa première voiture…'], cut: '« Vous pouvez passer le micro ? »', cutAt: { c: 46 }, cutOk: true, passAt: { c: 48 }, passText: 'merci !' }] },
+    { c: [52, 58], place: 'papier', beats: [{ c: 52, do: 'paralleles', title: 'Tous les mardis', rows: [{ name: 'Paul', sub: 'son cours du soir', icon: 'k:velo', end: 'il forme des jeunes' }, { name: 'moi', sub: '« allez, reste ! »', icon: 'repas', end: 'des frites à 22 h 30' }], endAt: { c: 56 } }] },
+  ], drop: Array.from({ length: 65 }, (_, i) => i) },
+  // réinvention kit (ep59): sticker · seatpick · coats · dancemirror — on ep17's audio
+  reinvent: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 6], place: 'papier', beats: [
+      { c: 1, do: 'sticker', title: 'Une étiquette', text: 'Je ne suis pas du genre à partir au dernier moment', peelAt: { c: 3 }, offAt: { c: 5 }, under: '… parfois, si !', offText: 'décollée ✓', note: 'Il faut prévenir les gens !', noteAt: { c: 4 } } ] },
+    { c: [9, 14], place: 'papier', beats: [
+      { c: 9, do: 'seatpick', title: 'Dimanche, Rouen', price: '19 €', q: '« Côté fenêtre ou côté couloir ? »', qAt: { c: 10 }, pickAt: { c: 12 }, pickText: 'je viens ✓' } ] },
+    { c: [17, 22], place: 'papier', beats: [
+      { c: 17, do: 'coats', title: 'Pendant qu\'on chantait…', n: 7, countAt: { c: 18 }, every: .6, missAt: { c: 21 }, missText: 'raté, le gâteau' } ] },
+    { c: [25, 32], place: 'papier', beats: [
+      { c: 25, do: 'dancemirror', title: 'Premier cours de danse', steps: [{ text: 'quel pied avance ?', dir: 'l' }, { text: 'tout le monde à gauche…', c: 27, dir: 'l' }, { text: '… sauf moi', c: 28, dir: 'r' }], retryAt: { c: 30 }, retryText: 'la 2e fois ✓' } ] },
+  ], drop: Array.from({ length: 65 }, (_, i) => i) },
   // neuroplasticité kit (ep46): pathway · autopilot · inflate · boxed · keys — on ep17's audio
   rewire: { ep: 'cozy-ep17', c: [0, 64], stories: [
     { c: [1, 6], place: 'papier', beats: [

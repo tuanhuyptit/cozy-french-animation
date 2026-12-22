@@ -1,0 +1,65 @@
+ velos:{label:'60. Atelier vélos (au bord du canal)', html:()=>{
+   // A community bike workshop by the canal (ep60 — penser comme les 1 %; Paul's Tuesday-evening class): big factory window onto the canal
+   // (trees, iron footbridge, quay houses, a barge .boat, ripples, clouds, birds); left: peg-board with tools, shelf of tyres and tins with a jar of
+   // THREE PENS (blue, green, red — running gag), poster « Atelier vélo · GRATUIT » ; right: an orange bike on a repair stand with a slowly
+   // turning front wheel (.orbit), hanging wheels, chalkboard « Cours du soir · mardi 19 h », clock, toolbox, « Je serai très bref » note.
+   // Pendant lamps (.glow), bunting-free ceiling pulley, dust motes, plank floor, oil stain rug, wooden table.
+   const T=(x,y,s,txt,c='#3a2e28',w=800,f='Nunito',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="${f}" font-weight="${w}" font-size="${s}" fill="${c}">${txt}</text>`;
+   const X0=590,X1=1330,Y0=90,Y1=480,I='#3a2e28';
+   const wheel=(x,y,r,p,tyre='#3a2e28')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${tyre}" stroke-width="${r*.13}"/><circle cx="${x}" cy="${y}" r="${r*.86}" fill="none" stroke="#c9ccd2" stroke-width="4"/>
+     <g ${p?`class="orbit" data-o="${x} ${y}" data-p="${p}"`:''}>${range(10,k=>{const a=k*Math.PI/5;return `<path d="M${x} ${y} L${(x+Math.cos(a)*r*.84).toFixed(1)} ${(y+Math.sin(a)*r*.84).toFixed(1)}" stroke="#8d9299" stroke-width="2.5"/>`;})}<circle cx="${x+r*.55}" cy="${y}" r="${r*.07}" fill="#f3a03a"/></g><circle cx="${x}" cy="${y}" r="${r*.1}" fill="#8d9299" stroke="${I}" stroke-width="3"/>`;
+   return `<svg class="bg" viewBox="0 0 1920 1080"><defs>${lampGrad}${gradV('vlsky','#a9d6e8','#f4eedb')}${gradV('vlwall','#efe0c4','#e3cfab')}${gradV('vlwat','#7fb0b0','#5c9094')}
+    <clipPath id="vlwin"><rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}"/></clipPath></defs>
+  <rect width="1920" height="1080" fill="url(#vlwall)"/>
+  ${range(9,r=>range(17,k=>(r*5+k*3)%7===0?`<rect x="${k*120-(r%2)*60}" y="${r*58+16}" width="106" height="44" rx="4" fill="#dcc49c" opacity=".55"/>`:''))}
+  <rect y="560" width="1920" height="160" fill="#4d6f7c"/><rect y="552" width="1920" height="12" fill="#3a5560"/>${range(20,k=>`<path d="M${k*100+40} 566 V716" stroke="#426170" stroke-width="5"/>`)}
+  <!-- factory window on the canal -->
+  <g clip-path="url(#vlwin)"><rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" fill="url(#vlsky)"/>
+    <g id="clouds">${range(5,i=>`<g transform="translate(${X0+60+i*230} ${135+(i%2)*34})"><ellipse rx="58" ry="16" fill="#fff" opacity=".9"/><ellipse cx="26" cy="-10" rx="34" ry="15" fill="#fff" opacity=".9"/></g>`)}</g>
+    ${range(3,i=>`<path class="bird" d="M${-60-i*130} ${165+i*20} q12 -10 24 0 q12 -10 24 0" stroke="#4a4f58" stroke-width="4" fill="none" stroke-linecap="round"/>`)}
+    ${[['#e6cfa8',0,150],['#d9a78a',150,120],['#efe1c6',270,170],['#c9b79a',440,140],['#e3c39a',580,170]].map(([c,dx,w],i)=>`<rect x="${X0+dx}" y="${206+(i%3)*18}" width="${w}" height="170" fill="${c}"/><path d="M${X0+dx-4} ${206+(i%3)*18} l14 -26 h${w-20} l14 26Z" fill="#7d8a96"/>${range(Math.floor(w/48),k=>range(2,j=>`<rect x="${X0+dx+16+k*46}" y="${222+(i%3)*18+j*58}" width="24" height="38" fill="#7f97a8" stroke="#fbf6ea" stroke-width="4"/>`))}`).join('')}
+    ${[40,250,520,690].map((dx,i)=>`<g class="tige" style="transform-box:fill-box"><path d="M${X0+dx} 378 v-70" stroke="#6b4a36" stroke-width="9"/><circle cx="${X0+dx}" cy="${280}" r="${40+(i%2)*8}" fill="#7f9f6b"/><circle cx="${X0+dx-22}" cy="300" r="26" fill="#93b07c"/></g>`).join('')}
+    <rect x="${X0}" y="372" width="${X1-X0}" height="22" fill="#c9bda6"/><rect x="${X0}" y="392" width="${X1-X0}" height="100" fill="url(#vlwat)"/>
+    ${range(9,k=>`<ellipse class="ripple" cx="${X0+50+k*82}" cy="${412+(k%4)*18}" rx="30" ry="2.5" fill="#d9efec"/>`)}
+    <path d="M${X0+330} 384 q110 -92 220 0" fill="none" stroke="#3f6b5a" stroke-width="12"/><path d="M${X0+330} 354 q110 -92 220 0" fill="none" stroke="#3f6b5a" stroke-width="6"/>${range(8,k=>{const u=(k+.5)/8,y=-184*u*(1-u);return `<path d="M${X0+330+u*220} ${384+y} v-30" stroke="#3f6b5a" stroke-width="4"/>`;})}
+    <g class="boat"><path d="M${X0+470} 418 h230 l-16 34 h-200Z" fill="#8a3f3a" stroke="${I}" stroke-width="4"/><rect x="${X0+520}" y="392" width="110" height="28" fill="#fbf6ea" stroke="${I}" stroke-width="4"/>${range(3,k=>`<circle cx="${X0+540+k*34}" cy="406" r="7" fill="#7fb0c8" stroke="${I}" stroke-width="3"/>`)}<path d="M${X0+660} 416 v-26" stroke="${I}" stroke-width="4"/><path d="M${X0+660} 390 h22 v14 h-22Z" fill="#2f4d7a"/></g>
+    <path d="M${X0+90} ${Y0} l110 ${Y1-Y0} h34 l-110 -${Y1-Y0}Z" fill="#fff" opacity=".16"/></g>
+  <rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" fill="none" stroke="#33424a" stroke-width="16"/>${range(3,k=>`<path d="M${X0+(k+1)*185} ${Y0} V${Y1}" stroke="#33424a" stroke-width="8"/>`)}<path d="M${X0} 200 H${X1}" stroke="#33424a" stroke-width="8"/>
+  <rect x="${X0-24}" y="${Y1}" width="${X1-X0+48}" height="22" rx="4" fill="#a97f58" stroke="${I}" stroke-width="3"/>
+  <g transform="translate(700 ${Y1})"><path d="M-24 -36 h48 l-6 36 h-36Z" fill="#d9774b" stroke="${I}" stroke-width="3"/>${range(5,k=>`<path class="tige" d="M0 -36 q${-24+k*12} -30 ${-30+k*15} -${54+(k%2)*16}" stroke="#4f7a4b" stroke-width="7" fill="none" stroke-linecap="round"/>`)}</g>
+  <!-- lamps -->
+  ${[420,1500].map(x=>`<path d="M${x} 0 V44" stroke="${I}" stroke-width="3"/><circle class="glow" cx="${x}" cy="86" r="150" fill="url(#lg)" opacity=".45"/><path d="M${x-46} 84 q46 -58 92 0Z" fill="#3f6b5a" stroke="${I}" stroke-width="3"/><ellipse cx="${x}" cy="86" rx="15" ry="7" fill="#ffe9b8"/>`)}
+  <!-- left: peg-board with tools -->
+  <rect x="40" y="110" width="300" height="236" rx="6" fill="#d9b483" stroke="${I}" stroke-width="5"/>${range(9,i=>range(7,j=>`<circle cx="${64+i*32}" cy="${134+j*32}" r="3" fill="#a97f58"/>`))}
+  <g stroke="${I}" stroke-width="4" stroke-linejoin="round"><path d="M76 150 a20 20 0 1 0 26 0 v18 h-26Z M82 170 h14 v110 h-14Z" fill="#b9c2c9"/><path d="M140 146 h22 v60 h-22Z" fill="#c8443a"/><path d="M146 206 h10 v80 h-10Z" fill="#b9c2c9"/>
+   <path d="M196 150 h56 v26 h-56Z" fill="#8d9299"/><path d="M218 176 h12 v112 h-12Z" fill="#8a5a3c"/><path d="M284 150 q-14 40 0 64 l-12 76 M296 150 q14 40 0 64 l12 76" fill="none" stroke="#2f5f9e" stroke-width="10" stroke-linecap="round"/></g>
+  <!-- left: hanging wheel + poster -->
+  <path d="M452 150 v22" stroke="${I}" stroke-width="6"/>${wheel(452,250,78,0)}
+  <g transform="translate(190 452) rotate(-2)"><rect x="-130" y="-84" width="260" height="176" rx="4" fill="#fbf6ea" stroke="${I}" stroke-width="4"/>${T(0,-42,34,'Atelier vélo','#2f4d7a',900,'Playfair Display')}
+    <g transform="translate(-52 6) scale(.8)" stroke="${I}" stroke-width="5" fill="none"><circle cx="0" cy="22" r="22"/><circle cx="72" cy="22" r="22"/><path d="M0 22 L24 -16 L58 -16 L72 22 M24 -16 L34 22 L58 -16"/></g>
+    <g transform="rotate(-5)"><rect x="-86" y="46" width="172" height="40" rx="6" fill="#c8443a"/>${T(0,77,32,'GRATUIT !','#fbf6ea',900)}</g></g>
+  <!-- left: shelf with tyres, tins and the jar with three pens -->
+  <rect x="340" y="470" width="220" height="14" fill="#8a6440" stroke="${I}" stroke-width="3"/>
+  <g transform="translate(400 470)"><rect x="-26" y="-50" width="52" height="50" rx="6" fill="#dcecf2" stroke="${I}" stroke-width="4"/>${[['#2f5f9e',-16,-10],['#4f9a5a',0,2],['#c8443a',16,12]].map(([c,x,r])=>`<g transform="translate(${x} -20) rotate(${r})"><rect x="-5" y="-64" width="10" height="66" fill="${c}" stroke="${I}" stroke-width="2.5"/><path d="M-5 -64 l5 -14 l5 14Z" fill="${I}"/></g>`).join('')}</g>
+  <g transform="translate(490 470)"><rect x="-34" y="-44" width="68" height="44" rx="4" fill="#f3c96b" stroke="${I}" stroke-width="4"/>${T(0,-14,20,'RUSTINES','#3a2e28',900).replace('font-size="20"','font-size="13"')}<ellipse cx="0" cy="-52" rx="24" ry="8" fill="#8d9299" stroke="${I}" stroke-width="3"/></g>
+  <!-- left floor: tool chest -->
+  <g><rect x="50" y="600" width="230" height="112" rx="8" fill="#c8443a" stroke="${I}" stroke-width="5"/><path d="M50 636 h230 M50 672 h230" stroke="${I}" stroke-width="4"/>${range(3,k=>`<rect x="140" y="${612+k*36}" width="50" height="9" rx="4" fill="#fbf6ea" stroke="${I}" stroke-width="2"/>`)}</g>
+  <!-- right: chalkboard + clock -->
+  <g transform="translate(1730 172) rotate(1.5)"><rect x="-140" y="-88" width="280" height="190" rx="6" fill="#2b3a35" stroke="#8a6440" stroke-width="10"/>${T(0,-38,38,'Cours du soir','#f3c96b',700,'Caveat')}${T(0,12,46,'mardi, 19 h','#fbf6ea',700,'Caveat')}${T(0,62,28,'avec Paul','#a9d3ea',700,'Caveat')}</g>
+  <g transform="translate(1420 180)"><circle r="46" fill="#fbf6ea" stroke="${I}" stroke-width="6"/>${range(12,k=>`<path d="M${(Math.sin(k*Math.PI/6)*36).toFixed(1)} ${(-Math.cos(k*Math.PI/6)*36).toFixed(1)} L${(Math.sin(k*Math.PI/6)*41).toFixed(1)} ${(-Math.cos(k*Math.PI/6)*41).toFixed(1)}" stroke="${I}" stroke-width="4"/>`)}</g>
+  <line class="clockhand" x1="1420" y1="180" x2="1420" y2="156" stroke="${I}" stroke-width="7" stroke-linecap="round"/><line class="clockhand" x1="1420" y1="180" x2="1420" y2="146" stroke="#c8443a" stroke-width="3" stroke-linecap="round"/>
+  <!-- right: orange bike on a repair stand -->
+  <path d="M1700 712 V360 M1640 712 h120 M1700 372 h-24" stroke="#33424a" stroke-width="12" stroke-linecap="round"/>
+  ${wheel(1570,560,84,14)}${wheel(1826,560,84,0)}
+  <path d="M1570 560 L1640 420 L1770 420 L1826 560 M1640 420 L1690 566 L1770 420 M1690 566 L1570 560" fill="none" stroke="${I}" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M1570 560 L1640 420 L1770 420 L1826 560 M1640 420 L1690 566 L1770 420 M1690 566 L1570 560" fill="none" stroke="#e0813f" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M1640 420 l-10 -34 M1604 384 q26 -10 54 0" stroke="${I}" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M1770 420 l10 -42 h34 q14 0 12 -16" stroke="${I}" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <circle cx="1690" cy="566" r="22" fill="#c9ccd2" stroke="${I}" stroke-width="5"/><path d="M1690 566 l22 34 h18" stroke="${I}" stroke-width="7" fill="none"/>
+  <g class="flag"><path d="M1846 420 v18" stroke="${I}" stroke-width="2"/><rect x="1806" y="436" width="86" height="44" rx="4" fill="#fff6c9" stroke="${I}" stroke-width="3"/>${T(1849,466,26,'à Paul','#2f4d7a',700,'Caveat')}</g>
+  ${range(12,()=>`<circle class="mote" cx="${rnd(640,1290)}" cy="${rnd(180,470)}" r="${rnd(1.5,3.5)}" fill="#fff7d8"/>`)}
+  <!-- floor -->
+  <rect y="716" width="1920" height="364" fill="#b58d63"/>${range(9,k=>`<path d="M0 ${742+k*40} H1920" stroke="#987350" stroke-width="3"/>`)}${range(26,k=>`<path d="M${k*80+(k%3)*40} ${742+(k%8)*40} v40" stroke="#987350" stroke-width="3"/>`)}
+  <ellipse cx="960" cy="930" rx="650" ry="108" fill="#4d6f7c" stroke="#3a5560" stroke-width="6"/><ellipse cx="960" cy="930" rx="560" ry="84" fill="none" stroke="#efe0c4" stroke-width="7" stroke-dasharray="6 18" stroke-linecap="round"/>
+  ${TABLE('#d3a877','#a97f58')}</svg>`;},
+  anim(tl){ sitAmb(tl); }},
+

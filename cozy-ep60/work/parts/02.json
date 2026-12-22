@@ -1,0 +1,514 @@
+[
+ {
+  "who": "mat",
+  "fr": "Très élégant.",
+  "en": "Very elegant.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Merci. Je pose la première sur la table.",
+  "en": "Thanks. I put the first one on the table."
+ },
+ {
+  "who": "lea",
+  "fr": "La responsable me dit :",
+  "en": "The manager says to me:"
+ },
+ {
+  "who": "lea",
+  "fr": "« Ah non, ça, ça ne va pas être possible. »",
+  "en": "\"Oh no, that's not going to be possible.\""
+ },
+ {
+  "who": "mat",
+  "fr": "Comme ça ? Elle n'a même pas regardé les autres ?",
+  "en": "Just like that? She didn't even look at the others?"
+ },
+ {
+  "who": "lea",
+  "fr": "Si, vite fait.",
+  "en": "She did, very quickly."
+ },
+ {
+  "who": "lea",
+  "fr": "À onze heures moins cinq,",
+  "en": "At five to eleven,"
+ },
+ {
+  "who": "lea",
+  "fr": "j'étais déjà dans la rue.",
+  "en": "I was already out on the street."
+ },
+ {
+  "who": "lea",
+  "fr": "J'avais payé le stationnement",
+  "en": "I'd paid for parking"
+ },
+ {
+  "who": "lea",
+  "fr": "jusqu'à midi et demi.",
+  "en": "until half past twelve."
+ },
+ {
+  "who": "mat",
+  "fr": "Oh, le petit détail qui fait mal.",
+  "en": "Ouch, the little detail that hurts."
+ },
+ {
+  "who": "lea",
+  "fr": "Je suis restée dans la voiture",
+  "en": "I stayed in the car"
+ },
+ {
+  "who": "lea",
+  "fr": "à me demander pourquoi",
+  "en": "wondering why"
+ },
+ {
+  "who": "lea",
+  "fr": "je n'étais jamais assez bonne.",
+  "en": "I was never good enough."
+ },
+ {
+  "who": "mat",
+  "fr": "Elle t'avait dit ce qui n'allait pas ?",
+  "en": "Had she told you what was wrong?"
+ },
+ {
+  "who": "lea",
+  "fr": "Elle a parlé du public, des familles…",
+  "en": "She talked about the public, families…",
+  "illus": "famille",
+  "label": "les familles"
+ },
+ {
+  "who": "lea",
+  "fr": "Honnêtement, après",
+  "en": "Honestly, after"
+ },
+ {
+  "who": "lea",
+  "fr": "« ça ne va pas être possible »,",
+  "en": "\"that's not going to be possible\","
+ },
+ {
+  "who": "lea",
+  "fr": "je n'ai plus écouté grand-chose.",
+  "en": "I didn't listen to much else."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah oui.",
+  "en": "Ah yes."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu étais déjà en train de [remballer] tes affiches.",
+  "en": "You were already packing up your posters."
+ },
+ {
+  "who": "lea",
+  "fr": "Dans ma tête, oui.",
+  "en": "In my head, yes."
+ },
+ {
+  "who": "lea",
+  "fr": "Et là, une collègue m'appelle.",
+  "en": "And then a colleague calls me."
+ },
+ {
+  "who": "lea",
+  "fr": "Je lui raconte. Elle me dit :",
+  "en": "I tell her the story. She says:"
+ },
+ {
+  "who": "lea",
+  "fr": "« Qu'est-ce qu'il aurait fallu changer",
+  "en": "\"What would have needed to change"
+ },
+ {
+  "who": "lea",
+  "fr": "pour que ton idée fonctionne ? »",
+  "en": "for your idea to work?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Oui, enfin…",
+  "en": "Yes, well…"
+ },
+ {
+  "who": "mat",
+  "fr": "C'est facile de poser une question intelligente",
+  "en": "It's easy to ask a clever question"
+ },
+ {
+  "who": "mat",
+  "fr": "quand ce n'est pas ton travail",
+  "en": "when it isn't your work"
+ },
+ {
+  "who": "mat",
+  "fr": "qu'on vient de critiquer.",
+  "en": "that has just been criticised."
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, mais complètement !",
+  "en": "Oh, absolutely!"
+ },
+ {
+  "who": "lea",
+  "fr": "Sur le moment, j'avais surtout envie",
+  "en": "At that moment, I mostly wanted"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'elle me dise que mon idée était géniale.",
+  "en": "her to tell me my idea was brilliant."
+ },
+ {
+  "who": "mat",
+  "fr": "Voilà. Merci. Un peu d'honnêteté.",
+  "en": "There. Thank you. A bit of honesty."
+ },
+ {
+  "who": "lea",
+  "fr": "Et que les autres étaient idiots.",
+  "en": "And that the others were idiots.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "Ah bah là, je te retrouve.",
+  "en": "Ah, now that's the Léa I know.",
+  "emote": "rire"
+ },
+ {
+  "who": "lea",
+  "fr": "Elle m'a laissé râler un bon quart d'heure.",
+  "en": "She let me moan for a good quarter of an hour."
+ },
+ {
+  "who": "lea",
+  "fr": "Et puis elle m'a demandé",
+  "en": "And then she asked me"
+ },
+ {
+  "who": "lea",
+  "fr": "si on pouvait lire le mot « gratuit »",
+  "en": "if you could read the word \"free\""
+ },
+ {
+  "who": "lea",
+  "fr": "de l'autre côté de la rue.",
+  "en": "from the other side of the street."
+ },
+ {
+  "who": "mat",
+  "fr": "On pouvait ?",
+  "en": "Could you?"
+ },
+ {
+  "who": "lea",
+  "fr": "On ne pouvait même pas le lire de près.",
+  "en": "You couldn't even read it up close."
+ },
+ {
+  "who": "lea",
+  "fr": "Il n'y était pas.",
+  "en": "It wasn't there."
+ },
+ {
+  "who": "mat",
+  "fr": "Ah.",
+  "en": "Ah."
+ },
+ {
+  "who": "lea",
+  "fr": "Pour moi, les ateliers de la médiathèque,",
+  "en": "For me, the library workshops",
+  "illus": "lecture",
+  "label": "la médiathèque"
+ },
+ {
+  "who": "lea",
+  "fr": "c'était gratuit, tout le monde le savait.",
+  "en": "were free, everyone knew that."
+ },
+ {
+  "who": "lea",
+  "fr": "Sauf que les affiches étaient destinées aux gens",
+  "en": "Except the posters were meant for people"
+ },
+ {
+  "who": "lea",
+  "fr": "qui n'y avaient jamais [mis les pieds.]",
+  "en": "who had never set foot in there."
+ },
+ {
+  "who": "mat",
+  "fr": "Et c'était ça, le problème ?",
+  "en": "And was that the problem?"
+ },
+ {
+  "who": "lea",
+  "fr": "En partie. J'ai rappelé la responsable.",
+  "en": "Partly. I called the manager back."
+ },
+ {
+  "who": "lea",
+  "fr": "Je lui ai demandé :",
+  "en": "I asked her:"
+ },
+ {
+  "who": "lea",
+  "fr": "« Quand une famille passe devant l'affiche,",
+  "en": "\"When a family walks past the poster,"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'est-ce que vous voulez",
+  "en": "what do you want"
+ },
+ {
+  "who": "lea",
+  "fr": "qu'elle comprenne tout de suite ? »",
+  "en": "them to understand straight away?\""
+ },
+ {
+  "who": "mat",
+  "fr": "Et alors ?",
+  "en": "And?",
+  "emote": "question"
+ },
+ {
+  "who": "lea",
+  "fr": "Qu'on pouvait entrer sans payer,",
+  "en": "That you could come in without paying,"
+ },
+ {
+  "who": "lea",
+  "fr": "sans réserver et sans avoir de carte.",
+  "en": "without booking and without a library card."
+ },
+ {
+  "who": "lea",
+  "fr": "Mes photos, elle les aimait bien.",
+  "en": "She did like my photos."
+ },
+ {
+  "who": "lea",
+  "fr": "On en a gardé quatre.",
+  "en": "We kept four of them."
+ },
+ {
+  "who": "mat",
+  "fr": "Tu vois, moi, dans cette histoire,",
+  "en": "You see, for me, in this story,"
+ },
+ {
+  "who": "mat",
+  "fr": "ce qui m'intéresse, c'est le quart d'heure.",
+  "en": "what interests me is the quarter of an hour."
+ },
+ {
+  "who": "lea",
+  "fr": "Lequel ?",
+  "en": "Which one?"
+ },
+ {
+  "who": "mat",
+  "fr": "Celui où elle t'a laissé râler.",
+  "en": "The one when she let you moan."
+ },
+ {
+  "who": "mat",
+  "fr": "Si elle avait parlé tout de suite",
+  "en": "If she had talked straight away"
+ },
+ {
+  "who": "mat",
+  "fr": "du mot « gratuit », tu l'aurais écoutée ?",
+  "en": "about the word \"free\", would you have listened?"
+ },
+ {
+  "who": "lea",
+  "fr": "Hmm… Je crois que je lui aurais expliqué",
+  "en": "Hmm… I think I'd have explained to her"
+ },
+ {
+  "who": "lea",
+  "fr": "pendant vingt minutes pourquoi elle avait tort.",
+  "en": "for twenty minutes why she was wrong."
+ },
+ {
+  "who": "mat",
+  "fr": "Parfois, pour prendre du recul,",
+  "en": "Sometimes, to step back from things,"
+ },
+ {
+  "who": "mat",
+  "fr": "j'ai d'abord besoin qu'on me dise :",
+  "en": "I first need someone to tell me:"
+ },
+ {
+  "who": "mat",
+  "fr": "« Ah mince, tu dois être déçu. »",
+  "en": "\"Oh no, you must be disappointed.\"",
+  "emote": "coeur"
+ },
+ {
+  "who": "lea",
+  "fr": "Et quand tu as le choix entre profiter du moment",
+  "en": "And when you have to choose between enjoying the moment"
+ },
+ {
+  "who": "lea",
+  "fr": "et préparer la suite,",
+  "en": "and preparing for what's next,"
+ },
+ {
+  "who": "lea",
+  "fr": "tu arrives à voir plus loin que ce soir, toi ?",
+  "en": "can you see further than tonight?"
+ },
+ {
+  "who": "mat",
+  "fr": "Ça dépend. Je pense à mon copain Paul.",
+  "en": "It depends. I'm thinking of my friend Paul."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu l'as connu où ?",
+  "en": "Where did you meet him?"
+ },
+ {
+  "who": "mat",
+  "fr": "Je l'ai connu dans une association.",
+  "en": "I met him in a community group."
+ },
+ {
+  "who": "mat",
+  "fr": "Le mardi soir, on se retrouvait",
+  "en": "On Tuesday evenings, we'd meet up"
+ },
+ {
+  "who": "mat",
+  "fr": "dans un bar près du canal.",
+  "en": "in a bar near the canal."
+ },
+ {
+  "who": "mat",
+  "fr": "À sept heures moins dix,",
+  "en": "At ten to seven,"
+ },
+ {
+  "who": "mat",
+  "fr": "Paul partait à son cours du soir.",
+  "en": "Paul would leave for his evening class."
+ },
+ {
+  "who": "lea",
+  "fr": "Il apprenait quoi ?",
+  "en": "What was he learning?"
+ },
+ {
+  "who": "mat",
+  "fr": "À réparer des vélos.",
+  "en": "To repair bikes."
+ },
+ {
+  "who": "mat",
+  "fr": "Au début, il venait avec nous,",
+  "en": "At first, he used to come with us,"
+ },
+ {
+  "who": "mat",
+  "fr": "il prenait un verre et il filait à son atelier.",
+  "en": "have a drink and rush off to his workshop."
+ },
+ {
+  "who": "mat",
+  "fr": "Après, il a arrêté de venir.",
+  "en": "Later, he stopped coming."
+ },
+ {
+  "who": "lea",
+  "fr": "Pourquoi ?",
+  "en": "Why?"
+ },
+ {
+  "who": "mat",
+  "fr": "Parce qu'on passait",
+  "en": "Because we spent"
+ },
+ {
+  "who": "mat",
+  "fr": "les vingt minutes où il était là à lui dire :",
+  "en": "the twenty minutes he was there telling him:"
+ },
+ {
+  "who": "mat",
+  "fr": "« Allez, pour une fois, tu peux bien rester. »",
+  "en": "\"Come on, just this once, you can stay.\""
+ },
+ {
+  "who": "lea",
+  "fr": "Ah, vous étiez pénibles.",
+  "en": "Oh, you were annoying.",
+  "emote": "rire"
+ },
+ {
+  "who": "mat",
+  "fr": "J'avais envie de le voir.",
+  "en": "I wanted to see him."
+ },
+ {
+  "who": "mat",
+  "fr": "Je trouvais qu'il ratait plein de bonnes soirées.",
+  "en": "I thought he was missing lots of good evenings."
+ },
+ {
+  "who": "lea",
+  "fr": "Et aujourd'hui ?",
+  "en": "And now?"
+ },
+ {
+  "who": "mat",
+  "fr": "Aujourd'hui, il forme des jeunes à la mécanique.",
+  "en": "Now, he trains young people in mechanics.",
+  "illus": "voiture",
+  "label": "la mécanique"
+ },
+ {
+  "who": "mat",
+  "fr": "Et je me demande",
+  "en": "And I wonder"
+ },
+ {
+  "who": "mat",
+  "fr": "ce que moi, j'ai raté pendant ces soirées.",
+  "en": "what I missed during those evenings."
+ },
+ {
+  "who": "lea",
+  "fr": "Tu regrettes ces soirées ?",
+  "en": "Do you regret those evenings?"
+ },
+ {
+  "who": "mat",
+  "fr": "Non. Enfin… Non, justement.",
+  "en": "No. Well… No, actually."
+ },
+ {
+  "who": "mat",
+  "fr": "Il y a un soir où on est restés",
+  "en": "There was one night when we stayed"
+ },
+ {
+  "who": "mat",
+  "fr": "jusqu'à la fermeture avec un copain",
+  "en": "until closing time with a friend"
+ }
+]

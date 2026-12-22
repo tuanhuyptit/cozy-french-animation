@@ -64,6 +64,30 @@ function iconSVG(ILLUS, n, w = 150) {
 }
 // "k:<name>" — everyday objects drawn for the channel (2026-11-24, ep27), same -40..40 box and palette as the Books icons, traced on like them
 export const KICON = {
+  // Radio ep11 (sommet kit) — also used by radio/tools/explain.mjs
+  coureur: `<g fill="none"><path d="M-2 6 L10 16 L4 32" stroke="#3f557a" stroke-width="8"/><path d="M-2 6 L-12 18 L-28 16" stroke="#3f557a" stroke-width="8"/><path d="M5 -14 L-2 6" stroke="#c8553d" stroke-width="17"/><path d="M6 -12 L20 -4 L29 -12 M3 -12 L-12 -8 L-16 4" stroke="#e7b9a2" stroke-width="6"/></g><circle cx="11" cy="-28" r="9.5" fill="#f2d3b8"/><path d="M2 -30 C2 -42 20 -42 21 -30Z" fill="#4f7f86"/><path d="M-38 -14 H-24 M-40 -2 H-28" stroke="#8a7a6c" stroke-width="3" fill="none"/>`,
+  nuage: `<path d="M-24 10 C-40 10 -40 -12 -24 -12 C-22 -32 8 -34 12 -16 C32 -22 40 8 22 10Z" fill="#cfd8e0"/><path d="M-18 20 V32 M-23 23 L-13 29 M-13 23 L-23 29 M4 20 V32 M-1 23 L9 29 M9 23 L-1 29" stroke="#8fb3c9" stroke-width="3" fill="none"/>`,
+  livre: `<path d="M0 -18 C-10 -28 -28 -28 -36 -24 V22 C-28 18 -10 18 0 28 C10 18 28 18 36 22 V-24 C28 -28 10 -28 0 -18Z" fill="#fffaf0"/><path d="M0 -18 V28" fill="none"/><path d="M-28 -12 C-20 -14 -14 -12 -8 -8 M-28 0 C-20 -2 -14 0 -8 4 M8 -8 C14 -12 20 -14 28 -12 M8 4 C14 0 20 -2 28 0" stroke="#8fb3c9" stroke-width="3.5" fill="none"/>`,
+  lettre: `<rect x="-34" y="-22" width="68" height="46" rx="5" fill="#fffaf0"/><path d="M-34 -18 L0 10 L34 -18" fill="none"/><circle cy="8" r="8" fill="#d9774b"/>`,
+  telephone: `<rect x="-19" y="-36" width="38" height="72" rx="8" fill="#3a2e28"/><rect x="-14" y="-28" width="28" height="52" rx="3" fill="#cfe2ea"/><circle cy="30" r="2.5" fill="#fffaf0"/><path d="M0 8 C-14 -2 -10 -14 -4 -13 C-1 -13 0 -9 0 -8 C0 -9 1 -13 4 -13 C10 -14 14 -2 0 8Z" fill="#c8553d" stroke="none"/>`,
+  coupe: `<path d="M-20 -30 H20 V-10 C20 6 10 14 0 14 C-10 14 -20 6 -20 -10Z" fill="#f3c96b"/><path d="M-20 -24 H-34 C-34 -8 -26 -2 -18 -2 M20 -24 H34 C34 -8 26 -2 18 -2" fill="none" stroke-width="4"/><path d="M-4 14 H4 V24 H-4Z" fill="#e2a53f"/><rect x="-16" y="24" width="32" height="9" rx="2" fill="#8a5e42"/>`,
+  montagne: `<path d="M-38 28 L-8 -26 L8 0 L16 -12 L38 28Z" fill="#8b9d98"/><path d="M-8 -26 L-18 -8 L-9 -12 L-2 -6 L3 -8Z" fill="#fffaf0"/><path d="M-8 -26 V-40 L8 -35 L-8 -30" fill="#d9774b"/>`,
+  maison: `<path d="M-26 -4 V30 H26 V-4" fill="#f6e3c4"/><path d="M-35 0 L0 -32 L35 0 L28 4 L0 -21 L-28 4Z" fill="#b8552a"/><rect x="-7" y="8" width="14" height="22" fill="#4f7f86"/>`,
+  ordinateur: `<rect x="-28" y="-26" width="56" height="40" rx="4" fill="#3a2e28"/><rect x="-23" y="-21" width="46" height="30" fill="#cfe2ea"/><path d="M-36 16 H36 L32 26 H-32Z" fill="#a8a8b0"/><path d="M-14 -12 H8 M-14 -4 H14" stroke="#5b7398" stroke-width="3.5"/>`,
+  boussole: `<circle r="33" fill="#fffaf0" stroke-width="4"/><path d="M0 -24 V-28 M0 24 V28 M24 0 H28 M-24 0 H-28" stroke-width="4"/><g transform="rotate(28)"><path d="M0 -22 L7 0 H-7Z" fill="#c8553d"/><path d="M0 22 L7 0 H-7Z" fill="#8fb3c9"/></g>`,
+  amis: `<path d="M-34 30 C-34 8 -2 8 -2 30Z" fill="#8fae8b"/><circle cx="-18" cy="-6" r="13" fill="#f2d3b8"/><path d="M-32 -8 C-32 -28 -4 -28 -4 -8 C-12 -16 -22 -16 -32 -8Z" fill="#6b4a36"/><path d="M4 30 C4 8 36 8 36 30Z" fill="#d9774b"/><circle cx="20" cy="-6" r="13" fill="#e7b9a2"/><path d="M6 -8 C6 -28 34 -28 34 -8 C26 -16 16 -16 6 -8Z" fill="#3a2e28"/>`,
+  lit: `<path d="M-36 -20 V26 M36 2 V26" stroke-width="5"/><rect x="-34" y="4" width="70" height="14" rx="3" fill="#8fb3c9"/><rect x="-30" y="-8" width="22" height="13" rx="6" fill="#fffaf0"/><path d="M-6 4 C-4 -10 32 -10 36 4Z" fill="#d9774b"/><path d="M8 -32 H20 L8 -20 H20" fill="none" stroke-width="3.5"/>`,
+  // 2026-12-22, Radio ep10 (apprendre kit) — also used by radio/tools/explain.mjs
+  voiture: `<path d="M-38 12 V-2 C-38 -8 -30 -8 -24 -8 L-14 -24 H12 L24 -8 C34 -8 38 -4 38 4 V12Z" fill="#d9774b"/><path d="M-17 -8 L-10 -19 H-1 V-8Z M4 -8 V-19 H10 L18 -8Z" fill="#cfe2ea"/><circle cx="-20" cy="14" r="9" fill="#3a2e28"/><circle cx="20" cy="14" r="9" fill="#3a2e28"/>`,
+  notes: `<path d="M-14 18 V-22 L20 -30 V10" stroke="#3a2e28" stroke-width="5" fill="none"/><ellipse cx="-22" cy="20" rx="10" ry="8" fill="#b8552a"/><ellipse cx="12" cy="12" rx="10" ry="8" fill="#b8552a"/>`,
+  oiseau: `<path d="M-34 4 C-22 -20 6 -22 16 -8 L34 -2 L16 6 C8 26 -16 24 -34 4Z" fill="#8fb3c9"/><path d="M-12 2 C-4 18 -18 26 -28 28 C-26 18 -22 8 -12 2Z" fill="#5b7398"/><circle cx="10" cy="-6" r="2.5" fill="#3a2e28"/><path d="M-4 20 V34 M6 18 V34" stroke="#d9774b" stroke-width="3"/>`,
+  oreille: `<path d="M-16 -6 C-20 -36 26 -38 24 -8 C23 8 10 10 8 22 C6 36 -14 36 -14 20" fill="#f2d3b8"/><path d="M-6 -6 C-6 -22 14 -22 13 -8 C12 0 2 2 2 10" stroke="#b8855f" stroke-width="4" fill="none"/>`,
+  coeur: `<path d="M0 30 C-46 4 -36 -30 -14 -28 C-4 -27 0 -18 0 -14 C0 -18 4 -27 14 -28 C36 -30 46 4 0 30Z" fill="#e8907e"/>`,
+  loupe: `<path d="M12 12 L32 32" stroke="#6b4a36" stroke-width="9" stroke-linecap="round"/><circle cx="-6" cy="-6" r="24" fill="#cfe2ea"/><path d="M-20 -8 C-18 -18 -10 -20 -6 -20" stroke="#fffaf0" stroke-width="4" fill="none"/>`,
+  cinema: `<rect x="-34" y="-10" width="68" height="40" rx="4" fill="#5a5a68"/><path d="M-34 -12 L30 -28 L33 -16 L-32 -1Z" fill="#fffaf0"/><path d="M-20 -15 L-12 -6 M0 -20 L8 -11 M18 -25 L26 -16" stroke="#3a2e28" stroke-width="5"/>`,
+  aiguille: `<path d="M26 -32 L-22 28" stroke="#a8a8b0" stroke-width="5" stroke-linecap="round"/><path d="M22 -28 C-8 -40 -36 -8 -8 0 C16 6 30 20 0 32" stroke="#b8552a" stroke-width="4" fill="none"/>`,
+  etoile: `<path d="M0 -34 L9 -11 L34 -10 L14 6 L21 30 L0 17 L-21 30 L-14 6 L-34 -10 L-9 -11Z" fill="#f3c96b"/>`,
+  question: `<circle r="32" fill="#f3c96b"/><path d="M-11 -9 C-11 -26 13 -26 13 -9 C13 2 0 2 0 11" stroke="#3a2e28" stroke-width="6" fill="none" stroke-linecap="round"/><circle cy="20" r="3" fill="#3a2e28"/>`,
   bol: `<path d="M-32 -6 H32 C30 18 16 28 0 28 C-16 28 -30 18 -32 -6Z" fill="#5b7398"/><ellipse cx="0" cy="-6" rx="32" ry="7" fill="#8fb3c9"/><path d="M-12 27 H12 V32 H-12Z" fill="#3f557a"/>`,
   bolpenche: `<g transform="rotate(-11)"><path d="M-32 -6 H32 C30 18 16 28 0 28 C-16 28 -30 18 -32 -6Z" fill="#5b7398"/><ellipse cx="0" cy="-6" rx="32" ry="7" fill="#8fb3c9"/><path d="M-12 27 H12 V32 H-12Z" fill="#3f557a"/></g><path d="M-38 34 H38" stroke="#3a2e28" stroke-width="3"/>`,
   manteau: `<path d="M-14 -30 L-30 -22 L-34 30 H-4 L0 -8 L4 30 H34 L30 -22 L14 -30 L0 -14Z" fill="#c9a77c"/><path d="M-27 6 H-11 V18 H-27Z" fill="#b08a5c"/><path d="M-24 6 L-22 -4 H-14 L-15 6Z" fill="#fffaf0"/><circle cx="-3" cy="2" r="2.5" fill="#6b4a36"/><circle cx="-3" cy="14" r="2.5" fill="#6b4a36"/>`,
@@ -302,7 +326,7 @@ const FR = [[2.4, 51.05], [4.2, 50.1], [5.8, 49.5], [8.2, 49.0], [7.6, 47.6], [6
 export const CITIES = {
   Paris: [2.35, 48.86], Lyon: [4.84, 45.76], Marseille: [5.37, 43.3], Bordeaux: [-0.58, 44.84], Lille: [3.06, 50.63], Strasbourg: [7.75, 48.58], Nantes: [-1.55, 47.22],
   Nice: [7.27, 43.7], Toulouse: [1.44, 43.6], Rennes: [-1.68, 48.11], Brest: [-4.49, 48.39], Montpellier: [3.88, 43.61], Lorient: [-3.37, 47.75], Quimper: [-4.1, 48.0], Blois: [1.33, 47.59], Grenoble: [5.72, 45.19], Annecy: [6.13, 45.9],
-  Avignon: [4.8, 43.95], Arles: [4.63, 43.68], Caen: [-0.37, 49.18], Dieppe: [1.08, 49.92], Biarritz: [-1.56, 43.48], 'Mont-Saint-Michel': [-1.51, 48.64], Tours: [0.69, 47.39], Dijon: [5.04, 47.32], Reims: [4.03, 49.26],
+  Avignon: [4.8, 43.95], Arles: [4.63, 43.68], Caen: [-0.37, 49.18], Dieppe: [1.08, 49.92], Rouen: [1.1, 49.44], Biarritz: [-1.56, 43.48], 'Mont-Saint-Michel': [-1.51, 48.64], Tours: [0.69, 47.39], Dijon: [5.04, 47.32], Reims: [4.03, 49.26],
   Chamonix: [6.87, 45.92], 'La Rochelle': [-1.15, 46.16], Ajaccio: [8.74, 41.93], Bastia: [9.45, 42.7], Provence: [5.45, 43.75], Bretagne: [-2.8, 48.2], Normandie: [0.0, 49.2], Alsace: [7.4, 48.3],
 };
 const FR_PATH = 'M' + FR.map(([a, b]) => `${MX(a).toFixed(0)} ${MY(b).toFixed(0)}`).join(' L') + 'Z';
@@ -447,6 +471,23 @@ const CORSE = `M${MX(9.4).toFixed(0)} ${MY(43.0).toFixed(0)} L${MX(9.55).toFixed
 //         reschedule {days?: [5 names], from: 2, to: 3, item, itemSub?, itemIcon?, note?, noteAt?: {c,w}, moveAt?: {c,w}, keep?: text | {text, icon?}, title?, label?} a week strip: the job sits on `from`,
 //               a sticky note (« de préférence ») pops; moveAt = it slides to `to`, the freed day glows green with `keep` (negotiating a day, protecting your mornings)
 //         recorder {sounds: [text | {text, icon?, c?, w?}] (0–5), rec?: "REC", title?, label?} a field recorder (● REC blinking) and a waveform growing for the whole beat; each sound = louder bars + a tag at that spot
+// « 1 % » kit (2026-12-22, ep60):
+//         samelife {items: [text | {text, icon, c?, w?}] (2–6), changeAt?, change?, title?, label?} same life cards (« = ») but one head lights up: only the way of thinking changes
+//         affiche {word, head?, farAt?, farText?, missAt?, addAt?, lines?: [text | {text, c?, w?}] (0–4), title?, label?} poster: seen from across the street / empty slot « ? » / key word stamped, promises ticked
+//         stylos {text, writeAt?, underAt?, tinyAt?, tinyLabel?, foundAt?, title?, label?} three pens take notes: blue text, green underline, a tiny red « ? », magnifier (pretending to understand)
+//         quiproquo {word, groups: [text | {text, icon, c?, w?}] (2–4), realAt?, real?: index | -1, title?, label?} one vague phrase, everybody imagines something else; realAt = ✗ / ✓
+//         attente {n?: 10, waitAt?, d?: 5, dateAt?, date?, hot?: 0–27, page?, month?, unit?, title?, label?} open diary + seconds ticking in silence, then a date circled
+//         micro {blah?: [text | {text, c?, w?}] (0–5), cut?, cutAt?, cutOk?: bool, cutMarkAt?, passAt?, passText?, title?, label?} public meeting: endless speech bubble, the host cuts in, the mic flies to the next person
+//         paralleles {rows: [{name, sub?, icon, end?, c?, w?, endAt?}, {…}], n?: 5, every?: .5, unit?: "mardi", endAt?, title?, label?} two people, same evenings: icons add up week after week, then the result
+// réinvention kit (2026-12-21, ep59 — reinvent yourself):
+//         sticker {text, jar?: "moi", peelAt?: {c,w}, offAt?: {c,w}, under?, offText?, note?, noteAt?, title?, label?} a label stuck on a jar « moi »; peelAt = a corner curls up,
+//               offAt = it peels off and falls, `under` shows through + stamp (the labels we stick on ourselves — se coller / décoller une étiquette)
+//         seatpick {from?, to?, time?, price?, cls?, q?, qAt?, pickAt?, side?: fenetre|couloir, col?: 1, me?, friend?, pickText?, title?, label?} a train ticket + the coach from above;
+//               q bubble; pickAt = two seats light up (moi + friend) + stamp (saying yes at the last minute)
+//         coats {n: 2–8, countAt?, every?: .55, song?, missAt?, missText?, title?, label?} coats on hooks counted one by one (big counter) while the birthday cake's candles burn and
+//               notes float; missAt = candles out, smoke + stamp (the organiser misses the moment)
+//         dancemirror {n: 3–7, meAt?, me?, steps: [text | {text, dir: l|r, c?, w?}] (0–4), retryAt?, retryText?, title?, label?} dancers in a studio mirror: each step the group goes one way,
+//               « moi » the other (wobble + « ? »); retryAt = everyone moves together ✓ + stamp (first try is clumsy — go back once)
 // force mentale kit (2026-12-04, ep37 — 12 things mentally strong people don't do):
 //         remote {channels: [text | {text, icon?, c?, w?}] (1–5), holder?, holderTag?, takeAt?: {c,w}, mine?: text | {text, icon?}, pocket?, title?, label?} the remote of my mood in someone else's hand:
 //               each press = click + static + next channel on the TV; takeAt = remote flies into "ma poche", TV shows `mine` ✓
@@ -577,7 +618,9 @@ export const BEATS = ['face', 'hold', 'drop', 'bob', 'work', 'walk', 'droop', 'b
   'pathway', 'autopilot', 'inflate', 'boxed', 'keys', 'form', 'easel', 'slots', 'yearbar', 'excuse', 'later',
   'ripple', 'hops', 'profile', 'share',
   'outfit', 'wardrobe', 'mirror', 'catch', 'bal', 'dig', 'fete', 'tide',
-  'crossing', 'sidequest', 'rummage', 'reschedule', 'recorder'];
+  'crossing', 'sidequest', 'rummage', 'reschedule', 'recorder',
+  'sticker', 'seatpick', 'coats', 'dancemirror',
+  'samelife', 'affiche', 'stylos', 'quiproquo', 'attente', 'micro', 'paralleles'];
 
 
 // ctx: { chunks, ILLUS, OUT_LEA, OUT_MAT, lea, mat }
@@ -621,6 +664,10 @@ export function buildStories(list, ctx) {
       const box = (inner, x, y, cls = '') => { fx += `<div class="st-box ${cls}" style="left:${x}px;top:${y}px"><div class="st-bo"><div id="${id}" class="st-in">${inner}</div></div></div>`; return inner; };
       const popIn = (sel = `#${id}`, dt = t) => { code += `tl.fromTo('${sel}',{opacity:0,scale:.3,y:24},{opacity:1,scale:1,y:0,duration:.45,ease:'back.out(2)',immediateRender:false},${R2(dt)});`; };
       const out = (sel = `#${id}`) => { if (end) code += `tl.to('${sel}',{opacity:0,duration:.35,immediateRender:false},${end});`; };
+      // small helpers for kit beats: hidden from 0 · pop / slide in · stamp down (+ its sound)
+      const hide0 = (...sels) => { sels.filter(Boolean).forEach(q => { code += `tl.set('${q}',{opacity:0},0);`; }); };
+      const show = (sel, tt, from = '{opacity:0,y:16}', to = '{opacity:1,y:0}') => { code += `tl.fromTo('${sel}',${from},${to.slice(0, -1)},duration:.4,ease:'back.out(1.8)',immediateRender:false},${R2(tt)});`; };
+      const stampIn = (sel, tt) => { code += `tl.fromTo('${sel}',{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.3,ease:'power3.in',immediateRender:false},${R2(tt)});`; sfx.push({ t: tt + .25, k: 'stamp' }); };
       const tAt = (it, def) => it.c !== undefined || it.w !== undefined ? +R2(wordT(k, { c: it.c ?? b.c, w: it.w }, where)) : def;
       const stop = (end ? +end : OUT) - t;
       switch (b.do) {
@@ -1373,6 +1420,285 @@ export function buildStories(list, ctx) {
             sfx.push({ t: ti, k: 'pop' }); });
           sfx.push({ t: t + .3, k: 'click' });
           if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : pv + .5)});`;
+          out(); break; }
+        // ---------- « 1 % » kit (2026-12-22, ep60 — penser comme les 1 %) ----------
+        // samelife: life cards that all stay the same (each gets a « = » badge) + a head in profile; changeAt = only the head changes: a bulb lights up inside + `change`
+        case 'samelife': { const I = (b.items || []).map(x => typeof x === 'string' ? { text: x } : x); if (I.length < 2 || I.length > 6) throw new Error(`${where}: samelife needs 2–6 items`);
+          const tc = b.changeAt ? +R2(wordT(k, b.changeAt, where)) : null, cols = I.length > 4 ? 3 : 2, CW = cols === 3 ? 270 : 330;
+          box(`<div class="st-rvc">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div style="position:relative;width:1500px;height:490px">
+              ${I.map((s, i) => `<div id="${id}c${i}" style="position:absolute;left:${(i % cols) * (CW + 24)}px;top:${Math.floor(i / cols) * 236 + 10}px;width:${CW}px;height:212px;box-sizing:border-box;background:#fffaf0;border:5px solid #3a2e28;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">${s.icon ? iconSVG(ILLUS, s.icon, 150) : ''}<div style="font:800 34px Nunito;color:#3a2e28;text-align:center;line-height:1.1">${esc(s.text)}</div>
+                <b id="${id}e${i}" style="position:absolute;right:-16px;top:-18px;width:54px;height:54px;border-radius:50%;background:#8a7a6a;color:#fffaf0;font:900 38px/50px Nunito;text-align:center;border:4px solid #3a2e28;box-sizing:border-box">=</b></div>`).join('')}
+              <svg viewBox="0 0 560 490" width="560" height="490" style="position:absolute;right:0;top:0"><g filter="${P}">
+                <path d="M190 480 V400 C110 390 96 350 100 306 L66 292 L102 226 C100 110 190 40 300 44 C420 48 490 140 470 250 C460 310 420 340 420 400 V480Z" fill="#f2d3b8" stroke="#3a2e28" stroke-width="7" stroke-linejoin="round"/>
+                <path id="${id}br" d="M190 210 C170 130 250 90 310 96 C390 100 430 160 414 220 C400 270 330 280 290 262 C250 280 200 260 190 210Z" fill="#d9d0bd" stroke="#3a2e28" stroke-width="5"/>
+                <g id="${id}bu"><g stroke="#e0a030" stroke-width="8" stroke-linecap="round"><path d="M302 60 V20 M200 96 L168 66 M404 96 L438 66 M160 190 H120 M446 190 H488"/></g><path d="M262 176 a40 40 0 1 1 80 0 c0 24 -18 30 -20 48 h-40 c-2 -18 -20 -24 -20 -48Z" fill="#f7d46a" stroke="#3a2e28" stroke-width="5"/><path d="M286 236 h32 M290 248 h24" stroke="#3a2e28" stroke-width="6" stroke-linecap="round"/></g></g></svg>
+              ${b.change ? `<div id="${id}s" style="position:absolute;right:0;top:400px;width:560px;text-align:center"><span style="display:inline-block;transform:rotate(-3deg);font:900 42px Nunito;color:#b8552a;border:6px solid #b8552a;border-radius:12px;padding:2px 18px;background:#fbf6ea;white-space:nowrap">${esc(b.change)}</span></div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          usesCaveat = true; popIn(); hide0(`#${id}bu`, ...I.flatMap((_, i) => [`#${id}c${i}`, `#${id}e${i}`]), b.change && `#${id}s`, b.label && `#${id}l`);
+          let pv = t; I.forEach((s, i) => { const ti = Math.max(pv, tAt(s, t + .25 + i * .7)); pv = ti + .3; show(`#${id}c${i}`, ti, '{opacity:0,scale:.4}', '{opacity:1,scale:1}'); if (s.icon) code += drawCode(`#${id}c${i}`, ti + .1, iconSVG(ILLUS, s.icon, 150)); show(`#${id}e${i}`, ti + .45, '{opacity:0,scale:2}', '{opacity:1,scale:1}'); sfx.push({ t: ti, k: 'pop' }, { t: ti + .45, k: 'tick' }); });
+          if (tc) { const tt = Math.max(tc, pv); code += `tl.to('#${id}br',{fill:'#f6c9a6',duration:.3,immediateRender:false},${R2(tt)});`; show(`#${id}bu`, tt, "{opacity:0,scale:.3,transformOrigin:'50% 60%'}", '{opacity:1,scale:1}');
+            I.forEach((_, i) => code += `tl.to('#${id}c${i}',{opacity:.55,duration:.4,immediateRender:false},${R2(tt)});`); if (b.change) stampIn(`#${id}s`, tt + .5); sfx.push({ t: tt, k: 'ding' }); }
+          if (b.label) show(`#${id}l`, b.labelAt ? wordT(k, b.labelAt, where) : (tc ?? pv) + 1.4);
+          out(); break; }
+        // affiche: a poster close up; farAt = it shrinks to the other side of a street (dashed sight line from an eye) + farText; missAt = an empty dashed slot + « ? » where the
+        // key word should be; addAt = the word is stamped in red; lines = short promises ticked one by one — is the message readable for somebody who doesn't know?
+        case 'affiche': { if (!b.word) throw new Error(`${where}: affiche needs word`); const L = (b.lines || []).map(x => typeof x === 'string' ? { text: x } : x); if (L.length > 4) throw new Error(`${where}: affiche takes 0–4 lines`);
+          const tf = b.farAt ? +R2(wordT(k, b.farAt, where)) : null, tm = b.missAt ? +R2(wordT(k, b.missAt, where)) : null, ta = b.addAt ? +R2(wordT(k, b.addAt, where)) : null;
+          box(`<div class="st-rvc">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div style="position:relative;width:1500px;height:520px">
+              <svg id="${id}st" viewBox="0 0 1500 520" width="1500" height="520" style="position:absolute;left:0;top:0"><g filter="${P}">
+                <rect x="0" y="420" width="1500" height="90" fill="#b9b3a8" stroke="#3a2e28" stroke-width="5"/>${Array.from({ length: 9 }, (_, i) => `<rect x="${40 + i * 165}" y="458" width="90" height="12" fill="#fbf6ea"/>`).join('')}
+                <path d="M30 240 q90 -90 180 0 q-90 90 -180 0Z" fill="#fffaf0" stroke="#3a2e28" stroke-width="7"/><circle cx="120" cy="240" r="34" fill="#5f7f9a" stroke="#3a2e28" stroke-width="5"/><circle cx="120" cy="240" r="14" fill="#3a2e28"/></g>
+                <path id="${id}sl" d="M225 240 H1130" stroke="#b8552a" stroke-width="6" stroke-dasharray="6 18" stroke-linecap="round" fill="none"/></svg>
+              <div id="${id}p" style="position:absolute;left:560px;top:0;width:380px;height:500px;box-sizing:border-box;background:#fffaf0;border:6px solid #3a2e28;border-radius:8px;padding:20px 16px;text-align:center;box-shadow:8px 10px 0 rgba(58,46,40,.16)">
+                <div style="font:700 42px 'Playfair Display';color:#2f4d7a;line-height:1.1">${esc(b.head ?? '')}</div>
+                <svg viewBox="0 0 320 210" width="320" height="210" style="margin-top:12px"><g filter="${P}">${[['#d9774b', 80, 110, -14], ['#8fae8b', 165, 90, 4], ['#5f7f9a', 245, 116, 18]].map(([c, x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})" fill="${c}" stroke="#3a2e28" stroke-width="4"><path d="M-30 60 C-40 10 -34 -6 -34 -30 q8 -12 16 0 L-14 -4 L-14 -56 q8 -12 16 0 L4 -6 L10 -52 q9 -10 16 2 L22 4 L34 -14 q12 -4 12 8 C36 30 34 40 26 60Z"/></g>`).join('')}</g></svg>
+                <div id="${id}sl0" style="position:absolute;left:36px;right:36px;bottom:40px;height:96px;border:6px dashed #c8443a;border-radius:12px;font:900 64px/84px Nunito;color:#c8443a">?</div>
+                <div id="${id}w" style="position:absolute;left:0;right:0;bottom:44px"><span style="display:inline-block;transform:rotate(-5deg);background:#c8443a;color:#fffaf0;font:900 56px Nunito;padding:4px 24px;border-radius:10px;border:4px solid #3a2e28;white-space:nowrap">${esc(b.word)}</span></div></div>
+              ${b.farText ? `<div id="${id}f" style="position:absolute;left:330px;top:150px;width:700px;text-align:center;font:700 50px Caveat,cursive;color:#b8552a">${esc(b.farText)}</div>` : ''}
+              ${L.map((s, i) => `<div id="${id}k${i}" style="position:absolute;left:1000px;top:${60 + i * 110}px;display:flex;align-items:center;gap:18px;font:800 42px Nunito;color:#3a2e28;white-space:nowrap"><b style="width:58px;height:58px;border-radius:50%;background:#5f8a4a;color:#fffaf0;font:900 36px/58px Nunito;text-align:center">✓</b>${esc(s.text)}</div>`).join('')}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          usesCaveat = true; popIn(); hide0(`#${id}st`, `#${id}sl0`, `#${id}w`, b.farText && `#${id}f`, b.label && `#${id}l`, ...L.map((_, i) => `#${id}k${i}`)); sfx.push({ t, k: 'paper' });
+          let pv = t + .5; if (L.length && !tf) code += `tl.to('#${id}p',{x:-260,duration:.5,ease:'power2.inOut',immediateRender:false},${R2(t + .5)});`;
+          if (tf) { const tt = Math.max(tf, pv); pv = tt + .8; code += `tl.to('#${id}st',{opacity:1,duration:.4,immediateRender:false},${R2(tt)});tl.to('#${id}p',{x:560,y:60,scale:.42,duration:.7,ease:'power2.inOut',immediateRender:false},${R2(tt)});`; if (b.farText) show(`#${id}f`, tt + .5); sfx.push({ t: tt, k: 'whoosh' }); }
+          if (tm) { const tt = Math.max(tm, pv); pv = tt + .6; if (tf) { code += `tl.to('#${id}st',{opacity:0,duration:.4,immediateRender:false},${R2(tt - .3)});tl.to('#${id}p',{x:${L.length ? -260 : 0},y:0,scale:1,duration:.5,ease:'power2.inOut',immediateRender:false},${R2(tt - .3)});` + (b.farText ? `tl.to('#${id}f',{opacity:0,duration:.2,immediateRender:false},${R2(tt - .3)});` : ''); }
+            show(`#${id}sl0`, tt, '{opacity:0,scale:1.5}', '{opacity:1,scale:1}'); sfx.push({ t: tt, k: 'buzz' }); }
+          L.forEach((s, i) => { const ti = Math.max(pv, tAt(s, pv + .2 + i * .9)); pv = ti + .3; show(`#${id}k${i}`, ti, '{opacity:0,x:-40}', '{opacity:1,x:0}'); sfx.push({ t: ti, k: 'tick' }); });
+          if (ta) { code += `tl.to('#${id}sl0',{opacity:0,duration:.15,immediateRender:false},${R2(ta)});`; stampIn(`#${id}w`, ta); }
+          if (b.label) show(`#${id}l`, b.labelAt ? wordT(k, b.labelAt, where) : pv + .6);
+          out(); break; }
+        // stylos: a notebook page and three pens (blue, green, red): the blue pen writes `text`, underAt = the green one underlines it, tinyAt = the red one adds a TINY « ? »;
+        // foundAt = a magnifier circles it + tinyLabel — pretending to understand, the question nobody asked.
+        case 'stylos': { if (!b.text) throw new Error(`${where}: stylos needs text`);
+          const tw = b.writeAt ? +R2(wordT(k, b.writeAt, where)) : t + .5, tu = b.underAt ? +R2(wordT(k, b.underAt, where)) : null, tq = b.tinyAt ? +R2(wordT(k, b.tinyAt, where)) : null, tf = b.foundAt ? +R2(wordT(k, b.foundAt, where)) : null;
+          const PC = ['#2f5f9e', '#4f8a4a', '#c8443a'], pen = i => `<svg id="${id}p${i}" viewBox="0 0 60 260" width="60" height="260" style="position:absolute;left:${1130 + i * 96}px;top:120px"><g filter="${P}"><rect x="14" y="10" width="32" height="170" rx="8" fill="${PC[i]}" stroke="#3a2e28" stroke-width="5"/><path d="M14 180 h32 l-16 60Z" fill="#f2d3b8" stroke="#3a2e28" stroke-width="5" stroke-linejoin="round"/><path d="M24 218 h12 l-6 22Z" fill="${PC[i]}"/><path d="M44 24 v80" stroke="#3a2e28" stroke-width="7" stroke-linecap="round"/></g></svg>`;
+          const TW = Math.min(820, String(b.text).length * 34);
+          box(`<div class="st-rvc">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div style="position:relative;width:1420px;height:480px">
+              <div style="position:absolute;left:0;top:0;width:1050px;height:470px;box-sizing:border-box;background:repeating-linear-gradient(#fffdf6 0 58px,#cfdbe6 58px 62px);border:6px solid #3a2e28;border-radius:14px;box-shadow:8px 10px 0 rgba(58,46,40,.16)"><i style="position:absolute;left:96px;top:0;bottom:0;border-left:4px solid #e3a39a"></i>
+                <div id="${id}tx" style="position:absolute;left:130px;top:112px;width:900px;font:700 92px/1.1 Caveat,cursive;color:${PC[0]};white-space:nowrap">${esc(b.text)}</div>
+                <svg viewBox="0 0 900 60" width="900" height="60" style="position:absolute;left:120px;top:214px;overflow:visible"><path id="${id}un" d="M8 20 Q${TW * .25} 4 ${TW * .5} 18 T${TW} 14 M${TW} 30 Q${TW * .6} 20 20 38" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" fill="none" stroke="${PC[1]}" stroke-width="8" stroke-linecap="round"/></svg>
+                <div id="${id}q" style="position:absolute;left:760px;top:330px;font:800 30px Nunito;color:${PC[2]}">?</div>
+                <svg id="${id}m" viewBox="0 0 220 220" width="220" height="220" style="position:absolute;left:690px;top:260px"><g filter="${P}"><path d="M142 142 L206 206" stroke="#6b4a36" stroke-width="20" stroke-linecap="round"/><circle cx="80" cy="86" r="68" fill="#fffaf0" stroke="#3a2e28" stroke-width="9"/></g><text x="80" y="122" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="104" fill="${PC[2]}">?</text></svg>
+                ${b.tinyLabel ? `<div id="${id}ql" style="position:absolute;left:130px;top:330px;width:540px;font:700 46px Caveat,cursive;color:${PC[2]}">${esc(b.tinyLabel)}</div>` : ''}</div>
+              ${[0, 1, 2].map(pen).join('')}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          usesCaveat = true; popIn(); hide0(`#${id}tx`, `#${id}q`, `#${id}m`, b.tinyLabel && `#${id}ql`, b.label && `#${id}l`);
+          const hop = (i, x, y, tt, dd, x2) => { code += `tl.to('#${id}p${i}',{x:${x},y:${y},rotation:28,duration:.35,ease:'power2.out',immediateRender:false},${R2(tt - .35)});tl.to('#${id}p${i}',{x:${x2},duration:${dd},ease:'none',immediateRender:false},${R2(tt)});tl.to('#${id}p${i}',{x:0,y:0,rotation:0,duration:.4,ease:'power2.inOut',immediateRender:false},${R2(tt + dd + .05)});`; };
+          code += `tl.fromTo('#${id}tx',{opacity:1,clipPath:'inset(-20% 100% -20% 0%)'},{opacity:1,clipPath:'inset(-20% 0% -20% 0%)',duration:1.2,ease:'none',immediateRender:false},${R2(tw)});`; hop(0, -930, -120, tw, 1.2, -930 + TW); sfx.push({ t: tw, k: 'scribble' }, { t: tw + .6, k: 'scribble' });
+          let pv = tw + 1.7;
+          if (tu) { const tt = Math.max(tu, pv); pv = tt + 1.2; code += `tl.to('#${id}un',{strokeDashoffset:0,duration:.8,ease:'none',immediateRender:false},${R2(tt)});`; hop(1, -1030, -30, tt, .8, -1030 + TW); sfx.push({ t: tt, k: 'scribble' }); }
+          if (tq) { const tt = Math.max(tq, pv); pv = tt + .8; show(`#${id}q`, tt, '{opacity:0,scale:.3}', '{opacity:1,scale:1}'); hop(2, -480, 80, tt, .3, -474); if (b.tinyLabel) show(`#${id}ql`, tt + .3); sfx.push({ t: tt, k: 'tick' }); }
+          if (tf) { const tt = Math.max(tf, pv); show(`#${id}m`, tt, '{opacity:0,x:120,y:-60,rotation:20}', '{opacity:1,x:0,y:0,rotation:0}'); sfx.push({ t: tt, k: 'swish' }); }
+          if (b.label) show(`#${id}l`, b.labelAt ? wordT(k, b.labelAt, where) : pv + .6);
+          out(); break; }
+        // quiproquo: one vague phrase on a banner, 2–4 people each imagine something else (thought bubbles pop one by one); realAt + real (index of the right
+        // bubble, or -1 = none) = wrong ones get ✗ and fade, the right one lights up ✓ + realText — same word, different ideas
+        case 'quiproquo': { const G = (b.groups || []).map(x => typeof x === 'string' ? { text: x } : x), n = G.length; if (!b.word || n < 2 || n > 4) throw new Error(`${where}: quiproquo needs word + 2–4 groups`);
+          const tr = b.realAt ? +R2(wordT(k, b.realAt, where)) : null, W2 = 1500, gw = W2 / n, bw = Math.min(420, gw - 40);
+          box(`<div class="st-rvc">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div style="position:relative;width:${W2}px;height:540px">
+              <div style="position:absolute;left:0;right:0;top:0;text-align:center"><span id="${id}w" style="display:inline-block;background:#fff6c9;border:5px solid #3a2e28;border-radius:14px;padding:10px 34px;font:800 48px Nunito;color:#3a2e28;white-space:nowrap">${esc(b.word)}</span></div>
+              ${G.map((g, i) => { const cx = gw * (i + .5); return `<svg viewBox="0 0 ${W2} 540" width="${W2}" height="540" style="position:absolute;left:0;top:0"><path id="${id}a${i}" d="M${W2 / 2 + (cx - W2 / 2) * .35} 92 Q${(cx + W2 / 2) / 2} 120 ${cx} 142" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" fill="none" stroke="#b8552a" stroke-width="6" stroke-linecap="round"/></svg>
+                <div id="${id}g${i}" style="position:absolute;left:${cx - bw / 2}px;top:150px;width:${bw}px;height:230px;box-sizing:border-box;background:#fffaf0;border:5px solid #3a2e28;border-radius:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 34px">${g.icon ? iconSVG(ILLUS, g.icon, 150) : ''}<div style="font:800 34px Nunito;color:#3a2e28;text-align:center;line-height:1.1">${esc(g.text)}</div>
+                  <i style="position:absolute;left:50%;bottom:-32px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fffaf0;border:4px solid #3a2e28;box-sizing:border-box"></i>
+                  <b id="${id}k${i}" style="position:absolute;right:6px;top:-22px;width:66px;height:66px;border-radius:50%;background:${i === b.real ? '#5f8a4a' : '#c8443a'};color:#fffaf0;font:900 40px/66px Nunito;text-align:center">${i === b.real ? '✓' : '✗'}</b></div>
+                <svg id="${id}h${i}" viewBox="0 0 120 120" width="120" height="120" style="position:absolute;left:${cx - 60}px;top:418px"><g filter="${P}"><path d="M12 118 q0 -50 48 -50 q48 0 48 50Z" fill="${['#d9774b', '#5f7f9a', '#8fae8b', '#7a5a8a'][i]}" stroke="#3a2e28" stroke-width="5"/><circle cx="60" cy="38" r="28" fill="${['#d9774b', '#5f7f9a', '#8fae8b', '#7a5a8a'][i]}" stroke="#3a2e28" stroke-width="5"/></g></svg>`; }).join('')}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          usesCaveat = true; popIn(); hide0(...G.flatMap((_, i) => [`#${id}g${i}`, `#${id}k${i}`, `#${id}h${i}`]), b.label && `#${id}l`);
+          let pv = t + .5; G.forEach((g, i) => { const ti = Math.max(pv, tAt(g, t + .8 + i * 1.6)); pv = ti + .6; show(`#${id}h${i}`, ti - .1, '{opacity:0,y:40}', '{opacity:1,y:0}'); code += `tl.to('#${id}a${i}',{strokeDashoffset:0,duration:.35,immediateRender:false},${R2(ti)});`; show(`#${id}g${i}`, ti + .15, '{opacity:0,scale:.3}', '{opacity:1,scale:1}'); if (g.icon) code += drawCode(`#${id}g${i}`, ti + .25, iconSVG(ILLUS, g.icon, 150)); sfx.push({ t: ti + .15, k: 'pop' }); });
+          if (tr) { const tt = Math.max(tr, pv); G.forEach((_, i) => { const ok = i === b.real; stampIn(`#${id}k${i}`, tt + (ok ? .3 : 0)); code += ok ? `tl.to('#${id}g${i}',{backgroundColor:'#dcebcf',scale:1.06,duration:.35,ease:'back.out(2)',immediateRender:false},${R2(tt + .3)});` : `tl.to('#${id}g${i}',{opacity:.5,duration:.4,immediateRender:false},${R2(tt + .3)});`; }); sfx.push({ t: tt + .4, k: b.real >= 0 ? 'ding' : 'buzz' }); }
+          if (b.label) show(`#${id}l`, b.labelAt ? wordT(k, b.labelAt, where) : (tr ?? pv) + 1);
+          out(); break; }
+        // attente: an open diary on a desk; waitAt = nobody speaks: a ring fills while the seconds tick 1…n (d seconds of screen time) with « … »; dateAt = `date` is circled in red
+        // on the diary page + stamp — holding a silence until you get an answer
+        case 'attente': { const n = b.n ?? 10, tw = b.waitAt ? +R2(wordT(k, b.waitAt, where)) : t + .8, td = b.dateAt ? +R2(wordT(k, b.dateAt, where)) : null, dd = Math.max(1, Math.min(b.d ?? 5, (td ?? (end ? +end : OUT)) - tw - .3));
+          if (n < 2 || n > 12) throw new Error(`${where}: attente takes n 2–12`); const CD = 28, hot = b.hot ?? 27;
+          box(`<div class="st-rvc">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div style="position:relative;width:1400px;height:500px">
+              <svg viewBox="0 0 860 480" width="860" height="480" style="position:absolute;left:0;top:10px"><g filter="${P}"><path d="M20 40 Q220 10 430 46 Q640 10 840 40 V440 Q640 410 430 446 Q220 410 20 440Z" fill="#fffdf6" stroke="#3a2e28" stroke-width="7" stroke-linejoin="round"/><path d="M430 46 V446" stroke="#3a2e28" stroke-width="5"/>
+                ${Array.from({ length: 5 }, (_, i) => `<path d="M70 ${140 + i * 56} h${[290, 240, 300, 200, 260][i]}" stroke="#cfc4ae" stroke-width="7" stroke-linecap="round"/>`).join('')}
+                ${Array.from({ length: CD }, (_, i) => `<rect x="${474 + (i % 7) * 49}" y="${136 + Math.floor(i / 7) * 66}" width="40" height="52" rx="5" fill="${i % 7 > 4 ? '#efe6d2' : '#fffaf0'}" stroke="#8a7a6a" stroke-width="3"/><text x="${494 + (i % 7) * 49}" y="${171 + Math.floor(i / 7) * 66}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="22" fill="#3a2e28">${i + 1}</text>`).join('')}</g>
+                <text x="216" y="104" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="48" fill="#2f4d7a">${esc(b.page ?? 'agenda')}</text><text x="644" y="110" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="48" fill="#2f4d7a">${esc(b.month ?? 'ce mois-ci')}</text>
+                <ellipse id="${id}ci" cx="${494 + (hot % 7) * 49}" cy="${162 + Math.floor(hot / 7) * 66}" rx="38" ry="42" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" fill="none" stroke="#c8443a" stroke-width="8"/></svg>
+              <svg viewBox="0 0 380 380" width="380" height="380" style="position:absolute;left:960px;top:20px"><g filter="${P}"><circle cx="190" cy="190" r="150" fill="#fffaf0" stroke="#e3d6bb" stroke-width="26"/></g><circle id="${id}rg" cx="190" cy="190" r="150" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" fill="none" stroke="#b8552a" stroke-width="26" stroke-linecap="round" transform="rotate(-90 190 190)"/></svg>
+              ${Array.from({ length: n }, (_, i) => `<div id="${id}n${i}" style="position:absolute;left:960px;top:128px;width:380px;text-align:center;font:900 130px/1 Nunito;color:#3a2e28">${i + 1}</div>`).join('')}
+              <div style="position:absolute;left:960px;top:262px;width:380px;text-align:center;font:800 30px Nunito;color:#8a7a6a">${esc(b.unit ?? 'secondes')}</div>
+              ${b.date ? `<div id="${id}s" style="position:absolute;left:900px;top:410px;width:500px;text-align:center"><span style="display:inline-block;transform:rotate(-4deg);font:900 46px Nunito;color:#5f8a4a;border:6px solid #5f8a4a;border-radius:12px;padding:2px 18px;background:#fbf6ea;white-space:nowrap">${esc(b.date)}</span></div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          usesCaveat = true; popIn(); hide0(...Array.from({ length: n }, (_, i) => `#${id}n${i}`), b.date && `#${id}s`, b.label && `#${id}l`); sfx.push({ t, k: 'paper' });
+          code += `tl.to('#${id}rg',{strokeDashoffset:0,duration:${R2(dd)},ease:'none',immediateRender:false},${R2(tw)});`;
+          for (let i = 0; i < n; i++) { const ti = tw + dd * i / n; code += `tl.set('#${id}n${i}',{opacity:1},${R2(ti)});` + (i < n - 1 ? `tl.set('#${id}n${i}',{opacity:0},${R2(tw + dd * (i + 1) / n)});` : ''); sfx.push({ t: ti, k: 'tick' }); }
+          if (td) { code += `tl.to('#${id}ci',{strokeDashoffset:0,duration:.5,immediateRender:false},${R2(td)});`; if (b.date) stampIn(`#${id}s`, td + .4); sfx.push({ t: td, k: 'scribble' }); }
+          if (b.label) show(`#${id}l`, b.labelAt ? wordT(k, b.labelAt, where) : (td ?? tw + dd) + 1.2);
+          out(); break; }
+        // micro: a public meeting seen from the back: rows of heads, a speaker standing with a microphone; each `blah` line piles up in a speech bubble that swells; cutAt + cut = the host's
+        // line at the top right, cutOk false → ✗; passAt = the microphone flies to the next person who lights up + passText — handing the floor over, couper la parole
+        case 'micro': { const L = (b.blah || []).map(x => typeof x === 'string' ? { text: x } : x), n = L.length; if (n > 5) throw new Error(`${where}: micro takes 0–5 blah lines`);
+          const tc = b.cutAt ? +R2(wordT(k, b.cutAt, where)) : null, tp = b.passAt ? +R2(wordT(k, b.passAt, where)) : null, HC = ['#5f7f9a', '#8fae8b', '#7a5a8a', '#d9b46a', '#b5524a', '#6b8f9a'];
+          const who = (x, y, s, c, idd = '') => `<g ${idd ? `id="${idd}"` : ''} transform="translate(${x} ${y}) scale(${s})"><path d="M-62 110 q0 -70 62 -70 q62 0 62 70Z" fill="${c}" stroke="#3a2e28" stroke-width="5"/><circle r="38" fill="${c}" stroke="#3a2e28" stroke-width="5"/></g>`;   // game pawns, no faces (only Léa and Mathieu are characters)
+          box(`<div class="st-rvc">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div style="position:relative;width:1560px;height:530px">
+              <svg viewBox="0 0 1560 530" width="1560" height="530" style="position:absolute;left:0;top:0"><g filter="${P}">
+                ${Array.from({ length: 9 }, (_, i) => who(110 + i * 168, 330 + (i % 2) * 8, .8, HC[(i * 2 + 1) % 6])).join('')}
+                <g id="${id}sp"><path d="M330 520 V360 q0 -70 80 -70 q80 0 80 70 V520Z" fill="#d9774b" stroke="#3a2e28" stroke-width="6"/><circle cx="410" cy="230" r="54" fill="#d9774b" stroke="#3a2e28" stroke-width="6"/></g>
+                <g id="${id}nx"><path d="M1010 520 V390 q0 -62 72 -62 q72 0 72 62 V520Z" fill="#8fae8b" stroke="#3a2e28" stroke-width="6"/><circle cx="1082" cy="276" r="48" fill="#8fae8b" stroke="#3a2e28" stroke-width="6"/></g>
+                ${Array.from({ length: 10 }, (_, i) => who(30 + i * 168, 470, 1, HC[i % 6])).join('')}
+                <g id="${id}mc"><path d="M500 330 l-26 70" stroke="#3a2e28" stroke-width="20" stroke-linecap="round"/><circle cx="506" cy="312" r="26" fill="#8d9299" stroke="#3a2e28" stroke-width="6"/><path d="M488 304 l34 14 M494 294 l30 12" stroke="#3a2e28" stroke-width="3"/></g></g></svg>
+              ${n ? `<div id="${id}bb" style="position:absolute;left:560px;top:0;width:560px;background:#fffaf0;border:5px solid #3a2e28;border-radius:30px 30px 30px 6px;padding:12px 26px;box-sizing:border-box">${L.map((s, i) => `<div id="${id}b${i}" style="font:700 ${n > 3 ? 32 : 36}px/1.3 Nunito;color:#3a2e28;white-space:nowrap">${esc(s.text)}</div>`).join('')}</div>` : ''}
+              ${b.cut ? `<div id="${id}c" style="position:absolute;right:0;top:${n ? 40 : 10}px;width:400px;background:#dfeaf7;border:5px solid #2f4d7a;border-radius:26px 26px 6px 26px;padding:14px 22px;box-sizing:border-box;font:800 36px/1.2 Nunito;color:#2f4d7a;text-align:center">${esc(b.cut)}${b.cutOk === undefined ? '' : `<b id="${id}ck" style="position:absolute;right:-22px;top:-26px;width:62px;height:62px;border-radius:50%;background:${b.cutOk ? '#5f8a4a' : '#c8443a'};color:#fffaf0;font:900 38px/62px Nunito">${b.cutOk ? '✓' : '✗'}</b>`}</div>` : ''}
+              ${b.passText ? `<div id="${id}s" style="position:absolute;left:560px;top:70px;transform:rotate(-4deg);font:900 44px Nunito;color:#5f8a4a;border:6px solid #5f8a4a;border-radius:12px;padding:2px 18px;background:#fbf6ea;white-space:nowrap">${esc(b.passText)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          usesCaveat = true; popIn(); hide0(n && `#${id}bb`, ...L.map((_, i) => `#${id}b${i}`), b.cut && `#${id}c`, b.cut && b.cutOk !== undefined && `#${id}ck`, b.passText && `#${id}s`, b.label && `#${id}l`);
+          let pv = t + .3; L.forEach((s, i) => { const ti = Math.max(pv, tAt(s, t + .5 + i * 1.8)); pv = ti + .3; if (!i) show(`#${id}bb`, ti, "{opacity:0,scale:.4,transformOrigin:'0% 100%'}", '{opacity:1,scale:1}'); show(`#${id}b${i}`, ti, '{opacity:0,x:-20}', '{opacity:1,x:0}'); code += `tl.fromTo('#${id}sp',{rotation:0},{rotation:2,svgOrigin:'410 520',duration:.12,yoyo:true,repeat:5,ease:'sine.inOut',immediateRender:false},${R2(ti)});`; sfx.push({ t: ti, k: 'pop' }); });
+          if (tc && b.cut) { show(`#${id}c`, tc, '{opacity:0,x:60}', '{opacity:1,x:0}'); sfx.push({ t: tc, k: 'swish' }); if (b.cutOk !== undefined) { const tk = b.cutMarkAt ? +R2(wordT(k, b.cutMarkAt, where)) : tc + 1.2; stampIn(`#${id}ck`, tk); sfx.push({ t: tk + .2, k: b.cutOk ? 'ding' : 'buzz' }); } }
+          if (tp) { if (n) code += `tl.to('#${id}bb',{opacity:0,scale:.5,duration:.3,immediateRender:false},${R2(tp - .2)});`; code += `tl.to('#${id}mc',{x:330,y:-150,rotation:180,duration:.4,ease:'power1.out',immediateRender:false},${R2(tp)});tl.to('#${id}mc',{x:660,y:10,rotation:360,duration:.4,ease:'power1.in',immediateRender:false},${R2(tp + .4)});tl.fromTo('#${id}nx',{y:0},{y:-18,duration:.2,yoyo:true,repeat:1,immediateRender:false},${R2(tp + .8)});`; if (b.passText) stampIn(`#${id}s`, tp + .9); sfx.push({ t: tp, k: 'whoosh' }, { t: tp + .8, k: 'ding' }); }
+          if (b.label) show(`#${id}l`, b.labelAt ? wordT(k, b.labelAt, where) : (tp ?? pv) + 1.4);
+          out(); break; }
+        // paralleles: two people, same evenings: two rows (rows[0], rows[1]) and n columns (weeks); every `every` s one more icon lands on each row from startAt; endAt = what each row adds up
+        // to (`end` text + icon) — a decision taken once vs. one taken every week, long-term choices
+        case 'paralleles': { const Rw = b.rows || [], n = b.n ?? 5; if (Rw.length !== 2 || n < 2 || n > 7) throw new Error(`${where}: paralleles needs 2 rows, n 2–7`);
+          const te = b.endAt ? +R2(wordT(k, b.endAt, where)) : null, CW = Math.min(150, 780 / n), PCOL = ['#dcebcf', '#fbe0cc'];
+          box(`<div class="st-rvc">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div style="position:relative;width:1560px;height:510px">
+              ${Array.from({ length: n }, (_, i) => `<div style="position:absolute;left:${270 + i * CW}px;top:0;width:${CW}px;text-align:center;font:800 26px Nunito;color:#8a7a6a">${esc(b.unit ?? 'mardi')}</div>`).join('')}
+              ${Rw.map((r, j) => `<div style="position:absolute;left:0;top:${44 + j * 236}px;width:${270 + n * CW + 16}px;height:206px;box-sizing:border-box;background:${PCOL[j]};border:5px solid #3a2e28;border-radius:18px"></div>
+                <div style="position:absolute;left:10px;top:${44 + j * 236}px;width:250px;height:206px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div style="font:900 44px Nunito;color:#3a2e28">${esc(r.name)}</div>${r.sub ? `<div style="font:700 34px/1.05 Caveat,cursive;color:#b8552a">${esc(r.sub)}</div>` : ''}</div>
+                ${Array.from({ length: n }, (_, i) => `<div id="${id}r${j}_${i}" style="position:absolute;left:${270 + i * CW}px;top:${44 + j * 236}px;width:${CW}px;height:206px;display:flex;align-items:center;justify-content:center">${iconSVG(ILLUS, r.icon, r.icon.startsWith('k:') ? 180 : 140)}</div>`).join('')}
+                <div id="${id}e${j}" style="position:absolute;left:${270 + n * CW + 40}px;top:${44 + j * 236}px;width:${1560 - 310 - n * CW}px;height:206px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 40px/1.15 Nunito;color:${j ? '#b8552a' : '#4f7a4b'}">${esc(r.end ?? '')}</div>`).join('')}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          usesCaveat = true; popIn(); hide0(...Rw.flatMap((_, j) => [...Array.from({ length: n }, (_, i) => `#${id}r${j}_${i}`), `#${id}e${j}`]), b.label && `#${id}l`);
+          Rw.forEach((r, j) => { const ts = tAt(r, t + .6 + j * .3), ev = b.every ?? .5; for (let i = 0; i < n; i++) { const ti = ts + i * ev; show(`#${id}r${j}_${i}`, ti, '{opacity:0,scale:.2}', '{opacity:1,scale:1}'); code += drawCode(`#${id}r${j}_${i}`, ti, iconSVG(ILLUS, r.icon, 140), .35); sfx.push({ t: ti, k: j ? 'tap' : 'click' }); }
+            if (r.end) { const tt = r.endAt ? +R2(wordT(k, r.endAt, where)) : te ? te + j * .8 : ts + n * ev + .4; show(`#${id}e${j}`, tt, '{opacity:0,x:-30}', '{opacity:1,x:0}'); sfx.push({ t: tt, k: j ? 'pop' : 'ding' }); } });
+          if (b.label) show(`#${id}l`, b.labelAt ? wordT(k, b.labelAt, where) : (te ?? t + 1 + n * (b.every ?? .5)) + 1.4);
+          out(); break; }
+        // ---------- réinvention kit (2026-12-21, ep59 — reinvent yourself) ----------
+        // sticker: a glass jar (« moi ») with a big label stuck across it (« Je ne suis pas du genre à… »); peelAt = one corner curls up
+        // (the label tilts, its corner folds); offAt = the label peels right off and flutters down, revealing `under` (handwritten) + stamp offText;
+        // note = a sticky note on the right at noteAt (« il faut prévenir les gens ») — labels we stick on ourselves, coller / décoller une étiquette
+        case 'sticker': { if (!b.text) throw new Error(`${where}: sticker needs text`);
+          const tp = b.peelAt ? +R2(wordT(k, b.peelAt, where)) : null, to = b.offAt ? +R2(wordT(k, b.offAt, where)) : null, tn = b.note ? (b.noteAt ? +R2(wordT(k, b.noteAt, where)) : t + 1.5) : null;
+          box(`<div class="st-rvc">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div style="position:relative;width:${b.note ? 1400 : 760}px;height:520px">
+              <svg viewBox="0 0 760 520" width="760" height="520" style="position:absolute;left:0;top:0"><g filter="${P}">
+                <rect x="210" y="20" width="340" height="60" rx="12" fill="#b8552a" stroke="#3a2e28" stroke-width="6"/><path d="M230 50 h300" stroke="#8a3a1a" stroke-width="4"/>
+                <path d="M190 90 h380 q30 0 30 30 v350 q0 40 -40 40 h-360 q-40 0 -40 -40 v-350 q0 -30 30 -30Z" fill="#dcecf2" fill-opacity=".75" stroke="#3a2e28" stroke-width="6"/>
+                <path d="M200 130 v300" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity=".7"/>
+                <text x="380" y="470" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="44" fill="#2f4d7a">${esc(b.jar ?? 'moi')}</text></g></svg>
+              ${b.under ? `<div id="${id}u" style="position:absolute;left:175px;top:200px;width:410px;text-align:center;font:700 40px Caveat,cursive;color:#5f8a4a;line-height:1.1">${esc(b.under)}</div>` : ''}
+              <div id="${id}lb" style="position:absolute;left:110px;top:180px;width:540px;min-height:150px;box-sizing:border-box;padding:18px 26px;background:#fff6c9;border:5px solid #3a2e28;border-radius:10px;transform:rotate(-3deg);display:flex;align-items:center;justify-content:center;text-align:center;font:800 40px Nunito;color:#3a2e28;line-height:1.2">${esc(b.text)}
+                <i id="${id}cu" style="position:absolute;right:-5px;top:-5px;width:0;height:0;border-style:solid;border-width:0 70px 70px 0;border-color:transparent #efe2b0 #d9c98a transparent;filter:drop-shadow(-3px 4px 0 rgba(58,46,40,.35))"></i></div>
+              ${b.offText ? `<div id="${id}s" style="position:absolute;left:470px;top:400px;transform:rotate(-8deg);font:900 42px Nunito;color:#5f8a4a;border:6px solid #5f8a4a;border-radius:12px;padding:2px 16px;background:#fbf6eaee;white-space:nowrap">${esc(b.offText)}</div>` : ''}
+              ${b.note ? `<div id="${id}n" style="position:absolute;left:880px;top:120px;width:440px;transform:rotate(3deg);background:#f7e27a;border:3px solid #c9b14a;padding:20px 18px;font:700 46px Caveat,cursive;color:#3a2e28;text-align:center;line-height:1.15;box-shadow:4px 6px 0 rgba(58,46,40,.18)">${esc(b.note)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          usesCaveat = true; popIn();
+          code += `tl.set('#${id}cu',{scale:0,transformOrigin:'100% 0%'},0);` + (b.under ? `tl.set('#${id}u',{opacity:0},0);` : '') + (b.offText ? `tl.set('#${id}s',{opacity:0},0);` : '') + (b.note ? `tl.set('#${id}n',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          code += `tl.fromTo('#${id}lb',{opacity:0,scale:1.6,rotation:-12},{opacity:1,scale:1,rotation:-3,duration:.35,ease:'power3.in',immediateRender:false},${R2(t + .25)});`; sfx.push({ t: t + .55, k: 'thud' });
+          if (tp) { code += `tl.to('#${id}lb',{rotation:-7,x:-10,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tp)});tl.to('#${id}cu',{scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tp)});`;
+            if (b.under) code += `tl.to('#${id}u',{opacity:.35,duration:.4,immediateRender:false},${R2(tp + .2)});`; sfx.push({ t: tp, k: 'paper' }); }
+          if (to) { code += `tl.to('#${id}lb',{x:220,y:520,rotation:38,opacity:0,duration:1.1,ease:'power2.in',immediateRender:false},${R2(to)});`;
+            if (b.under) code += `tl.to('#${id}u',{opacity:1,duration:.4,immediateRender:false},${R2(to + .3)});` + drawCode(`#${id}u`, to + .3, '', .1);
+            if (b.offText) code += `tl.fromTo('#${id}s',{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.3,ease:'power3.in',immediateRender:false},${R2(to + 1)});`;
+            sfx.push({ t: to, k: 'paper' }, { t: to + .3, k: 'swish' }, ...(b.offText ? [{ t: to + 1.25, k: 'stamp' }] : [])); }
+          if (b.note) { code += `tl.fromTo('#${id}n',{opacity:0,scale:.4,rotation:-12},{opacity:1,scale:1,rotation:3,duration:.45,ease:'back.out(2)',immediateRender:false},${R2(tn)});`; sfx.push({ t: tn, k: 'paper' }); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (to ?? tp ?? t + 1) + 1.4)});`;
+          out(); break; }
+        // seatpick: a train ticket (from → to, time) and the coach seen from above; q = a speech bubble (« Côté fenêtre ou côté couloir ? »);
+        // pickAt = two seats light up (`side`: fenetre | couloir) with « moi » + `friend`, then stamp pickText — saying yes, finding a place
+        case 'seatpick': { const side = b.side ?? 'fenetre', tq = b.q ? (b.qAt ? +R2(wordT(k, b.qAt, where)) : t + 1) : null, tk = b.pickAt ? +R2(wordT(k, b.pickAt, where)) : null;
+          const C0 = 560, SW = 78, rows = side === 'fenetre' ? [42, 236] : [100, 178], col = b.col ?? 1;
+          const seat = (x, y, idd) => `<g ${idd ? `id="${idd}"` : ''}><rect x="${x}" y="${y}" width="${SW - 14}" height="52" rx="10" fill="#8aa3b3" stroke="#3a2e28" stroke-width="4"/><rect x="${x + SW - 26}" y="${y + 4}" width="10" height="44" rx="4" fill="#5f7f9a"/></g>`;
+          box(`<div class="st-rvc">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div style="position:relative;width:1500px;height:510px">
+              <div id="${id}tk" style="position:absolute;left:0;top:60px;width:440px;background:#fffaf0;border:5px solid #3a2e28;border-radius:16px;padding:16px 22px;transform:rotate(-3deg)">
+                <div style="font:900 26px Nunito;color:#b8552a;letter-spacing:2px">BILLET · ${esc(b.cls ?? '2de classe')}</div>
+                <div style="font:800 40px Nunito;color:#3a2e28;line-height:1.15;margin-top:8px">${esc(b.from ?? 'Paris Saint-Lazare')}</div><div style="font:900 40px Nunito;color:#8a7a6a">↓</div>
+                <div style="font:800 46px Nunito;color:#3a2e28">${esc(b.to ?? 'Rouen')}</div>
+                <div style="display:flex;justify-content:space-between;font:700 34px Caveat,cursive;color:#2f4d7a;margin-top:6px"><span>${esc(b.time ?? 'dimanche, 8 h 20')}</span><span>${esc(b.price ?? '')}</span></div>
+                <div style="border-top:4px dashed #c9b48e;margin-top:10px"></div></div>
+              <svg viewBox="0 0 960 330" width="960" height="330" style="position:absolute;left:${C0 - 40}px;top:120px"><g filter="${P}">
+                <rect x="10" y="20" width="940" height="290" rx="60" fill="#e9e2d2" stroke="#3a2e28" stroke-width="6"/>
+                ${Array.from({ length: 6 }, (_, i) => `<rect x="${90 + i * 140}" y="8" width="90" height="18" rx="6" fill="#bfe0ee" stroke="#3a2e28" stroke-width="3"/><rect x="${90 + i * 140}" y="304" width="90" height="18" rx="6" fill="#bfe0ee" stroke="#3a2e28" stroke-width="3"/>`).join('')}
+                ${Array.from({ length: 9 }, (_, i) => [42, 100, 178, 236].map(y => seat(80 + i * 92, y, i === col && rows.includes(y) ? `${id}s${rows.indexOf(y)}` : '')).join('')).join('')}
+                <text x="480" y="168" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="30" fill="#8a7a6a">couloir</text>
+                <g id="${id}mk" opacity="0"><circle cx="${80 + col * 92 + 32}" cy="${rows[0] + 26}" r="20" fill="#d9774b" stroke="#3a2e28" stroke-width="4"/><circle cx="${80 + col * 92 + 32}" cy="${rows[1] + 26}" r="20" fill="#8fae8b" stroke="#3a2e28" stroke-width="4"/></g></g></svg>
+              <div id="${id}m1" style="position:absolute;left:${C0 - 40 + 80 + col * 92 + 32}px;top:${side === 'fenetre' ? 68 : 82}px;transform:translateX(-50%);font:800 30px Nunito;color:#b8552a;white-space:nowrap">${esc(b.me ?? 'moi')}</div>
+              <div id="${id}m2" style="position:absolute;left:${C0 - 40 + 80 + col * 92 + 32}px;top:458px;transform:translateX(-50%);font:800 30px Nunito;color:#5f8a4a;white-space:nowrap">${esc(b.friend ?? 'ma copine')}</div>
+              ${b.q ? `<div id="${id}q" style="position:absolute;left:${C0 + 260}px;top:0;max-width:760px;background:#fffaf0;border:5px solid #3a2e28;border-radius:26px 26px 26px 6px;padding:12px 26px;font:800 40px Nunito;color:#3a2e28;white-space:nowrap">${esc(b.q)}</div>` : ''}
+              ${b.pickText ? `<div id="${id}p" style="position:absolute;left:40px;top:430px;transform:rotate(-6deg);font:900 42px Nunito;color:#5f8a4a;border:6px solid #5f8a4a;border-radius:12px;padding:2px 16px;background:#fbf6eaee;white-space:nowrap">${esc(b.pickText)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          usesCaveat = true; popIn();
+          code += `tl.fromTo('#${id}tk',{opacity:0,x:-80,rotation:-12},{opacity:1,x:0,rotation:-3,duration:.5,ease:'back.out(1.6)',immediateRender:false},${R2(t + .2)});` + `tl.set('#${id}m1',{opacity:0},0);tl.set('#${id}m2',{opacity:0},0);` + (b.q ? `tl.set('#${id}q',{opacity:0},0);` : '') + (b.pickText ? `tl.set('#${id}p',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          sfx.push({ t: t + .2, k: 'card' });
+          if (tq) { code += `tl.fromTo('#${id}q',{opacity:0,y:20,scale:.6},{opacity:1,y:0,scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(tq)});`; sfx.push({ t: tq, k: 'pop' }); }
+          if (tk) { [0, 1].forEach(i => code += `tl.to('#${id}s${i} rect',{fill:'${i ? '#cfe3c4' : '#f6c9a6'}',duration:.3,immediateRender:false},${R2(tk + i * .35)});tl.fromTo('#${id}s${i}',{scale:1},{scale:1.15,duration:.18,yoyo:true,repeat:1,transformOrigin:'50% 50%',immediateRender:false},${R2(tk + i * .35)});`);
+            code += `tl.to('#${id}mk',{opacity:1,duration:.3,immediateRender:false},${R2(tk + .7)});tl.fromTo('#${id}m1',{opacity:0,x:-20},{opacity:1,x:0,duration:.35,immediateRender:false},${R2(tk + .8)});tl.fromTo('#${id}m2',{opacity:0,x:-20},{opacity:1,x:0,duration:.35,immediateRender:false},${R2(tk + 1)});`;
+            if (b.pickText) code += `tl.fromTo('#${id}p',{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.3,ease:'power3.in',immediateRender:false},${R2(tk + 1.5)});`;
+            sfx.push({ t: tk, k: 'click' }, { t: tk + .35, k: 'click' }, { t: tk + .8, k: 'ding' }, ...(b.pickText ? [{ t: tk + 1.75, k: 'stamp' }] : [])); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (tk ?? tq ?? t) + 2)});`;
+          out(); break; }
+        // coats: a row of coats on hooks; from countAt (default start) each coat lights up in turn and a big counter goes 1, 2, … n (she counts the coats
+        // to split the bill); on the right a birthday cake with candles and notes (« ♪ Joyeux anniversaire ♪ »); missAt = the cake's moment passes
+        // (candles out, smoke) + stamp missText — the one who organises everything misses the moment
+        case 'coats': { const n = b.n ?? 6; if (n < 2 || n > 8) throw new Error(`${where}: coats takes n 2–8`);
+          const tc = b.countAt ? +R2(wordT(k, b.countAt, where)) : t + .8, tm = b.missAt ? +R2(wordT(k, b.missAt, where)) : null, ev = b.every ?? .55;
+          const CC = ['#b8552a', '#2f4d7a', '#8fae8b', '#7a5a8a', '#c8443a', '#d9b46a', '#5f7f9a', '#6b4a36'], CW2 = 96;
+          box(`<div class="st-rvc">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div style="position:relative;width:1500px;height:500px">
+              <svg viewBox="0 0 1500 500" width="1500" height="500" style="position:absolute;left:0;top:0"><g filter="${P}">
+                <rect x="20" y="60" width="${n * CW2 + 40}" height="26" rx="6" fill="#8a6440" stroke="#3a2e28" stroke-width="5"/>
+                ${Array.from({ length: n }, (_, i) => { const x = 60 + i * CW2, c = CC[i % CC.length]; return `<path d="M${x + 20} 86 v14" stroke="#3a2e28" stroke-width="6"/>
+                  <g id="${id}c${i}"><path d="M${x} 100 h40 l18 36 v${230 + (i % 3) * 20} h-76 v-${230 + (i % 3) * 20} Z" fill="${c}" stroke="#3a2e28" stroke-width="5"/><path d="M${x + 20} 104 v${220 + (i % 3) * 20}" stroke="#3a2e28" stroke-width="3" opacity=".4"/><path d="M${x + 4} 104 l16 30 l16 -30" fill="none" stroke="#3a2e28" stroke-width="4"/></g>`; }).join('')}
+                <g transform="translate(1180 300)"><path d="M-150 150 h300" stroke="#3a2e28" stroke-width="6"/><rect x="-120" y="40" width="240" height="110" rx="14" fill="#f6d7c3" stroke="#3a2e28" stroke-width="6"/><path d="M-120 70 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0" fill="none" stroke="#d9774b" stroke-width="8"/>
+                  ${[-70, -25, 20, 65].map((x, j) => `<rect x="${x - 6}" y="-10" width="12" height="52" fill="${['#8fae8b', '#f3c96b', '#e88fb0', '#5f7f9a'][j]}" stroke="#3a2e28" stroke-width="3"/><path class="${id}fl" d="M${x} -14 q-10 -14 0 -30 q10 16 0 30Z" fill="#f3a03a" stroke="#c8443a" stroke-width="2"/><path class="${id}sm" d="M${x} -20 q-12 -20 0 -40 q12 -20 0 -40" fill="none" stroke="#9a9a9a" stroke-width="4" opacity="0"/>`).join('')}</g></g></svg>
+              ${['♪', '♫', '♪'].map((s, j) => `<div class="${id}nt" style="position:absolute;left:${1060 + j * 110}px;top:${120 + (j % 2) * 40}px;font:900 54px Nunito;color:#b8552a">${s}</div>`).join('')}
+              <div id="${id}sg" style="position:absolute;left:900px;top:20px;width:560px;text-align:center;font:700 40px Caveat,cursive;color:#7a5a8a">${esc(b.song ?? '« Joyeux anniversaire… »')}</div>
+              <div id="${id}k" style="position:absolute;left:${60 + n * CW2 / 2 - 80}px;top:412px;width:160px;text-align:center;font:900 80px Nunito;color:#b8552a;line-height:1">0</div>
+              ${Array.from({ length: n }, (_, i) => `<div id="${id}k${i}" style="position:absolute;left:${60 + n * CW2 / 2 - 80}px;top:412px;width:160px;text-align:center;font:900 80px Nunito;color:#b8552a;line-height:1;background:#fbf6ea">${i + 1}</div>`).join('')}
+              ${b.missText ? `<div id="${id}s" style="position:absolute;left:960px;top:400px;transform:rotate(-6deg);font:900 40px Nunito;color:#c8443a;border:6px solid #c8443a;border-radius:12px;padding:2px 16px;background:#fbf6eaee;white-space:nowrap">${esc(b.missText)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 410);
+          usesCaveat = true; popIn();
+          code += Array.from({ length: n }, (_, i) => `tl.set('#${id}k${i}',{opacity:0},0);`).join('') + (b.missText ? `tl.set('#${id}s',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          const tEnd = tm ?? (end ? +end : OUT), nb = Math.max(1, Math.floor((tEnd - t - .3) / .5));
+          code += `tl.fromTo('.${id}fl',{scaleY:1,transformOrigin:'50% 100%'},{scaleY:.75,duration:.25,yoyo:true,repeat:${nb * 2 - 1},ease:'sine.inOut',immediateRender:false},${R2(t + .3)});`;
+          code += `tl.fromTo('.${id}nt',{y:0,opacity:.4},{y:-30,opacity:1,duration:.5,yoyo:true,repeat:${nb * 2 - 1},stagger:.2,ease:'sine.inOut',immediateRender:false},${R2(t + .3)});`;
+          for (let i = 0; i < n; i++) { const ti = tc + i * ev; if (ti > tEnd - .2) break;
+            code += `tl.fromTo('#${id}c${i}',{y:0},{y:-16,duration:.16,yoyo:true,repeat:1,ease:'sine.out',immediateRender:false},${R2(ti)});tl.to('#${id}c${i}',{opacity:.55,duration:.2,immediateRender:false},${R2(ti + .3)});`;
+            code += `tl.fromTo('#${id}k${i}',{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.2,ease:'back.out(2)',immediateRender:false},${R2(ti)});`;
+            sfx.push({ t: ti, k: 'tick' }); }
+          if (tm) { code += `tl.to('.${id}fl',{opacity:0,duration:.2,immediateRender:false},${R2(tm)});tl.to('.${id}sm',{opacity:.8,duration:.3,immediateRender:false},${R2(tm + .1)});tl.to('.${id}sm',{y:-30,opacity:0,duration:1.4,immediateRender:false},${R2(tm + .4)});`;
+            code += `tl.to('.${id}nt',{opacity:0,duration:.3,immediateRender:false},${R2(tm)});tl.to('#${id}sg',{opacity:.3,duration:.4,immediateRender:false},${R2(tm)});`;
+            if (b.missText) code += `tl.fromTo('#${id}s',{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.3,ease:'power3.in',immediateRender:false},${R2(tm + .6)});`;
+            sfx.push({ t: tm, k: 'whoosh' }, ...(b.missText ? [{ t: tm + .85, k: 'stamp' }] : [])); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : tc + n * ev + .5)});`;
+          out(); break; }
+        // dancemirror: a dance-studio mirror with a barre and a row of n dancers (« moi » in orange); each step (dir l|r) = everybody slides that way
+        // and « moi » goes the other way, wobbles, « ? » + caption; retryAt = « la deuxième fois » everybody incl. « moi » moves together ✓ + stamp retryText
+        case 'dancemirror': { const n = b.n ?? 5, me = b.meAt ?? Math.floor(n / 2), S2 = (b.steps || []).map(x => typeof x === 'string' ? { text: x } : x);
+          if (n < 3 || n > 7) throw new Error(`${where}: dancemirror takes n 3–7`); if (S2.length > 4) throw new Error(`${where}: dancemirror takes 0–4 steps`);
+          const tr = b.retryAt ? +R2(wordT(k, b.retryAt, where)) : null, GX = 150, x0 = 700 - (n - 1) * GX / 2;
+          const dancer = (i) => { const c = i === me ? '#d9774b' : '#8fae8b'; return `<g id="${id}d${i}"><g class="${id}bd${i === me ? 'm' : ''}"><circle cx="${x0 + i * GX}" cy="150" r="30" fill="#f0c9a6" stroke="#3a2e28" stroke-width="5"/>
+            <path d="M${x0 + i * GX - 30} 300 q30 -120 60 0Z" fill="${c}" stroke="#3a2e28" stroke-width="5"/><path d="M${x0 + i * GX - 14} 300 l-14 70 M${x0 + i * GX + 14} 300 l14 70" stroke="#3a2e28" stroke-width="9" stroke-linecap="round"/>
+            <path d="M${x0 + i * GX - 22} 220 l-40 -40 M${x0 + i * GX + 22} 220 l40 -40" stroke="#3a2e28" stroke-width="8" stroke-linecap="round"/></g></g>`; };
+          box(`<div class="st-rvc">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div style="position:relative;width:1400px;height:550px">
+              <svg viewBox="0 0 1400 500" width="1400" height="500" style="position:absolute;left:0;top:0"><g filter="${P}">
+                <rect x="60" y="20" width="1280" height="420" rx="18" fill="#dfeaf0" stroke="#7a5434" stroke-width="16"/>
+                <path d="M200 40 l120 380 M1000 40 l90 380" stroke="#ffffff" stroke-width="22" opacity=".45"/>
+                <path d="M60 300 H1340" stroke="#a97f58" stroke-width="12" stroke-linecap="round"/><path d="M200 300 v40 M1200 300 v40" stroke="#a97f58" stroke-width="8"/>
+                <rect x="60" y="440" width="1280" height="40" fill="#c49a6c"/>
+                ${Array.from({ length: n }, (_, i) => dancer(i)).join('')}</g></svg>
+              <div id="${id}me" style="position:absolute;left:${x0 + me * GX - 60}px;top:380px;width:120px;text-align:center;font:800 30px Nunito;color:#b8552a">${esc(b.me ?? 'moi')}</div>
+              <div id="${id}qm" style="position:absolute;left:${x0 + me * GX + 30}px;top:70px;font:900 60px Nunito;color:#c8443a">?</div>
+              <div style="position:absolute;left:0;right:0;top:486px;height:60px">${S2.map((s, i) => `<div id="${id}t${i}" style="position:absolute;left:0;right:0;text-align:center;font:700 46px Caveat,cursive;color:#2f4d7a">${esc(s.text ?? '')}</div>`).join('')}</div>
+              ${b.retryText ? `<div id="${id}s" style="position:absolute;right:30px;top:380px;transform:rotate(-6deg);font:900 42px Nunito;color:#5f8a4a;border:6px solid #5f8a4a;border-radius:12px;padding:2px 16px;background:#fbf6eaee;white-space:nowrap">${esc(b.retryText)}</div>` : ''}</div>
+            ${b.label ? `<div class="st-talb" id="${id}l">${esc(b.label)}</div>` : ''}</div>`, b.x ?? 960, b.y ?? 400);
+          usesCaveat = true; popIn();
+          code += `tl.set('#${id}qm',{opacity:0},0);` + S2.map((_, i) => `tl.set('#${id}t${i}',{opacity:0},0);`).join('') + (b.retryText ? `tl.set('#${id}s',{opacity:0},0);` : '') + (b.label ? `tl.set('#${id}l',{opacity:0},0);` : '');
+          let pv = t + .5, xAll = 0, xMe = 0;
+          S2.forEach((s, i) => { const ti = Math.max(pv, tAt(s, t + .6 + i * 1.8)); pv = ti + 1.3; const dir = (s.dir ?? (i % 2 ? 'r' : 'l')) === 'l' ? -1 : 1; xAll += dir * 60; xMe -= dir * 60;
+            for (let j = 0; j < n; j++) code += `tl.to('#${id}d${j}',{x:${j === me ? xMe : xAll},duration:.45,ease:'power2.inOut',immediateRender:false},${R2(ti)});`;
+            code += `tl.to('#${id}me',{x:${xMe},duration:.45,ease:'power2.inOut',immediateRender:false},${R2(ti)});tl.to('#${id}qm',{x:${xMe},duration:.45,ease:'power2.inOut',immediateRender:false},${R2(ti)});`;
+            code += `tl.fromTo('.${id}bdm',{rotation:0},{rotation:8,duration:.1,yoyo:true,repeat:5,transformOrigin:'50% 100%',ease:'none',immediateRender:false},${R2(ti + .45)});tl.fromTo('#${id}qm',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},${R2(ti + .45)});`;
+            code += `tl.fromTo('#${id}t${i}',{opacity:0,y:12},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(ti)});`;
+            const nx = S2[i + 1]; const off = nx ? Math.max(ti + .6, tAt(nx, ti + 1.8) - .05) : tr; if (off) code += `tl.to('#${id}t${i}',{opacity:0,duration:.2,immediateRender:false},${R2(off)});`;
+            sfx.push({ t: ti, k: 'swish' }, { t: ti + .5, k: 'buzz' }); });
+          if (tr) { const tt = Math.max(tr, pv); code += `tl.to('#${id}qm',{opacity:0,duration:.2,immediateRender:false},${R2(tt)});`;
+            for (let j = 0; j < n; j++) code += `tl.to('#${id}d${j}',{x:0,duration:.5,ease:'power2.inOut',immediateRender:false},${R2(tt)});tl.to('#${id}d${j}',{x:-60,duration:.45,ease:'power2.inOut',immediateRender:false},${R2(tt + .7)});tl.to('#${id}d${j}',{x:0,duration:.45,ease:'power2.inOut',immediateRender:false},${R2(tt + 1.3)});`;
+            code += `tl.to('#${id}me',{x:0,duration:.5,immediateRender:false},${R2(tt)});tl.to('#${id}me',{x:-60,duration:.45,immediateRender:false},${R2(tt + .7)});tl.to('#${id}me',{x:0,duration:.45,immediateRender:false},${R2(tt + 1.3)});`;
+            if (b.retryText) code += `tl.fromTo('#${id}s',{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.3,ease:'power3.in',immediateRender:false},${R2(tt + 1.9)});`;
+            sfx.push({ t: tt + .7, k: 'swish' }, { t: tt + 1.3, k: 'swish' }, { t: tt + 1.8, k: 'ding' }, ...(b.retryText ? [{ t: tt + 2.15, k: 'stamp' }] : [])); }
+          if (b.label) code += `tl.fromTo('#${id}l',{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},${R2(b.labelAt ? wordT(k, b.labelAt, where) : (tr ?? pv) + 2.4)});`;
           out(); break; }
         // pause: a conversation as a playing progress bar; at pauseAt ⏸ (dots breathe, "une seconde"), at playAt ▶ it goes on — taking a second before answering
         case 'pause': { const tpz = b.pauseAt ? +R2(wordT(k, b.pauseAt, where)) : t + 1.2, tpl = b.playAt ? +R2(wordT(k, b.playAt, where)) : null, W2 = b.width ?? 1000, fr = b.at ?? .42;
@@ -5010,6 +5336,8 @@ export function buildStories(list, ctx) {
     .st-h7fp strong{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);padding:10px 28px;border:6px solid #c8553d;border-radius:14px;background:#fff6e6;font:900 50px Nunito;color:#c8553d;white-space:nowrap}
     .st-h7fc{position:absolute;top:0;height:24px;border-radius:3px}
     .st-lkc{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .st-rvc{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .st-rvc h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
     .st-lkc h3{margin:0 0 4px;font:700 52px "Playfair Display";color:#3a2e28;white-space:nowrap}
     .st-lkic{display:flex;justify-content:center}
     /* comeback kit (ep51) */
