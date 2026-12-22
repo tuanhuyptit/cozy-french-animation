@@ -20,6 +20,9 @@
 // Motion here is CSS for the demo; class names (.rain, .needle, .flame…) are the hooks a future
 // HyperFrames build turns into seek-safe GSAP tweens.
 
+import { heartSVG } from './tools/heart.mjs';
+import { KICON } from './tools/explain.mjs';
+
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const mk = seed => { const r = mulberry32(seed); const R = (a, b) => a + r() * (b - a); return { r, R }; };
@@ -44,7 +47,9 @@ const STEAM = (x, y) => `<g class="steam2" stroke="#fffaf0" stroke-width="5" fil
 // Episode context passed to bg(c) / fg(c) / html(c) by the video build (the demo passes nothing → defaults below).
 //   parts   — names of the episode's parts (progress bars, dial, métro line); part = index of the current one
 //   edition — newspaper issue line (journal) · mot = { word, ipa, mean, head } (polaroid) · note = { head, word, sub } (carnet)
-//   letter  = { head, sign } (lettre) · board = { head, icons:[≤5 keys of CHALK] } (ardoise)
+//   letter  = { head, sign } (lettre) · board = { head, icons:[≤5 keys of CHALK] } (ardoise) · route = { head } (sommet) · fridge = { head } (cuisine)
+//   notes   = { items: [≤5 { from, to, t }] } (entree)
+//   ticket  = { head, total, totalT, items: [≤6 { ic (KICON key), t }], photoT, gratinT, potsT, painT } (ticket; t = seconds, left out in the demo)
 const DEF_PARTS = ['Le thème', 'Le mot du jour', 'Le courrier', 'La question'];
 const ctx = (c, part) => ({ parts: DEF_PARTS, part, edition: 'ÉDITION DU SOIR · N° 01',
   mot: { head: 'Le mot du jour', word: 'oser', ipa: '/o.ze/ · verbe · to dare' },
@@ -67,6 +72,7 @@ export const CHALK = {
   ampoule: ['M-8 16 C-8 6 -20 2 -20 -12 C-20 -38 20 -38 20 -12 C20 2 8 6 8 16Z', 'M-7 24 H7 M-4 31 H4'],
   plante: ['M-14 12 H14 L10 32 H-10Z', 'M0 12 V-22', 'M0 -4 C-8 -18 -24 -16 -26 -14 C-22 -2 -10 0 0 -4', 'M0 -12 C6 -28 22 -28 26 -26 C24 -12 10 -8 0 -12'],
 };
+const DEF_NOTES = [{ from: 'trop…', to: 'raconte !' }, { from: 'nul', to: 'je répare' }, { from: 'bête', to: 'une lettre' }, { from: 'mais quel…', to: 'une idée ?' }, { from: 'idiote', to: 'les voilà !' }];
 const DEF_BOARD = { head: "Il n'est jamais trop tard", icons: ['note', 'livre', 'oiseau', 'bouton', 'porte'] };
 
 export const SCENES = {
@@ -746,6 +752,328 @@ ardoise: {
  <g fill="#ffe9b0">${[[250, 700, 0], [330, 560, 2.4], [690, 640, 4.8], [620, 480, 6.5], [180, 520, 8]].map(([x, y, d]) => `<circle class="mote" cx="${x}" cy="${y}" r="5" style="animation-duration:10s;animation-delay:-${d}s"/>`).join('')}</g>`;
   },
 },
+/* ---------------- entree : a rainy evening at home (left): Léa at the hallway desk, drawer open, glasses, mic, key rack; the rain
+   stops, the moon and the stars come out through the episode, a spare key with a heart appears near the end.
+   Right: a pinboard with a garland of five small notes; each harsh word turns over and becomes a kind one.
+   ctx.notes = { items: [≤5 { from, to, t }] } — t = second of the segment when the note turns (default: spread out) ---------------- */
+entree: {
+  label: 'Le double des clés', kind: 'interlude', phones: false, outfit: 'torsade', brand: 'light', sub: 'kin', tag: 'Je suis de ton côté',
+  lea: { x: 150, y: 196, s: 1.6 },
+  card: { x: 100, y: 640 },          // vocab card: over the desk, under Léa's chin
+  kin: { x: 978, y: 246, w: 830, cls: 'map' },
+  ex: { x: 972, y: 550, w: 838 },   // explainer boards are pinned on the lower half
+  bg(c) {
+    const N = (c?.notes?.items || DEF_NOTES).slice(0, 5), g = mk(127);
+    const streaks = range(30, i => `<path class="rain" style="animation-duration:${g.R(.7, 1.15).toFixed(2)}s;animation-delay:-${g.R(0, 1).toFixed(2)}s" d="M${g.R(215, 760).toFixed(0)} ${g.R(150, 700).toFixed(0)} l-5 ${g.R(26, 46).toFixed(0)}" stroke="#cfe0f0" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>`);
+    const stars = range(26, () => `<circle cx="${g.R(215, 750).toFixed(0)}" cy="${g.R(150, 470).toFixed(0)}" r="${g.R(1.8, 4).toFixed(1)}" fill="#fff3cf"/>`);
+    const drops = range(14, () => `<path d="M${g.R(225, 745).toFixed(0)} ${g.R(170, 680).toFixed(0)} q-5 9 0 12 q5 -3 0 -12Z" fill="#dfeaf5" opacity=".7"/>`);
+    // garland: each note hangs from a peg and turns over around its own vertical axis (.noteA = harsh, .noteB = kind)
+    const cols = ['#f6e3c4', '#f2cfc4', '#dfe8ee', '#dcebd9', '#f3d98f'];
+    const note = (n, i) => { const x = 1048 + i * 172, y = 106 + [10, 20, 24, 20, 10][i], r = [-3, 2, -1.5, 2.5, -2][i], w = 156, h = 84;
+      const face = (cls, t, fill, ink) => `<g class="${cls}" data-n="${i}" data-c="${N.length}"${n.t !== undefined ? ` data-t="${n.t}"` : ''} style="transform-origin:${x}px ${y}px"><rect x="${x - w / 2}" y="${y}" width="${w}" height="${h}" rx="7" fill="${fill}" stroke="#3a2e28" stroke-width="3"/><text data-layout-allow-overlap x="${x}" y="${y + 55}" text-anchor="middle" font-family="Caveat" font-weight="600" font-size="${t.length > 12 ? 31 : 36}" fill="${ink}">${escT(t)}</text></g>`;
+      return `<g transform="rotate(${r} ${x} ${y})">${face('noteA', n.from, '#d8d4cf', '#6a5d55')}${face('noteB', n.to, cols[i], '#a8451f')}<rect x="${x - 6}" y="${y - 12}" width="12" height="28" rx="4" fill="#c99a6e" stroke="#3a2e28" stroke-width="2.5"/></g>`; };
+    return `<defs>
+  <linearGradient id="en-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f6a90"/><stop offset="1" stop-color="#8d7390"/></linearGradient>
+  <linearGradient id="en-rain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5878"/><stop offset="1" stop-color="#8593ab"/></linearGradient>
+  <linearGradient id="en-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27335f"/><stop offset=".7" stop-color="#5b6299"/><stop offset="1" stop-color="#c99aa0"/></linearGradient>
+  <radialGradient id="en-moon"><stop offset="0" stop-color="#fff3cf" stop-opacity=".75"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient>
+  <radialGradient id="en-lamp" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(92 640) scale(620 560)"><stop offset="0" stop-color="#ffd98a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+  <clipPath id="en-win"><rect x="210" y="146" width="550" height="560" rx="6"/></clipPath></defs>
+ <rect width="1920" height="1080" fill="url(#en-wall)"/>
+ ${range(24, i => `<path d="M${i * 82 + 20} 0 V880" stroke="#ffffff" stroke-width="16" opacity=".035"/>`)}
+ <g filter="url(#pencil)">
+  <g clip-path="url(#en-win)"><rect x="210" y="146" width="550" height="560" fill="url(#en-rain)"/>
+   <g class="dayFade"><rect x="210" y="146" width="550" height="560" fill="url(#en-night)"/>${stars}</g>
+   <g class="sunUp"><circle cx="676" cy="560" r="110" fill="url(#en-moon)"/><circle cx="676" cy="560" r="36" fill="#fff3cf"/><circle cx="664" cy="552" r="7" fill="#ead9a8"/><circle cx="686" cy="572" r="5" fill="#ead9a8"/></g>
+   <g class="starFade"><rect x="230" y="190" width="240" height="44" rx="22" fill="#6d7a96" opacity=".8"/><rect x="430" y="240" width="300" height="50" rx="25" fill="#65728f" opacity=".8"/></g>
+   ${roofs(g, 716, 200, 780, '#3c4468', true)}
+   <g class="starFade">${streaks}${drops}</g></g>
+  <!-- window frame + curtains + sill -->
+  <path d="M485 146 V706 M210 420 H760" stroke="#f3e6d2" stroke-width="16"/><rect x="202" y="138" width="566" height="576" rx="10" fill="none" stroke="#f3e6d2" stroke-width="26"/><rect x="176" y="708" width="618" height="26" rx="8" fill="#e3d0b6"/>
+  <path d="M168 116 H808" stroke="#a8744f" stroke-width="12" stroke-linecap="round"/>
+  <path d="M184 118 H268 C262 300 250 470 196 700 H172Z" fill="#c9765a"/><path d="M212 122 C212 330 204 520 182 690 M244 122 C240 300 226 460 204 610" stroke="#a85c43" stroke-width="5" fill="none" opacity=".6"/>
+  <path d="M790 118 H706 C712 300 724 470 778 700 H802Z" fill="#c9765a"/><path d="M762 122 C762 330 770 520 792 690 M730 122 C734 300 748 460 770 610" stroke="#a85c43" stroke-width="5" fill="none" opacity=".6"/>
+  <!-- key rack -->
+  <rect x="26" y="226" width="134" height="40" rx="10" fill="#c99a6e" stroke="#80553a" stroke-width="4"/>${[56, 126].map(x => `<path d="M${x} 252 V276 q0 12 11 8" stroke="#f3c96b" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}
+  <g class="sway3" style="transform-origin:58px 282px"><circle cx="58" cy="304" r="20" fill="none" stroke="#e2a53f" stroke-width="6"/><path d="M52 324 L42 384 M42 366 l-12 -3 M43 380 l-12 -3" stroke="#e2a53f" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M66 324 L78 392 M76 374 l12 -3 M78 388 l12 -3" stroke="#c9c9cf" stroke-width="9" stroke-linecap="round" fill="none"/></g>
+  <g class="bloom" style="transform-origin:128px 284px"><circle cx="128" cy="302" r="15" fill="none" stroke="#f3c96b" stroke-width="7"/><path d="M128 318 V376 M128 360 h13 M128 374 h13" stroke="#f3c96b" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M112 352 C88 336 92 314 104 316 C110 317 112 322 112 326 C112 322 116 317 122 318 C132 320 132 338 112 352Z" fill="#d9574b" stroke="#3a2e28" stroke-width="2.5"/></g>
+  <!-- the spare umbrella -->
+  <path d="M822 470 q0 -26 20 -24 q18 2 16 20" stroke="#8a5e42" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M822 470 V872" stroke="#8a5e42" stroke-width="8"/><path d="M804 540 L822 506 L840 540 L832 850 L822 868 L812 850Z" fill="#d9a24b" stroke="#3a2e28" stroke-width="3"/><path d="M822 512 V860" stroke="#b9822f" stroke-width="4"/>
+  <!-- pinboard -->
+  <rect x="890" y="44" width="988" height="996" rx="20" fill="#d9b48a"/><rect x="890" y="44" width="988" height="996" rx="20" fill="none" stroke="#a87c54" stroke-width="6"/>
+  <rect x="922" y="76" width="924" height="932" rx="8" fill="#fbf3e0"/>
+  ${[[944, 986], [1824, 986]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#d9774b" stroke="#3a2e28" stroke-width="2.5"/>`).join('')}
+  <path d="M922 96 Q1384 156 1846 96" stroke="#8a5e42" stroke-width="5" fill="none"/>
+ </g>
+ ${N.map(note).join('')}
+ <rect class="lampLight" x="0" y="0" width="884" height="1080" fill="url(#en-lamp)"/>`;
+  },
+  fg() {
+    return `<g filter="url(#pencil)">
+  <!-- hallway desk with an open drawer -->
+  <path d="M0 872 H880 V918 H0Z" fill="#c48f63"/><path d="M0 872 H880" stroke="#8a5e42" stroke-width="10" stroke-linecap="round"/><path d="M0 918 H862 V1080 H0Z" fill="#a8744f"/><path d="M0 918 H862" stroke="#80553a" stroke-width="7"/>
+  <path d="M286 944 H662 V1080 H286Z" fill="#5f3f2b"/><path d="M330 1012 L352 940 L470 952 L462 1012Z" fill="#fffaf0"/><path d="M430 1012 L452 930 L590 950 L574 1012Z" fill="#dfe8ee"/><path d="M468 954 L566 968 M464 974 L558 988 M358 962 L452 971 M354 982 L448 990" stroke="#8fb3c9" stroke-width="4"/><path d="M590 1012 L604 950 L628 956 L616 1012Z" fill="#f3c96b"/>
+  <path d="M262 1004 H686 L700 1080 H248Z" fill="#c48f63" stroke="#80553a" stroke-width="6"/><circle cx="474" cy="1046" r="14" fill="#f3c96b" stroke="#80553a" stroke-width="4"/>
+  <path d="M30 954 H214 V1060 H30Z M734 954 H838 V1060 H734Z" fill="none" stroke="#80553a" stroke-width="5" opacity=".7"/>
+  <!-- lamp -->
+  <path d="M92 872 V742" stroke="#3a2e28" stroke-width="9"/><rect x="54" y="858" width="76" height="16" rx="7" fill="#3a2e28"/><path d="M50 636 H134 L160 746 H24Z" fill="#ffe2a0" stroke="#d9a24b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- the goat -->
+  <g stroke="#3a2e28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M160 872 V846 M172 872 V848 M206 872 V848 M218 872 V846" stroke-width="7"/><path d="M152 834 C152 814 214 816 224 826 L232 802 L250 806 L262 820 L250 830 L240 830 C236 850 224 854 204 852 H168 C156 852 152 846 152 834Z" fill="#fffaf0"/><path d="M234 802 C230 788 218 784 212 788 M242 803 C242 788 232 780 226 780" fill="none" stroke-width="5"/><path d="M252 830 l-2 13 l-6 -12" fill="#e3d0b6"/><path d="M152 828 l-10 -9" stroke-width="6"/><circle cx="246" cy="813" r="1.6" fill="#3a2e28"/></g>
+  <!-- the glasses -->
+  <g fill="#cfe2ea" fill-opacity=".8" stroke="#3a2e28" stroke-width="5"><ellipse cx="602" cy="894" rx="25" ry="15"/><ellipse cx="664" cy="894" rx="25" ry="15"/><path d="M627 891 q6 -6 12 0 M577 890 L560 878 M689 890 L706 878" fill="none" stroke-linecap="round"/></g>
+ </g>
+ ${MIC_DESK(766, 888)}<circle class="onlamp" cx="766" cy="860" r="6" fill="#e8553f"/>`;
+  },
+},
+/* ---------------- sommet : Léa on the terrace of a mountain hut (left), a trail-information board with a hiking map (right);
+   a small hiker climbs the winding trail through the whole episode, a flag pops up at every bend, the big one waves at the top.
+   ctx.route = { head } — handwritten title of the map ---------------- */
+sommet: {
+  label: 'Le sentier du sommet', kind: 'interlude', phones: false, outfit: 'tartan', brand: 'light', sub: 'kin', tag: 'Je vais y arriver',
+  lea: { x: 34, y: 200, s: 1.6 },
+  card: { x: 44, y: 624 },          // vocab card: over the table, under Léa's chin
+  kin: { x: 978, y: 232, w: 830, cls: 'map' },   // 'map' = darker unread words (the paper is darker under the grain)
+  ex: { x: 972, y: 560, w: 838 },   // explainer boards are pinned on the lower half of the map
+  bg(c) {
+    const head = c?.route?.head || 'Je vais y arriver…', g = mk(111);
+    const TRAIL = 'M868 850 C800 822 612 806 604 752 C598 700 838 702 830 640 C822 590 640 600 642 545 C644 496 796 500 788 450 C780 410 684 410 686 365 C688 326 744 322 741 286 C739 256 718 246 716 226';
+    const fir = (x, y, h, col) => `<path d="M${x} ${y - h} l${h * .2} ${h * .36} h-${h * .08} l${h * .16} ${h * .3} h-${h * .1} l${h * .16} ${h * .3} H${x - h * .34} l${h * .16} -${h * .3} h-${h * .1} l${h * .16} -${h * .3} h-${h * .08}Z" fill="${col}"/>`;
+    const firs = [[470, 790, 120], [520, 812, 150], [575, 838, 120], [700, 846, 84], [748, 852, 110], [905, 812, 130], [30, 780, 150], [84, 800, 120], [560, 716, 70], [868, 730, 76], [890, 742, 60]].map(([x, y, h], i) => fir(x, y, h, ['#4f7a5c', '#5f8a68', '#456c52'][i % 3])).join('');
+    // contour lines of the hiking map
+    const contour = (cx, cy, n) => range(n, i => { const rx = 46 + i * 44, ry = 30 + i * 32, k = g.R(-10, 10); return `<path d="M${cx - rx} ${cy} C${cx - rx} ${cy - ry * 1.2 + k} ${cx + rx * .8} ${cy - ry * 1.3} ${cx + rx} ${cy + k} C${cx + rx * 1.1} ${cy + ry * 1.2} ${cx - rx * .7} ${cy + ry * 1.3 - k} ${cx - rx} ${cy}Z"/>`; });
+    const flag = (x, y, big) => `<g class="flagPop" data-x="${x}" data-y="${y}" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y} V${y - (big ? 84 : 44)}" stroke="#3a2e28" stroke-width="${big ? 6 : 4.5}" stroke-linecap="round"/>${big
+      ? `<path class="flagWave" style="transform-origin:${x}px ${y - 62}px" d="M${x + 2} ${y - 84} C${x + 24} ${y - 96} ${x + 44} ${y - 70} ${x + 70} ${y - 80} L${x + 66} ${y - 42} C${x + 42} ${y - 34} ${x + 24} ${y - 56} ${x + 2} ${y - 44}Z" fill="#d9774b" stroke="#3a2e28" stroke-width="3"/>`
+      : `<path d="M${x + 1} ${y - 44} l26 9 l-26 10Z" fill="#f3c96b" stroke="#3a2e28" stroke-width="2.5" stroke-linejoin="round"/>`}</g>`;
+    return `<defs>
+  <linearGradient id="sm-dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f9cc4"/><stop offset=".5" stop-color="#efb9a0"/><stop offset="1" stop-color="#fbdcae"/></linearGradient>
+  <linearGradient id="sm-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fcbe0"/><stop offset=".7" stop-color="#e3eee2"/><stop offset="1" stop-color="#fbeccb"/></linearGradient>
+  <linearGradient id="sm-rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9b4b8"/><stop offset=".45" stop-color="#8b9d98"/><stop offset="1" stop-color="#6d8a78"/></linearGradient>
+  <radialGradient id="sm-sun"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+  <clipPath id="sm-map"><rect x="936" y="96" width="916" height="908" rx="6"/></clipPath></defs>
+ <rect width="1920" height="1080" fill="url(#sm-dawn)"/><rect class="dayFade" width="1920" height="1080" fill="url(#sm-day)"/>
+ <g class="sunUp"><circle cx="548" cy="560" r="150" fill="url(#sm-sun)"/><circle cx="548" cy="560" r="44" fill="#ffd978"/></g>
+ <rect class="cloud2" style="animation-duration:150s;animation-delay:-70s" x="80" y="196" width="190" height="34" rx="17" fill="#ffffff" opacity=".75"/>
+ <rect class="cloud2" style="animation-duration:190s;animation-delay:-120s" x="330" y="330" width="150" height="28" rx="14" fill="#ffffff" opacity=".6"/>
+ <g class="bird" style="animation-duration:46s;animation-delay:-8s"><path d="M0 250 q14 -16 26 0 q12 -16 26 0" stroke="#5a5a68" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M64 276 q10 -12 19 0 q9 -12 19 0" stroke="#5a5a68" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+ <g filter="url(#pencil)">
+  <path d="M0 640 L120 470 L210 560 L330 400 L470 590 L560 520 L760 760 H0Z" fill="#b9c3d6" opacity=".9"/><path d="M330 400 L292 452 L322 446 L344 466 L368 452Z M120 470 L96 504 L122 498 L146 506Z" fill="#fffaf0" opacity=".85"/>
+  <!-- the mountain -->
+  <path d="M716 214 L664 306 L640 330 L560 508 L526 548 L380 860 H1080 L936 590 L900 548 L806 366 L778 330Z" fill="url(#sm-rock)"/>
+  <path d="M716 214 L664 306 L650 322 L684 334 L702 312 L722 344 L744 318 L772 330 L778 330Z" fill="#fffaf0"/>
+  <path d="M806 366 L770 440 L818 520 L790 600 M640 330 L624 420 L650 470 M560 508 L584 600 L552 680" stroke="#64786f" stroke-width="5" fill="none" opacity=".45" stroke-linecap="round"/>
+  <path d="M0 790 C180 720 360 760 520 790 C680 820 820 800 960 790 C1300 760 1600 800 1920 780 V1080 H0Z" fill="#8fb585"/><path d="M0 850 C220 800 460 850 700 846 C800 846 880 846 960 846 C1300 850 1600 830 1920 850 V1080 H0Z" fill="#7fa874"/>
+ </g>
+ <path d="${TRAIL}" stroke="#f3e0b8" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path class="trailDone" pathLength="100" d="${TRAIL}" stroke="#d9774b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <g filter="url(#pencil)">${firs}</g>
+ ${[[604, 752], [830, 640], [642, 545], [788, 450]].map(([x, y]) => flag(x, y)).join('')}${flag(716, 222, true)}
+ <g class="hiker"><g class="hikerIn" stroke="#3a2e28" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+  <path class="legA" style="transform-origin:0px -20px" d="M0 -20 L-6 0" stroke="#3f557a" stroke-width="7"/><path class="legB" style="transform-origin:0px -20px" d="M0 -20 L6 0" stroke="#3f557a" stroke-width="7"/>
+  <rect x="-17" y="-45" width="12" height="24" rx="5" fill="#f3c96b"/><rect x="-8" y="-46" width="16" height="28" rx="7" fill="#c8553d"/><path d="M4 -38 L17 -28 M17 -36 L20 0" fill="none" stroke-width="3.5"/>
+  <circle cx="1" cy="-55" r="9" fill="#f2d3b8"/><path d="M-9 -57 C-8 -70 10 -70 11 -57Z" fill="#4f7f86"/></g></g>
+ <!-- information board -->
+ <g filter="url(#pencil)">
+  <rect x="960" y="1000" width="40" height="80" fill="#80553a"/><rect x="1788" y="1000" width="40" height="80" fill="#80553a"/>
+  <rect x="906" y="66" width="976" height="968" rx="14" fill="#a8744f"/><rect x="906" y="66" width="976" height="968" rx="14" fill="none" stroke="#80553a" stroke-width="6"/>
+  <path d="M880 74 L900 22 H1888 L1908 74Z" fill="#8a5e42" stroke="#6b4a36" stroke-width="5" stroke-linejoin="round"/><path d="M1090 24 L1080 72 M1300 24 L1296 72 M1510 24 L1512 72 M1710 24 L1718 72" stroke="#6b4a36" stroke-width="4" opacity=".6"/>
+  <rect x="936" y="96" width="916" height="908" rx="6" fill="#fbf3e0"/>
+  <g clip-path="url(#sm-map)"><g fill="none" stroke="#c9b48a" stroke-width="3" opacity=".3">${contour(1700, 830, 9)}${contour(1010, 420, 6)}</g>
+   <path d="M930 900 C1080 860 1120 960 1280 930 C1460 896 1500 1000 1660 1010" stroke="#a9cbd8" stroke-width="14" fill="none" opacity=".45" stroke-linecap="round"/>
+   <path d="M1250 96 V1004 M1552 96 V1004" stroke="#e3d4b4" stroke-width="3" opacity=".6"/></g>
+  ${[[956, 116], [1832, 116], [956, 984], [1832, 984]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#8a8f96"/>`).join('')}
+ </g>
+ <text data-layout-allow-overlap x="984" y="164" font-family="Caveat" font-weight="600" font-size="50" fill="#b8552a">${escT(head)}</text>
+ <path d="M984 186 C1090 178 1240 194 1400 183" stroke="#d9774b" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="4 14"/>
+ <!-- compass -->
+ <circle cx="1762" cy="168" r="50" fill="#fffaf0" stroke="#3a2e28" stroke-width="4"/>${range(8, i => `<path d="M1762 126 V${i % 2 ? 132 : 138}" stroke="#8a7a6c" stroke-width="4" transform="rotate(${i * 45} 1762 168)"/>`)}
+ <g class="compass" style="transform-origin:1762px 168px"><path d="M1762 132 L1773 168 H1751Z" fill="#c8553d"/><path d="M1762 204 L1773 168 H1751Z" fill="#8fb3c9"/></g><circle cx="1762" cy="168" r="5" fill="#3a2e28"/>`;
+  },
+  fg() {
+    return `<g filter="url(#pencil)">
+  <!-- terrace: rail behind the table edge, table -->
+  <path d="M0 884 H862 L888 1080 H0Z" fill="#c48f63"/><path d="M0 884 H862" stroke="#8a5e42" stroke-width="10" stroke-linecap="round"/><path d="M40 940 H300 M190 1052 H820 M560 930 H850" stroke="#a8744f" stroke-width="4" opacity=".7"/>
+  <!-- folded map, thermos, water bottle cap, notebook -->
+  <path d="M300 976 L400 958 L500 976 L600 958 L622 1040 L518 1058 L412 1040 L306 1058Z" fill="#fbf3e0" stroke="#d8c8b0" stroke-width="4" stroke-linejoin="round"/><path d="M400 958 L412 1040 M500 976 L518 1058" stroke="#d8c8b0" stroke-width="4"/><path d="M324 1034 C370 990 440 1034 470 1000 C500 980 540 1020 586 982" stroke="#d9774b" stroke-width="5" fill="none" stroke-dasharray="10 9" stroke-linecap="round"/>
+  <rect x="716" y="800" width="64" height="124" rx="14" fill="#4f7f86"/><rect x="722" y="776" width="52" height="34" rx="8" fill="#d9774b"/><path d="M716 850 H780" stroke="#fffaf0" stroke-width="7"/>
+ </g>
+ ${STEAM(650, 846)}<g filter="url(#pencil)">${TEA(622, 862, '#e7b9a2')}</g>`;
+  },
+},
+/* ---------------- cuisine : an evening kitchen — Léa at the big wooden table (left), big text on the door of a retro fridge (right);
+   the clock runs from 18:20 to 20:30, the rain stops, the moon rises, the neighbours' windows light up one by one, and the torn paper
+   heart held on the fridge is put back together with golden seams through the episode. ctx.fridge = { head } — handwritten title ---------------- */
+cuisine: {
+  label: 'La cuisine du soir', kind: 'interlude', phones: false, outfit: 'torsade', brand: 'light', sub: 'kin', tag: 'Dix-huit heures vingt',
+  lea: { x: 34, y: 200, s: 1.6 },
+  card: { x: 44, y: 624 },          // vocab card: over the table, under Léa's chin
+  kin: { x: 990, y: 236, w: 830, cls: 'map' },
+  ex: { x: 984, y: 560, w: 838 },   // explainer boards are held on the lower half of the fridge door
+  bg(c) {
+    const head = c?.fridge?.head || 'Dix-huit heures vingt…', g = mk(613);
+    const WX = 530, WY = 236, WW = 336, WH = 350;
+    // buildings across the street; .winLit windows light up one after the other
+    const blocks = [[530, 420, 92, '#3b4468'], [614, 372, 104, '#323a5c'], [712, 440, 74, '#3f4a70'], [780, 392, 96, '#343d60']];
+    const wins = blocks.flatMap(([x, y, w]) => { const out = []; for (let yy = y + 22; yy < 560; yy += 38) for (let xx = x + 14; xx < x + w - 18; xx += 27) out.push([xx, yy]); return out; });
+    const lit = wins.map(p => [g.r(), p]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    const drops = range(26, () => `<path class="rain" style="animation-duration:${g.R(.6, 1).toFixed(2)}s;animation-delay:-${g.R(0, 1).toFixed(2)}s" d="M${g.R(WX, WX + WW).toFixed(0)} ${g.R(WY - 10, WY + WH - 40).toFixed(0)} l-4 24" stroke="#cfdcf0" stroke-width="3" stroke-linecap="round" opacity=".7"/>`);
+    const pan = (x, len, r, d, col) => `<g class="sway3" style="transform-origin:${x}px 214px;animation-delay:-${d}s"><path d="M${x} 214 V${214 + len}" stroke="#3a2e28" stroke-width="7" stroke-linecap="round"/><circle cx="${x}" cy="${214 + len + r - 4}" r="${r}" fill="${col}" stroke="#3a2e28" stroke-width="4"/><circle cx="${x}" cy="${214 + len + r - 4}" r="${r - 10}" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".35"/></g>`;
+    return `<defs>
+  <linearGradient id="cu-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d78a8"/><stop offset=".6" stop-color="#d79a94"/><stop offset="1" stop-color="#f3bf8c"/></linearGradient>
+  <linearGradient id="cu-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a4d"/><stop offset="1" stop-color="#4c5684"/></linearGradient>
+  <radialGradient id="cu-lamp" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470 250) scale(820 760)"><stop offset="0" stop-color="#ffd99a" stop-opacity=".62"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cu-moon"><stop offset="0" stop-color="#fff3cf" stop-opacity=".7"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient>
+  <linearGradient id="cu-door" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efe2c8"/><stop offset=".06" stop-color="#fbf3e2"/><stop offset=".94" stop-color="#f8eeda"/><stop offset="1" stop-color="#e6d6b8"/></linearGradient>
+  <clipPath id="cu-win"><rect x="${WX}" y="${WY}" width="${WW}" height="${WH}"/></clipPath></defs>
+ <rect width="1920" height="1080" fill="#476a6d"/>
+ <!-- tiles -->
+ <rect y="600" width="1920" height="300" fill="#dfe3d2"/>${range(7, r => range(17, k => `<rect x="${k * 60 - (r % 2) * 30 + 3}" y="${603 + r * 40}" width="54" height="34" rx="4" fill="${g.r() > .86 ? '#c9d6c4' : '#eceedd'}"/>`))}
+ <rect y="592" width="1920" height="12" fill="#385659"/>
+ <rect class="lampLight" width="1920" height="1080" fill="url(#cu-lamp)"/>
+ <g filter="url(#pencil)">
+  <!-- window on the street -->
+  <rect x="${WX - 22}" y="${WY - 22}" width="${WW + 44}" height="${WH + 44}" rx="6" fill="#f3e8d3" stroke="#3a2e28" stroke-width="4"/>
+  <g clip-path="url(#cu-win)"><rect x="${WX}" y="${WY}" width="${WW}" height="${WH}" fill="url(#cu-dusk)"/><rect class="nightFade" x="${WX}" y="${WY}" width="${WW}" height="${WH}" fill="url(#cu-night)" opacity=".6"/>
+   <g class="sunUp"><circle cx="790" cy="636" r="96" fill="url(#cu-moon)"/><circle cx="790" cy="636" r="27" fill="#fff3cf"/><circle cx="782" cy="630" r="5" fill="#ead9a8"/><circle cx="798" cy="642" r="4" fill="#ead9a8"/></g>
+   ${blocks.map(([x, y, w, col]) => `<path d="M${x} 600 V${y} l${w / 2} -26 l${w / 2} 26 V600Z" fill="${col}"/>`).join('')}
+   ${wins.map(([x, y]) => `<rect x="${x}" y="${y}" width="15" height="20" rx="2" fill="#232c4c"/>`).join('')}
+   ${lit.slice(0, 24).map(([x, y], i) => `<rect class="winLit" x="${x}" y="${y}" width="15" height="20" rx="2" fill="#ffd27a" style="animation-delay:${(i * 1.1).toFixed(1)}s"/>`).join('')}
+   <g class="starFade">${drops}</g></g>
+  <path d="M${WX + WW / 2} ${WY} V${WY + WH} M${WX} ${WY + 150} H${WX + WW}" stroke="#f3e8d3" stroke-width="13"/>
+  <rect x="${WX - 40}" y="${WY + WH + 14}" width="${WW + 80}" height="22" rx="6" fill="#c9966a" stroke="#3a2e28" stroke-width="4"/>
+  <!-- counter, tap, basil, kettle -->
+  <rect x="440" y="742" width="470" height="24" rx="6" fill="#c9966a" stroke="#3a2e28" stroke-width="4"/><rect x="452" y="766" width="450" height="140" fill="#5f8a82"/><path d="M600 770 V900 M752 770 V900" stroke="#3f625c" stroke-width="5"/><circle cx="582" cy="800" r="7" fill="#f3c96b"/><circle cx="734" cy="800" r="7" fill="#f3c96b"/>
+  <path d="M690 742 V690 C690 660 734 660 734 690 V700" stroke="#8d989c" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M676 738 h28" stroke="#8d989c" stroke-width="12" stroke-linecap="round"/>
+  <path d="M806 742 l-7 -46 h62 l-7 46z" fill="#c9765a" stroke="#3a2e28" stroke-width="3"/>${[[814, 684], [832, 668], [850, 684], [822, 654], [844, 656]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="14" ry="11" fill="#6f9a6a" stroke="#47704a" stroke-width="2.5"/>`).join('')}
+  <!-- copper pans on their rail, shelf with the radio -->
+  <path d="M0 214 H196" stroke="#3a2e28" stroke-width="7" stroke-linecap="round"/>${pan(48, 46, 36, 0, '#c9825c')}${pan(142, 34, 28, 1.6, '#d9a06a')}
+  <rect x="-10" y="540" width="214" height="18" rx="4" fill="#c9966a" stroke="#3a2e28" stroke-width="4"/>
+  <rect x="26" y="438" width="152" height="100" rx="18" fill="#b8552a" stroke="#3a2e28" stroke-width="4"/><path d="M60 438 C62 410 142 410 144 438" stroke="#3a2e28" stroke-width="6" fill="none"/><circle cx="68" cy="490" r="28" fill="#f3e0b8" stroke="#3a2e28" stroke-width="3"/>${range(4, i => `<path d="M${50 + i * 12} 474 V506" stroke="#8a5e42" stroke-width="3"/>`)}
+  <rect x="106" y="458" width="58" height="24" rx="5" fill="#ffe9b0" stroke="#3a2e28" stroke-width="3"/><path class="tune" d="M135 460 V480" stroke="#c8553d" stroke-width="4"/><g class="knob" style="transform-origin:122px 508px"><circle cx="122" cy="508" r="11" fill="#f3c96b" stroke="#3a2e28" stroke-width="3"/><path d="M122 508 V499" stroke="#3a2e28" stroke-width="3"/></g><circle cx="152" cy="508" r="8" fill="#f3c96b" stroke="#3a2e28" stroke-width="3"/>
+ </g>
+ <g fill="#ffe3a6" font-family="Nunito" font-weight="800">${[[176, 440, 40, 0], [150, 420, 30, 3.4], [188, 410, 34, 6.8]].map(([x, y, s, d]) => `<text data-layout-allow-overlap class="thought" x="${x}" y="${y}" font-size="${s}" style="animation-delay:-${d}s">♪</text>`).join('')}</g>
+ <!-- the cat, on the window sill -->
+ <g transform="translate(-352 -65) scale(.7)"><g class="breathe" style="transform-origin:1500px 950px" filter="url(#pencil)">
+  <path d="M1400 950 C1400 880 1460 860 1510 866 C1570 872 1600 910 1596 950Z" fill="#e9a35a"/><path d="M1400 950 C1390 930 1396 900 1420 890 L1416 860 L1440 882 L1462 864 L1462 892 C1476 912 1470 940 1450 950Z" fill="#e9a35a"/>
+  <path d="M1420 920 q8 5 16 0 M1444 920 q6 4 12 0" stroke="#3a2e28" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M1500 880 q20 30 0 60 M1540 878 q18 30 2 62" stroke="#c97f3a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M1596 950 C1640 948 1650 920 1630 904" stroke="#e9a35a" stroke-width="16" fill="none" stroke-linecap="round"/></g></g>
+ <!-- wall clock: 18:20 → 20:30 over the episode -->
+ <g filter="url(#pencil)"><circle cx="792" cy="118" r="78" fill="#d9774b" stroke="#3a2e28" stroke-width="4"/><circle cx="792" cy="118" r="64" fill="#fffaf0"/>${range(12, i => `<path d="M792 ${118 - 56} v${i % 3 ? 7 : 13}" stroke="#3a2e28" stroke-width="${i % 3 ? 3 : 5}" stroke-linecap="round" transform="rotate(${i * 30} 792 118)"/>`)}</g>
+ <path class="soirH" d="M792 118 V84" stroke="#3a2e28" stroke-width="8" stroke-linecap="round" style="transform-origin:792px 118px"/><path class="soirM" d="M792 118 V68" stroke="#3a2e28" stroke-width="5" stroke-linecap="round" style="transform-origin:792px 118px"/><circle cx="792" cy="118" r="7" fill="#c8553d"/>
+ <!-- the fridge -->
+ <g filter="url(#pencil)">
+  <rect x="924" y="1030" width="60" height="50" fill="#3a2e28"/><rect x="1812" y="1030" width="60" height="50" fill="#3a2e28"/>
+  <rect x="906" y="30" width="984" height="1020" rx="64" fill="url(#cu-door)" stroke="#3a2e28" stroke-width="6"/>
+  <path d="M910 214 H1886" stroke="#3a2e28" stroke-width="5"/><path d="M912 222 H1884" stroke="#d8c6a4" stroke-width="6"/>
+  <rect x="930" y="112" width="22" height="82" rx="11" fill="#b9c2c4" stroke="#3a2e28" stroke-width="4"/><rect x="930" y="250" width="22" height="210" rx="11" fill="#b9c2c4" stroke="#3a2e28" stroke-width="4"/><path d="M937 262 V446 M937 122 V184" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <text data-layout-allow-overlap x="990" y="140" font-family="Caveat" font-weight="600" font-size="54" fill="#b8552a">${escT(head)}</text>
+ <path d="M990 166 C1090 158 1240 174 1390 163" stroke="#d9774b" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="4 14"/>
+ <!-- the torn paper heart -->
+ <g transform="translate(1545 126) scale(.92)">${heartSVG('cu-h')}</g>
+ <!-- the magazine kitchen, held by the magnet from Naples -->
+ <g class="floaty" style="transform-origin:1730px 60px"><g transform="rotate(4 1730 126)" stroke="#3a2e28" stroke-width="3" stroke-linejoin="round"><rect x="1636" y="58" width="188" height="140" fill="#fffaf0"/><rect x="1646" y="68" width="168" height="120" fill="#cfe0d6"/>
+  <rect x="1692" y="76" width="74" height="44" fill="#a9d3e6"/><path d="M1729 76 V120 M1692 98 H1766" stroke="#fffaf0" stroke-width="4"/><path d="M1646 126 H1814" stroke="#8aa79a"/><path d="M1656 142 H1804 L1810 154 H1650Z" fill="#c9966a"/><path d="M1664 154 V186 M1796 154 V186" stroke-width="6"/><path d="M1682 142 a9 9 0 0 1 18 0Z M1756 142 a9 9 0 0 1 18 0Z" fill="#f3c96b"/><path d="M1690 188 v-20 h20 v20 M1744 188 v-20 h20 v20" fill="none" stroke-width="4"/></g>
+  <g transform="translate(1728 56)" stroke="#3a2e28" stroke-width="3" stroke-linejoin="round"><circle r="21" fill="#8fc0dc"/><path d="M-17 11 L-4 -9 L1 -4 L6 -9 L17 11Z" fill="#6d8a78"/><path d="M-2 -10 q-5 -6 1 -9" fill="none" stroke="#fffaf0"/></g></g>`;
+  },
+  fg() {
+    return `<g filter="url(#pencil)">
+  <!-- the big wooden table -->
+  <path d="M0 884 H866 L896 1080 H0Z" fill="#c9966a"/><path d="M0 884 H866" stroke="#8a5e42" stroke-width="10" stroke-linecap="round"/><path d="M40 944 H280 M150 1054 H560 M640 1040 H850" stroke="#a8744f" stroke-width="4" opacity=".7"/>
+  <!-- omelette, half an onion, the little paper bag -->
+  <ellipse cx="410" cy="1000" rx="138" ry="40" fill="#fffaf0" stroke="#3a2e28" stroke-width="4"/><ellipse cx="410" cy="996" rx="104" ry="26" fill="none" stroke="#d8c8b0" stroke-width="3"/>
+  <path d="M326 994 C340 950 470 948 496 990 C470 1014 356 1016 326 994Z" fill="#f3c45c" stroke="#3a2e28" stroke-width="3.5"/><path d="M362 976 q14 -9 28 0 M410 968 q14 -8 26 2 M390 994 q16 -9 32 0 M446 988 q10 -7 20 0" stroke="#b8763a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M584 1030 C576 992 648 992 640 1030 C632 1050 592 1050 584 1030Z" fill="#f6eef0" stroke="#3a2e28" stroke-width="3.5"/><path d="M596 1030 C594 1008 630 1008 628 1030 M605 1031 C605 1018 619 1018 619 1031" stroke="#b98aa6" stroke-width="4" fill="none"/>
+  <path d="M752 1006 L760 896 l14 9 l14 -9 l14 9 l14 -9 l14 9 l14 -9 L852 1006Z" fill="#d9b48a" stroke="#3a2e28" stroke-width="4" stroke-linejoin="round"/><path d="M778 896 C780 866 834 866 836 896Z" fill="#c9823f" stroke="#3a2e28" stroke-width="3.5"/><path d="M792 878 v14 M808 874 v18 M822 878 v14" stroke="#8a5228" stroke-width="4"/><path d="M786 950 q16 -14 32 0" stroke="#b8552a" stroke-width="4" fill="none"/>
+ </g>
+ ${STEAM(392, 958)}${STEAM(690, 852)}<g filter="url(#pencil)">${TEA(662, 868, '#8fb3b0')}</g>`;
+  },
+},
+/* ---------------- ticket : a sunny table in Lisbon — Léa at the table (left), a tall window where a little bit of river shines between two
+   houses; the right side is one long till receipt. Each small pleasure of the episode is stamped « 0 € » in the header when Léa tells it,
+   and what she talks about lands on the table (photo of Gérard the dog, gratin, four jars of gherkins, the baguette). The day goes by from
+   morning to evening. ctx.ticket = { head, total, totalT, items, photoT, gratinT, potsT, painT } ---------------- */
+ticket: {
+  label: 'Le ticket des petits plaisirs', kind: 'interlude', phones: false, outfit: 'chemise', brand: 'light', sub: 'kin', tag: 'Total : 0 €',
+  lea: { x: 24, y: 200, s: 1.6 },
+  card: { x: 44, y: 624 },          // vocab card: over the table, under Léa's chin
+  kin: { x: 990, y: 250, w: 830, cls: 'map' },
+  ex: { x: 984, y: 566, w: 838 },   // explainer boards are clipped on the lower half of the receipt
+  bg(c) {
+    const T = c?.ticket || {}, g = mk(140), head = T.head || 'Le ticket de ma journée', total = T.total || 'une vie riche ♡';
+    const IT = (T.items || ['clementine', 'chien', 'manteau', 'notes', 'fleuve', 'baguette'].map(ic => ({ ic }))).slice(0, 6), N = IT.length + 1;
+    const at = (t, i) => `data-n="${i}" data-c="${N}"${t !== undefined ? ` data-t="${t}"` : ''}`;
+    const WX = 470, WY = 196, WW = 390, WH = 452;
+    const win = (x, y, w, h, col = '#5b7398') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${col}" stroke="#3a2e28" stroke-width="2.5"/><path d="M${x + w / 2} ${y} v${h}" stroke="#fffaf0" stroke-width="2.5"/>`;
+    const balc = (x, y, w) => `<path d="M${x} ${y} h${w} M${x} ${y + 18} h${w} ${range(Math.floor(w / 8) + 1, i => `M${x + i * 8} ${y} v18 `)}" stroke="#3a2e28" stroke-width="2.5" fill="none"/>`;
+    const eve = [[486, 330], [532, 330], [486, 430], [532, 430], [740, 300], [796, 300], [740, 398], [796, 398], [740, 494]];
+    // azulejos: one tile, repeated
+    const tile = (x, y, k) => `<g transform="translate(${x} ${y})"><rect width="62" height="62" fill="#f4f1e6"/>${k ? '<path d="M31 6 C42 18 42 20 56 31 C42 42 42 44 31 56 C20 44 20 42 6 31 C20 20 20 18 31 6Z" fill="#4c7fb0"/><circle cx="31" cy="31" r="9" fill="#f3c96b"/>' : '<circle cx="31" cy="31" r="21" fill="none" stroke="#4c7fb0" stroke-width="6"/><path d="M31 18 V44 M18 31 H44" stroke="#7fa6c9" stroke-width="6" stroke-linecap="round"/>'}<path d="M0 0 h12 a12 12 0 0 1 -12 12Z M62 0 v12 a12 12 0 0 1 -12 -12Z M0 62 v-12 a12 12 0 0 1 12 12Z M62 62 h-12 a12 12 0 0 1 12 -12Z" fill="#2f5f94"/><rect width="62" height="62" fill="none" stroke="#d5d2c4" stroke-width="2.5"/></g>`;
+    const zig = (y, d) => `M906 ${y} ${range(41, i => `L${906 + (i + .5) * 24} ${y + d} L${906 + (i + 1) * 24} ${y} `)}`;
+    return `<defs>
+  <linearGradient id="tk-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d58d"/><stop offset="1" stop-color="#eebd74"/></linearGradient>
+  <linearGradient id="tk-morn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc6e4"/><stop offset="1" stop-color="#e6f1ec"/></linearGradient>
+  <linearGradient id="tk-eve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f5c94"/><stop offset=".55" stop-color="#e38f7c"/><stop offset="1" stop-color="#f9cc85"/></linearGradient>
+  <linearGradient id="tk-paper" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ece2cd"/><stop offset=".05" stop-color="#fffdf5"/><stop offset=".95" stop-color="#fbf5e6"/><stop offset="1" stop-color="#e6dac0"/></linearGradient>
+  <clipPath id="tk-win"><rect x="${WX}" y="${WY}" width="${WW}" height="${WH}"/></clipPath></defs>
+ <rect width="1920" height="1080" fill="url(#tk-wall)"/>
+ <path class="dayLight" d="M${WX} ${WY + 40} L${WX + WW} ${WY} L560 900 L40 900Z" fill="#fff6d8" opacity=".3"/>
+ ${range(4, r => range(16, k => tile(-24 + k * 62, 668 + r * 62, (r + k) % 2)))}
+ <rect y="652" width="960" height="18" fill="#2f5f94"/><rect y="646" width="960" height="7" fill="#f4f1e6"/>
+ <g filter="url(#pencil)">
+  <!-- window: two houses and, between them, the little bit of river -->
+  <rect x="${WX - 20}" y="${WY - 20}" width="${WW + 40}" height="${WH + 40}" rx="6" fill="#fffaf0" stroke="#3a2e28" stroke-width="4"/>
+  <g clip-path="url(#tk-win)"><rect x="${WX}" y="${WY}" width="${WW}" height="${WH}" fill="url(#tk-morn)"/><g class="eveFade" opacity="0"><rect x="${WX}" y="${WY}" width="${WW}" height="${WH}" fill="url(#tk-eve)"/></g>
+   <g class="sunDay"><circle cx="648" cy="250" r="44" fill="#ffe9a8" opacity=".5"/><circle cx="648" cy="250" r="27" fill="#f8cf62"/></g>
+   <g class="cloud2" style="animation-duration:70s;animation-delay:-28s"><path d="M520 262 q8 -22 32 -16 q16 -20 38 -2 q24 -2 22 18Z" fill="#fffdf6" opacity=".9"/></g>
+   <path d="M560 420 C600 404 640 412 690 402 C720 398 740 404 760 404 V440 H560Z" fill="#9db79f"/>
+   <rect x="560" y="428" width="220" height="130" fill="#5fa3c7"/><rect class="eveFade" x="560" y="428" width="220" height="130" fill="#e7a77f" opacity="0"/>
+   <g class="riverGlint" stroke="#fffaf0" stroke-width="5" stroke-linecap="round">${[[606, 446], [650, 456], [688, 444], [622, 474], [666, 484], [604, 500], [690, 506], [640, 516]].map(([x, y]) => `<path d="M${x} ${y} h22"/>`).join('')}</g>
+   <g class="riverBoat"><path d="M560 462 h48 l-9 14 h-30Z" fill="#c8553d" stroke="#3a2e28" stroke-width="2.5"/><path d="M583 460 V420 L611 454Z" fill="#fffaf0" stroke="#3a2e28" stroke-width="2.5"/></g>
+   <path d="M460 660 V262 L520 226 L592 262 V660Z" fill="#e79a86" stroke="#3a2e28" stroke-width="3.5"/><path d="M452 268 L520 226 L600 268" stroke="#b8552a" stroke-width="13" fill="none"/>
+   <path d="M716 660 V238 H880 V660Z" fill="#f5e3b4" stroke="#3a2e28" stroke-width="3.5"/><path d="M706 238 H880" stroke="#b8552a" stroke-width="14"/>
+   ${[[486, 330], [532, 330], [486, 430], [532, 430]].map(([x, y]) => win(x, y, 28, 46) + balc(x - 6, y + 34, 40)).join('')}${[[740, 300], [796, 300], [740, 398], [796, 398], [740, 494], [796, 494]].map(([x, y]) => win(x, y, 32, 50, '#6f949c') + balc(x - 6, y + 38, 44)).join('')}
+   ${eve.map(([x, y]) => `<rect class="eveLit" x="${x + 2}" y="${y + 2}" width="${x > 700 ? 28 : 24}" height="42" fill="#ffd27a" opacity="0"/>`).join('')}
+   <path d="M592 352 Q654 378 716 346" stroke="#3a2e28" stroke-width="2.5" fill="none"/>${[[612, 360, '#c8553d'], [640, 366, '#fffaf0'], [670, 364, '#4c7fb0']].map(([x, y, col], i) => `<g class="sway3" style="transform-origin:${x + 9}px ${y}px;animation-delay:-${i * .7}s"><path d="M${x} ${y} h20 v28 h-20Z" fill="${col}" stroke="#3a2e28" stroke-width="2.5"/></g>`).join('')}
+   <rect x="460" y="556" width="420" height="110" fill="#c9bfae"/><path d="M460 558 H880" stroke="#3a2e28" stroke-width="3.5"/><path d="M460 626 H880" stroke="#8d8474" stroke-width="4"/><path d="M460 634 H880" stroke="#8d8474" stroke-width="4"/>
+   <g class="passCar"><path d="M470 604 C474 582 486 580 500 578 L514 558 H560 L576 578 C592 580 598 588 598 604Z" fill="#f3c12e" stroke="#3a2e28" stroke-width="3"/><path d="M510 577 L520 564 H535 V577Z M541 577 V564 H556 L566 577Z" fill="#cfe6f2" stroke="#3a2e28" stroke-width="2.5"/><circle cx="500" cy="606" r="11" fill="#3a2e28"/><circle cx="568" cy="606" r="11" fill="#3a2e28"/><circle cx="500" cy="606" r="4" fill="#fffaf0"/><circle cx="568" cy="606" r="4" fill="#fffaf0"/></g></g>
+  <path d="M${WX + WW / 2} ${WY} V${WY + WH}" stroke="#fffaf0" stroke-width="0"/>
+  <rect x="${WX - 38}" y="${WY + WH + 14}" width="${WW + 76}" height="22" rx="6" fill="#c9966a" stroke="#3a2e28" stroke-width="4"/>
+  <!-- geranium on the sill -->
+  <path d="M796 660 l-8 -48 h72 l-8 48z" fill="#c9765a" stroke="#3a2e28" stroke-width="3"/>${[[800, 600, '#6f9a6a'], [848, 600, '#6f9a6a'], [824, 594, '#7fa673'], [806, 574, '#d9534a'], [838, 566, '#d9534a'], [822, 552, '#e8848a'], [856, 582, '#e8848a']].map(([x, y, f]) => `<circle cx="${x}" cy="${y}" r="15" fill="${f}" stroke="#3a2e28" stroke-width="2.5"/>`).join('')}
+  <!-- shelf: four jars of gherkins; the photo of Gérard hangs above -->
+  <rect x="-10" y="520" width="196" height="18" rx="4" fill="#c9966a" stroke="#3a2e28" stroke-width="4"/>
+  ${range(4, i => { const x = 8 + i * 43; return `<g class="popAt" ${at(T.potsT !== undefined ? +(T.potsT + i * .45).toFixed(2) : undefined, 4)} style="transform-origin:${x + 19}px 520px"><rect x="${x}" y="462" width="38" height="57" rx="6" fill="#dcebd9" stroke="#3a2e28" stroke-width="3"/><path d="M${x + 11} 474 C${x + 5} 488 ${x + 7} 504 ${x + 13} 511 C${x + 18} 500 ${x + 17} 484 ${x + 11} 474Z M${x + 26} 472 C${x + 20} 486 ${x + 22} 504 ${x + 27} 511 C${x + 33} 500 ${x + 32} 484 ${x + 26} 472Z" fill="#7f9f4f" stroke="#4d6a35" stroke-width="2"/><rect x="${x - 3}" y="450" width="44" height="14" rx="4" fill="#d9774b" stroke="#3a2e28" stroke-width="3"/></g>`; })}
+  <g class="popAt" ${at(T.photoT, 1)} style="transform-origin:104px 200px"><g transform="rotate(-3 104 300)"><path d="M104 196 L60 232 M104 196 L148 232" stroke="#3a2e28" stroke-width="3"/><circle cx="104" cy="196" r="6" fill="#3a2e28"/><rect x="8" y="230" width="192" height="158" rx="4" fill="#8a5e42" stroke="#3a2e28" stroke-width="4"/><rect x="22" y="244" width="164" height="130" fill="#cfe0d6"/><rect x="22" y="328" width="164" height="46" fill="#a9b98c"/>
+   <path d="M34 340 C36 318 48 316 62 314 L76 292 H132 L148 314 C164 316 170 324 170 340Z" fill="#f3c12e" stroke="#3a2e28" stroke-width="3"/><path d="M72 313 L82 298 H100 V313Z M106 313 V298 H126 L138 313Z" fill="#eaf5f8" stroke="#3a2e28" stroke-width="2.5"/><circle cx="64" cy="342" r="11" fill="#3a2e28"/><circle cx="142" cy="342" r="11" fill="#3a2e28"/>
+   <path d="M78 372 V346 q10 -10 20 0 V372Z" fill="#c8553d" stroke="#3a2e28" stroke-width="2.5"/><circle cx="88" cy="332" r="11" fill="#f2d3b8" stroke="#3a2e28" stroke-width="2.5"/><path d="M77 330 C78 318 98 318 99 330" fill="#6b4a34"/><path d="M106 372 V354 q9 -9 18 0 V372Z" fill="#4c7fb0" stroke="#3a2e28" stroke-width="2.5"/><circle cx="115" cy="342" r="10" fill="#f2d3b8" stroke="#3a2e28" stroke-width="2.5"/><path d="M105 340 C106 329 124 329 125 340" fill="#3a2e28"/>
+   <path d="M154 372 C152 350 160 344 166 344 C174 344 182 352 180 372Z" fill="#d9a06a" stroke="#3a2e28" stroke-width="2.5"/><g transform="translate(166 336) scale(.4)" stroke="#3a2e28" stroke-width="4">${KICON.chien}</g></g></g>
+  <!-- the receipt -->
+  <path d="${zig(34, -16)} L1890 1046 ${range(41, i => `L${1890 - (i + .5) * 24} 1062 L${1890 - (i + 1) * 24} 1046 `)} Z" fill="url(#tk-paper)" stroke="#3a2e28" stroke-width="4.5" stroke-linejoin="round"/>
+ </g>
+ <text data-layout-allow-overlap x="990" y="84" font-family="Caveat" font-weight="600" font-size="50" fill="#b8552a">${escT(head)}</text>
+ <path d="M960 226 H1836" stroke="#3a2e28" stroke-width="4" stroke-dasharray="15 11"/>
+ ${IT.map((it, i) => { const x = 1026 + i * 112; return `<circle cx="${x}" cy="138" r="37" fill="none" stroke="#d8c8aa" stroke-width="3" stroke-dasharray="8 8"/><g class="popAt" ${at(it.t, i)} style="transform-origin:${x}px 138px"><circle cx="${x}" cy="138" r="40" fill="#f6e3c4"/><g transform="translate(${x} 138) scale(.8)" stroke="#3a2e28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${KICON[it.ic]}</g><text data-layout-allow-overlap x="${x}" y="210" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="27" fill="#6f5f52">0 €</text></g>`; }).join('')}
+ <text data-layout-allow-overlap x="1756" y="104" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="24" letter-spacing="3" fill="#6f5f52">TOTAL</text>
+ <g class="popAt" ${at(T.totalT, N - 1)} style="transform-origin:1756px 160px"><g transform="rotate(-5 1756 160)"><rect x="1656" y="124" width="200" height="66" rx="14" fill="none" stroke="#b8552a" stroke-width="5"/><text data-layout-allow-overlap x="1756" y="167" text-anchor="middle" font-family="Caveat" font-weight="600" font-size="32" fill="#b8552a">${escT(total)}</text></g></g>
+ <!-- barcode at the bottom -->
+ <g opacity=".5">${range(58, i => `<rect x="${(1190 + i * 7.2).toFixed(1)}" y="1006" width="${[2, 5, 3, 4][Math.floor(g.r() * 4)]}" height="30" fill="#3a2e28"/>`)}</g>`;
+  },
+  fg(c) {
+    const T = c?.ticket || {}, at = (t, i) => `data-n="${i}" data-c="7"${t !== undefined ? ` data-t="${t}"` : ''}`;
+    return `<g filter="url(#pencil)">
+  <path d="M0 884 H912 V1080 H0Z" fill="#fbf3e2"/><path d="M0 884 H912 V910 H0Z" fill="#4c7fb0" opacity=".85"/><path d="M0 884 H904" stroke="#3a2e28" stroke-width="5" stroke-linecap="round"/><path d="M0 1050 H904" stroke="#4c7fb0" stroke-width="6" opacity=".5"/>
+  <!-- the clementine she has just peeled -->
+  <ellipse cx="168" cy="1016" rx="136" ry="36" fill="#dfe8ee" stroke="#3a2e28" stroke-width="4"/><ellipse cx="168" cy="1012" rx="102" ry="24" fill="none" stroke="#9db7c9" stroke-width="3"/>
+  <circle cx="146" cy="974" r="42" fill="#f5a54c" stroke="#3a2e28" stroke-width="4"/><path d="M146 933 C134 950 134 1000 146 1015 M146 933 C160 950 160 1000 146 1015 M112 952 C126 964 126 988 114 1000 M180 952 C166 964 166 988 178 1000" stroke="#fbd9a6" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M196 1012 C186 978 236 968 246 992 C254 1012 226 1022 222 1006 C220 996 232 992 236 1000" fill="none" stroke="#e8842e" stroke-width="13" stroke-linecap="round"/>
+  <!-- gratin from last week's Léa -->
+  <g class="popAt" ${at(T.gratinT, 3)} style="transform-origin:420px 1040px"><g transform="translate(420 1002) scale(2.1)" stroke="#3a2e28" stroke-width="2">${KICON.gratin}</g></g>
+  <!-- the baguette, its crusty end broken off -->
+  <g class="popAt" ${at(T.painT, 5)} style="transform-origin:690px 1040px"><g transform="rotate(-7 690 1010)"><path d="M560 1034 C536 1018 552 984 584 984 H794 C812 988 806 1000 814 1008 C804 1016 812 1026 798 1034Z" fill="#dc9a4a" stroke="#3a2e28" stroke-width="4" stroke-linejoin="round"/><path d="M596 1026 l22 -34 M644 1026 l22 -34 M692 1026 l22 -34 M740 1026 l22 -34" stroke="#f6d59a" stroke-width="9" stroke-linecap="round"/><path d="M834 1032 C826 1018 836 1004 828 988 C858 984 872 1000 866 1018 C860 1032 848 1036 834 1032Z" fill="#dc9a4a" stroke="#3a2e28" stroke-width="4" stroke-linejoin="round"/></g></g>
+ </g>
+ ${STEAM(674, 858)}<g filter="url(#pencil)">${TEA(648, 874, '#d9774b')}</g>`;
+  },
+},
 };
 
 // Headphones drawn on Léa's head (her 360×480 viewBox), inserted before the face-fx layer.
@@ -754,6 +1082,24 @@ export const PHONES = `<g class="phones"><path d="M140 136 C128 66 196 30 238 58
 
 // Demo-only CSS motion (the video build will re-create these with seek-safe GSAP).
 export const SCENE_CSS = `
+.popAt{animation:popat 30s ease-out infinite} @keyframes popat{0%,18%{transform:scale(0)}24%,to{transform:scale(1)}}
+.eveFade{animation:evef 30s linear infinite} @keyframes evef{0%,45%{opacity:0}90%,to{opacity:.9}}
+.eveLit{animation:evel 30s steps(1) infinite} @keyframes evel{0%,78%{opacity:0}80%,to{opacity:1}}
+.sunDay{animation:sund 30s linear infinite} @keyframes sund{from{transform:translateY(0)}to{transform:translateY(190px)}}
+.riverBoat{animation:rboat 24s linear infinite} @keyframes rboat{from{transform:translateX(-40px)}to{transform:translateX(220px)}}
+.riverGlint path{animation:rgl 1.3s ease-in-out infinite alternate} .riverGlint path:nth-child(2n){animation-delay:-.7s} .riverGlint path:nth-child(3n){animation-delay:-1.1s} @keyframes rgl{from{opacity:1}to{opacity:.12}}
+.passCar{animation:pcar 16s linear infinite} @keyframes pcar{0%,30%{transform:translateX(-170px)}62%,to{transform:translateX(430px)}}
+.nightFade{animation:nightf 30s linear infinite} @keyframes nightf{from{opacity:.15}60%,to{opacity:1}}
+.winLit{animation:winl 30s steps(1) infinite both} @keyframes winl{0%{opacity:0}4%,to{opacity:1}}
+.soirM{animation:soirm 30s linear infinite} @keyframes soirm{from{transform:rotate(120deg)}to{transform:rotate(900deg)}}
+.soirH{animation:soirh 30s linear infinite} @keyframes soirh{from{transform:rotate(190deg)}to{transform:rotate(255deg)}}
+.shard{animation:shard 30s ease-in-out infinite} @keyframes shard{0%,30%{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}60%,to{transform:none}}
+.seamDraw{stroke-dasharray:100;animation:seam 30s ease-out infinite} @keyframes seam{0%,62%{stroke-dashoffset:100}75%,to{stroke-dashoffset:0}}
+.trailDone{stroke-dasharray:100;animation:trail 40s linear infinite} @keyframes trail{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.hiker{offset-path:path('M868 850 C800 822 612 806 604 752 C598 700 838 702 830 640 C822 590 640 600 642 545 C644 496 796 500 788 450 C780 410 684 410 686 365 C688 326 744 322 741 286 C739 256 718 246 716 226');offset-rotate:0deg;animation:hike 40s linear infinite} @keyframes hike{from{offset-distance:0%}to{offset-distance:100%}}
+.legA,.legB{animation:leg .5s ease-in-out infinite alternate} .legB{animation-direction:alternate-reverse} @keyframes leg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.flagWave{animation:fwave 1.1s ease-in-out infinite alternate} @keyframes fwave{from{transform:skewY(-4deg) scaleX(1)}to{transform:skewY(5deg) scaleX(.92)}}
+.compass{animation:cmp 3s ease-in-out infinite alternate} @keyframes cmp{from{transform:rotate(-16deg)}to{transform:rotate(22deg)}}
 .rain{animation:rain linear infinite} @keyframes rain{from{transform:translate(0,-40px);opacity:0}20%{opacity:1}to{transform:translate(-10px,60px);opacity:0}}
 .onlamp{animation:onair 3s ease-in-out infinite} .onglow{animation:onglow 3s ease-in-out infinite} @keyframes onair{50%{fill:#e8664f}} @keyframes onglow{50%{opacity:.6}}
 .lampLight{animation:lamp 6s ease-in-out infinite} @keyframes lamp{50%{opacity:.85}}
@@ -801,6 +1147,7 @@ export const SCENE_CSS = `
 .doorL,.doorR{animation:door 30s ease-in-out infinite} @keyframes door{from{transform:scaleX(.8)}85%,to{transform:scaleX(.16)}}
 .doorLight{animation:dlight 30s linear infinite} @keyframes dlight{from{opacity:.15}85%,to{opacity:1}}
 .chalkDraw{stroke-dasharray:100;animation:chalk 30s ease-out infinite} @keyframes chalk{0%,10%{stroke-dashoffset:100}40%,to{stroke-dashoffset:0}}
+.noteA{animation:nota 30s ease-in-out infinite} .noteB{animation:notb 30s ease-in-out infinite} @keyframes nota{0%,30%{transform:scaleX(1)}33%,to{transform:scaleX(0)}} @keyframes notb{0%,33%{transform:scaleX(0)}36%,to{transform:scaleX(1)}}
 .bulb{animation:bulb 2.4s ease-in-out infinite} @keyframes bulb{50%{fill:#f7c46b}}
 .rame{animation:rame 7s ease-in-out infinite} @keyframes rame{0%,15%{transform:translateX(0)}60%,100%{transform:translateX(var(--dx,410px))}}
 .press circle+circle{transform-box:fill-box;transform-origin:center;animation:press 1.6s ease-out infinite} @keyframes press{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}

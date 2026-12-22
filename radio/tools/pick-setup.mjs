@@ -23,7 +23,11 @@ const AVOID = {
   matin:    ['foulard', 'mariniere', 'torsade'],              // cream façade, blue shutters, light sky
   train:    ['lilas', 'rose', 'vichy', 'fleurs'],             // mauve / purple carriage
   cheminee: ['cardigan', 'vichy', 'pull', 'camel'],           // red-orange firelight
+  sommet:   ['jean', 'mariniere', 'torsade', 'lilas'],        // blue sky, grey-green mountain (graphic scene, owner's choice only)
+  cuisine:  ['jean', 'foulard', 'trench', 'camel'],           // dark teal wall, honey-coloured wood (graphic scene, owner's choice only)
+  ticket:   ['pull', 'camel', 'trench', 'cardigan', 'mariniere'],   // butter-yellow wall, blue tiles (graphic scene, owner's choice only)
   ardoise:  ['jean', 'mariniere', 'torsade'],                 // teal double door, green blackboard (graphic scene, owner's choice only)
+  entree:   ['lilas', 'jean', 'pois', 'cardigan', 'camel'],   // mauve wall, terracotta curtains, wood (graphic scene, owner's choice only)
 };
 const WINTER = ['cheminee'];
 

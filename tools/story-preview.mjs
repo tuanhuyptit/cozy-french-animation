@@ -176,6 +176,82 @@ const PRESETS = {
     { c: [25, 32], place: 'papier', beats: [
       { c: 25, do: 'load', title: 'Ce qu’elle devait porter', items: ['le travail', { text: 'son père', c: 26 }, { text: 'les messages', c: 27 }, { text: 'les rendez-vous', c: 28 }], shareAt: { c: 30 }, share: [{ text: 'sa famille', icon: 'famille' }, { text: 'ses proches', icon: 'amis' }], endText: 'les tâches réparties ✓' } ] },
   ], drop: [12, 24] },
+  // lock-in kit (ep58): crossing · sidequest · rummage · reschedule · recorder — on ep17's audio
+  lockin: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 5], place: 'papier', beats: [
+      { c: 1, do: 'crossing', title: 'Traverser la rue', from: { text: 'le café', icon: 'cafe' }, to: { text: 'la fleuriste', icon: 'k:jardin' }, hesitate: ['un deuxième café…', { text: 'pas maintenant', c: 2 }], crossAt: { c: 4 }, crossText: 'j\'y vais ✓' } ] },
+    { c: [8, 14], place: 'papier', beats: [
+      { c: 8, do: 'sidequest', title: 'Partir dans tous les sens', goal: { text: 'enregistrer le quartier', icon: 'musique' }, steps: [{ text: 'bleue ou verte ?', time: '9 h 10' }, { text: 'il manque un accent', c: 9, time: '9 h 40' }, { text: 'je refais l\'affiche', c: 10, time: '10 h 30' }, { text: 'et l\'autre aussi', c: 11, time: '11 h 20' }], lookAt: { c: 13 }, lookText: 'presque midi !' } ] },
+    { c: [18, 24], place: 'papier', beats: [
+      { c: 18, do: 'rummage', title: 'Au gymnase', items: [{ text: 'ma gourde', icon: 'k:gourde' }, { text: 'une chaussette', icon: 'k:chaussette', c: 19 }, { text: 'mes clés', icon: 'k:clef', c: 20 }], invite: { text: '« Tu viens ? Il nous manque quelqu\'un. »', c: 22 }, inviteText: 'j\'ai une place ✓' } ] },
+    { c: [27, 33], place: 'papier', beats: [
+      { c: 27, do: 'reschedule', title: 'Le mercredi… de préférence', item: 'la mission', itemSub: '9 h – 12 h', note: 'de préférence ?', noteAt: { c: 28 }, moveAt: { c: 30 }, keep: { text: 'mon projet', icon: 'musique' } } ] },
+    { c: [38, 46], place: 'papier', beats: [
+      { c: 38, do: 'recorder', title: 'Les bruits du quartier', sounds: [{ text: 'le rideau en métal', icon: 'b:question' }, { text: 'les caisses', icon: 'courses', c: 40 }, { text: 'le sécateur', icon: 'k:jardin', c: 43 }] } ] },
+  ], drop: Array.from({ length: 65 }, (_, i) => i) },
+  // « la vie est simple » kit (ep64): ponctu · raccompagne · memebruit · descente · rayon · creneau — on ep17's audio
+  simple: { ep: 'cozy-ep17', c: [0, 48], stories: [
+    { c: [1, 7], place: 'papier', beats: [{ c: 1, do: 'ponctu', text: 'Pas de problème', tries: [{ mark: '.', says: 'j’ai un problème', face: 'x:e-angry', c: 2 }, { mark: '!', says: 'beaucoup trop content', face: 'x:e-joy', c: 4 }, { mark: '', says: 'un peu froid…', face: 'x:e-neutral', c: 5 }], sendAt: { c: 7 } }] },
+    { c: [9, 15], place: 'papier', beats: [{ c: 9, do: 'raccompagne', trips: [{ c: 10 }, { c: 12 }, { c: 14, text: 'et on repart !' }], courier: [{ c: 10 }, { c: 12 }, { c: 14 }] }] },
+    { c: [17, 22], place: 'papier', beats: [{ c: 17, do: 'memebruit', left: { icon: 'k:congelateur', label: 'un congélateur' }, right: { icon: 'k:papa', label: 'leur père', c: 19 }, sound: 'rrrr…', eqAt: { c: 21 } }] },
+    { c: [24, 31], place: 'papier', beats: [{ c: 24, do: 'descente', goAt: { c: 26 }, crashAt: { c: 28 }, crashText: 'BADABOUM !', scarAt: { c: 30 } }] },
+    { c: [33, 38], place: 'papier', beats: [{ c: 33, do: 'rayon', items: [{ icon: 'k:cafetiere', price: '39 €', name: 'elle fait du café', stars: 2 }, { icon: 'k:cafetiere2', price: '45 €', name: 'avec un petit écran', stars: 4 }], hesitate: [{ c: 35 }, { c: 36 }], pick: 0, pickAt: { c: 37 }, pickText: 'trois semaines !' }] },
+    { c: [40, 46], place: 'papier', beats: [{ c: 40, do: 'creneau', tries: [{ c: 41 }, { c: 42 }, { c: 43, text: 'ça va rentrer…' }], giveUpAt: { c: 45 } }] },
+  ], drop: Array.from({ length: 49 }, (_, i) => i) },
+  // « moins, mais mieux » kit (ep62): rame · enface · defile · moitie · vases · housse · plateau — on ep17's audio
+  moins: { ep: 'cozy-ep17', c: [0, 56], stories: [
+    { c: [1, 7], place: 'papier', beats: [{ c: 1, do: 'rame', panel: '4 min', song: true, sitAt: { c: 1, w: 1 }, trains: [{ c: 2 }, { c: 5, text: 'et je regarde ma montre' }] }] },
+    { c: [9, 15], place: 'papier', beats: [{ c: 9, do: 'enface', left: { name: 'Léa', text: 'Il a raté son métro.', c: 10 }, right: { name: 'Mathieu', text: 'Elle est déjà partie.', c: 11 }, distAt: { c: 12 }, meetAt: { c: 14 }, meetText: 'on se donne une deuxième chance ?' }] },
+    { c: [17, 22], place: 'papier', beats: [{ c: 17, do: 'defile', driver: 'Mamie', bandAt: { c: 19 }, distAt: { c: 21 } }] },
+    { c: [24, 31], place: 'papier', beats: [{ c: 24, do: 'moitie', who: 'Mamie', line: ['J’ai croisé une dame', 'à la pharmacie,', 'une histoire', 'de voiture…', 'je lui ai dit oui.'], tasks: [{ text: 'les couverts', icon: 'k:cuillere', c: 25 }, { text: 'le saladier', icon: 'k:saladier', c: 27 }], stopAt: { c: 30 } }] },
+    { c: [33, 38], place: 'papier', beats: [{ c: 33, do: 'vases', left: { name: 'toi', v: 60 }, right: { name: 'les autres', v: 30 }, steps: [{ l: 20, r: 80, text: 'qui va faire le reste ?', c: 35 }] }] },
+    { c: [40, 46], place: 'papier', beats: [{ c: 40, do: 'housse', text: 'pour la fête', lateText: 'une heure du matin…', lateAt: { c: 42 }, wearAt: { c: 44 }, wearText: 'elle l’a mise !' }] },
+    { c: [48, 53], place: 'papier', beats: [{ c: 48, do: 'plateau', n: 37, bad: 12, badAt: { c: 51 }, badText: '12 ne ferment pas…', goal: 'pour 120 personnes' }] },
+  ], drop: Array.from({ length: 57 }, (_, i) => i) },
+  // « tenir un journal » kit (ep63): journal · tabouret · relecture · gobelet · polar · relais · enveloppe · stylo · comte — on ep17's audio
+  journal: { ep: 'cozy-ep17', c: [0, 62], stories: [
+    { c: [1, 8], place: 'papier', beats: [{ c: 1, do: 'journal', date: 'Jeudi', lines: ['Aujourd’hui, je suis allé travailler.', 'J’ai mangé des pâtes.'], right: '(vide)', addDate: 'Aujourd’hui', adds: ['J’aurais bien aimé un merci.'], gapAt: { c: 7 } }] },
+    { c: [10, 17], place: 'papier', beats: [{ c: 10, do: 'tabouret', takeAt: { c: 12 }, say: '« Laissez, je le prends. »', backAt: { c: 14 }, grumpAt: { c: 15 }, grumpText: 'à cause de tout le monde !', chairAt: { c: 16 }, chairText: 'On échange ?' }] },
+    { c: [19, 25], place: 'papier', beats: [{ c: 19, do: 'relecture', items: ['un remplacement', 'une visite', 'un spectacle'], headAt: { c: 23 }, paperAt: { c: 24 } }] },
+    { c: [27, 31], place: 'papier', beats: [{ c: 27, do: 'gobelet', say: '« Je n’ai pas d’idée. »', hideAt: { c: 28 }, throwAt: { c: 30 }, binText: 'avec mon gobelet' }] },
+    { c: [33, 38], place: 'papier', beats: [{ c: 33, do: 'polar', title: 'Meurtre au camping des Pins', miss: 'Miss Camping', losses: [{ c: 35 }, { c: 36 }, { c: 37 }] }] },
+    { c: [40, 45], place: 'papier', beats: [{ c: 40, do: 'relais', turnAt: { c: 41 }, otherAt: { c: 43 }, shout: '« Mais passe la balle ! »', shoutAt: { c: 44 } }] },
+    { c: [47, 51], place: 'papier', beats: [{ c: 47, do: 'enveloppe', text: ['« Ce que je n’ose pas dire', 'à voix haute, c’est… »'], sealAt: { c: 50 }, sealText: 'entre toi et l’enveloppe' }] },
+    { c: [53, 57], place: 'papier', beats: [{ c: 53, do: 'stylo', peekAt: { c: 55 }, turnAt: { c: 57 } }] },
+    { c: [59, 62], place: 'papier', beats: [{ c: 59, do: 'comte', wait: 'l’eau chauffe…', text: 'la moitié du comté !' }] },
+  ], drop: Array.from({ length: 63 }, (_, i) => i) },
+  // « bien comme on est » kit (ep61): titres · etagere · petanque · mealprep · coulisse · tremble · enorme · croute — on ep17's audio
+  bien: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 5], place: 'papier', beats: [{ c: 1, do: 'titres', items: ['Comment atteindre ses objectifs', 'Comment reprendre sa vie en main', 'Comment faire de 2027 la meilleure année'], freeAt: { c: 5 }, freeText: 'le droit de ne rien améliorer' }] },
+    { c: [7, 12], place: 'papier', beats: [{ c: 7, do: 'etagere', tiltAt: { c: 9 }, note: 'à refaire', noteAt: { c: 10 }, okText: 'elle tient !', okAt: { c: 12 } }] },
+    { c: [14, 21], place: 'papier', beats: [{ c: 14, do: 'petanque', title: 'Vingt ans de pétanque', throws: [{}, {}], quote: { text: '« Moi, je viens pour discuter. »', c: 18 }, fetchAt: { c: 19 } }] },
+    { c: [23, 29], place: 'papier', beats: [{ c: 23, do: 'mealprep', title: 'Les repas de la semaine', shotAt: { c: 24 }, outAt: { c: 25 }, guiltAt: { c: 26 }, nextAt: { c: 27 } }] },
+    { c: [31, 36], place: 'papier', beats: [{ c: 31, do: 'coulisse', line: '« … le pigeon… »', laughAt: { c: 33 }, wishAt: { c: 35 }, wish: 'j’aurais aimé être là-haut' }] },
+    { c: [38, 44], place: 'papier', beats: [{ c: 38, do: 'tremble', phrase: '« Bonsoir à tous et merci d’être venus. »', shakeAt: { c: 39 }, shakeText: 'ma voix tremble…', doneAt: { c: 41 }, doneText: 'phrase finie !', other: { who: 'ma collègue', text: '« Où est la prise ? »', icon: 'x:laptop', c: 43 } }] },
+    { c: [46, 53], place: 'papier', beats: [{ c: 46, do: 'enorme', big: 'Est-ce que je suis vraiment faite pour ça ?', growAt: { c: 47 }, sizeAt: { c: 49 }, backAt: { c: 51 }, back: 'Pourquoi un subjonctif ici ?' }] },
+    { c: [55, 62], place: 'papier', beats: [{ c: 55, do: 'croute', cutAt: { c: 56 }, hearAt: { c: 59 } }] },
+  ], drop: Array.from({ length: 65 }, (_, i) => i) },
+  // « 1 % » kit (ep60): samelife · affiche · stylos · quiproquo · attente · micro · paralleles — on ep17's audio
+  onepct: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 5], place: 'papier', beats: [{ c: 1, do: 'samelife', title: 'Exactement la même vie', items: [{ text: 'mon travail', icon: 'travail' }, { text: 'mon salaire', icon: 'argent' }, { text: 'mon appart', icon: 'x:home' }, { text: 'mes problèmes', icon: 'stress' }], changeAt: { c: 4 }, change: 'ma façon de penser' }] },
+    { c: [7, 14], place: 'papier', beats: [{ c: 7, do: 'affiche', head: 'Ateliers de la médiathèque', word: 'GRATUIT', farAt: { c: 8 }, farText: 'lisible, de l’autre côté de la rue ?', missAt: { c: 10 }, lines: [{ text: 'sans payer', c: 11 }, 'sans réserver', 'sans carte'], addAt: { c: 13 } }] },
+    { c: [16, 23], place: 'papier', beats: [{ c: 16, do: 'stylos', title: 'Mes notes', text: 'Mobilité des équipes', underAt: { c: 18 }, tinyAt: { c: 19 }, tinyLabel: 'un tout petit « ? »', foundAt: { c: 21 } }] },
+    { c: [25, 32], place: 'papier', beats: [{ c: 25, do: 'quiproquo', word: '« la mobilité des équipes »', groups: [{ text: 'louer un minibus', icon: 'k:bus' }, { text: 'changer de collègues', icon: 'amis' }, { text: 'des tables pliantes', icon: 'k:table' }], realAt: { c: 30 }, real: 2 }] },
+    { c: [34, 40], place: 'papier', beats: [{ c: 34, do: 'attente', title: 'Sans rien dire…', waitAt: { c: 35 }, d: 4, dateAt: { c: 38 }, date: 'fin du mois ✓' }] },
+    { c: [42, 50], place: 'papier', beats: [{ c: 42, do: 'micro', title: 'Réunion publique', blah: ['Je serai très brève…', 'mon beau-frère…', 'sa première voiture…'], cut: '« Vous pouvez passer le micro ? »', cutAt: { c: 46 }, cutOk: true, passAt: { c: 48 }, passText: 'merci !' }] },
+    { c: [52, 58], place: 'papier', beats: [{ c: 52, do: 'paralleles', title: 'Tous les mardis', rows: [{ name: 'Paul', sub: 'son cours du soir', icon: 'k:velo', end: 'il forme des jeunes' }, { name: 'moi', sub: '« allez, reste ! »', icon: 'repas', end: 'des frites à 22 h 30' }], endAt: { c: 56 } }] },
+  ], drop: Array.from({ length: 65 }, (_, i) => i) },
+  // réinvention kit (ep59): sticker · seatpick · coats · dancemirror — on ep17's audio
+  reinvent: { ep: 'cozy-ep17', c: [0, 64], stories: [
+    { c: [1, 6], place: 'papier', beats: [
+      { c: 1, do: 'sticker', title: 'Une étiquette', text: 'Je ne suis pas du genre à partir au dernier moment', peelAt: { c: 3 }, offAt: { c: 5 }, under: '… parfois, si !', offText: 'décollée ✓', note: 'Il faut prévenir les gens !', noteAt: { c: 4 } } ] },
+    { c: [9, 14], place: 'papier', beats: [
+      { c: 9, do: 'seatpick', title: 'Dimanche, Rouen', price: '19 €', q: '« Côté fenêtre ou côté couloir ? »', qAt: { c: 10 }, pickAt: { c: 12 }, pickText: 'je viens ✓' } ] },
+    { c: [17, 22], place: 'papier', beats: [
+      { c: 17, do: 'coats', title: 'Pendant qu\'on chantait…', n: 7, countAt: { c: 18 }, every: .6, missAt: { c: 21 }, missText: 'raté, le gâteau' } ] },
+    { c: [25, 32], place: 'papier', beats: [
+      { c: 25, do: 'dancemirror', title: 'Premier cours de danse', steps: [{ text: 'quel pied avance ?', dir: 'l' }, { text: 'tout le monde à gauche…', c: 27, dir: 'l' }, { text: '… sauf moi', c: 28, dir: 'r' }], retryAt: { c: 30 }, retryText: 'la 2e fois ✓' } ] },
+  ], drop: Array.from({ length: 65 }, (_, i) => i) },
   // neuroplasticité kit (ep46): pathway · autopilot · inflate · boxed · keys — on ep17's audio
   rewire: { ep: 'cozy-ep17', c: [0, 64], stories: [
     { c: [1, 6], place: 'papier', beats: [

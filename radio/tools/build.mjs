@@ -133,7 +133,7 @@ chunks.forEach((c, i) => { if (i % 2 && tR() < 0.5) return; tilts.push({ t: +c.s
 
 /* ---------- HTML ---------- */
 const f = n => (+n).toFixed(3), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const ctxOf = g => ({ parts: PARTS, part: g.part, edition: EP.edition, ...(g.mot && { mot: g.mot }), ...(g.note && { note: g.note }), ...(g.letter && { letter: g.letter }), ...(g.board && { board: g.board }) });
+const ctxOf = g => ({ parts: PARTS, part: g.part, edition: EP.edition, ...(g.mot && { mot: g.mot }), ...(g.note && { note: g.note }), ...(g.letter && { letter: g.letter }), ...(g.board && { board: g.board }), ...(g.route && { route: g.route }), ...(g.notes && { notes: g.notes }), ...(g.fridge && { fridge: g.fridge }), ...(g.ticket && { ticket: g.ticket }) });
 // ids inside a scene's markup get a per-segment suffix (the same scene can appear several times)
 const scoped = (html, k) => { const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   for (const id of ids) html = html.split(`id="${id}"`).join(`id="${id}_${k}"`).split(`url(#${id})`).join(`url(#${id}_${k})`).split(`href="#${id}"`).join(`href="#${id}_${k}"`);
@@ -152,8 +152,8 @@ const segHTML = segs.map(g => { const S = g.S, c = ctxOf(g), L = S.lea;
     </div>`; }).join('');
 
 // subtitles: a card at the bottom in host scenes (box | dark), big kinetic text in interludes (kin)
-const ON = { box: ['#3a2e28', '#b8552a'], dark: ['#fffaf0', '#f3c96b'], kin: ['#3a2e28', '#b8552a'], light: ['#fffaf0', '#f3c96b'], hand: ['#5a3d2c', '#b8552a'], chalk: ['#fffaf0', '#f3c96b'] };
-chunks.forEach(c => { const S = c.seg.S; c.kind = S.sub === 'kin' ? (['light', 'hand', 'chalk'].includes(S.kin?.cls) ? S.kin.cls : 'kin') : S.sub; c.on = ON[c.kind]; });
+const ON = { box: ['#3a2e28', '#b8552a'], dark: ['#fffaf0', '#f3c96b'], kin: ['#3a2e28', '#b8552a'], light: ['#fffaf0', '#f3c96b'], hand: ['#5a3d2c', '#b8552a'], chalk: ['#fffaf0', '#f3c96b'], map: ['#3a2e28', '#b8552a'] };
+chunks.forEach(c => { const S = c.seg.S; c.kind = S.sub === 'kin' ? (['light', 'hand', 'chalk', 'map'].includes(S.kin?.cls) ? S.kin.cls : 'kin') : S.sub; c.on = ON[c.kind]; });
 // French line size for the box/dark subtitle. Nunito 800 ≈ 0.52 em per character (spaces included).
 // The dark box is narrower (1200 px vs 1400 px), so it shrinks earlier; a line still too wide at the
 // minimum size widens its box instead of spilling past the edge.
@@ -209,6 +209,7 @@ const comp = `<template>
     .kinEn{font:700 30px Nunito;color:#8a7a6c;margin-top:22px}
     .kinWrap.light .kinFr{color:#8fa6c8} .kinWrap.light .kinEn{color:#dfe7f3}
     .kinWrap.chalk .kinFr{color:#86a596} .kinWrap.chalk .kinEn{color:#cfe0d6} .chalk .w .ul{background:#d9774b88}
+    .kinWrap.map .kinFr{color:#a3937d} .kinWrap.map .kinEn{color:#6f5f52}
     .kinWrap.hand .kinFr{font:600 76px/1.08 Caveat,'Playfair Display',cursive;color:#c9b8a4} .kinWrap.hand .w .ul{bottom:10px}
     .cardWrap{position:absolute;left:1320px;top:60px;width:540px} .cardWrap.low{left:110px;top:560px;width:620px}
     .card{background:#fffaf0;border-radius:30px;padding:26px 32px;box-shadow:0 14px 0 #0000002a;border:4px solid #3a2e28}
@@ -332,6 +333,35 @@ ${EXPLAIN_CSS}
       q(P+'.doorLight').forEach(el=>tl.fromTo(el,{opacity:.15},{opacity:.75,duration:L*.92,ease:'sine.inOut',immediateRender:false},S));
       { const nth={}; q(P+'.chalkDraw').forEach(el=>{ const i=+el.dataset.g, k=nth[i]=(nth[i]??-1)+1, t=i<0?S+1.2:S+3+(L-RECAP_D-20)*[.004,.2,.42,.62,.9][i]+k*.7;
         tl.set(el,{attr:{'stroke-dasharray':'100 100','stroke-dashoffset':100},opacity:0},0); tl.set(el,{opacity:1},t); tl.fromTo(el,{attr:{'stroke-dashoffset':100}},{attr:{'stroke-dashoffset':0},duration:.8,ease:'power1.inOut',immediateRender:false},t); }); }
+      // sommet: the hiker climbs the trail through the whole segment; a flag pops up at each bend, the big one at the top
+      q(P+'.trailDone').forEach(tr=>{ const D=(L-RECAP_D)*.988, N=72, len=tr.getTotalLength(), pt=u=>tr.getPointAtLength(len*u);
+        tl.set(tr,{attr:{'stroke-dasharray':'100 100'}},0); tl.fromTo(tr,{attr:{'stroke-dashoffset':100}},{attr:{'stroke-dashoffset':0},duration:D,ease:'none',immediateRender:false},S);
+        const h=P+'.hiker', p0=pt(0); tl.set(h,{x:p0.x,y:p0.y},0); let dir=0;
+        for(let i=0;i<N;i++){ const a=pt(i/N), b=pt((i+1)/N), nd=Math.abs(b.x-a.x)<1.5?dir||1:b.x>a.x?1:-1; tl.fromTo(h,{x:a.x,y:a.y},{x:b.x,y:b.y,duration:D/N,ease:'none',immediateRender:false},S+D*i/N);
+          if(nd!==dir){ tl.set(P+'.hikerIn',{scaleX:nd,svgOrigin:'0 0'},i?S+D*i/N:0); dir=nd; } }
+        q(P+'.legA, '+P+'.legB').forEach((el,i)=>{ tl.set(el,{svgOrigin:'0 -20'},0); const r=i?-22:22, s=gsap.timeline(); s.fromTo(el,{rotation:-r},{rotation:r,duration:.55,yoyo:true,repeat:n(.55,D),ease:'sine.inOut',immediateRender:false}); tl.add(s,S); });
+        q(P+'.flagPop').forEach(el=>{ let best=0,bd=1e9; for(let i=0;i<=200;i++){ const a=pt(i/200), d=Math.hypot(a.x-el.dataset.x,a.y-el.dataset.y); if(d<bd){ bd=d; best=i/200; } }
+          tl.set(el,{svgOrigin:pxOrigin(el),scale:0},0); tl.fromTo(el,{scale:0},{scale:1,duration:.8,ease:'back.out(2.4)',immediateRender:false},S+D*best+.3); }); });
+      q(P+'.flagWave').forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)},0); yoyo(el,1.1,{skewY:-4,scaleX:1},{skewY:5,scaleX:.92}); });
+      q(P+'.compass').forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)},0); yoyo(el,3,{rotation:-16},{rotation:22}); });
+      // cuisine: night falls, the neighbours' windows light up one by one, the clock runs 18:20 → 20:30, the torn heart is mended with gold
+      q(P+'.nightFade').forEach(el=>tl.fromTo(el,{opacity:.15},{opacity:1,duration:L*.5,ease:'sine.inOut',immediateRender:false},S));
+      { const wl=q(P+'.winLit'); wl.forEach((el,i)=>{ tl.set(el,{opacity:0},0); tl.fromTo(el,{opacity:0},{opacity:1,duration:.5,ease:'power1.out',immediateRender:false},S+4+(L-RECAP_D-20)*i/Math.max(1,wl.length-1)); }); }
+      [['.soirM',120,900],['.soirH',190,255]].forEach(([c,a,b])=>q(P+c).forEach(el=>{ tl.set(el,{svgOrigin:pxOrigin(el)||'0 0',rotation:a},0); tl.fromTo(el,{rotation:a},{rotation:b,duration:L-RECAP_D,ease:'none',immediateRender:false},S); }));
+      { const sh=q(P+'.shard'), D=L-RECAP_D, at=[.12,.36,.6,.88]; sh.forEach((el,i)=>{ const o={x:+el.dataset.dx,y:+el.dataset.dy,rotation:+el.dataset.r}; tl.set(el,{svgOrigin:'0 0',...o},0);
+          tl.fromTo(el,o,{x:0,y:0,rotation:0,duration:2.2,ease:'power2.inOut',immediateRender:false},S+D*at[i]); });
+        q(P+'.seamDraw').forEach((el,i)=>{ const t=S+D*at[3]+2.4+i*.9; tl.set(el,{attr:{'stroke-dasharray':'100 100','stroke-dashoffset':100},opacity:0},0); tl.set(el,{opacity:1},t); tl.fromTo(el,{attr:{'stroke-dashoffset':100}},{attr:{'stroke-dashoffset':0},duration:1.2,ease:'power1.inOut',immediateRender:false},t); }); }
+      // ticket: things land on the table / are stamped on the receipt at their own second; the day goes by, the river glitters, a boat and a yellow car pass
+      q(P+'.popAt').forEach(el=>{ const D=el.dataset, t=S+(D.t!==undefined?+D.t:(L-RECAP_D)*(.04+.86*D.n/Math.max(1,D.c-1))); tl.set(el,{svgOrigin:pxOrigin(el),scale:0},0); tl.fromTo(el,{scale:0,rotation:-14},{scale:1,rotation:0,duration:.7,ease:'back.out(2.2)',immediateRender:false},t); });
+      q(P+'.eveFade').forEach(el=>{ tl.set(el,{opacity:0},0); tl.fromTo(el,{opacity:0},{opacity:.92,duration:L*.42,ease:'sine.inOut',immediateRender:false},S+L*.5); });
+      q(P+'.eveLit').forEach((el,i,a)=>{ tl.set(el,{opacity:0},0); tl.fromTo(el,{opacity:0},{opacity:1,duration:.5,ease:'power1.out',immediateRender:false},S+L*(.78+.17*((i*4)%a.length)/a.length)); });
+      q(P+'.sunDay').forEach(el=>tl.fromTo(el,{y:0},{y:200,duration:L*.95,ease:'sine.in',immediateRender:false},S));
+      q(P+'.riverGlint path').forEach((el,i)=>yoyo(el,.75+.13*(i%4),{opacity:1},{opacity:.12},i*.4));
+      q(P+'.riverBoat').forEach(el=>loop(el,46,{x:-40},{x:220},20));
+      q(P+'.passCar').forEach(el=>{ tl.set(el,{x:-170},0); for(let t=S+9;t+6<g.e;t+=34) tl.fromTo(el,{x:-170},{x:430,duration:5.4,ease:'none',immediateRender:false},t); });
+      // entree: each note of the garland turns over (harsh word → kind word) at its own second of the segment
+      q(P+'.noteA, '+P+'.noteB').forEach(el=>{ const D=el.dataset, A=el.classList.contains('noteA'), t=S+(D.t!==undefined?+D.t:(L-RECAP_D)*(.2+.7*D.n/Math.max(1,D.c-1)));
+        tl.set(el,{svgOrigin:pxOrigin(el),scaleX:A?1:0},0); tl.fromTo(el,{scaleX:A?1:0},{scaleX:A?0:1,duration:A?.35:.6,ease:A?'power2.in':'back.out(1.8)',immediateRender:false},A?t:t+.35); });
       q(P+'.prog').forEach(el=>{ const L0=el.getTotalLength?el.getTotalLength():800; tl.fromTo(el,{attr:{'stroke-dasharray':L0,'stroke-dashoffset':L0}},{attr:{'stroke-dashoffset':0},duration:1.4,ease:'power2.out',immediateRender:false},S+.3); });
       // interlude extras pop in
       q(P+'.note, '+P+'.mot, '+P+'.letterhead, '+P+'.sign').forEach((el,i)=>tl.fromTo(el,{opacity:0,y:-30},{opacity:1,y:0,duration:.5,ease:'back.out(1.8)',immediateRender:false},S+.35+i*.25));

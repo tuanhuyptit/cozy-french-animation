@@ -10,3 +10,7 @@ ep-work/
 board-preview/
 cam-preview/
 story-preview/
+
+# audio stays on the machine (voice, music, generated sfx)
+*.mp3
+*.m4a

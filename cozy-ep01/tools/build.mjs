@@ -182,9 +182,33 @@ bubs.forEach((b, i) => {
 //   tone        = « Clair, mais pas froid » (ep50): a bar from « trop froid » (icy, left) to « trop flou » (fog, right) with a green sweet-spot zone;
 //                 each reply card rises with a number and its pin drops on the bar at v (0–100); same: true = the same answer again (pin ×2):
 //                 { title?, low?: "trop froid", high?: "trop flou", zone?: "clair et aimable", items: [ { text, v, at?, same? } ] (1–4) }
+//   precise     = « Une question floue… ou précise ? » (2026-12-22, ep60): a blurry question card gets a foggy answer (✗), the precise one comes into focus and gets
+//                 a real answer (✓): { title?, vague: { q, a?, note? }, sharp: { q, a?, note? }, vagueAt?, sharpAt?: chunk offsets (the earlier one shows first), tip? }
+//   anatomy     = « L'anatomie d'une phrase » (ep60): what each part of a polite request DOES: each row = the words, a drawn arrow, its role:
+//                 { title?, parts: [ { text, role, at? } ] (2–4), en? }
+//   fork        = « Ce que j'ai fait / ce que j'aurais mieux fait de faire » (ep60): one start, a road that splits: solid = what really happened, dashed = the other choice:
+//                 { title?, start, real: { head, text }, other: { head, text }, realAt?, otherAt?, note? } — regrets, conditionnel passé, two options
+//   decode      = « En clair » (2026-12-22, ep61): a colloquial sentence is decoded into plain French, then where it is fine to say it ✓ / better not ✗:
+//                 { title?, expr (*…* = highlighted), plain (*…*), en?, plainAt?, ok?, no?, useAt? }
+//   replay      = « On rejoue la scène » (ep61): the same piece of news gets two different replies, each with its effect on the other person:
+//                 { title?, news, takes: [ { head?, reply, effect, ok: bool, at?, effectAt? } ] (2) } — react to good news, polite vs clumsy answers
+//   inverse     = « Et si c'était l'autre ? » (ep61): what I tell myself → a drawn arrow « … » → what I would say to someone I love in the same situation:
+//                 { title?, me: { head, text }, other: { head, text }, meAt?, flip: text, flipAt?, otherAt?, note?, noteAt? }
+//   subtext     = « Ce qu'on dit… ce qu'on veut dire » (2026-12-22, ep62): the sentence said on top, then what the other understood ✗ and what was really meant ♥:
+//                 { title?, said, saidBy?, heard: { who, text }, meant: { who, text }, saidAt?, heardAt?, meantAt?, note?, noteAt? }
+//   remaining   = « Et il reste quoi ? » (ep62): an offer of help, and the pile of invisible tasks it leaves (or not) to the other person:
+//                 { title?, tasks: [text | {text, at}] (2–6), offer, offerAt?, left: text, leftAt?, done?: [indices ticked by the offer] }
+//   moities     = « La moitié qu'on dit… » (2026-12-22, ep64): a sentence said as a joke / the half nobody hears, then both halves put together ✓:
+//                 { title?, said, saidBy?, hidden, hiddenBy?, whole?, saidAt?, askAt?, hiddenAt?, wholeAt? }
+//   contourner  = « Un mot vous manque ? » (ep64): the word you cannot find is blocked ✗, the simple words you already have get you there ✓:
+//                 { title?, word, sub?, blockAt?, ways: [text | {text, at}] (1–4), tip?, tipAt? }
+//   trait       = « Ce que je sais / ce que j'imagine » in a notebook (2026-12-22, ep63): two handwritten columns split by a red ruler line; shiftAt = the line has to move left:
+//                 { title?, left: { head, sub? }, right: { head, sub? }, items: [{ text, side: "l"|"r", at }] (2–6, ≤ 3 a side), shiftAt?, more?, moreAt? }
+//   niveaux     = « La même idée, trois niveaux » (ep63): the same thought said at A2, B1, B2, each card longer and more precise:
+//                 { title?, items: [{ lvl: "A2", text (*…* highlighted), at }] (2–3), note?, noteAt? }
 // Item = "text" (appears automatically, evenly spread over the segment) or { "text": "…", "at": n } (appears with the n-th chunk of the segment, 0 = first).
 // segments less than 1.5 s apart share one board session (characters stay in the corners; the session keeps the first segment's bg).
-const BOARD_BG = ['liege', 'craie', 'carnet'], BOARD_MODES = ['word', 'sketch', 'compare', 'steps', 'conjug', 'mindmap', 'quiz', 'timeline', 'truefalse', 'fill', 'mistake', 'scale', 'idiom', 'order', 'gender', 'falsefriend', 'pronounce', 'register', 'match', 'formula', 'transform', 'family', 'dodont', 'fact', 'connect', 'starter', 'sort', 'innervoice', 'rescue', 'between', 'swap', 'trust', 'tone'];
+const BOARD_BG = ['liege', 'craie', 'carnet'], BOARD_MODES = ['word', 'sketch', 'compare', 'steps', 'conjug', 'mindmap', 'quiz', 'timeline', 'truefalse', 'fill', 'mistake', 'scale', 'idiom', 'order', 'gender', 'falsefriend', 'pronounce', 'register', 'match', 'formula', 'transform', 'family', 'dodont', 'fact', 'connect', 'starter', 'sort', 'innervoice', 'rescue', 'between', 'swap', 'trust', 'tone', 'precise', 'anatomy', 'fork', 'decode', 'replay', 'inverse', 'trait', 'niveaux', 'subtext', 'remaining', 'moities', 'contourner'];
 const segs = []; let curSeg = null;
 chunks.forEach((c, i) => {
   if (c.board) { if (curSeg) throw new Error(`chunk ${i}: board opens before chunk ${curSeg.a}'s board is closed`); curSeg = { ...c.board, a: i }; }
@@ -332,6 +356,18 @@ segs.forEach(sg => {
     if (sg.noteAt !== undefined) chunkT(sg.noteAt);
   }
   else if (sg.mode === 'tone') need('items', x => Array.isArray(x) && x.length >= 1 && x.length <= 4 && x.every(it => it && it.text && it.v >= 0 && it.v <= 100), 'items: 1–4 { text, v: 0–100 }');
+  else if (sg.mode === 'precise') { for (const k of ['vague', 'sharp']) need(k, x => x && x.q, k + ': { q, a? }'); if (sg.vagueAt !== undefined) chunkT(sg.vagueAt); if (sg.sharpAt !== undefined) chunkT(sg.sharpAt); }
+  else if (sg.mode === 'anatomy') need('parts', x => Array.isArray(x) && x.length >= 2 && x.length <= 4 && x.every(it => it && it.text && it.role), 'parts: 2–4 { text, role }');
+  else if (sg.mode === 'fork') { need('start', x => !!x, 'start'); for (const k of ['real', 'other']) need(k, x => x && x.head && x.text, k + ': { head, text }'); if (sg.realAt !== undefined) chunkT(sg.realAt); if (sg.otherAt !== undefined) chunkT(sg.otherAt); }
+  else if (sg.mode === 'decode') { need('expr', x => !!x, 'expr'); need('plain', x => !!x, 'plain'); for (const k of ['plainAt', 'useAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
+  else if (sg.mode === 'replay') { need('news', x => !!x, 'news'); need('takes', x => Array.isArray(x) && x.length === 2 && x.every(it => it && it.reply && it.effect), 'takes: 2 { reply, effect, ok }'); sg.takes.forEach(x => { if (x.effectAt !== undefined) chunkT(x.effectAt); }); }
+  else if (sg.mode === 'inverse') { for (const k of ['me', 'other']) need(k, x => x && x.head && x.text, k + ': { head, text }'); for (const k of ['meAt', 'flipAt', 'otherAt', 'noteAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
+  else if (sg.mode === 'subtext') { need('said', x => !!x, 'said'); for (const k of ['heard', 'meant']) need(k, x => x && x.who && x.text, k + ': { who, text }'); for (const k of ['saidAt', 'heardAt', 'meantAt', 'noteAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
+  else if (sg.mode === 'moities') { need('said', x => !!x, 'said'); need('hidden', x => !!x, 'hidden'); for (const k of ['saidAt', 'askAt', 'hiddenAt', 'wholeAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
+  else if (sg.mode === 'contourner') { need('word', x => !!x, 'word'); need('ways', x => Array.isArray(x) && x.length >= 1 && x.length <= 4, 'ways (1–4)'); for (const k of ['blockAt', 'tipAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
+  else if (sg.mode === 'trait') { for (const k of ['left', 'right']) need(k, x => x && x.head, k + '.head'); need('items', x => Array.isArray(x) && x.length >= 2 && x.length <= 6 && x.every(i => i && i.text && 'lr'.includes(i.side)) && ['l', 'r'].every(d => x.filter(i => i.side === d).length <= 3), 'items (2–6, ≤ 3 a side): { text, side: l|r }'); for (const k of ['shiftAt', 'moreAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
+  else if (sg.mode === 'niveaux') { need('items', x => Array.isArray(x) && x.length >= 2 && x.length <= 3 && x.every(i => i && i.text && i.lvl), 'items: 2–3 { lvl, text }'); if (sg.noteAt !== undefined) chunkT(sg.noteAt); }
+  else if (sg.mode === 'remaining') { need('tasks', x => Array.isArray(x) && x.length >= 2 && x.length <= 6, 'tasks (2–6)'); need('offer', x => !!x, 'offer'); need('left', x => !!x, 'left'); for (const k of ['offerAt', 'leftAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
   // answer time for quiz-like modes: chunk "reveal" (offset in the segment) or the last chunk, never before the question had time to be read
   sg.revealAt = (minR, what) => {
     const R = sg.reveal !== undefined ? Math.max(minR, sg.times([{ at: sg.reveal }])[0]) : Math.max(minR, chunks[sg.b].show + 0.2);
@@ -518,6 +554,63 @@ sessions.forEach(ss => ss.segs.forEach((sg, j) => {
     if (sg.title) rv.push(['t', t0, 'drop']);
     rv.push(['bar', t0 + 0.3, 'fade'], ['lo', t0 + 0.5, 'slide'], ['hi', t0 + 0.6, 'slideL'], ['z', t0 + 0.9, 'pop']);
     sg.times(sg.items, t0 + 1.6, end).map(x => Math.max(x, t0 + 1.4)).forEach((x, i) => rv.push(['i' + i, x, 'rise'], ['p' + i, x + 0.35, 'drop'], ['k' + i, x + 0.7, 'stamp']));
+  } else if (sg.mode === 'subtext') {
+    const at = (n, d) => n !== undefined ? Math.max(d, sg.times([{ at: n }])[0]) : d;
+    const E = at(sg.saidAt, t0 + 0.5), H = at(sg.heardAt, E + 1.4), M = at(sg.meantAt, H + 1.8);
+    rv.push(['t', t0, 'drop'], ['s', E, 'stamp'], ['la', H - 0.2, 'draw'], ['H', H + 0.1, 'slide'], ['kh', H + 0.8, 'stamp'], ['ra', M - 0.2, 'draw'], ['M', M + 0.1, 'slideL'], ['km', M + 0.8, 'stamp']);
+    if (sg.note) rv.push(['n', at(sg.noteAt, M + 1.4), 'pop']);
+  } else if (sg.mode === 'moities') {
+    const at = (n, d) => n !== undefined ? Math.max(d, sg.times([{ at: n }])[0]) : d;
+    const D = at(sg.saidAt, t0 + 0.6), Q = at(sg.askAt, D + 1), H = at(sg.hiddenAt, Q + 1.6);
+    rv.push(['t', t0, 'drop'], ['D', D, 'slide'], ['Q', Q, 'slideL'], ['cv', Q + 0.1, 'fade'], ['H', H, 'focus'], ['kh', H + 0.6, 'stamp']);
+    if (sg.whole) rv.push(['w', at(sg.wholeAt, H + 2), 'pop']);
+  } else if (sg.mode === 'contourner') {
+    const at = (n, d) => n !== undefined ? Math.max(d, sg.times([{ at: n }])[0]) : d;
+    const B = at(sg.blockAt, t0 + 1.4), W = sg.times(sg.ways, B + 0.8, end).map(x => Math.max(x, B + 0.5));
+    rv.push(['t', t0, 'drop'], ['wd', t0 + 0.4, 'pop'], ['bk', B, 'stamp'], ['ar', W[0] - 0.4, 'draw']);
+    W.forEach((x, i) => rv.push(['y' + i, x, 'slideL'], ['k' + i, x + 0.5, 'stamp'])); if (sg.tip) rv.push(['n', at(sg.tipAt, W.at(-1) + 1.2), 'pop']);
+  } else if (sg.mode === 'trait') {
+    const A = sg.times(sg.items, t0 + 1.6, end).map(x => Math.max(x, t0 + 1.2));
+    rv.push(['t', t0, 'drop'], ['pg', t0 + 0.2, 'fade'], ['ln', t0 + 0.6, 'draw'], ['hl', t0 + 0.9, 'pop'], ['hr', t0 + 1.1, 'pop']);
+    sg.items.forEach((x, i) => rv.push(['i' + i, A[i], x.side === 'l' ? 'slide' : 'slideL'], ['k' + i, A[i] + 0.4, 'stamp']));
+    if (sg.shiftAt !== undefined) { const S = Math.max(t0 + 2.4, sg.times([{ at: sg.shiftAt }])[0]); rv.push(['gr', S, 'shiftL']); if (sg.more) rv.push(['mo', sg.moreAt !== undefined ? Math.max(S + 0.6, sg.times([{ at: sg.moreAt }])[0]) : S + 0.8, 'pop']); }
+  } else if (sg.mode === 'niveaux') {
+    const A = sg.times(sg.items, t0 + 0.7, end).map(x => Math.max(x, t0 + 0.5)); rv.push(['t', t0, 'drop']);
+    A.forEach((x, i) => { rv.push(['c' + i, x, 'rise'], ['b' + i, x + 0.25, 'stamp']); if (i) rv.push(['a' + i, x - 0.25, 'draw']); });
+    if (sg.note) rv.push(['n', sg.noteAt !== undefined ? Math.max(t0 + 1.4, sg.times([{ at: sg.noteAt }])[0]) : A.at(-1) + 1.4, 'pop']);
+  } else if (sg.mode === 'remaining') {
+    const at = (n, d) => n !== undefined ? Math.max(d, sg.times([{ at: n }])[0]) : d;
+    const A = sg.times(sg.tasks, t0 + 0.8, end), O = at(sg.offerAt, t0 + 2), L = at(sg.leftAt, O + 1.6);
+    rv.push(['t', t0, 'drop']); sg.tasks.forEach((_, i) => rv.push(['i' + i, A[i], 'slide']));
+    rv.push(['o', O, 'pop']); (sg.done || []).forEach((q, j) => rv.push(['d' + q, O + 0.8 + j * 0.2, 'stamp'])); rv.push(['br', L - 0.2, 'draw'], ['l', L, 'stamp']);
+  } else if (sg.mode === 'decode') {
+    const at = (n, d) => n !== undefined ? Math.max(d, sg.times([{ at: n }])[0]) : d;
+    const E = t0 + 0.5, Pl = at(sg.plainAt, E + 1.4), U = at(sg.useAt, Pl + 1.6);
+    rv.push(['t', t0, 'drop'], ['x', E, 'stamp'], ['ar', Pl - 0.2, 'draw'], ['p', Pl + 0.1, 'pop']);
+    if (sg.en) rv.push(['e', Pl + 0.8, 'fade']); if (sg.ok) rv.push(['ok', U, 'slide']); if (sg.no) rv.push(['no', U + 0.6, 'slideL']);
+  } else if (sg.mode === 'replay') {
+    const A = sg.times(sg.takes, t0 + 1, end); rv.push(['t', t0, 'drop'], ['nw', t0 + 0.4, 'pop']);
+    sg.takes.forEach((x, i) => { const a = Math.max(A[i], t0 + 0.9), f = x.effectAt !== undefined ? Math.max(a + 1, sg.times([{ at: x.effectAt }])[0]) : a + 2; rv.push(['h' + i, a, 'stamp'], ['r' + i, a + 0.3, 'slide'], ['l' + i, f - 0.3, 'draw'], ['f' + i, f, 'slideL'], ['k' + i, f + 0.6, 'stamp']); });
+  } else if (sg.mode === 'inverse') {
+    const at = (n, d) => n !== undefined ? Math.max(d, sg.times([{ at: n }])[0]) : d;
+    const M = at(sg.meAt, t0 + 0.5), F = at(sg.flipAt, M + 1.2), O = at(sg.otherAt, F + 1.4);
+    rv.push(['t', t0, 'drop'], ['M', M, 'slide'], ['ar', F, 'draw'], ['fl', F + 0.3, 'pop'], ['O', O, 'slideL'], ['k', O + 0.6, 'stamp']);
+    if (sg.note) rv.push(['n', at(sg.noteAt, O + 1.4), 'pop']);
+  } else if (sg.mode === 'precise') {
+    rv.push(['t', t0, 'drop']);
+    const V = Math.max(t0 + 0.6, sg.vagueAt !== undefined ? sg.times([{ at: sg.vagueAt }])[0] : t0 + 0.6), S = Math.max(t0 + 0.6, sg.sharpAt !== undefined ? sg.times([{ at: sg.sharpAt }])[0] : (t0 + end) / 2);
+    [['v', V, 'pop', sg.vague], ['s', S, 'focus', sg.sharp]].forEach(([k, t, fx, o]) => { rv.push([k + 'q', t, fx]); if (o.a) rv.push([k + 'l', t + 1.3, 'draw'], [k + 'a', t + 1.5, 'slideL'], [k + 'k', t + 2.1, 'stamp']); });
+    if (sg.tip) rv.push(['n', Math.max(V, S) + 2.8, 'pop']);
+  } else if (sg.mode === 'anatomy') {
+    rv.push(['t', t0, 'drop']);
+    const ts = sg.times(sg.parts, t0 + 0.6, end).map(x => Math.max(x, t0 + 0.4));
+    ts.forEach((x, i) => rv.push(['n' + i, x, 'stamp'], ['p' + i, x + 0.1, 'slide'], ['l' + i, x + 0.6, 'draw'], ['r' + i, x + 0.8, 'slideL']));
+    if (sg.en) rv.push(['en', ts.at(-1) + 1.3, 'fade']);
+  } else if (sg.mode === 'fork') {
+    if (sg.title) rv.push(['t', t0, 'drop']);
+    const R0 = t0 + 1.2, A = sg.realAt !== undefined ? Math.max(R0, sg.times([{ at: sg.realAt }])[0]) : R0, O = sg.otherAt !== undefined ? Math.max(R0, sg.times([{ at: sg.otherAt }])[0]) : Math.max(R0, (t0 + end) / 2);
+    rv.push(['s', t0 + 0.3, 'pop'], ['tr', t0 + 0.7, 'draw'], ['ra', A, 'draw'], ['A', A + 0.35, 'slideL'], ['rb', O, 'fade'], ['B', O + 0.35, 'slideL']);
+    if (sg.note) rv.push(['n', Math.max(A, O) + 1.2, 'pop']);
   } else if (sg.mode === 'swap') {
     if (sg.title) rv.push(['t', t0, 'drop']);
     sg.parts.forEach((p, i) => { if (i) rv.push(['p' + i, t0 + 0.4 + i * 0.4, 'fade']); rv.push(['b' + i, t0 + 0.5 + i * 0.4, 'pop']); });
@@ -862,6 +955,89 @@ MODE_HTML.swap = (sg, k) => `
           ${sg.alts[i].map((a, r) => `<div class="bswa c${i % 5} rv" id="bs${k}_a${i}_${r}">${esc(a)}</div>`).join('')}</div>`).join('')}</div>
         ${sg.en ? `<div class="bswe rv" id="bs${k}_en">${esc(sg.en)}</div>` : ''}
         ${sg.note ? `<div class="bswn pc rv" id="bs${k}_n"><i class="pin y"></i>${esc(sg.note)}</div>` : ''}`;
+const nbq = x => esc(String(x).replace(/« /g, '«\u00a0').replace(/ ([»?!:;])/g, '\u00a0$1'));   // French quotes / ? ! never alone on a line
+const hl61 = s => esc(s).replace(/\*([^*]+)\*/g, '<b class="b61h">$1</b>');
+MODE_HTML.moities = (sg, k) => `
+        ${titleHTML(sg, k, 'La moitié qu\'on dit… et l\'autre')}
+        <div class="b64h l pc rv" id="bs${k}_D"><small>${esc(sg.saidBy || 'ce qu\'on dit')}</small><span>« ${esc(sg.said)} »</span></div>
+        <div class="b64h r rv" id="bs${k}_Q"><small>${esc(sg.hiddenBy || 'ce qu\'on ne dit pas')}</small><em class="rv" id="bs${k}_cv">?</em></div>
+        <div class="b64h r on pc rv" id="bs${k}_H"><small>${esc(sg.hiddenBy || 'ce qu\'on ne dit pas')}</small><span>${esc(sg.hidden)}</span><b class="rv" id="bs${k}_kh">♥</b></div>
+        ${sg.whole ? `<div class="b64w pc rv" id="bs${k}_w"><b>✓</b>${esc(sg.whole)}</div>` : ''}`;
+MODE_HTML.contourner = (sg, k) => { const n = sg.ways.length, H = Math.min(128, 420 / n), Y = 196 + (420 - n * H) / 2; return `
+        ${titleHTML(sg, k, 'Un mot vous manque ?')}
+        <div class="b64b pc rv" id="bs${k}_wd"><span>${esc(sg.word)}</span>${sg.sub ? `<small>${esc(sg.sub)}</small>` : ''}<b class="rv" id="bs${k}_bk">✗</b></div>
+        <svg class="b64a" viewBox="0 0 230 160" width="230" height="160"><path class="rv" id="bs${k}_ar" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M10 90 C60 -10 150 0 208 72 M208 72 l-8 -38 M208 72 l-38 -6"/></svg>
+        ${sg.ways.map((x, i) => `<div class="b64y pc rv" id="bs${k}_y${i}" style="top:${Y + i * H}px;height:${H - 20}px"><span>${esc(x.text || x)}</span><b class="rv" id="bs${k}_k${i}">✓</b></div>`).join('')}
+        ${sg.tip ? `<div class="b64n rv" id="bs${k}_n">${esc(sg.tip)}</div>` : ''}`; };
+MODE_HTML.trait = (sg, k) => { const row = { l: 0, r: 0 }; const it = sg.items.map((x, i) => ({ ...x, i, y: 306 + row[x.side]++ * 112 })); const card = x => `<div class="b63i ${x.side} rv" id="bs${k}_i${x.i}" style="top:${x.y}px"><b class="rv" id="bs${k}_k${x.i}">${x.side === 'l' ? '✓' : '?'}</b><span>${esc(x.text)}</span></div>`; return `
+        ${titleHTML(sg, k, 'Deux colonnes')}
+        <div class="b63p pc rv" id="bs${k}_pg"></div>
+        <div class="b63h rv" id="bs${k}_hl" style="left:300px">${esc(sg.left.head)}${sg.left.sub ? `<small>${esc(sg.left.sub)}</small>` : ''}</div>${it.filter(x => x.side === 'l').map(card).join('')}
+        <div id="bs${k}_gr" style="position:absolute;left:0;top:0"><svg class="b63l" viewBox="0 0 20 470" width="20" height="470"><path class="rv" id="bs${k}_ln" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M10 4 C14 160 6 300 10 466"/></svg>
+          <div class="b63h rv" id="bs${k}_hr" style="left:1090px">${esc(sg.right.head)}${sg.right.sub ? `<small>${esc(sg.right.sub)}</small>` : ''}</div>${it.filter(x => x.side === 'r').map(card).join('')}
+          ${sg.more ? `<div class="b63m rv" id="bs${k}_mo" style="top:${306 + row.r * 112 + 6}px">${esc(sg.more)}</div>` : ''}</div>`; };
+MODE_HTML.niveaux = (sg, k) => { const hs = sg.items.map(x => x.text.replace(/\*/g, '').length > 62 ? 148 : 100); let y = 198; const G = 30; return `
+        ${titleHTML(sg, k, 'La même idée, trois niveaux')}
+        ${sg.items.map((x, i) => { const top = y; y += hs[i] + G; return `<div class="b63v pc v${i} rv" id="bs${k}_c${i}" style="left:${330 + i * 40}px;top:${top}px;height:${hs[i]}px;width:${1270 - i * 20}px"><span>« ${hl61(x.text)} »</span></div>
+        <b class="b63b v${i} rv" id="bs${k}_b${i}" style="left:${240 + i * 40}px;top:${top + hs[i] / 2 - 56}px">${esc(x.lvl)}</b>${i ? `<svg class="b63a" viewBox="0 0 60 60" width="50" height="50" style="left:${262 + i * 40}px;top:${top - G - 12}px"><path class="rv" id="bs${k}_a${i}" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M30 4 V52 M30 52 l-16 -16 M30 52 l16 -16"/></svg>` : ''}`; }).join('')}
+        ${sg.note ? `<div class="b63n rv" id="bs${k}_n" style="top:${y - 4}px">${esc(sg.note)}</div>` : ''}`; };
+MODE_HTML.subtext = (sg, k) => `
+        ${titleHTML(sg, k, 'Ce qu\'on dit… ce qu\'on veut dire')}
+        <div class="b62s pc rv" id="bs${k}_s">${sg.saidBy ? `<small>${esc(sg.saidBy)}</small>` : ''}<span>« ${esc(sg.said)} »</span></div>
+        <svg class="b62a" viewBox="0 0 1000 90" width="1000" height="90"><path class="rv" id="bs${k}_la" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M400 6 C330 16 210 20 180 80 M180 80 l-14 -30 M180 80 l30 -16"/><path class="rv" id="bs${k}_ra" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M600 6 C670 16 790 20 820 80 M820 80 l14 -30 M820 80 l-30 -16"/></svg>
+        <div class="b62c l pc rv" id="bs${k}_H"><small>${esc(sg.heard.who)}</small><span>${esc(sg.heard.text)}</span><b class="rv no" id="bs${k}_kh">✗</b></div>
+        <div class="b62c r pc rv" id="bs${k}_M"><small>${esc(sg.meant.who)}</small><span>${esc(sg.meant.text)}</span><b class="rv ok" id="bs${k}_km">♥</b></div>
+        ${sg.note ? `<div class="b62n rv" id="bs${k}_n">${esc(sg.note)}</div>` : ''}`;
+MODE_HTML.remaining = (sg, k) => { const n = sg.tasks.length, H = Math.min(92, 480 / n); return `
+        ${titleHTML(sg, k, 'Et il reste quoi ?')}
+        ${sg.tasks.map((x, i) => `<div class="b62i pc rv" id="bs${k}_i${i}" style="top:${180 + i * H}px;height:${H - 14}px"><u></u>${esc(x.text || x)}${(sg.done || []).includes(i) ? `<b class="rv" id="bs${k}_d${i}">✓</b>` : ''}</div>`).join('')}
+        <div class="b62o pc rv" id="bs${k}_o"><span>« ${esc(sg.offer)} »</span></div>
+        <svg class="b62b" viewBox="0 0 60 400" width="60" height="${n * H - 14}" preserveAspectRatio="none"><path class="rv" id="bs${k}_br" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M6 6 C40 6 28 190 54 200 C28 210 40 394 6 394"/></svg>
+        <div class="b62l rv" id="bs${k}_l">${esc(sg.left)}</div>`; };
+MODE_HTML.decode = (sg, k) => `
+        ${titleHTML(sg, k, 'En clair…')}
+        <div class="b61x pc rv" id="bs${k}_x"><small>familier</small><span>« ${hl61(sg.expr)} »</span></div>
+        <svg class="b61a" viewBox="0 0 80 74" width="80" height="74"><path class="rv" id="bs${k}_ar" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M40 6 V64 M40 64 l-20 -18 M40 64 l20 -18"/></svg>
+        <div class="b61p pc rv" id="bs${k}_p"><small>en clair</small><span>« ${hl61(sg.plain)} »</span></div>
+        ${sg.en ? `<div class="b61e rv" id="bs${k}_e">${esc(sg.en)}</div>` : ''}
+        ${sg.ok ? `<div class="b61u l pc rv" id="bs${k}_ok"><b class="ok">✓</b>${esc(sg.ok)}</div>` : ''}${sg.no ? `<div class="b61u r pc rv" id="bs${k}_no"><b class="no">✗</b>${esc(sg.no)}</div>` : ''}`;
+MODE_HTML.replay = (sg, k) => `
+        ${titleHTML(sg, k, 'On rejoue la scène')}
+        <div class="b61n pc rv" id="bs${k}_nw">${esc(sg.news)}</div>
+        ${sg.takes.map((x, i) => { const Y = 315 + i * 195; return `<div class="b61h2 rv ${x.ok ? 'ok' : 'no'}" id="bs${k}_h${i}" style="top:${Y - 30}px">${esc(x.head || `prise ${i + 1}`)}</div>
+        <div class="b61r pc rv ${x.ok ? 'ok' : 'no'}" id="bs${k}_r${i}" style="top:${Y}px">${esc(x.reply)}</div>
+        <svg class="b61l" style="top:${Y + 45}px" viewBox="0 0 90 60" width="90" height="60"><path class="rv" id="bs${k}_l${i}" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M4 30 H80 M80 30 l-20 -16 M80 30 l-20 16"/></svg>
+        <div class="b61f pc rv" id="bs${k}_f${i}" style="top:${Y}px"><span>${esc(x.effect)}</span><b class="rv ${x.ok ? 'ok' : 'no'}" id="bs${k}_k${i}">${x.ok ? '✓' : '✗'}</b></div>`; }).join('')}`;
+MODE_HTML.inverse = (sg, k) => `
+        ${titleHTML(sg, k, 'Et si c\'était l\'autre ?')}
+        <div class="b61c m pc rv" id="bs${k}_M"><small>${esc(sg.me.head)}</small><span>« ${esc(sg.me.text)} »</span></div>
+        <svg class="b61v" viewBox="0 0 260 110" width="260" height="110"><path class="rv" id="bs${k}_ar" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M10 84 C60 6 190 6 244 78 M244 78 l-34 -8 M244 78 l4 -34"/></svg>
+        ${sg.flip ? `<div class="b61w rv" id="bs${k}_fl">${esc(sg.flip)}</div>` : ''}
+        <div class="b61c o pc rv" id="bs${k}_O"><small>${esc(sg.other.head)}</small><span>« ${esc(sg.other.text)} »</span><b class="rv ok" id="bs${k}_k">✓</b></div>
+        ${sg.note ? `<div class="b61q rv" id="bs${k}_n">${esc(sg.note)}</div>` : ''}`;
+MODE_HTML.precise = (sg, k) => { const row = (o, c, ok) => `
+        <div class="bprq ${c} pc rv" id="bs${k}_${c}q">${o.note ? `<small>${esc(o.note)}</small>` : ''}<span>${nbq('« ' + o.q + ' »')}</span></div>
+        ${o.a ? `<svg class="bprl ${c}" viewBox="0 0 120 60" width="120" height="60"><path class="rv" id="bs${k}_${c}l" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M6 30 H108 M108 30 l-24 -18 M108 30 l-24 18"/></svg>
+        <div class="bpra ${c} pc rv" id="bs${k}_${c}a"><span>${nbq(o.a)}</span><b class="rv ${ok ? 'ok' : 'no'}" id="bs${k}_${c}k">${ok ? '✓' : '✗'}</b></div>` : ''}`;
+  return `
+        ${titleHTML(sg, k, 'Une question floue… ou précise ?')}${row(sg.vague, 'v', false)}${row(sg.sharp, 's', true)}
+        ${sg.tip ? `<div class="bprn rv" id="bs${k}_n">${esc(sg.tip)}</div>` : ''}`; };
+MODE_HTML.anatomy = (sg, k) => { const n = sg.parts.length, H = n > 3 ? 112 : 136, Y = n > 3 ? 190 : 210; return `
+        ${titleHTML(sg, k, 'L\'anatomie d\'une phrase')}
+        ${sg.parts.map((p, i) => `<b class="bann c${i} rv" id="bs${k}_n${i}" style="top:${Y + i * H + 20}px">${i + 1}</b>
+        <div class="banp pc c${i} rv" id="bs${k}_p${i}" style="top:${Y + i * H}px;height:${H - 22}px">${nbq(p.text)}</div>
+        <svg class="banl" style="top:${Y + i * H + (H - 22) / 2 - 20}px" viewBox="0 0 90 40" width="90" height="40"><path class="rv" id="bs${k}_l${i}" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M4 20 H80 M80 20 l-18 -14 M80 20 l-18 14"/></svg>
+        <div class="banr c${i} rv" id="bs${k}_r${i}" style="top:${Y + i * H}px;height:${H - 22}px">${esc(p.role)}</div>`).join('')}
+        ${sg.en ? `<div class="bane rv" id="bs${k}_en" style="top:${Y + n * H + 6}px">${esc(sg.en)}</div>` : ''}`; };
+MODE_HTML.fork = (sg, k) => `
+        ${titleHTML(sg, k)}
+        <div class="bfks pc rv" id="bs${k}_s">${esc(sg.start)}</div>
+        <svg class="bfkr" viewBox="0 0 440 440" width="440" height="440"><path class="rv tr" id="bs${k}_tr" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M10 220 H150"/>
+          <path class="rv ra" id="bs${k}_ra" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M150 220 C260 220 230 90 412 90 M418 90 l-30 -22 M418 90 l-30 22"/>
+          <g class="rv rb" id="bs${k}_rb"><path stroke-dasharray="20 18" d="M150 220 C260 220 230 350 396 350"/><path d="M418 350 l-30 -22 M418 350 l-30 22"/></g></svg>
+        <div class="bfkc a pc rv" id="bs${k}_A"><small>${esc(sg.real.head)}</small>${nbq(sg.real.text)}</div>
+        <div class="bfkc b pc rv" id="bs${k}_B"><small>${esc(sg.other.head)}</small>${nbq(sg.other.text)}</div>
+        ${sg.note ? `<div class="bfkn rv" id="bs${k}_n">${esc(sg.note)}</div>` : ''}`;
 const boardHTML = segs.map((sg, k) => `
       <div class="bseg th-${(sessions.find(ss => ss.segs.includes(sg)) || sg).bg} m-${sg.mode}" id="bseg${k}">${MODE_HTML[sg.mode](sg, k)}
       </div>`).join('');
@@ -1110,7 +1286,7 @@ const talk = `<template>
     .bidc.m .bidt{font-size:46px;color:var(--acc2);font-style:normal}
     .bida{stroke:var(--acc);stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round}
     .th-liege .bida{stroke:#fffaf0}
-    .bidex{position:absolute;left:50%;top:690px;transform:translateX(-50%) rotate(-1deg);width:max-content;max-width:1300px;box-sizing:border-box;padding:22px 44px;font:700 36px/1.3 Nunito;color:var(--ink);text-align:center;border-radius:16px}
+    .bidex{position:absolute;left:50%;top:638px;transform:translateX(-50%) rotate(-1deg);width:max-content;max-width:1300px;box-sizing:border-box;padding:22px 44px;font:700 36px/1.3 Nunito;color:var(--ink);text-align:center;border-radius:16px}
     .bidex i{display:block;font-style:normal;font-weight:600;color:var(--mut);font-size:30px;margin-top:4px}
     /* order */
     .bortiles{position:absolute;left:50%;top:220px;transform:translateX(-50%);width:1300px;display:flex;flex-wrap:wrap;justify-content:center;gap:28px 34px}
@@ -1316,6 +1492,72 @@ const talk = `<template>
     .btni{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;padding:14px 30px;border-radius:16px;font:800 36px/1.2 Nunito;color:var(--ink);white-space:nowrap}
     .btnn{flex:none;padding:0 12px;min-width:44px;height:48px;border-radius:24px;background:var(--acc);color:#fffaf0;font:900 28px/48px Nunito;text-align:center}
     .btnk{flex:none;width:52px;height:52px;border-radius:50%;color:#fffaf0;font:900 30px/52px Nunito;text-align:center} .btnk.ok{background:var(--okc)} .btnk.no{background:var(--bad)}
+    /* moities + contourner (ep64) */
+    .b64h{position:absolute;top:190px;width:700px;height:270px;box-sizing:border-box;padding:24px 40px;display:flex;flex-direction:column;justify-content:center;gap:12px;color:var(--ink)} .b64h small{font:700 italic 32px 'Playfair Display',serif;color:var(--acc)} .b64h span{font:800 44px/1.2 Nunito}
+    .b64h.l{left:250px;border-radius:26px 0 0 26px;border-right:6px dashed var(--mut)} .b64h.r{left:970px;border-radius:0 26px 26px 0;border:5px dashed var(--mut)} .b64h.r small{color:var(--mut)} .b64h.r em{font:900 130px/1 Nunito;color:var(--mut);text-align:center} .b64h.r.on{border:0;border-left:6px dashed #4f7a4b} .b64h.r.on small{color:#4f7a4b}
+    .b64h b{position:absolute;right:-22px;top:-24px;width:66px;height:66px;border-radius:50%;background:#c8553d;color:#fffaf0;font:900 38px/66px Nunito;text-align:center}
+    .b64w{position:absolute;left:360px;top:506px;width:1200px;box-sizing:border-box;padding:20px 34px;border-radius:22px;border-left:14px solid #4f7a4b;font:800 40px/1.2 Nunito;color:var(--ink);text-align:center} .b64w b{color:#4f7a4b;margin-right:18px}
+    .b64b{position:absolute;left:230px;top:300px;width:560px;height:190px;box-sizing:border-box;padding:18px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink)} .b64b span{font:900 58px/1.1 Nunito} .b64b small{font:700 italic 32px 'Playfair Display',serif;color:var(--mut)}
+    .b64b b{position:absolute;right:-30px;top:-34px;width:88px;height:88px;border-radius:50%;background:#c8553d;color:#fffaf0;font:900 52px/88px Nunito;text-align:center}
+    .b64a{position:absolute;left:806px;top:290px} .b64a path{fill:none;stroke:var(--mut);stroke-width:9;stroke-linecap:round;stroke-linejoin:round} .b64a path.rv{opacity:1}
+    .b64y{position:absolute;left:1050px;width:640px;box-sizing:border-box;padding:0 76px 0 30px;border-radius:18px;border-left:14px solid #4f7a4b;display:flex;align-items:center;font:800 40px/1.12 Nunito;color:var(--ink)} .b64y b{position:absolute;right:22px;color:#4f7a4b;font:900 52px/1 Nunito}
+    .b64n{position:absolute;left:0;right:0;top:622px;text-align:center;font:700 italic 38px 'Playfair Display',serif;color:var(--acc)}
+    /* trait + niveaux (ep63) */
+    .b63p{position:absolute;left:240px;top:168px;width:1440px;height:492px;border-radius:14px}
+    .b63h{position:absolute;top:190px;width:520px;font:900 44px/1.1 'Playfair Display',serif;color:var(--acc)} .b63h small{display:block;font:700 28px Nunito;color:var(--mut)}
+    .b63l{position:absolute;left:1000px;top:180px} .b63l path,.b63a path{fill:none;stroke:#c8443a;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;opacity:1} .b63a{position:absolute} .b63a path{stroke:var(--mut)}
+    .b63i{position:absolute;display:flex;align-items:center;gap:18px;height:96px;font:800 36px/1.14 Nunito;color:var(--ink)} .b63i.l{left:296px;width:470px} .b63i.r{left:1050px;width:560px}
+    .b63i b{flex:none;width:50px;height:50px;border-radius:50%;background:#4f7a4b;color:#fffaf0;font:900 30px/50px Nunito;text-align:center} .b63i.r b{background:#7a66a0}
+    .b63m{position:absolute;left:1066px;width:760px;font:700 italic 38px 'Playfair Display',serif;color:var(--mut)}
+    .b63v{position:absolute;box-sizing:border-box;padding:0 40px 0 76px;border-radius:20px;display:flex;align-items:center;font:800 37px/1.22 Nunito;color:var(--ink)}
+    .b63b{position:absolute;width:112px;height:112px;border-radius:50%;border:6px solid #fffaf0;box-sizing:border-box;color:#fffaf0;font:900 44px/100px Nunito;text-align:center} .b63b.v0{background:#4f7a4b} .b63b.v1{background:#c98a2c} .b63b.v2{background:#c8443a}
+    .b63n{position:absolute;left:0;right:0;text-align:center;font:700 italic 38px 'Playfair Display',serif;color:var(--acc)}
+    /* subtext + remaining (ep62) */
+    .b62s small,.b62c small{display:block;font:700 italic 30px 'Playfair Display',serif;color:var(--acc);margin-bottom:4px}
+    .b62s{position:absolute;left:380px;top:170px;width:1160px;box-sizing:border-box;padding:14px 34px 18px;border-radius:18px;text-align:center;font:800 46px/1.2 Nunito;color:var(--ink);border-left:14px solid #5b7398}
+    .b62a{position:absolute;left:460px;top:322px} .b62a path,.b62b path{fill:none;stroke:var(--mut);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;opacity:1}
+    .b62c{position:absolute;top:416px;width:700px;min-height:160px;box-sizing:border-box;padding:20px 34px;border-radius:20px;font:800 40px/1.2 Nunito;color:var(--ink)} .b62c.l{left:220px;border-left:14px solid #c8553d} .b62c.r{left:1000px;border-left:14px solid #4f7a4b}
+    .b62c b{position:absolute;right:-20px;top:-22px;width:60px;height:60px;border-radius:50%;color:#fffaf0;font:900 34px/60px Nunito;text-align:center} .b62c b.no{background:#c8553d} .b62c b.ok{background:#4f7a4b}
+    .b62n{position:absolute;left:0;right:0;top:606px;text-align:center;font:700 italic 42px 'Playfair Display',serif;color:var(--acc)}
+    .b62i{position:absolute;left:210px;width:640px;box-sizing:border-box;padding:0 26px;border-radius:14px;display:flex;align-items:center;gap:22px;font:800 36px/1.1 Nunito;color:var(--ink)} .b62i u{flex:none;width:34px;height:34px;border:5px solid #c8553d;border-radius:8px} .b62i b{position:absolute;left:24px;font:900 46px/1 Nunito;color:#4f7a4b}
+    .b62b{position:absolute;left:866px;top:180px} .b62o{position:absolute;left:1000px;top:190px;width:700px;box-sizing:border-box;padding:24px 34px;border-radius:26px;font:800 40px/1.22 Nunito;color:var(--ink);border-left:14px solid #5b7398}
+    .b62l{position:absolute;left:1000px;width:700px;top:460px;text-align:center;font:900 54px/1.12 Nunito;color:var(--acc)}
+    /* decode + replay + inverse (ep61) */
+    .b61x small,.b61p small,.b61c small{display:block;font:700 italic 30px 'Playfair Display',serif;color:var(--acc);margin-bottom:4px}
+    .b61h{background:linear-gradient(transparent 58%,#f7d46a 58%);font-weight:900;color:#3a2e28}
+    .th-craie .b61h{background:none;color:#ffd975;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:9px}
+    .b61x,.b61p{position:absolute;left:360px;width:1200px;box-sizing:border-box;padding:12px 32px 16px;border-radius:18px;text-align:center;font:800 48px/1.2 Nunito;color:var(--ink)} .b61x{top:185px;border-left:14px solid #d9774b} .b61p{top:385px;border-left:14px solid var(--okc)}
+    .b61a{position:absolute;left:920px;top:308px} .b61a path,.b61l path,.b61v path{fill:none;stroke:var(--mut);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;opacity:1}
+    .b61e{position:absolute;left:0;right:0;top:534px;text-align:center;font:600 32px Nunito;color:var(--mut)}
+    .b61u{position:absolute;top:596px;width:560px;box-sizing:border-box;padding:16px 26px;border-radius:16px;display:flex;align-items:center;gap:20px;font:800 36px/1.15 Nunito;color:var(--ink)} .b61u.l{left:360px} .b61u.r{left:1000px}
+    .b61u b,.b61f b,.b61c b{flex:none;width:58px;height:58px;border-radius:50%;color:#fffaf0;font:900 34px/58px Nunito;text-align:center} .b61u b.ok,.b61f b.ok,.b61c b.ok{background:#4f7a4b} .b61u b.no,.b61f b.no{background:#c8553d}
+    .b61n{position:absolute;left:310px;top:165px;width:1300px;box-sizing:border-box;padding:14px 30px;border-radius:16px;text-align:center;font:800 38px/1.2 Nunito;color:var(--ink);border-left:14px solid #5b7398}
+    .b61h2{position:absolute;left:170px;z-index:2;padding:2px 20px;border-radius:12px;font:900 28px/40px Nunito;color:#fffaf0} .b61h2.ok{background:#4f7a4b} .b61h2.no{background:#c8553d}
+    .b61r{position:absolute;left:150px;width:850px;height:150px;box-sizing:border-box;padding:18px 32px 10px;border-radius:18px;display:flex;align-items:center;font:800 36px/1.2 Nunito;color:var(--ink)} .b61r.no{border-left:14px solid #c8553d} .b61r.ok{border-left:14px solid #4f7a4b}
+    .b61l{position:absolute;left:1014px} .b61f{position:absolute;left:1118px;width:640px;height:150px;box-sizing:border-box;padding:10px 36px;border-radius:18px;display:flex;align-items:center;font:800 34px/1.2 Nunito;color:var(--ink)} .b61f b{position:absolute;right:-22px;top:-22px}
+    .b61c{position:absolute;top:290px;width:640px;min-height:220px;box-sizing:border-box;padding:24px 34px;border-radius:20px;font:800 42px/1.22 Nunito;color:var(--ink)} .b61c.m{left:150px;border-left:14px solid #c8553d} .b61c.o{left:1130px;border-left:14px solid #4f7a4b} .b61c b{position:absolute;right:-22px;top:-22px}
+    .b61v{position:absolute;left:830px;top:300px} .b61w{position:absolute;left:800px;width:320px;top:420px;text-align:center;font:700 italic 36px/1.15 'Playfair Display',serif;color:var(--acc)}
+    .b61q{position:absolute;left:0;right:0;top:580px;text-align:center;font:700 italic 42px 'Playfair Display',serif;color:var(--acc)}
+    /* precise + anatomy + fork (ep60) */
+    .bprq{position:absolute;left:150px;width:800px;min-height:150px;box-sizing:border-box;padding:18px 32px;border-radius:18px;font:800 40px/1.22 Nunito;color:var(--ink);display:flex;flex-direction:column;justify-content:center}
+    .bprq small,.bfkc small{display:block;font:700 italic 28px 'Playfair Display',serif;color:var(--acc);margin-bottom:6px}
+    .bprq.v,.bpra.v{top:205px} .bprq.s,.bpra.s{top:430px} .bprq.v{border-left:14px solid #9aa0a8} .bprq.s{border-left:14px solid var(--okc)}
+    .bprq.v span{filter:blur(2.2px);opacity:.75}
+    .bprl{position:absolute;left:970px} .bprl.v{top:250px} .bprl.s{top:475px} .bprl path,.banl path{fill:none;stroke:var(--mut);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:1}
+    .bpra{position:absolute;left:1110px;width:600px;min-height:150px;box-sizing:border-box;padding:18px 40px 18px 32px;border-radius:18px;font:800 38px/1.22 Nunito;color:var(--ink);display:flex;align-items:center}
+    .bpra b{position:absolute;right:-24px;top:-26px;width:62px;height:62px;border-radius:50%;color:#fffaf0;font:900 36px/62px Nunito;text-align:center} .bpra b.ok{background:#4f7a4b} .bpra b.no{background:#c8553d}
+    .bprn,.bfkn{position:absolute;left:0;right:0;top:625px;text-align:center;font:700 italic 38px 'Playfair Display',serif;color:var(--acc)}
+    .bann{position:absolute;left:150px;width:64px;height:64px;border-radius:50%;color:#fffaf0;font:900 36px/64px Nunito;text-align:center}
+    .banp{position:absolute;left:240px;width:880px;box-sizing:border-box;padding:0 32px;border-radius:16px;display:flex;align-items:center;font:800 37px/1.2 Nunito;color:var(--ink);border-left:14px solid}
+    .banl{position:absolute;left:1138px}
+    .banr{position:absolute;left:1246px;width:480px;display:flex;align-items:center;font:700 italic 40px/1.15 'Playfair Display',serif}
+    .bann.c0{background:#2f5f9e} .bann.c1{background:#b5832a} .bann.c2{background:#4f7a4b} .bann.c3{background:#c8553d}
+    .banp.c0{border-left-color:#2f5f9e} .banp.c1{border-left-color:#b5832a} .banp.c2{border-left-color:#4f7a4b} .banp.c3{border-left-color:#c8553d}
+    .banr.c0{color:#2f5f9e} .banr.c1{color:#b5832a} .banr.c2{color:#4f7a4b} .banr.c3{color:#c8553d} .th-craie .banr{filter:brightness(1.8)}
+    .bane{position:absolute;left:0;right:0;text-align:center;font:600 32px Nunito;color:var(--mut)}
+    .bfks{position:absolute;left:150px;top:335px;width:390px;min-height:150px;box-sizing:border-box;padding:18px 26px;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 38px/1.2 Nunito;color:var(--ink)}
+    .bfkr{position:absolute;left:545px;top:190px} .bfkr path{fill:none;stroke-width:14;stroke-linecap:round;stroke-linejoin:round} .bfkr path.rv{opacity:1} .bfkr .tr{stroke:var(--mut)} .bfkr .ra{stroke:var(--acc)} .bfkr .rb path{stroke:var(--okc)}
+    .bfkc{position:absolute;left:1000px;width:740px;min-height:150px;box-sizing:border-box;padding:18px 32px;border-radius:18px;font:800 38px/1.22 Nunito;color:var(--ink)} .bfkc.a{top:195px;border-left:14px solid var(--acc)} .bfkc.b{top:455px;border-left:14px solid var(--okc)} .bfkc.b small{color:var(--okc)}
     /* between + swap (ep51) */
     .bbtq{position:absolute;left:50%;top:190px;transform:translateX(-50%);padding:18px 40px;border-radius:40px;font:italic 800 42px Nunito;color:var(--ink);white-space:nowrap}
     .bbtl path.rv,.bbta path.rv{opacity:1}
@@ -1442,6 +1684,9 @@ const talk = `<template>
     q('#talk-scene .spin').forEach(r=>tl.fromTo(r,{rotation:0},{rotation:360,transformOrigin:'50% 50%',duration:1.8,ease:'none',repeat:rep(1.8)},0));
     q('#talk-scene .sweep').forEach(o=>tl.fromTo(o,{rotation:-30},{rotation:30,svgOrigin:o.dataset.o,duration:5,yoyo:true,repeat:rep(5),ease:'sine.inOut'},0));
     q('#talk-scene .orbit').forEach(o=>{ const p=+o.dataset.p; tl.fromTo(o,{rotation:0},{rotation:360,svgOrigin:o.dataset.o,duration:p,ease:'none',repeat:rep(p)},0); });
+    q('#talk-scene .rame').forEach(el=>{ tl.set(el,{x:2000},0); const s=gsap.timeline({repeat:rep(70),repeatDelay:44}); s.fromTo(el,{x:2000},{x:-4,duration:4.5,ease:'power2.out'}); s.to(el,{x:-2100,duration:4.5,ease:'power2.in'},'+=17'); tl.add(s,6); });   // metro train pulls in, waits, leaves (~70 s cycle)
+    q('#talk-scene .creneau').forEach(el=>{ tl.set(el,{x:640,y:30},0); const s=gsap.timeline({repeat:rep(32),repeatDelay:9}); s.set(el,{x:640,y:30,rotation:0}); s.to(el,{x:-90,y:30,duration:4,ease:'power2.out'}); s.to(el,{x:26,y:12,rotation:-4,duration:2,ease:'sine.inOut'},'+=.8'); s.to(el,{x:-34,y:24,rotation:3,duration:1.6,ease:'sine.inOut'},'+=.6'); s.to(el,{x:34,y:9,rotation:-3,duration:1.8,ease:'sine.inOut'},'+=.6'); s.to(el,{x:-30,y:16,rotation:2,duration:1.5,ease:'sine.inOut'},'+=.5'); s.to(el,{x:22,y:6,rotation:-2,duration:1.5,ease:'sine.inOut'},'+=.5'); s.to(el,{x:-60,y:30,rotation:0,duration:1.6,ease:'sine.inOut'},'+=3'); s.to(el,{x:-660,duration:3.4,ease:'power2.in'},'+=.3'); tl.add(s,3); });   // the little red car that never manages to park (ep64, ~40 s)
+    q('#talk-scene .livreur').forEach(el=>{ tl.set(el,{x:-520},0); tl.fromTo(el,{x:-520},{x:520,duration:6.5,ease:'none',immediateRender:false,repeat:rep(38),repeatDelay:31.5},14); tl.fromTo(el,{y:0},{y:-4,duration:.4,yoyo:true,ease:'sine.inOut',repeat:rep(.4)},0); });   // delivery rider
     q('#talk-scene .shoot').forEach((el,i)=>{ const s=gsap.timeline({repeat:rep(9),repeatDelay:8.1}); s.fromTo(el,{x:0,y:0,opacity:1},{x:-150,y:100,opacity:0,duration:.9,ease:'power1.in'}); s.set(el,{opacity:0}); tl.add(s,3+i*4); });
     q('#talk-scene .clockhand').forEach((h,i)=>tl.fromTo(h,{rotation:i?0:120},{rotation:i?360:150,transformOrigin:'50% 100%',duration:i?60:TOTAL,ease:'none',repeat:i?rep(60):0},0));
     q('#talk-scene [data-roll]').forEach(el=>{ const [w,v]=el.dataset.roll.split(',').map(Number); tl.fromTo(el,{x:0},{x:-w,duration:w/v,ease:'none',repeat:rep(w/v)},0); });
@@ -1524,7 +1769,9 @@ const talk = `<template>
       pulse:(e,t)=>tl.fromTo(e,{scale:1},{scale:1.14,duration:.18,yoyo:true,repeat:1,ease:'sine.inOut',immediateRender:false},t),
       out:(e,t)=>tl.to(e,{opacity:0,duration:.3,immediateRender:false},t),
       write:(e,t)=>tl.fromTo(e,{opacity:1,clipPath:'inset(0% 100% 0% 0%)'},{opacity:1,clipPath:'inset(0% 0% 0% 0%)',duration:.85,ease:'none',immediateRender:false},t),
+      focus:(e,t)=>tl.fromTo(e,{opacity:0,filter:'blur(16px)',scale:1.08},{opacity:1,filter:'blur(0px)',scale:1,duration:.9,ease:'power2.out',immediateRender:false},t),
       shake:(e,t)=>tl.fromTo(e,{x:0},{x:12,duration:.06,yoyo:true,repeat:9,ease:'none',immediateRender:false},t),
+      shiftL:(e,t)=>tl.fromTo(e,{x:0},{x:-190,duration:.7,ease:'back.out(1.3)',immediateRender:false},t),
       shrink1:(e,t)=>tl.to(e,{scale:.88,opacity:.86,duration:.45,ease:'power2.inOut',immediateRender:false},t),
       shrink2:(e,t)=>tl.to(e,{scale:.77,opacity:.72,duration:.45,ease:'power2.inOut',immediateRender:false},t),
       shrink3:(e,t)=>tl.to(e,{scale:.67,opacity:.6,duration:.45,ease:'power2.inOut',immediateRender:false},t),
@@ -1594,7 +1841,7 @@ fs.writeFileSync(path.join(ROOT, 'compositions/talk.html'), talk);
    episode.json "sfx": false turns it off, "sfxVolume" (default 0.35) sets the level. */
 const SFX_ON = EP.sfx !== false, sfxEv = [];
 if (SFX_ON) {
-  const FX_SND = { pop: 'pop', drop: 'tap', slide: 'swish', slideL: 'swish', stamp: 'stamp', draw: 'scribble', strike: 'scribble', rise: 'rise', pulse: 'tick', write: 'scribble', sortL: 'swish', sortR: 'swish', shake: 'tick', lid: 'click', flyout: 'swish' };
+  const FX_SND = { pop: 'pop', focus: 'whoosh', drop: 'tap', slide: 'swish', slideL: 'swish', shiftL: 'scribble', stamp: 'stamp', draw: 'scribble', strike: 'scribble', rise: 'rise', pulse: 'tick', write: 'scribble', sortL: 'swish', sortR: 'swish', shake: 'tick', lid: 'click', flyout: 'swish' };
   const GOOD = { quiz: ['tick'], fill: ['a'], mistake: ['rx'], falsefriend: ['mx'], match: [] }, BAD = { mistake: ['wx'], falsefriend: ['lx'] };
   const BG_SND = { liege: 'paper', craie: 'thud', carnet: 'whoosh' };
   sfxEv.push(...STORY.sfx);

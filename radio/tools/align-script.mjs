@@ -2,6 +2,7 @@
 // Usage (inside radio/epNN/): node ../tools/align-script.mjs [--write]
 // Prints every difference; with --write, 1:1 substitutions take the script's spelling + punctuation
 // (timestamps kept) and the result is saved to assets/words.json (original kept in work/words.whisper.json).
+// --spread: n→m differences ("18h20" → "dix-huit heures vingt") take the script's words too, their time shared out by word length.
 import fs from 'node:fs';
 if (!fs.existsSync('work/words.whisper.json')) fs.copyFileSync('assets/words.json', 'work/words.whisper.json');
 // whisper words; punctuation-only tokens (« ? », « » ») are glued to the word before (or « to the word after)
@@ -43,6 +44,10 @@ while (k < ops.length) {
   const at = del.length ? W[del[0]].s.toFixed(1) : '';
   console.log(`${at.padStart(7)}s  whisper: ${del.map(x => W[x].t).join(' ') || '∅'}   |  script: ${ins.map(x => S[x]).join(' ') || '∅'}`);
   if (del.length === ins.length) { del.forEach((x, q) => { out[x].t = S[ins[q]]; }); subs += del.length; }
+  else if (del.length && ins.length && process.argv.includes('--spread')) {
+    const s0 = W[del[0]].s, e0 = W[del.at(-1)].e, len = ins.map(x => norm(S[x]).length + 1), sum = len.reduce((p, x) => p + x, 0); let acc = 0;
+    out[del[0]].multi = ins.map((x, q) => { const s = s0 + (e0 - s0) * acc / sum; acc += len[q]; return { ...W[del[0]], t: S[x], s: +s.toFixed(3), e: +(s0 + (e0 - s0) * acc / sum).toFixed(3) }; });
+    del.slice(1).forEach(x => { out[x].drop = true; }); subs += ins.length; }
 }
 console.error(`${W.length} whisper words, ${S.length} script words, ${subs} substituted`);
-if (process.argv.includes('--write')) fs.writeFileSync('assets/words.json', JSON.stringify(out.map(({ open, ...w }) => w)));
+if (process.argv.includes('--write')) fs.writeFileSync('assets/words.json', JSON.stringify(out.filter(w => !w.drop).flatMap(w => w.multi || [w]).map(({ open, multi, drop, ...w }) => w)));

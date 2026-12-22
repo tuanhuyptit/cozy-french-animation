@@ -36,6 +36,10 @@ const LEA = {};
 for (const o of OUTFITS) LEA[o] = { p: lea(o, true), n: lea(o, false) };
 
 const LINES = {
+  entree: [["Tu lui donnerais tes clés à quelqu'un qui te parle comme ça ?", "Would you give your keys to someone who talks to you like that?", ["clés"]],["Même si les autres ne comprennent pas, moi, je suis de ton côté.", "Even if the others don't understand, I'm on your side.", ["côté."]]],
+  sommet: [["Tu peux échouer à faire quelque chose sans être un échec.", "You can fail at something without being a failure.", ["échec."]],["Une journée difficile n'efface pas tout le chemin parcouru.", "One hard day doesn't erase all the ground you've covered.", ["parcouru."]]],
+  ticket: [["« Laisse, aujourd'hui, c'est moi qui t'invite. »", "\"Leave it, today it's my treat.\"", ["t'invite"]],["Et toi, enfin, tu enlèves ton manteau.", "And you, at last, take off your coat.", ["manteau"]]],
+  cuisine: [["Ton cœur a gardé les horaires de quelqu'un qui est parti.", "Your heart has kept the schedule of someone who's gone.", ["horaires"]],["« Et moi, je l'aime comment ? »", "\"And me, how do I like it?\"", ["comment"]]],
   ardoise: [["Tu as le droit d'être adulte et débutant en même temps.", "You're allowed to be an adult and a beginner at the same time.", ["débutant"]],
             ["Certaines portes peuvent aussi s'ouvrir avec les années.", "Some doors can also open with the years.", ["s'ouvrir"]]],
   agenda: [["Nous savons souvent très bien ce que nous devons faire.", "We often know very well what we have to do.", ["devons"]],
@@ -126,6 +130,7 @@ ${SCENE_CSS}
 .kin .fr{font:700 66px/1.18 'Playfair Display';color:#cdbfae} .kin .w.on{color:var(--ink)} .kin .en{font:700 28px Nunito;color:var(--muted);margin-top:22px}
 .kin.hand .fr{font:600 76px/1.08 Caveat;color:#c9b8a4} .kin.hand .w.vocab::after{bottom:10px}
 .kin.light .fr{color:#9c8676} .kin.light .w.on{color:#fffaf0} .kin.light .en{color:#e6d3bd}
+.kin.map .fr{color:#a3937d} .kin.map .en{color:#6f5f52}
 .kin.chalk .fr{color:#86a596} .kin.chalk .w.on{color:#fffaf0} .kin.chalk .w.vocab.on{color:#f3c96b!important} .kin.chalk .w.vocab::after{background:#d9774b88} .kin.chalk .en{color:#cfe0d6}
 .mot{position:absolute;left:960px;top:150px;color:var(--ink)} .mot span{display:inline-block;font:800 20px Nunito;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--butter);padding:6px 16px;border-radius:20px}
 .mot b{display:block;font:700 150px/1 'Playfair Display';color:#b8552a;margin-top:18px} .mot.phrase b{font-size:96px;max-width:900px} .mot.phrase2 b{font-size:70px;line-height:1.1;max-width:900px} .mot i{display:block;font:700 30px Nunito;font-style:normal;color:var(--muted);margin-top:10px}
