@@ -9,6 +9,9 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { STAGING } from './staging.mjs';
 import { OUTRO_CSS, OUTRO_HTML, outroRuntime } from './bookends.mjs';
+import { KIT as KIT2, KIT_FX, KIT_SND, KIT_CSS } from './boards-kit.mjs';   // 20 more board modes (2026-12-23)
+import { KIT3, KIT3_CSS } from './boards-kit3.mjs';   // + 20 (same day, second batch)
+const KIT = { ...KIT2, ...KIT3 };
 import { renderSfx } from './sfx.mjs';
 import { buildStories } from './story.mjs';
 
@@ -206,9 +209,17 @@ bubs.forEach((b, i) => {
 //                 { title?, left: { head, sub? }, right: { head, sub? }, items: [{ text, side: "l"|"r", at }] (2–6, ≤ 3 a side), shiftAt?, more?, moreAt? }
 //   niveaux     = « La même idée, trois niveaux » (ep63): the same thought said at A2, B1, B2, each card longer and more precise:
 //                 { title?, items: [{ lvl: "A2", text (*…* highlighted), at }] (2–3), note?, noteAt? }
+//   touche      = « Ça me touche… ou pas ? » (2026-12-23, ep66): sentences pinned on a scale from « rien » to « beaucoup », the heart grows with each one:
+//                 { title?, low?: "ça ne me fait rien", high?: "ça me fait mal", items: [{text, v: 0–100, at}] (2–5), note?, noteAt? }
+//   coupure     = « Garder la parole » (ep66): my sentence is cut by an interruption ✂, a polite reply, then my sentence goes on to its end ✓:
+//                 { title?, start, cut, cutBy?, reply, rest, cutAt?, replyAt?, restAt? }
+//   trio        = three things people mix up, side by side (2026-12-23, ep65): head, the sentence that gives it away, what helps ✓:
+//                 { title?, cols: [{ head, say, help?, at?, sayAt?, helpAt? }] (3), note?, noteAt? }
+//   sonde       = « La question à se poser » (ep65): one question, 2 situations answered oui / non, each with its conclusion:
+//                 { title?, q, qAt?, cases: [{ name, ans: "oui" | "non", so, at?, ansAt?, soAt? }] (2), tip?, tipAt? }
 // Item = "text" (appears automatically, evenly spread over the segment) or { "text": "…", "at": n } (appears with the n-th chunk of the segment, 0 = first).
 // segments less than 1.5 s apart share one board session (characters stay in the corners; the session keeps the first segment's bg).
-const BOARD_BG = ['liege', 'craie', 'carnet'], BOARD_MODES = ['word', 'sketch', 'compare', 'steps', 'conjug', 'mindmap', 'quiz', 'timeline', 'truefalse', 'fill', 'mistake', 'scale', 'idiom', 'order', 'gender', 'falsefriend', 'pronounce', 'register', 'match', 'formula', 'transform', 'family', 'dodont', 'fact', 'connect', 'starter', 'sort', 'innervoice', 'rescue', 'between', 'swap', 'trust', 'tone', 'precise', 'anatomy', 'fork', 'decode', 'replay', 'inverse', 'trait', 'niveaux', 'subtext', 'remaining', 'moities', 'contourner'];
+const BOARD_BG = ['liege', 'craie', 'carnet'], BOARD_MODES = ['word', 'sketch', 'compare', 'steps', 'conjug', 'mindmap', 'quiz', 'timeline', 'truefalse', 'fill', 'mistake', 'scale', 'idiom', 'order', 'gender', 'falsefriend', 'pronounce', 'register', 'match', 'formula', 'transform', 'family', 'dodont', 'fact', 'connect', 'starter', 'sort', 'innervoice', 'rescue', 'between', 'swap', 'trust', 'tone', 'precise', 'anatomy', 'fork', 'decode', 'replay', 'inverse', 'trait', 'niveaux', 'subtext', 'remaining', 'moities', 'contourner', 'trio', 'sonde', 'touche', 'coupure', ...Object.keys(KIT)];   // … + boards-kit.mjs (iceberg, balance, montagne, …): options documented there; + boards-kit3.mjs (certitude, loupe, feu, …)
 const segs = []; let curSeg = null;
 chunks.forEach((c, i) => {
   if (c.board) { if (curSeg) throw new Error(`chunk ${i}: board opens before chunk ${curSeg.a}'s board is closed`); curSeg = { ...c.board, a: i }; }
@@ -363,11 +374,16 @@ segs.forEach(sg => {
   else if (sg.mode === 'replay') { need('news', x => !!x, 'news'); need('takes', x => Array.isArray(x) && x.length === 2 && x.every(it => it && it.reply && it.effect), 'takes: 2 { reply, effect, ok }'); sg.takes.forEach(x => { if (x.effectAt !== undefined) chunkT(x.effectAt); }); }
   else if (sg.mode === 'inverse') { for (const k of ['me', 'other']) need(k, x => x && x.head && x.text, k + ': { head, text }'); for (const k of ['meAt', 'flipAt', 'otherAt', 'noteAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
   else if (sg.mode === 'subtext') { need('said', x => !!x, 'said'); for (const k of ['heard', 'meant']) need(k, x => x && x.who && x.text, k + ': { who, text }'); for (const k of ['saidAt', 'heardAt', 'meantAt', 'noteAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
+  else if (sg.mode === 'touche') { need('items', x => Array.isArray(x) && x.length >= 2 && x.length <= 5 && x.every(i => i.text && i.v >= 0 && i.v <= 100), 'items (2–5, each {text, v: 0–100})'); if (sg.noteAt !== undefined) chunkT(sg.noteAt); }
+  else if (sg.mode === 'coupure') { for (const k of ['start', 'cut', 'reply', 'rest']) need(k, x => !!x, k); for (const k of ['cutAt', 'replyAt', 'restAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
+  else if (sg.mode === 'trio') { need('cols', x => Array.isArray(x) && x.length === 3 && x.every(c => c.head && c.say), 'cols: 3 × { head, say, help? }'); for (const c of sg.cols) for (const a of ['at', 'sayAt', 'helpAt']) if (c[a] !== undefined) chunkT(c[a]); if (sg.noteAt !== undefined) chunkT(sg.noteAt); }
+  else if (sg.mode === 'sonde') { need('q', x => !!x, 'q'); need('cases', x => Array.isArray(x) && x.length === 2 && x.every(c => c.name && ['oui', 'non'].includes(c.ans) && c.so), 'cases: 2 × { name, ans: "oui"|"non", so }'); for (const c of sg.cases) for (const a of ['at', 'ansAt', 'soAt']) if (c[a] !== undefined) chunkT(c[a]); for (const a of ['qAt', 'tipAt']) if (sg[a] !== undefined) chunkT(sg[a]); }
   else if (sg.mode === 'moities') { need('said', x => !!x, 'said'); need('hidden', x => !!x, 'hidden'); for (const k of ['saidAt', 'askAt', 'hiddenAt', 'wholeAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
   else if (sg.mode === 'contourner') { need('word', x => !!x, 'word'); need('ways', x => Array.isArray(x) && x.length >= 1 && x.length <= 4, 'ways (1–4)'); for (const k of ['blockAt', 'tipAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
   else if (sg.mode === 'trait') { for (const k of ['left', 'right']) need(k, x => x && x.head, k + '.head'); need('items', x => Array.isArray(x) && x.length >= 2 && x.length <= 6 && x.every(i => i && i.text && 'lr'.includes(i.side)) && ['l', 'r'].every(d => x.filter(i => i.side === d).length <= 3), 'items (2–6, ≤ 3 a side): { text, side: l|r }'); for (const k of ['shiftAt', 'moreAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
   else if (sg.mode === 'niveaux') { need('items', x => Array.isArray(x) && x.length >= 2 && x.length <= 3 && x.every(i => i && i.text && i.lvl), 'items: 2–3 { lvl, text }'); if (sg.noteAt !== undefined) chunkT(sg.noteAt); }
   else if (sg.mode === 'remaining') { need('tasks', x => Array.isArray(x) && x.length >= 2 && x.length <= 6, 'tasks (2–6)'); need('offer', x => !!x, 'offer'); need('left', x => !!x, 'left'); for (const k of ['offerAt', 'leftAt']) if (sg[k] !== undefined) chunkT(sg[k]); }
+  else if (KIT[sg.mode]) { KIT[sg.mode].check(sg, need, chunkT); for (const n of KIT[sg.mode].icons ? KIT[sg.mode].icons(sg) : []) if (!sandbox.ILLUS[n]) throw new Error(`${where}: unknown icon "${n}" (have: ${Object.keys(sandbox.ILLUS).join(', ')})`); }
   // answer time for quiz-like modes: chunk "reveal" (offset in the segment) or the last chunk, never before the question had time to be read
   sg.revealAt = (minR, what) => {
     const R = sg.reveal !== undefined ? Math.max(minR, sg.times([{ at: sg.reveal }])[0]) : Math.max(minR, chunks[sg.b].show + 0.2);
@@ -382,7 +398,8 @@ const BG_IN_D = { liege: 0.15, craie: 0.6, carnet: 0.55 };
 sessions.forEach(ss => ss.segs.forEach((sg, j) => {
   sg.t0 = j ? sg.s : ss.s + BG_IN_D[ss.bg];
   const t0 = sg.t0, end = Math.max(t0 + 1.5, sg.e - 1.4), rv = sg.rv = [];   // rv: [element suffix, time, effect]
-  if (sg.mode === 'compare') {
+  if (KIT[sg.mode]) rv.push(...KIT[sg.mode].reveal(sg, t0, end));
+  else if (sg.mode === 'compare') {
     rv.push(['t', t0, 'drop'], ['L', t0 + 0.35, 'pop'], ['vs', t0 + 0.6, 'stamp'], ['R', t0 + 0.8, 'pop']);
     const L = sg.left.items || [], R = sg.right.items || [], seq = [];
     for (let i = 0; i < Math.max(L.length, R.length); i++) { if (L[i] !== undefined) seq.push(['L' + i, L[i]]); if (R[i] !== undefined) seq.push(['R' + i, R[i]]); }
@@ -559,6 +576,24 @@ sessions.forEach(ss => ss.segs.forEach((sg, j) => {
     const E = at(sg.saidAt, t0 + 0.5), H = at(sg.heardAt, E + 1.4), M = at(sg.meantAt, H + 1.8);
     rv.push(['t', t0, 'drop'], ['s', E, 'stamp'], ['la', H - 0.2, 'draw'], ['H', H + 0.1, 'slide'], ['kh', H + 0.8, 'stamp'], ['ra', M - 0.2, 'draw'], ['M', M + 0.1, 'slideL'], ['km', M + 0.8, 'stamp']);
     if (sg.note) rv.push(['n', at(sg.noteAt, M + 1.4), 'pop']);
+  } else if (sg.mode === 'touche') {
+    const Tm = sg.times(sg.items, t0 + 0.8, end);
+    rv.push(['t', t0, 'drop'], ['b', t0 + 0.3, 'pop']);
+    Tm.forEach((x, i) => rv.push(['y' + i, x, 'slideL'], ['p' + i, x + 0.35, 'stamp'], ['h' + i, x + 0.35, 'pop'])); if (sg.note) rv.push(['n', sg.noteAt !== undefined ? sg.times([{ at: sg.noteAt }])[0] : Tm.at(-1) + 1.4, 'pop']);
+  } else if (sg.mode === 'coupure') {
+    const at = (n, d) => n !== undefined ? Math.max(d, sg.times([{ at: n }])[0]) : d;
+    const C = at(sg.cutAt, t0 + 1.6), A = at(sg.replyAt, C + 1.6), R = at(sg.restAt, A + 1.6);
+    rv.push(['t', t0, 'drop'], ['s', t0 + 0.4, 'slide'], ['c', C, 'stamp'], ['x', C + 0.2, 'pop'], ['a', A, 'slideL'], ['l', R - 0.1, 'draw'], ['r', R + 0.2, 'slideL'], ['k', R + 1, 'stamp']);
+  } else if (sg.mode === 'trio') {
+    const at = (n, d) => n !== undefined ? Math.max(d, sg.times([{ at: n }])[0]) : d, D = Math.max(1.2, (sg.e - t0 - 1) / 3.6);
+    if (sg.title) rv.push(['t', t0, 'drop']);
+    let last = t0 + 0.4; sg.cols.forEach((c, i) => { const a = at(c.at, i ? Math.max(last, t0 + 0.6 + i * D * (c.at !== undefined ? 0 : 1)) : t0 + 0.5), y = at(c.sayAt, a + 0.6), h = at(c.helpAt, y + 1); rv.push(['c' + i, a, 'pop'], ['s' + i, y, 'fade']); if (c.help) rv.push(['h' + i, h, 'stamp']); last = a + 0.3; });
+    if (sg.note) rv.push(['n', at(sg.noteAt, last + 1.6), 'pop']);
+  } else if (sg.mode === 'sonde') {
+    const at = (n, d) => n !== undefined ? Math.max(d, sg.times([{ at: n }])[0]) : d, Q = at(sg.qAt, t0 + 0.4);
+    rv.push(['t', t0, 'drop'], ['q', Q, 'pop']); let last = Q + 0.6;
+    sg.cases.forEach((c, i) => { const a = at(c.at, last + 0.6), y = at(c.ansAt, a + 0.7), z = at(c.soAt, y + 0.8); rv.push(['c' + i, a, i ? 'slideL' : 'slide'], ['a' + i, y, 'stamp'], ['r' + i, z - 0.2, 'draw'], ['s' + i, z, 'rise']); last = z; });
+    if (sg.tip) rv.push(['n', at(sg.tipAt, last + 1), 'pop']);
   } else if (sg.mode === 'moities') {
     const at = (n, d) => n !== undefined ? Math.max(d, sg.times([{ at: n }])[0]) : d;
     const D = at(sg.saidAt, t0 + 0.6), Q = at(sg.askAt, D + 1), H = at(sg.hiddenAt, Q + 1.6);
@@ -957,6 +992,30 @@ MODE_HTML.swap = (sg, k) => `
         ${sg.note ? `<div class="bswn pc rv" id="bs${k}_n"><i class="pin y"></i>${esc(sg.note)}</div>` : ''}`;
 const nbq = x => esc(String(x).replace(/« /g, '«\u00a0').replace(/ ([»?!:;])/g, '\u00a0$1'));   // French quotes / ? ! never alone on a line
 const hl61 = s => esc(s).replace(/\*([^*]+)\*/g, '<b class="b61h">$1</b>');
+MODE_HTML.touche = (sg, k) => { const n = sg.items.length, H = Math.min(92, 400 / n), X = v => 300 + v * 13.2, HC = v => `hsl(${8 + (100 - v) * .3},${30 + v * .4}%,${62 - v * .14}%)`; return `
+        ${titleHTML(sg, k, 'Ça me touche… ou pas ?')}
+        <div class="b66b rv" id="bs${k}_b"><i></i><span style="left:0">${esc(sg.low || 'ça ne me fait rien')}</span><span style="right:0;text-align:right">${esc(sg.high || 'ça me fait mal')}</span></div>
+        ${sg.items.map((x, i) => `<div class="b66p rv" id="bs${k}_p${i}" style="left:${X(x.v)}px"><b style="background:${HC(x.v)}">${i + 1}</b></div>`).join('')}
+        ${sg.items.map((x, i) => `<div class="b66y pc rv" id="bs${k}_y${i}" style="top:${322 + i * H}px;height:${H - 14}px"><b style="background:${HC(x.v)}">${i + 1}</b><span>${esc(x.text)}</span></div><div class="b66h rv" id="bs${k}_h${i}" style="top:${322 + i * H}px;height:${H - 14}px"><svg viewBox="-20 -20 40 40" width="${30 + x.v * .5}" height="${30 + x.v * .5}"><path d="M0 16 C-26 -2 -14 -20 0 -8 C14 -20 26 -2 0 16Z" fill="${HC(x.v)}" stroke="var(--ink)" stroke-width="2"/></svg></div>`).join('')}
+        ${sg.note ? `<div class="b66n rv" id="bs${k}_n">${esc(sg.note)}</div>` : ''}`; };
+MODE_HTML.coupure = (sg, k) => `
+        ${titleHTML(sg, k, 'Garder la parole')}
+        <div class="b66s pc rv" id="bs${k}_s"><small>je parle</small><span>${esc(sg.start)}</span></div>
+        <div class="b66c pc rv" id="bs${k}_c"><small>${esc(sg.cutBy || 'on me coupe la parole')}</small><span>${esc(sg.cut)}</span></div><div class="b66x rv" id="bs${k}_x">✂</div>
+        <div class="b66a pc rv" id="bs${k}_a"><small>je garde la parole, poliment</small><span>${esc(sg.reply)}</span></div>
+        <svg class="b66l" viewBox="0 0 90 150" width="90" height="150"><path class="rv" id="bs${k}_l" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M44 6 C20 50 64 80 44 138 M44 138 l-22 -24 M44 138 l24 -22"/></svg>
+        <div class="b66r pc rv" id="bs${k}_r"><small>et je finis ma phrase</small><span>${esc(sg.rest)}</span><b class="rv" id="bs${k}_k">✓</b></div>`;
+MODE_HTML.trio = (sg, k) => `
+        ${titleHTML(sg, k, '')}
+        ${sg.cols.map((c, i) => `<div class="b65c n${i} pc rv" id="bs${k}_c${i}" style="left:${230 + i * 500}px"><b>${esc(c.head)}</b><span class="rv" id="bs${k}_s${i}">${esc(c.say)}</span>${c.help ? `<em class="rv" id="bs${k}_h${i}">${esc(c.help)}</em>` : ''}</div>`).join('')}
+        ${sg.note ? `<div class="b65n rv" id="bs${k}_n">${esc(sg.note)}</div>` : ''}`;
+MODE_HTML.sonde = (sg, k) => `
+        ${titleHTML(sg, k, 'La question à se poser')}
+        <div class="b65q pc rv" id="bs${k}_q">« ${esc(sg.q)} »</div>
+        ${sg.cases.map((c, i) => `<div class="b65k pc rv" id="bs${k}_c${i}" style="left:${i ? 990 : 330}px">${esc(c.name)}<i class="${c.ans} rv" id="bs${k}_a${i}">${c.ans === 'oui' ? 'Oui' : 'Non'}</i></div>
+        <svg class="b65a" style="left:${i ? 1230 : 570}px" viewBox="0 0 60 70" width="60" height="70"><path class="rv" id="bs${k}_r${i}" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1" d="M30 6 V58 M30 58 l-18 -20 M30 58 l18 -20"/></svg>
+        <div class="b65s ${c.ans} pc rv" id="bs${k}_s${i}" style="left:${i ? 990 : 330}px">${esc(c.so)}</div>`).join('')}
+        ${sg.tip ? `<div class="b65n rv" id="bs${k}_n">${esc(sg.tip)}</div>` : ''}`;
 MODE_HTML.moities = (sg, k) => `
         ${titleHTML(sg, k, 'La moitié qu\'on dit… et l\'autre')}
         <div class="b64h l pc rv" id="bs${k}_D"><small>${esc(sg.saidBy || 'ce qu\'on dit')}</small><span>« ${esc(sg.said)} »</span></div>
@@ -1039,7 +1098,7 @@ MODE_HTML.fork = (sg, k) => `
         <div class="bfkc b pc rv" id="bs${k}_B"><small>${esc(sg.other.head)}</small>${nbq(sg.other.text)}</div>
         ${sg.note ? `<div class="bfkn rv" id="bs${k}_n">${esc(sg.note)}</div>` : ''}`;
 const boardHTML = segs.map((sg, k) => `
-      <div class="bseg th-${(sessions.find(ss => ss.segs.includes(sg)) || sg).bg} m-${sg.mode}" id="bseg${k}">${MODE_HTML[sg.mode](sg, k)}
+      <div class="bseg th-${(sessions.find(ss => ss.segs.includes(sg)) || sg).bg} m-${sg.mode}" id="bseg${k}">${KIT[sg.mode] ? KIT[sg.mode].html(sg, k, n => sandbox.ILLUS[n].svg) : MODE_HTML[sg.mode](sg, k)}
       </div>`).join('');
 const bubsHTML = () => bubs.map((b, i) => `
     <div id="bub${i}" class="clip bubWrap" data-start="${f(b.t)}" data-duration="${f(BUB_D)}" data-track-index="7"${WALK ? ` style="left:${640 + (b.dir < 0 ? 460 : -460)}px"` : ''}>${sandbox.bubbleSVG(b.type, esc(b.label), WALK ? b.side : b.who)}</div>`).join('');
@@ -1492,6 +1551,24 @@ const talk = `<template>
     .btni{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;padding:14px 30px;border-radius:16px;font:800 36px/1.2 Nunito;color:var(--ink);white-space:nowrap}
     .btnn{flex:none;padding:0 12px;min-width:44px;height:48px;border-radius:24px;background:var(--acc);color:#fffaf0;font:900 28px/48px Nunito;text-align:center}
     .btnk{flex:none;width:52px;height:52px;border-radius:50%;color:#fffaf0;font:900 30px/52px Nunito;text-align:center} .btnk.ok{background:var(--okc)} .btnk.no{background:var(--bad)}
+${KIT_CSS}${KIT3_CSS}
+    /* touche + coupure (ep66) */
+    .b66b{position:absolute;left:300px;top:206px;width:1320px;height:96px} .b66b i{position:absolute;left:0;right:0;top:20px;height:24px;border-radius:12px;border:4px solid var(--ink);background:linear-gradient(90deg,#cfd6d4,#f0c9a0 45%,#c8332c)} .b66b span{position:absolute;top:58px;font:700 italic 32px 'Playfair Display',serif;color:var(--mut);white-space:nowrap}
+    .b66p{position:absolute;top:196px;width:0} .b66p b{position:absolute;left:-29px;top:2px} .b66p b,.b66y b{width:58px;height:58px;border-radius:50%;border:4px solid var(--ink);box-sizing:border-box;color:#fffaf0;font:900 32px/50px Nunito;text-align:center;text-shadow:0 1px 3px #0008}
+    .b66y{position:absolute;left:500px;width:800px;box-sizing:border-box;padding:0 28px;border-radius:18px;display:flex;align-items:center;gap:26px;font:800 40px/1.1 Nunito;color:var(--ink)} .b66h{position:absolute;left:1330px;width:120px;display:flex;align-items:center;justify-content:center}
+    .b66n{position:absolute;left:0;right:0;top:736px;text-align:center;font:700 italic 38px 'Playfair Display',serif;color:var(--acc)}
+    .b66s,.b66c,.b66a,.b66r{position:absolute;box-sizing:border-box;padding:18px 34px;border-radius:22px;color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:6px;height:150px} .b66s small,.b66c small,.b66a small,.b66r small{font:700 italic 28px 'Playfair Display',serif;color:var(--mut)} .b66s span,.b66c span,.b66a span,.b66r span{font:800 40px/1.12 Nunito}
+    .b66s{left:230px;top:190px;width:660px;border-right:7px dashed #c8553d;border-radius:22px 0 0 22px} .b66c{left:960px;top:190px;width:730px;border-left:14px solid #c8553d} .b66x{position:absolute;left:880px;top:216px;width:90px;height:90px;border-radius:50%;background:#c8553d;color:#fffaf0;font:900 52px/90px Nunito;text-align:center}
+    .b66a{left:430px;top:372px;width:1060px;border-left:14px solid #d9a441} .b66l{position:absolute;left:290px;top:356px} .b66l path{fill:none;stroke:#4f7a4b;stroke-width:9;stroke-linecap:round;stroke-linejoin:round} .b66l path.rv{opacity:1}
+    .b66r{left:230px;top:552px;width:1100px;border-left:14px solid #4f7a4b} .b66r b{position:absolute;right:24px;top:36px;color:#4f7a4b;font:900 72px/1 Nunito}
+    /* trio + sonde (ep65) */
+    .b65c{position:absolute;top:186px;width:460px;height:410px;box-sizing:border-box;padding:28px 28px 24px;border-radius:24px;border-top:16px solid var(--acc);display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink)} .b65c.n1{border-top-color:var(--acc2)} .b65c.n2{border-top-color:#4f7a4b}
+    .b65c b{font:700 54px/1.1 'Playfair Display',serif;color:var(--acc)} .b65c.n1 b{color:var(--acc2)} .b65c.n2 b{color:#4f7a4b} .b65c span{flex:1;display:flex;align-items:center;font:800 38px/1.22 Nunito} .b65c em{font:900 32px/1.15 Nunito;padding:12px 22px;border-radius:14px;background:var(--ok);color:var(--okc)}
+    .b65n{position:absolute;left:0;right:0;top:624px;text-align:center;font:700 italic 40px 'Playfair Display',serif;color:var(--acc)}
+    .b65q{position:absolute;left:330px;top:180px;width:1260px;box-sizing:border-box;padding:24px 30px;border-radius:22px;text-align:center;font:800 44px/1.2 Nunito;color:var(--ink)}
+    .b65k{position:absolute;top:312px;width:600px;height:104px;box-sizing:border-box;padding:0 160px 0 30px;border-radius:18px;display:flex;align-items:center;font:800 38px/1.12 Nunito;color:var(--ink)} .b65k i{position:absolute;right:20px;top:18px;padding:8px 22px;border-radius:14px;font:900 40px/1.25 Nunito;color:#fffaf0;background:#c8553d} .b65k i.oui{background:#4f7a4b}
+    .b65a{position:absolute;top:424px} .b65a path{fill:none;stroke:var(--mut);stroke-width:8;stroke-linecap:round;stroke-linejoin:round} .b65a path.rv{opacity:1}
+    .b65s{position:absolute;top:502px;width:600px;height:104px;box-sizing:border-box;padding:0 26px;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;font:900 40px/1.12 Nunito;color:var(--acc)}
     /* moities + contourner (ep64) */
     .b64h{position:absolute;top:190px;width:700px;height:270px;box-sizing:border-box;padding:24px 40px;display:flex;flex-direction:column;justify-content:center;gap:12px;color:var(--ink)} .b64h small{font:700 italic 32px 'Playfair Display',serif;color:var(--acc)} .b64h span{font:800 44px/1.2 Nunito}
     .b64h.l{left:250px;border-radius:26px 0 0 26px;border-right:6px dashed var(--mut)} .b64h.r{left:970px;border-radius:0 26px 26px 0;border:5px dashed var(--mut)} .b64h.r small{color:var(--mut)} .b64h.r em{font:900 130px/1 Nunito;color:var(--mut);text-align:center} .b64h.r.on{border:0;border-left:6px dashed #4f7a4b} .b64h.r.on small{color:#4f7a4b}
@@ -1687,6 +1764,12 @@ const talk = `<template>
     q('#talk-scene .rame').forEach(el=>{ tl.set(el,{x:2000},0); const s=gsap.timeline({repeat:rep(70),repeatDelay:44}); s.fromTo(el,{x:2000},{x:-4,duration:4.5,ease:'power2.out'}); s.to(el,{x:-2100,duration:4.5,ease:'power2.in'},'+=17'); tl.add(s,6); });   // metro train pulls in, waits, leaves (~70 s cycle)
     q('#talk-scene .creneau').forEach(el=>{ tl.set(el,{x:640,y:30},0); const s=gsap.timeline({repeat:rep(32),repeatDelay:9}); s.set(el,{x:640,y:30,rotation:0}); s.to(el,{x:-90,y:30,duration:4,ease:'power2.out'}); s.to(el,{x:26,y:12,rotation:-4,duration:2,ease:'sine.inOut'},'+=.8'); s.to(el,{x:-34,y:24,rotation:3,duration:1.6,ease:'sine.inOut'},'+=.6'); s.to(el,{x:34,y:9,rotation:-3,duration:1.8,ease:'sine.inOut'},'+=.6'); s.to(el,{x:-30,y:16,rotation:2,duration:1.5,ease:'sine.inOut'},'+=.5'); s.to(el,{x:22,y:6,rotation:-2,duration:1.5,ease:'sine.inOut'},'+=.5'); s.to(el,{x:-60,y:30,rotation:0,duration:1.6,ease:'sine.inOut'},'+=3'); s.to(el,{x:-660,duration:3.4,ease:'power2.in'},'+=.3'); tl.add(s,3); });   // the little red car that never manages to park (ep64, ~40 s)
     q('#talk-scene .livreur').forEach(el=>{ tl.set(el,{x:-520},0); tl.fromTo(el,{x:-520},{x:520,duration:6.5,ease:'none',immediateRender:false,repeat:rep(38),repeatDelay:31.5},14); tl.fromTo(el,{y:0},{y:-4,duration:.4,yoyo:true,ease:'sine.inOut',repeat:rep(.4)},0); });   // delivery rider
+    q('#talk-scene .pigeon').forEach(el=>{ const s=gsap.timeline({repeat:rep(11),repeatDelay:0}); s.set(el,{x:0,rotation:0,transformOrigin:'40% 90%'}); [1,1.5,2,6,6.5].forEach(t=>s.to(el,{rotation:26,duration:.2,yoyo:true,repeat:1,ease:'sine.inOut'},t)); s.to(el,{x:26,duration:.8,ease:'sine.inOut'},4); s.to(el,{x:0,duration:.8,ease:'sine.inOut'},9); s.set(el,{x:0},11); tl.add(s,1); });   // pigeon pecking (ep66, 11 s cycle)
+    q('#talk-scene [data-va]').forEach(el=>{ const [dx,dy,d,t]=el.dataset.va.split(',').map(Number); tl.fromTo(el,{x:0,y:0},{x:dx,y:dy,duration:d,yoyo:true,repeat:rep(d),ease:'sine.inOut'},t||0); });   // back and forth: bees, balloons, skaters… (scenes 67–86)
+    q('#talk-scene .decolle').forEach(el=>{ tl.set(el,{x:0,y:0,rotation:0},0); const s=gsap.timeline({repeat:rep(48),repeatDelay:30}); s.set(el,{x:0,y:0,rotation:0}); s.to(el,{x:760,duration:7,ease:'power2.in'}); s.to(el,{rotation:-13,duration:1.2,ease:'sine.inOut'},5.8); s.to(el,{x:2500,y:-520,duration:10,ease:'none'},7); s.set(el,{x:0,y:0,rotation:0},18); tl.add(s,5); });   // plane taking off (~48 s cycle)
+    q('#talk-scene .fete').forEach((el,i)=>{ const d=[.42,.5,.46][i%3]; tl.fromTo(el,{y:0,rotation:-7},{y:-7,rotation:7,transformOrigin:'50% 100%',duration:d,yoyo:true,repeat:rep(d),ease:'sine.inOut'},(i%4)*.13); });   // party silhouettes across the street (ep65)
+    q('#talk-scene .discolum').forEach((el,i)=>tl.fromTo(el,{fill:['#ffd66e','#f39a8c','#9fd0e8'][i%3]},{fill:['#ffc49a','#c9a3dc','#a9dcb4'][i%3],duration:1.6,yoyo:true,repeat:rep(1.6),ease:'sine.inOut'},i*.4));   // coloured party light
+    q('#talk-scene .araignee').forEach(el=>{ tl.set(el,{y:-210},0); const s=gsap.timeline({repeat:rep(34),repeatDelay:14}); s.fromTo(el,{y:-210},{y:0,duration:5,ease:'sine.inOut'}); s.to(el,{y:-26,duration:1.2,yoyo:true,repeat:5,ease:'sine.inOut'}); s.to(el,{y:-210,duration:3.4,ease:'power1.in'},'+=1'); tl.add(s,2); });   // the little spider on its thread
     q('#talk-scene .shoot').forEach((el,i)=>{ const s=gsap.timeline({repeat:rep(9),repeatDelay:8.1}); s.fromTo(el,{x:0,y:0,opacity:1},{x:-150,y:100,opacity:0,duration:.9,ease:'power1.in'}); s.set(el,{opacity:0}); tl.add(s,3+i*4); });
     q('#talk-scene .clockhand').forEach((h,i)=>tl.fromTo(h,{rotation:i?0:120},{rotation:i?360:150,transformOrigin:'50% 100%',duration:i?60:TOTAL,ease:'none',repeat:i?rep(60):0},0));
     q('#talk-scene [data-roll]').forEach(el=>{ const [w,v]=el.dataset.roll.split(',').map(Number); tl.fromTo(el,{x:0},{x:-w,duration:w/v,ease:'none',repeat:rep(w/v)},0); });
@@ -1755,7 +1838,7 @@ const talk = `<template>
       carnet:[{opacity:1,y:1120,rotation:5,scale:1},{y:0,rotation:0,duration:.7,ease:'power3.out'}]};
     const BG_OUT={liege:{opacity:0,duration:.45,ease:'power2.in'},craie:{y:-1120,duration:.5,ease:'power2.in'},carnet:{y:1120,rotation:-4,duration:.5,ease:'power2.in'}};
     // reveal effects for the new board modes (each element starts hidden via .rv)
-    const FX={
+    const FX={${KIT_FX}
       pop:(e,t)=>tl.fromTo(e,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.38,ease:'back.out(2.2)',immediateRender:false},t),
       drop:(e,t)=>tl.fromTo(e,{opacity:0,y:-50},{opacity:1,y:0,duration:.45,ease:'back.out(1.7)',immediateRender:false},t),
       slide:(e,t)=>tl.fromTo(e,{opacity:0,x:-46},{opacity:1,x:0,duration:.42,ease:'power2.out',immediateRender:false},t),
@@ -1807,7 +1890,7 @@ const talk = `<template>
             tl.fromTo(el+'l'+i,{opacity:0,y:24,scale:.92},{opacity:1,y:0,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},t);
             if(i%4===0&&i) for(let p=i-4;p<i;p++) tl.to(el+'l'+p,{opacity:0,y:-16,duration:.25},t-.3);
           });
-        } else sg.rv.forEach(([id,t,fx])=>FX[fx]('#bs'+k+'_'+id,t));
+        } else sg.rv.forEach(([id,t,fx])=>{ const [n,v]=fx.split(':'); FX[n]('#bs'+k+'_'+id,t,v); });
       });
     });
 
@@ -1841,7 +1924,7 @@ fs.writeFileSync(path.join(ROOT, 'compositions/talk.html'), talk);
    episode.json "sfx": false turns it off, "sfxVolume" (default 0.35) sets the level. */
 const SFX_ON = EP.sfx !== false, sfxEv = [];
 if (SFX_ON) {
-  const FX_SND = { pop: 'pop', focus: 'whoosh', drop: 'tap', slide: 'swish', slideL: 'swish', shiftL: 'scribble', stamp: 'stamp', draw: 'scribble', strike: 'scribble', rise: 'rise', pulse: 'tick', write: 'scribble', sortL: 'swish', sortR: 'swish', shake: 'tick', lid: 'click', flyout: 'swish' };
+  const FX_SND = { pop: 'pop', focus: 'whoosh', drop: 'tap', slide: 'swish', slideL: 'swish', shiftL: 'scribble', stamp: 'stamp', draw: 'scribble', strike: 'scribble', rise: 'rise', pulse: 'tick', write: 'scribble', sortL: 'swish', sortR: 'swish', shake: 'tick', lid: 'click', flyout: 'swish', ...KIT_SND };
   const GOOD = { quiz: ['tick'], fill: ['a'], mistake: ['rx'], falsefriend: ['mx'], match: [] }, BAD = { mistake: ['wx'], falsefriend: ['lx'] };
   const BG_SND = { liege: 'paper', craie: 'thud', carnet: 'whoosh' };
   sfxEv.push(...STORY.sfx);
@@ -1854,9 +1937,12 @@ if (SFX_ON) {
       else sg.rv.forEach(([id, t, fx]) => {
         if (sg.mode === 'truefalse' && id === 's') return sfxEv.push({ t, k: 'stamp' }, { t: t + 0.05, k: sg.answer ? 'ding' : 'buzz' });
         if (sg.mode === 'match' && /^oL/.test(id)) return sfxEv.push({ t, k: 'ding' });
+        const kit = KIT[sg.mode] || {}, bads = kit.bads ? kit.bads(sg) : kit.bad || [];
+        if ((kit.goods ? kit.goods(sg) : kit.good || []).includes(id)) return sfxEv.push({ t, k: 'ding' });
+        if (bads.includes(id)) return sfxEv.push({ t, k: 'buzz' });
         if ((GOOD[sg.mode] || []).includes(id)) return sfxEv.push({ t, k: 'ding' });
         if ((BAD[sg.mode] || []).includes(id)) return sfxEv.push({ t, k: 'buzz' });
-        if (FX_SND[fx]) sfxEv.push({ t, k: FX_SND[fx] });
+        const snd = FX_SND[fx.split(':')[0]]; if (snd) sfxEv.push({ t, k: snd });
       });
     });
   });

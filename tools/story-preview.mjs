@@ -189,6 +189,16 @@ const PRESETS = {
     { c: [38, 46], place: 'papier', beats: [
       { c: 38, do: 'recorder', title: 'Les bruits du quartier', sounds: [{ text: 'le rideau en métal', icon: 'b:question' }, { text: 'les caisses', icon: 'courses', c: 40 }, { text: 'le sécateur', icon: 'k:jardin', c: 43 }] } ] },
   ], drop: Array.from({ length: 65 }, (_, i) => i) },
+  // « s'en faire moins » kit (ep66): souvenir · remarque · grille · girouette · fanfare · dehors · regards — on ep17's audio
+  moinssoucis: { ep: 'cozy-ep17', c: [0, 60], stories: [
+    { c: [1, 8], place: 'papier', beats: [{ c: 1, do: 'souvenir', left: { name: 'Mathieu', icon: 'k:tarte', text: 'cette phrase…' }, right: { name: 'Léa', icon: 'k:moustique', text: 'les moustiques' }, monthsAt: { c: 3 }, fadeAt: { c: 4 }, replays: [{ c: 4 }, { c: 5 }, { c: 7 }] }] },
+    { c: [10, 16], place: 'papier', beats: [{ c: 10, do: 'remarque', icon: 'k:vase', remark: '« Qu’est-ce que c’est laid ! »', by: 'une inconnue', remarkAt: { c: 11 }, flaws: [{ text: 'de travers', c: 12 }, { text: 'orange', c: 13 }], backAt: { c: 15 }, backText: 'moi, je l’adore' }] },
+    { c: [18, 23], place: 'papier', beats: [{ c: 18, do: 'grille', fewAt: { c: 19 }, allAt: { c: 21 } }] },
+    { c: [25, 31], place: 'papier', beats: [{ c: 25, do: 'girouette', winds: [{ text: 'Des fruits de mer ?', c: 26 }, { text: 'Une pizzeria ?', c: 28 }], stopAt: { c: 30 }, stopText: 'des moules-frites !' }] },
+    { c: [33, 39], place: 'papier', beats: [{ c: 33, do: 'fanfare', stopAt: { c: 36 }, soloAt: { c: 37 }, name: 'Bernard' }] },
+    { c: [41, 48], place: 'papier', beats: [{ c: 41, do: 'dehors', passes: [{ c: 42 }, { c: 43 }], countAt: { c: 45 }, joinAt: { c: 47 } }] },
+    { c: [50, 57], place: 'papier', beats: [{ c: 50, do: 'regards', left: { icon: 'x:clock', text: 'ta montre', think: 'Est-ce que je l’ennuie ?', c: 51 }, right: { icon: 'x:microphone', text: 'le voyant rouge', think: 'Est-ce que ça enregistre ?', blink: true, c: 53 }, missText: 'Personne ne juge personne.' }] },
+  ], drop: Array.from({ length: 61 }, (_, i) => i) },
   // « la vie est simple » kit (ep64): ponctu · raccompagne · memebruit · descente · rayon · creneau — on ep17's audio
   simple: { ep: 'cozy-ep17', c: [0, 48], stories: [
     { c: [1, 7], place: 'papier', beats: [{ c: 1, do: 'ponctu', text: 'Pas de problème', tries: [{ mark: '.', says: 'j’ai un problème', face: 'x:e-angry', c: 2 }, { mark: '!', says: 'beaucoup trop content', face: 'x:e-joy', c: 4 }, { mark: '', says: 'un peu froid…', face: 'x:e-neutral', c: 5 }], sendAt: { c: 7 } }] },

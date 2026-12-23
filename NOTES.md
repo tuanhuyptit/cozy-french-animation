@@ -299,3 +299,96 @@ Tự động: skill `skills/cozy-french-episode` (người dùng chỉ gửi voi
 - Ep58 (How to effortlessly reinvent yourself, ~17,9 phút gồm outro, Léa `pull`, Mathieu `pull`, decor `bougie` + `theiere`) thêm cảnh ngồi `couture` (58. Atelier de couture) vào `demo-animation-style.html`: tường linen kem sọc mảnh + ốp gỗ xanh xám, đèn đồng `.glow`; cửa sổ vòm trái (`#ctwin`) nhìn mái nhà + `#clouds` + `.bird` + chậu cây `.tige`; ma-nơ-canh gỗ mặc sơ mi xanh + thước dây vàng (Easter egg áo sơ mi Mathieu) cạnh giá treo áo len xám + thẻ giấy đung đưa `.flag`; kệ cuộn chỉ màu + xấp vải + bảng phấn « Atelier Couture / retouches · nouveaux départs »; đồng hồ `.clockhand`; kệ phải có hũ nút áo, gối kim, kéo, khung phác thảo « La chemise », thẻ giấy « Étiquette » `.flag`, chậu cây `.tige`, bụi nắng `.mote`. `pick-setup.mjs`: tránh Léa `chemise foulard camel torsade`, Mathieu `velours gilet raye canard`.
 - 3 beat mới tái sử dụng trong `cozy-ep01/tools/story.mjs` (kit "réinvention", tiền tố CSS `st-rn*`): `peel` (bóc nhãn dán « Étiquette » lộ chữ viết tay xanh bên dưới + stamp), `tryon` (thử 2 lần: 1re fois lúng túng → mũi tên vẽ ra → 2e fois vững vàng ✓), `ticket` (vé tàu cổ điển Saint-Lazare ➜ Rouen, giấy note do dự bay đi, dấu « JE VIENS ! » đóng xuống góc dưới phải). Thêm `k:poire`, `k:fer` vào `KICON` và tọa độ `Rouen` vào `CITIES`.
 - 14 từ vựng B1–B2 (không lặp ep01–57), 8 bảng 8 kiểu (`compare innervoice between sort sketch rescue starter steps`), 28 cảnh stories (8 cảnh dày trong 2 phút đầu), 37 biểu cảm, 10 minh hoạ. Align 98,1 %, 0 đoạn > 50 ký tự.
+
+## Cảnh `baie` + beat `tide` (2026-12-19, ep56)
+- Ep56 (Visualize the life you want, 21,9 phút + outro, Léa `tartan`, Mathieu `colroule`, decor croissants + fleurs) thêm cảnh ngồi `baie` (57. Maison à la baie vitrée, Bretagne) vào `demo-animation-style.html`: baie vitrée rất lớn (clipPath `#bvwin`) nhìn ra biển — mây `#clouds`, `.bird`, mũi đất có hải đăng nhỏ, biển `.ripple`, `.boat`, bọt sóng `.wave`, cát, đá, viên sỏi được khoanh; mưa `.drop` + vệt muối trên kính. Bên trong: rèm `.curtain`, đèn `.glow`, áo mưa vàng (`.flag`), bốt, xô + cây gạt kính, note « Les vitres : qui ?? » (running gag), kệ « Horaires des marées », ảnh sỏi « 17 h 12 », hũ vỏ sò, lan `.tige`, bánh mì bơ « SALÉ », sàn sồi + thảm bện. `pick-setup.mjs`: tránh Léa `mariniere torsade jean foulard`, Mathieu `raye denim gilet canard`.
+- Beat mới `tide` trong `cozy-ep01/tools/story.mjs` (nước triều dâng): `steps: [{level 0–1, text, c, w}]` nước dâng theo từng mốc, khoanh đỏ nét đứt quanh rocher, `goneAt`/`goneText` = rocher biến mất dưới nước + dấu; `from`, `title`, `width`, `x`, `y`. Thêm CITIES `Lorient`, `Quimper`, `Blois`.
+- 37 cảnh (dùng lại thư viện + `tide`), 12 bảng (word, family, starter ×2, idiom, timeline, formula, sketch ×2, rescue, compare, match). 15 từ vựng, 32 biểu cảm, 11 minh hoạ.
+- Lưu ý: con dấu `stamp` rộng ~800 px với chữ dài → đặt giữa hai `draw` ở x 340 / 1570 và rút chữ (« deux élastiques »). Bản đồ: nhiều ghim gần nhau đè nhãn → mỗi map một ghim nếu nhãn dài.
+- Quy trình script → words như ep55 (whisper `ggml-small.bin`, align 98,3 %, 19 chỗ gộp lại trong `fix.json`). Cao độ lệch script ở 2:16, 3:54, 7:29 — giữ người nói theo script.
+
+## Tập "changer si vite" — chỉ dùng lại thư viện (2026-12-20, ep57)
+- Ep57 (How to level up so fast they won't recognize you, 20,2 phút + outro, cảnh `conservatoire`, Léa `chemise`, Mathieu `gilet`, decor croissants + boule): không vẽ mới, không thêm beat. 24 cảnh (map, write, draw, quote, vs, receipt, stamp, growth, list, count, icons, clock, chat, dream, alarm, call, note, heart), 11 bảng 10 kiểu (timeline, tone, word ×2, scale, sketch, rescue, steps, compare, dodont, starter). 15 từ vựng, 42 biểu cảm, 8 minh hoạ.
+- Lưu ý bố cục: hai cảnh ở hai đoạn liền nhau vẫn bị báo chồng nhau → chừa ít nhất một đoạn ngồi bàn ở giữa. `scale` nhãn > ~12 ký tự đè nhau → nhãn ngắn. `transform` lại đè chữ với `fromTag`/`toTag` (câu ngắn cũng bị) → thay bằng `dodont` (`doHead`/`dontHead` đã tự có ✓/✗). `quote` dài ở y 220 tràn xuống `vs` bên dưới → dùng `write` một dòng. `count` nhãn dài ("200 personnes") xuống dòng đè hình bên dưới. `stamp` gần mép phải bị cắt → chữ ngắn.
+- Quy trình script → words như ep56 (whisper `ggml-small.bin`, align 97,5 %, 60 chỗ gộp lại trong `fix.json`). Cao độ lệch script ở 4:27, 5:40, 12:42, 16:34 (nhại giọng) — giữ người nói theo script.
+
+## Cảnh `cafelivres` + bộ beat "lock-in" (2026-12-21, ep58)
+- Ep58 (Lock in 2027, 18,2 phút + outro, Léa `vichy`, Mathieu `canard`, decor croissants + livres) thêm cảnh ngồi `cafelivres` (58. Café-librairie près du marché) vào `demo-animation-style.html`: cửa kính lớn (clipPath `#clwin`) nhìn sang bên kia phố lát đá — tiệm hoa mái hiên xanh « FLEURS », xô tulip trên vỉa hè, bảng « Bouquet du jour », tiệm bánh cửa cuốn kéo nửa chừng, xe giao hàng « Livraisons », chim `.bird`; bên trong: tủ sách cũ có nhãn giá + biển « Livres à vendre — pas à emprunter ! » (running gag của tập), thùng « tout à 2 € », dương xỉ treo `.tige`, quầy kẽm + máy espresso `.vapeur`, bảng « La carte », đồng hồ gần trưa `.clockhand`, đèn thả `.glow`, bụi nắng `.mote`, sàn caro đen trắng. `pick-setup.mjs`: tránh Léa `rose camel`, Mathieu `velours rouille`.
+- 5 beat mới trong `cozy-ep01/tools/story.mjs` (mục "lock-in kit", CSS `.st-lkc`): `crossing` (traverser la rue — chấm « moi » ra mép đường rồi lùi lại mỗi `hesitate`, `crossAt` băng qua vạch kẻ, thẻ bên kia sáng + dấu) · `sidequest` (thẻ mục tiêu ghim + đồng hồ; mỗi `steps` một việc phụ dẫn sang việc khác theo đường chấm, kim quay, mục tiêu mờ dần; `lookAt` dấu « presque midi ! ») · `rummage` (túi thể thao rung, đồ bật ra rồi rơi lại « … » — giả vờ tìm; `invite` bong bóng tin nhắn, túi kéo khoá + dấu) · `reschedule` (dải tuần, khối việc ở `from`, giấy note `note`; `moveAt` trượt sang `to`, ngày trống sáng xanh với `keep`) · `recorder` (máy ghi âm ● REC nhấp nháy, sóng âm dài dần; mỗi `sounds` cột to lên + nhãn). Thêm CITIES `Dieppe`. Xem thử `node tools/story-preview.mjs lockin --snapshot`.
+- 33 cảnh, 10 bảng 8 kiểu (idiom, compare, timeline ×2, tone, sketch, innervoice, steps, word, starter). 13 từ vựng, 30 biểu cảm, 6 minh hoạ.
+- Lưu ý: story phải cách bảng ≥ 0,8 s và cách story khác ít nhất một đoạn; bong bóng minh hoạ không được đặt ngay đoạn kế sau story (3,8 s chạm vào story). Quy trình script → words như ep57 (align 96,9 %, 1 chỗ gộp trong `fix.json`).
+
+## Cảnh `friperie` + bộ beat "réinvention" (2026-12-21, ep59)
+- Ep59 (How to effortlessly reinvent yourself, 17,5 phút + outro, Léa `pull`, Mathieu `pull`, decor boule + bougie) thêm cảnh ngồi `friperie` (59. Friperie seconde main) vào `demo-animation-style.html`: cửa kính khung đỏ rượu nhìn ra phố nắng (`#clouds`, `.bird`, mặt tiền, mái hiên đỏ, xe đạp), chữ « Friperie · Seconde main »; trái: kệ mũ + áo len gấp, giá treo 7 sơ mi có mác giá đung đưa (`.flag`), một sơ mi xanh « essayez-moi ! » (running gag chiếc sơ mi của Mathieu); phải: phòng thử rèm nhung đỏ (`.curtain`) + gương + biển « Cabine d'essayage », bảng phấn « Tout à 5 € · Osez essayer ! », đồng hồ `.clockhand`, đèn thả `.glow`, cây `.tige`, bụi nắng `.mote`, sàn gỗ + thảm tròn. Không đặt gì cao ở x 1200–1500 (sau đầu Mathieu — đã bỏ giá treo mũ vì trông như Mathieu đội mũ). `pick-setup.mjs`: tránh Léa `rose vichy`, Mathieu `chale carreaux rouille`.
+- 4 beat mới trong `cozy-ep01/tools/story.mjs` (mục "réinvention kit", CSS `.st-rvc`): `sticker seatpick coats dancemirror` (xem SKILL.md). Thêm CITIES `Rouen`. Preset `reinvent` trong `tools/story-preview.mjs`.
+- 39 cảnh (11 cảnh trong 2 phút đầu), 8 bảng 8 kiểu (starter, innervoice, idiom, compare, sketch, rescue, word → formula). 14 từ vựng, 29 biểu cảm, 7 minh hoạ.
+- Lưu ý: beat `write` chậm — đặt ở chữ đầu đoạn, chữ ngắn (< 30 ký tự); `quote` tự thêm « — » trước `by`; nhãn bản đồ hai thành phố gần nhau (Paris/Rouen) đè nhau → chỉ ghi nhãn một ghim.
+- Quy trình script → words như ep58 (whisper `ggml-small.bin`, align 98,1 %, 38 chỗ gộp lại đoạn trong `fix.json`). Cao độ lệch script ở 4:08, 8:11, 12:16, 13:22, 15:08, 15:19, 16:30 (câu ngắn) — giữ người nói theo script.
+
+## Cảnh `velos` + bộ beat "1 %" + 3 kiểu bảng mới (2026-12-22, ep60)
+- Ep60 (How to think like the top 1 percent, 20,6 phút + outro, Léa `rose`, Mathieu `carreaux`, decor fleurs + boule) thêm cảnh ngồi `velos` (60. Atelier vélos au bord du canal) vào `demo-animation-style.html`. Bảng phấn đặt thấp và lệch trái để logo kênh không che chữ.
+- 7 beat mới trong `cozy-ep01/tools/story.mjs` (mục "« 1 % » kit"): `samelife affiche stylos quiproquo attente micro paralleles` (xem SKILL.md). Preset `onepct` trong `tools/story-preview.mjs`.
+- 3 kiểu bảng mới trong `cozy-ep01/tools/build.mjs`: `precise`, `anatomy`, `fork` (mẫu trong `tools/board-preview.mjs`).
+- 47 cảnh, 9 bảng 9 kiểu (precise, idiom, timeline, dodont, rescue, fork, anatomy, innervoice, starter). 14 từ vựng, 32 biểu cảm, 9 minh hoạ.
+- Lưu ý: `call` không nhận icon `x:` (vòng tròn trống) → dùng `initial`; `clock` luôn bắt đầu từ 12 h → muốn chỉ giờ cụ thể dùng `alarm` với `time`; `k:cle` là USB, chìa khoá là `k:clef`; `idiom`: `literal` + `meaning` ngắn (một dòng) để câu ví dụ không chạm phụ đề; `count` nhãn ngắn (chữ dài xuống dòng).
+- Dựng lại cả tập: `sh cozy-ep60/work/rebuild.sh`; chụp nhanh nhiều mốc song song: `work/snap.sh <thư mục> t1,t2,…`.
+- Quy trình script → words như ep59 (whisper `ggml-small.bin`, align 96,9 %). Cao độ lệch script ở 5:47, 8:29–8:30, 9:29, 10:01, 12:40, 13:55–13:57, 14:13, 14:38, 16:53 — giữ người nói theo script.
+
+## Cảnh `cartons` + bộ beat "bien comme on est" + 3 kiểu bảng mới (2026-12-22, ep61)
+- Ep61 (The myth of self-improvement, 20,7 phút + outro, Léa `foulard`, Mathieu `hoodie`, decor boule + bougie) thêm cảnh ngồi `cartons` (61. Appartement fraîchement emménagé) vào `demo-animation-style.html`. Đồ quan trọng đặt x < 480 hoặc x > 1590 (Léa và Mathieu che phần giữa hai bên cửa sổ). `pick-setup.mjs`: tránh Léa `cardigan camel rose`, Mathieu `velours rouille`.
+- 8 beat mới trong `cozy-ep01/tools/story.mjs`: `titres etagere petanque mealprep coulisse tremble enorme croute` (preset `bien`); 4 hình `k:` mới. 3 kiểu bảng mới trong `cozy-ep01/tools/build.mjs`: `decode replay inverse`.
+- 57 cảnh, 7 bảng 7 kiểu (timeline, idiom, word, inverse, compare, decode, replay). 13 từ vựng, 41 biểu cảm, 6 minh hoạ.
+- Lưu ý: `calendar` cần d + 0,5 s mới lật tới tờ cuối; `hanger` chỉ chứa chữ rất ngắn; `battery` không đặt trước cửa sổ của `chambre`.
+- Quy trình script → words như ep60 (align 97,7 %). Cao độ lệch script ở 1:04, 2:47, 6:50, 11:27, 14:10, 18:57 (câu ngắn) — giữ người nói theo script.
+
+## Cảnh `quaimetro` + bộ beat "moins, mais mieux" + 2 kiểu bảng mới (2026-12-22, ep62)
+- Ep62 (Live more by doing less, 21,1 phút + outro, Léa `cardigan`, Mathieu `jacquard`, decor theiere + macarons) thêm cảnh ngồi `quaimetro` (62. Quai de métro « Prends ton temps ») vào `demo-animation-style.html`. Class ambience mới `.rame` (tàu vào ga ~70 s một lần) có ở cả demo và `cozy-ep01/tools/build.mjs`. `pick-setup.mjs`: tránh Léa `torsade chemise tartan`, Mathieu `canard bomber pull gilet`.
+- 7 beat mới trong `cozy-ep01/tools/story.mjs`: `rame enface defile moitie vases housse plateau` (preset `moins`), 13 hình `k:` mới. 2 kiểu bảng mới trong `build.mjs`: `subtext remaining`.
+- 60 cảnh, 9 bảng 9 kiểu (compare, word, idiom, remaining, replay, formula, sketch, starter, subtext). 15 từ vựng, 31 biểu cảm, 6 minh hoạ. Ảnh CC BY cần ghi công: levain.
+- Quy trình script → words như ep61 (align 97,7 %). Cao độ lệch script ở 7:07, 12:56, 15:38, 16:07, 20:28, 21:02 (câu ngắn) — giữ người nói theo script.
+
+## Cảnh `papeterie` + bộ beat "tenir un journal" + 2 kiểu bảng mới (2026-12-22, ep63)
+- Ep63 (How to change your life by journaling in 2027, 21,6 phút + outro, Léa `pull`, Mathieu `blazer`, decor livres + theiere) thêm cảnh ngồi `papeterie` (63. Papeterie « Carnets & plumes ») vào `demo-animation-style.html`: tiệm giấy bút tối cuối tháng 12, tuyết ngoài cửa kính, dây « 2027 », carnet xanh có hoá đơn thò ra, ghế đẩu « bancal », bộ polar 1–8, « Point relais ». `pick-setup.mjs`: tránh Léa `jean torsade camel`, Mathieu `denim canard rouille`.
+- 9 beat mới trong `cozy-ep01/tools/story.mjs` (giữa hai mốc `« tenir un journal » kit` … `<end ep63 kit>`): `journal tabouret relecture gobelet polar relais enveloppe stylo comte` (preset `journal`), 7 hình `k:` mới. 2 kiểu bảng mới trong `build.mjs`: `trait niveaux`.
+- 67 cảnh, 7 bảng 7 kiểu (idiom, formula, decode, trait, anatomy, niveaux, starter). 13 từ vựng, 36 biểu cảm, 4 minh hoạ.
+- Lưu ý: chữ viết tay từng ký tự phải có class `st-write` (nếu không chữ hiện sẵn từ đầu cảnh); `journal` ~30 ký tự một dòng.
+- Quy trình script → words như ep62 (align 97,2 %). Cao độ lệch script ở 12:47, 15:28, 19:33, 20:50 (câu ngắn / nhại giọng) — giữ người nói theo script.
+- Ep63 và ep64 làm song song, cùng sửa thư viện: chỉ chèn theo mốc (`work/patch_lib.py`), không ghi đè cả file.
+
+## Cảnh `fenetre` + bộ beat "la vie est simple" + 2 kiểu bảng mới (2026-12-22, ep64)
+- Ep64 (Life is simple, why do we complicate it?, 21,3 phút + outro, Léa `torsade`, Mathieu `colroule`, decor theiere + croissants) thêm cảnh ngồi `fenetre` (64. La table près de la fenêtre) vào `demo-animation-style.html`. Class ambience mới `.creneau` (xe đỗ mãi không vào, ~33 s) và `.livreur` (xe đạp giao hàng, ~38 s) có ở cả demo và `cozy-ep01/tools/build.mjs`. `pick-setup.mjs`: tránh Léa `pull camel`, Mathieu `polo velours`.
+- 6 beat mới trong `cozy-ep01/tools/story.mjs`: `ponctu raccompagne memebruit descente rayon creneau` (preset `simple`), 7 hình `k:` mới. 2 kiểu bảng mới trong `build.mjs`: `moities contourner`.
+- 55 cảnh, 8 bảng 7 kiểu (anatomy ×2, sort, moities, idiom, contourner, starter, formula). 15 từ vựng, 36 biểu cảm, 7 minh hoạ. Không dùng ảnh thật.
+- Quy trình script → words như ep62 (align 97,1 %). Cao độ lệch script ở 4:05, 6:50, 10:00, 12:32, 13:32, 13:53, 21:00 (câu ngắn) — giữ người nói theo script.
+- Ep63 do một phiên khác làm cùng lúc; hai phiên sửa chung `story.mjs`/`build.mjs`/demo → chèn bằng script vá, không ghi đè cả file.
+
+## Đổi tên cảnh ep63: `papeterie` → `carnets` (2026-12-22)
+- Hai máy cùng đặt tên cảnh `papeterie`: `papeterie` = 57. Papeterie de quartier; cảnh của ep63 (63. Papeterie « Carnets & plumes ») nay là `carnets`.
+- GitHub chỉ giữ thư viện cảnh + animation; thư mục tập và mp3 ở lại trên máy.
+
+## Cảnh `alcove` + bộ beat "introvertis" + 2 kiểu bảng mới (2026-12-23, ep65)
+- Ep65 (The Power of Introverts, 20,6 phút + outro, Léa `vichy`, Mathieu `velours`, decor drapeau + livres) thêm cảnh ngồi `alcove` (65. Le coin tranquille) vào `demo-animation-style.html`. Class ambience mới `.fete .discolum .araignee` có ở cả demo và `cozy-ep01/tools/build.mjs`. `pick-setup.mjs`: tránh Léa `chemise tartan jean`, Mathieu `colroule blazer pull bomber canard denim`.
+- 8 beat mới trong `cozy-ep01/tools/story.mjs`: `bulletin double chaises decalage chevauche initiales refuge seuil`, 5 hình `k:` mới. 2 kiểu bảng mới trong `build.mjs`: `trio sonde`.
+- 59 cảnh, 8 bảng 8 kiểu (word, trio, replay, compare, sonde, rescue, anatomy, formula). 15 từ vựng, 44 biểu cảm, 6 minh hoạ. Không dùng ảnh thật.
+- Quy trình script → words như ep64 (whisper `ggml-small.bin`, align 97,6 %). Cao độ lệch script ở 6:51 và 20:29 (câu rất ngắn) — giữ người nói theo script.
+- Dựng lại: `sh cozy-ep65/work/rebuild.sh`; vá thư viện: `work/patch_{story,scene,build}.py` (chèn theo mốc, vì ep66 làm cùng lúc).
+
+## Cảnh `brocante` + bộ beat "s'en faire moins" + 2 kiểu bảng mới (2026-12-23, ep66)
+- Ep66 (The less you care, the happier you'll be, 21 phút + outro, Léa `fleurs`, Mathieu `denim`, decor theiere + livres) thêm cảnh ngồi `brocante` (66. Brocante du dimanche) vào `demo-animation-style.html`. Class ambience mới `.pigeon` có ở cả demo và `cozy-ep01/tools/build.mjs`. `pick-setup.mjs`: tránh Léa `cardigan camel jean`, Mathieu `velours rouille gilet`.
+- 7 beat mới trong `cozy-ep01/tools/story.mjs` (giữa hai mốc `« s'en faire moins » kit` … `<end ep66 kit>`): `souvenir remarque grille girouette fanfare dehors regards` (preset `moinssoucis`), 14 hình `k:` mới. 2 kiểu bảng mới trong `build.mjs`: `touche coupure`.
+- 72 cảnh, 8 bảng 8 kiểu (moities, anatomy, decode, tone, trait, coupure, rescue, touche). 13 từ vựng, 38 biểu cảm, 2 minh hoạ. Không dùng ảnh thật.
+- Quy trình script → words như ep64 (align 97,7 %). Cao độ lệch script ở 2:38, 5:47, 6:06, 8:09, 13:35, 14:24 (câu ngắn) — giữ người nói theo script.
+- Ep65 do một phiên khác làm cùng lúc: chèn thư viện bằng script vá (`work/patch_*.py`), không ghi đè cả file.
+
+## 20 cảnh ngồi + 20 kiểu bảng mới (2026-12-23)
+- Cảnh 67–86 trong `demo-animation-style.html`: `chocolaterie rucher telepherique aquarium manege horloger bouquinistes parfumerie moulin montgolfieres verger imprimerie loge patinoire salonthe jouets aeroport calanque camargue coiffeur`. Vẽ bằng bộ hàm chung `Z.*` (ngay trước `const SCENES`): chữ `Z.T`, viền `Z.o`, sàn, mây, đèn, cây, kệ, khung, nhà, dây đèn. Vẽ cảnh mới thì dùng lại.
+- Chuyển động mới, có ở cả demo và `cozy-ep01/tools/build.mjs`: thuộc tính `data-va="dx,dy,giây,trễ"` (đi qua đi lại: ong, khinh khí cầu, người trượt băng…; đặt trên `<g>` con, không đặt trên `<g>` đã có `transform` — dùng `Z.va`) và class `.decolle` (máy bay cất cánh, ~48 s một lần).
+- Bố cục: Léa che x 350–625, Mathieu x 1265–1550; đồ quan trọng đặt x 40–340, 640–1250, 1560–1880 (cảnh zoom 4 % nên sát mép sẽ bị cắt); đồ trên bàn che quanh x 770 và 1130.
+- 20 kiểu bảng trong file riêng `cozy-ep01/tools/boards-kit.mjs` (mỗi kiểu một mục `check / reveal / html`, CSS + hiệu ứng ở cuối file): `iceberg balance montagne meteo frequence puzzle axe francophonie texto oral liaison accent intrus devinette recette domino position nombre heure pronom`. Hiệu ứng nhận tham số `"tên:số"` (`rot:-4`, `ty:12`, `clk:240`). Xem thử: `node tools/board-preview.mjs --modes iceberg,axe --snapshot`.
+- `pick-setup.mjs`: đã thêm luật tránh trùng tông cho 20 cảnh; `doudoune` được mặc thêm ở `patinoire`, `telepherique`.
+
+## Đợt 2 cùng ngày: thêm 20 cảnh + 20 kiểu bảng (2026-12-23)
+- Cảnh 87–106: `glacier cirque luthier vitrail galerie poste pharmacie escalade cabane oliveraie montsaintmichel etretat colmar pontdugard eiffel bowling antilles sucre riad bruxelles` (có 4 cảnh Pháp ngữ ngoài nước Pháp: Martinique, Québec, Marrakech, Bruxelles). Không thêm class chuyển động mới; vẫn dùng `Z.*` và `data-va`.
+- Bảng: `cozy-ep01/tools/boards-kit3.mjs` — `certitude loupe feu decision lettres croises podium camembert jours regions corps immeuble email panneaux roue bd contraires homophones intonation retenir`. `build.mjs` gộp `KIT = { ...KIT2, ...KIT3 }`; thêm bộ sau thì làm y như vậy.
+- Chữ trên quầy bên phải: đặt y ≤ 700 nếu x < 1690, vì mặt bàn che từ y 716.
+- `pick-setup.mjs`: đã có luật tránh trùng tông cho 20 cảnh này; `doudoune` được mặc thêm ở `sucre`.
