@@ -162,6 +162,27 @@ node tools/new-episode.mjs "<đường dẫn voice>"          # chạy ở gốc
     - `homophones`: `{ "ipa": "/vɛʁ/", "items": [{ "text": "un verre", "mean": "pour boire" }] }` — một âm, 2–5 cách viết.
     - `intonation`: `{ "items": [{ "text": "Tu viens ?", "shape": "monte", "mean": "une question" }] }` — 1–3 câu; `shape`: `monte descend plat bosse`.
     - `retenir`: `{ "items": ["On dit *vous* à…"] }` — 2–4 điều cần nhớ, đánh dấu ✓ (cuối phần hoặc cuối tập).
+  - **Bộ bảng 4 (từ 2026-12-24, mã ở `tools/boards-kit4.mjs`, đầu file ghi đủ tuỳ chọn)** — 20 kiểu có một vật chuyển động kể ý, cùng quy ước. Mỗi bảng nên dài ≥ 8 s để kịp xem chuyển động:
+    - `phrasetrain`: `{ "items": [{ "text": "Hier soir,", "role": "quand ?" }, …], "en": "…" }` — đoàn tàu ghép câu, 2–5 toa (chữ ≤ 14 ký tự).
+    - `parapluie`: `{ "word": "les transports", "items": ["le métro", "…"] }` — từ chung che các từ con, 2–5 mục.
+    - `aimant`: `{ "word": "prendre", "items": ["une douche", { "text": "une question", "ok": false }] }` — nam châm hút từ đi cùng, đẩy từ sai; 3–6 mục (≤ 4 đúng, ≤ 3 sai).
+    - `tiroirs`: `{ "items": [{ "head": "le matin", "text": "…" }] }` — ngăn kéo mở ra, 2–4.
+    - `ballons`: `{ "items": ["le regard des autres"], "keep": "Ce que j'aime.", "flyAt": 3 }` — bóng bay thả đi, còn lại `keep`; 2–4 bóng.
+    - `pont`: `{ "left": "…", "right": "…", "items": ["écouter", "répéter"], "walkAt": 4 }` — ghép ván thành cầu rồi người đi qua; 2–4 ván, chữ ≤ 24 ký tự.
+    - `sablier`: `{ "items": [{ "tag": "depuis", "text": "…", "mean": "et ça continue" }] }` — depuis / pendant / il y a / dans…, cát chảy; 2–4.
+    - `appel`: `{ "items": [{ "who": "l", "text": "Allô ?" }, { "who": "r", "text": "…" }] }` — cuộc gọi, `l` = người gọi, `r` = đầu bên kia; 2–5 câu.
+    - `fusee`: `{ "items": ["…", "…", "…"], "goal": "C'est lancé !", "goalAt": 4 }` — đếm ngược rồi phóng; 2–4 bước.
+    - `graines`: `{ "items": [{ "text": "une page par jour", "grow": "12 livres par an", "growAt": 2 }] }` — hạt mọc thành hoa; 2–4.
+    - `boussole`: `{ "items": [{ "d": "N", "text": "…" }, { "d": "E", "text": "…" }], "to": "E", "toAt": 4 }` — la bàn, kim dừng ở lựa chọn; `d`: `N E S O`, 2–4.
+    - `engrenages`: `{ "items": ["Je dors mieux", "J'ai plus d'énergie"], "note": "…" }` — bánh răng kéo nhau quay; 2–3, chữ ≤ 24 ký tự.
+    - `thermometre`: `{ "items": [{ "text": "Je suis agacée.", "v": 25 }] }` — cảm xúc tăng dần, `v` 0–100; 2–5.
+    - `miroir`: `{ "left": { "head": "Elle dit", "text": "« *Je* suis fatiguée. »" }, "right": { "head": "Il raconte", "text": "Elle dit qu'*elle* est fatiguée." }, "items": [{ "a": "je", "b": "elle" }], "rightAt": 2 }` — lời nói trực tiếp → gián tiếp, đổi ngôi; 0–3 thay đổi.
+    - `cle`: `{ "key": "-tion", "rule": "Les mots en *-tion* sont féminins.", "items": ["un bastion"], "ruleAt": 1 }` — chìa mở khoá = quy tắc, `items` = 0–3 ngoại lệ; `key` ≤ 6 ký tự.
+    - `ligne`: `{ "n": "6", "items": [{ "text": "Réveil", "sub": "7 h" }] }` — các bước như ga tàu điện, tàu chạy tới từng ga; 3–6.
+    - `valise`: `{ "items": ["un bon livre", "…"], "go": "En route !" }` — đồ rơi vào vali; 2–6.
+    - `cible`: `{ "items": [{ "text": "C'est bien.", "ring": 3 }, { "text": "…", "ring": 0 }] }` — phi tiêu gần dần tới tâm (`ring` 0 = trúng tâm, 3 = xa); 2–4.
+    - `tirelire`: `{ "items": [{ "text": "un café à la maison", "n": "+ 2 €" }], "total": "15 € par jour !", "totalAt": 4 }` — heo đất, góp ít thành nhiều; 2–4. Số phải do lời thoại nói ra.
+    - `rideau`: `{ "q": "Comment dit-on… ?", "answer": "Tu me manques.", "en": "…", "reveal": 3 }` — câu hỏi, màn kéo ra lộ đáp án.
 - Mục (`items`, dòng `rows` thêm phần tử thứ 3) tự rải đều theo thời lượng bảng; muốn hiện đúng lúc được nói thì viết `{ "text": "…", "at": n }` (n = đoạn thứ n của bảng). Nội dung trên bảng bằng tiếng Pháp, lấy từ lời thoại.
 - Hai đoạn bảng cách nhau < 1,5 s dùng chung một lần chuyển cảnh (vd. `word` rồi `sketch` ngay sau; dùng nền của đoạn đầu).
 - Khoảng 6–10 lần mỗi tập 20 phút, mỗi lần 10–40 s; trộn nhiều kiểu (không chỉ `word`). Không đặt bong bóng minh hoạ trong lúc có bảng (build báo lỗi).
@@ -234,6 +255,25 @@ node tools/new-episode.mjs "<đường dẫn voice>"          # chạy ở gốc
 | từ đồng âm khác nghĩa | `homophones` |
 | lên giọng / xuống giọng | `intonation` |
 | tóm lại, điều cần nhớ | `retenir` |
+| phân tích thành phần câu, trật tự từ | `phrasetrain` |
+| một từ chung và các từ con | `parapluie` |
+| từ nào đi với từ nào (faire / prendre / poser…) | `aimant` |
+| chia theo buổi, theo loại, mỗi loại một ý | `tiroirs` |
+| buông bỏ, thôi lo lắng về… | `ballons` |
+| từ khó khăn tới giải pháp | `pont` |
+| depuis / pendant / il y a / dans / en | `sablier` |
+| gọi điện thoại | `appel` |
+| chuẩn bị rồi bắt đầu, « trois, deux, un » | `fusee` |
+| thói quen nhỏ, kết quả lớn | `graines` · `tirelire` (tiền, số lượng) |
+| phân vân giữa nhiều hướng | `boussole` |
+| điều này làm điều kia tốt lên | `engrenages` |
+| cảm xúc tăng dần | `thermometre` |
+| kể lại lời người khác, đổi ngôi | `miroir` |
+| một quy tắc + ngoại lệ | `cle` |
+| lịch trình, các bước nối tiếp | `ligne` |
+| mang theo gì, chuẩn bị đi xa | `valise` |
+| nói chung chung → nói trúng ý | `cible` |
+| câu hỏi có đáp án bất ngờ | `rideau` |
 | xếp người theo độ thân (ai được biết gì, « avec ma sœur mais pas avec mes collègues ») | `trust` |
 | đánh giá một câu trả lời: quá lạnh / quá mơ hồ / vừa đủ | `tone` |
 | chia ý thành hai nhóm (fait / supposition, je contrôle / je ne contrôle pas) | `sort` |
