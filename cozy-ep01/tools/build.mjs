@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { STAGING } from './staging.mjs';
 import { OUTRO_CSS, OUTRO_HTML, outroRuntime } from './bookends.mjs';
+import { mouthTrack } from './mouths.mjs';
+import { listenerPlan } from './listener.mjs';
 import { KIT as KIT2, KIT_FX, KIT_SND, KIT_CSS } from './boards-kit.mjs';   // 20 more board modes (2026-12-23)
 import { KIT3, KIT3_CSS } from './boards-kit3.mjs';   // + 20 (same day, second batch)
 const KIT = { ...KIT2, ...KIT3 };
@@ -689,6 +691,15 @@ const RECAP = RECAP_AT, RECAP_D = cards.length > 8 ? 7 : 5;
 const OUTRO_ON = EP.outro !== false;
 const OUTRO = +(RECAP + RECAP_D).toFixed(2), OUTRO_D = OUTRO_ON ? 20 : 0;
 const TOTAL = +(OUTRO + OUTRO_D).toFixed(2);
+// resting mouths: a soft smile while listening, a grin for greetings and the end screen (tools/mouths.mjs)
+const LISTEN = listenerPlan({ chunks, turns, emotes, EMO_D, RECAP_AT, walk: WALK, mulberry32 });   // brows, eyes and smiles of the one who listens
+const MOUTH = mouthTrack({ words, chunks, emotes, EMO_D, outro: OUTRO_ON ? RECAP : 0, extra: LISTEN.moods });
+// name tags: shown while someone talks, except while their emote symbol is up (same spot above the head); no flashes under 1.2 s
+const TAGS = turns.flatMap(t => {
+  let iv = [[t.s - 0.2, t.e + 0.15]];
+  emotes.filter(e => e.who === t.who).forEach(e => { const a = e.t - 0.25, z = e.t + EMO_D + 0.05; iv = iv.flatMap(([s, x]) => (z <= s || a >= x ? [[s, x]] : [[s, a], [z, x]].filter(([p, q]) => q > p))); });
+  return iv.filter(([s, x]) => x - s >= 1.2 || (s === t.s - 0.2 && x === t.e + 0.15)).map(([s, x]) => [t.who, +Math.max(0, s).toFixed(2), +x.toFixed(2)]);
+});
 const f = n => (+n).toFixed(3);
 
 /* ---------- talk.html ---------- */
@@ -1202,6 +1213,9 @@ const talk = `<template>
     #talk-scene,#talk-scene svg.bg{position:absolute;inset:0;width:1920px;height:1080px}
     .charBox svg{position:absolute;inset:0;width:360px;height:480px;overflow:visible}
     #talk-pair{position:absolute;inset:0}
+    .charBox .vis{opacity:1} .charBox .vis .v{visibility:hidden}
+    .charBox:not([data-m="parle"]) :is(.mouth,.fx-smile,.fx-o){visibility:hidden}
+    .charBox[data-m="sourire"] .vis .v-sourire,.charBox[data-m="large"] .vis .v-large,.charBox[data-m="grin"] .vis .v-grin,.charBox[data-m="oh"] .vis .v-oh,.charBox[data-m="moue"] .vis .v-moue{visibility:visible}
     .nameTag{position:absolute;top:196px;width:fit-content;font:800 30px Nunito;color:#fffaf0;background:#3a2e28;padding:6px 20px;border-radius:30px;opacity:0}
     ${STAGE.css}
     #talk-grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
@@ -1714,6 +1728,8 @@ ${KIT_CSS}${KIT3_CSS}
   <script>
   (function(){
     const TOTAL=${TOTAL}, RECAP=${f(RECAP)};
+    const LISTEN=${JSON.stringify({ brows: LISTEN.brows, gaze: LISTEN.gaze })};
+    const MOUTH=${JSON.stringify(MOUTH)}, TAGS=${JSON.stringify(TAGS)};
     const WORDS=${JSON.stringify(words.map(w => ({ id: w.id, s: +f(w.s), e: +f(w.e), v: w.v, who: w.who, n: w.t.length })))};
     const TURNS=${JSON.stringify(turns.map(t => ({ who: t.who, s: +f(t.s), e: +f(t.e) })))};
     const WALK=${WALK}, SWAY=${STAGE.sway};
@@ -1790,11 +1806,14 @@ ${KIT_CSS}${KIT3_CSS}
     tl.set(['#talk-lea .gest','#talk-mat .gest'],{svgOrigin:'257 286'},0);
     Object.keys(ELB).forEach(p=>{ const e=q('#talk-lea .g-'+p+' .fore,#talk-mat .g-'+p+' .fore'); if(e.length) tl.set(e,{svgOrigin:ELB[p].join(' ')},0); });   // walk-only poses are absent when sitting
     tl.set(['#talk-lea .cupTilt','#talk-mat .cupTilt'],{svgOrigin:'234 384'},0);
+    TAGS.forEach(([who,s,e])=>{ tl.to('#name-'+who,{opacity:1,y:-6,duration:.2},s); tl.to('#name-'+who,{opacity:0,y:0,duration:.2},e); });
+    ['lea','mat'].forEach(who=>MOUTH[who].forEach(([t,v])=>tl.set('#talk-'+who,{attr:{'data-m':v}},t)));   // resting mouth ↔ talking mouth
+    // listener: eyebrows + eyes (tools/listener.mjs)
+    LISTEN.brows.forEach(o=>{ const e='#talk-'+o.who+' .brow'; tl.to(e,{y:o.y,duration:.18,ease:'back.out(2)'},o.t); tl.to(e,{y:0,duration:.25,ease:'sine.inOut'},o.t+o.d-.25); });
+    LISTEN.gaze.forEach(o=>tl.to('#talk-'+o.who+' .gaze',{x:o.x,y:o.y,duration:.16,ease:'power2.out'},o.t));
     TURNS.forEach(t=>{
-      const c='#talk-'+t.who, n='#name-'+t.who;
-      tl.to(n,{opacity:1,y:-6,duration:.25},t.s-.2);
+      const c='#talk-'+t.who;
       tl.to(c+' .head',{rotation:3,duration:.5,ease:'sine.out'},t.s-.2);
-      tl.to(n,{opacity:0,y:0,duration:.25},t.e+.15);
       tl.to(c+' .head',{rotation:0,duration:.5},t.e+.15);
       // gentle body sway while talking (pivot at the seat)
       const L=Math.max(t.e-t.s,1), k=Math.max(1,Math.round(L/1.8)), amp=(R()<.5?-1:1)*rnd(1.1,1.8);

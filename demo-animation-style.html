@@ -319,6 +319,14 @@ const OUT_MAT={
    BIỂU CẢM (emotes) — mặt (fx-*) + biểu tượng cạnh đầu (emo-*)
    ============================================================ */
 const EMO_TYPES={rire:'Rire',surpris:'Surprise',idee:'Idée',question:'Question',coeur:'Coeur',gene:'Gêne',triste:'Triste',fatigue:'Fatigue'};
+/* miệng lúc nghỉ (ẩn sẵn; cozy-ep01/tools/build.mjs bật lên, xem tools/mouths.mjs). Radio / Books vẫn chỉ dùng .mouth */
+const mouthSVG=(y,lip)=>`<g class="vis" transform="translate(214 ${y})" opacity="0">
+ <path class="v v-sourire" d="M-12 -3 Q1 9 13 -5" stroke="${lip}" stroke-width="4" stroke-linecap="round" fill="none"/>
+ <g class="v v-grin"><path d="M-14 -5 Q1 -1 15 -7 Q12 13 0 13 Q-11 12 -14 -5Z" fill="#6a2a22" stroke="${lip}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-11 -3.4 Q1 0 12.5 -5 Q11 1 0 2 Q-9 2 -11 -3.4Z" fill="#fff6ea"/></g>
+ <path class="v v-large" d="M-15 -5 Q1 13 16 -7" stroke="${lip}" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+ <ellipse class="v v-oh" cx="0" cy="3" rx="7.5" ry="9.5" fill="#6a2a22" stroke="${lip}" stroke-width="2.5"/>
+ <path class="v v-moue" d="M-9 2 Q0 -2 10 1" stroke="${lip}" stroke-width="4" stroke-linecap="round" fill="none"/>
+</g>`;
 function faceFX(brow){ return `<g class="fx">
  <path class="fx-smile" d="M200 184 Q214 206 230 184 Q214 193 200 184Z" fill="#8a3a2c" opacity="0"/>
  <path class="fx-happy" d="M178 150 q8 -11 16 0 M219 148 q7 -10 14 0" stroke="#3a2a24" stroke-width="4.5" fill="none" stroke-linecap="round" opacity="0"/>
@@ -756,9 +764,9 @@ function leaSVG(k,walk){ const o=OUT_LEA[k]; return `<div class="name">Léa</div
     <ellipse cx="143" cy="154" rx="9" ry="13" fill="#e8b08e"/>
     <circle cx="228" cy="174" r="11" fill="#e8907e" opacity=".5"/><circle cx="168" cy="174" r="9" fill="#e8907e" opacity=".45"/>
     <path class="brow" d="M176 128 q10 -6 20 -1 M218 126 q8 -4 16 0" stroke="#5a301f" stroke-width="4" stroke-linecap="round" fill="none"/>
-    <ellipse class="eye" cx="186" cy="147" rx="4.5" ry="6" fill="#3a2a24"/><ellipse class="eye" cx="226" cy="145" rx="4" ry="5.5" fill="#3a2a24"/>
+    <g class="gaze"><ellipse class="eye" cx="186" cy="147" rx="4.5" ry="6" fill="#3a2a24"/><ellipse class="eye" cx="226" cy="145" rx="4" ry="5.5" fill="#3a2a24"/></g>
     <path d="M240 150 C250 162 248 170 237 171" stroke="#cf8d72" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-    <ellipse class="mouth" cx="214" cy="190" rx="9" ry="2.6" fill="#8a3a2c"/>
+    <ellipse class="mouth" cx="214" cy="190" rx="9" ry="2.6" fill="#8a3a2c"/>${mouthSVG(190,'#a2493a')}
     <path d="M138 128 C144 84 190 62 232 78 C250 86 258 106 256 122 C240 102 214 94 194 100 C174 106 158 118 138 134 Z" fill="#6b3a26"/>
     <path d="M168 82 C194 72 222 76 242 94" stroke="#8a5236" stroke-width="3" fill="none" stroke-linecap="round"/>
     ${faceFX('#5a301f')}
@@ -790,10 +798,10 @@ function matSVG(k,walk){ const o=OUT_MAT[k]; return `<div class="name">Mathieu</
      <circle cx="230" cy="80" r="21"/><circle cx="246" cy="102" r="15"/><circle cx="138" cy="124" r="15"/><circle cx="188" cy="92" r="20"/></g>
     <circle cx="228" cy="176" r="10" fill="#e08a74" opacity=".4"/>
     <path class="brow" d="M174 129 q11 -5 22 0 M216 127 q9 -4 18 0" stroke="#2f2420" stroke-width="5" stroke-linecap="round" fill="none"/>
-    <ellipse class="eye" cx="187" cy="147" rx="4.5" ry="6" fill="#2f2420"/><ellipse class="eye" cx="227" cy="145" rx="4" ry="5.5" fill="#2f2420"/>
+    <g class="gaze"><ellipse class="eye" cx="187" cy="147" rx="4.5" ry="6" fill="#2f2420"/><ellipse class="eye" cx="227" cy="145" rx="4" ry="5.5" fill="#2f2420"/></g>
     <g stroke="#3a2a24" stroke-width="3.5" fill="none"><circle cx="187" cy="147" r="16"/><circle cx="228" cy="145" r="14"/><path d="M203 146 q6 -5 11 -1 M171 147 L148 142"/></g>
     <path d="M241 150 C252 163 250 171 238 172" stroke="#c4886a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-    <ellipse class="mouth" cx="214" cy="192" rx="9" ry="2.6" fill="#7a3328"/>
+    <ellipse class="mouth" cx="214" cy="192" rx="9" ry="2.6" fill="#7a3328"/>${mouthSVG(192,'#8f3f32')}
     ${faceFX('#2f2420')}
    </g>${walk?'</g>':''}
   </g>
