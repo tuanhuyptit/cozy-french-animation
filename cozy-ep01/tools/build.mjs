@@ -17,7 +17,8 @@ import { KIT4, KIT4_FX, KIT4_SND, KIT4_CSS } from './boards-kit4.mjs';   // + 20
 import { KIT5, KIT5_FX, KIT5_SND, KIT5_CSS } from './boards-kit5.mjs';   // + 10 (same day)
 import { KIT6, KIT6_FX, KIT6_SND, KIT6_CSS } from './boards-kit6.mjs';   // + 10 (same day)
 import { KIT7, KIT7_FX, KIT7_SND, KIT7_CSS } from './boards-kit7.mjs';   // + 20 (2026-12-25)
-const KIT = { ...KIT2, ...KIT3, ...KIT4, ...KIT5, ...KIT6, ...KIT7 };
+import { KIT8, KIT8_FX, KIT8_SND, KIT8_CSS } from './boards-kit8.mjs';   // + 50 (2026-12-24)
+const KIT = { ...KIT2, ...KIT3, ...KIT4, ...KIT5, ...KIT6, ...KIT7, ...KIT8 };
 import { renderSfx } from './sfx.mjs';
 import { buildStories } from './story.mjs';
 
@@ -60,6 +61,10 @@ DECOR.forEach(d => { if (!sandbox.DECOR[d]) throw new Error(`unknown decor "${d}
 const sceneSVG = sandbox.withDecor(sandbox.SCENES[EP.scene].html(), DECOR, sandbox.SCENES[EP.scene].busy);
 const leaSVG = sandbox.leaSVG(EP.lea, WALK).replace(/<div class="name">[^<]*<\/div>/, '');
 const matSVG = sandbox.matSVG(EP.mat, WALK).replace(/<div class="name">[^<]*<\/div>/, '');
+
+// handwriting on signs / blackboards: SVG font-family attributes are not seen by the HyperFrames font loader → embed our own Caveat (same file as story.mjs)
+const HAND_CSS = /Caveat/.test(sceneSVG + leaSVG + matSVG) ? `
+    @font-face{font-family:"Caveat";src:url(data:font/woff2;base64,${fs.readFileSync(new URL('../../brand/fonts/Caveat-700-latin.woff2', import.meta.url)).toString('base64')}) format("woff2");font-weight:700;font-display:block}` : '';
 
 /* ---------- align subtitle chunks to word timestamps ---------- */
 const norm = s => s.toLowerCase().replace(/[^a-zà-ÿœæç']/g, '');
@@ -1211,7 +1216,7 @@ const STAGE_DATA = STAGE.plan({ chunks, turns, gests, cards, bubs, sessions: [..
 
 const NAMES = `<div id="names"><div id="name-lea" class="nameTag">Léa</div><div id="name-mat" class="nameTag">Mathieu</div></div>`;
 const talk = `<template>
-  <style>
+  <style>${HAND_CSS}
     #talk{position:absolute;inset:0;overflow:hidden;background:#f3e3c8;font-family:Nunito,sans-serif}
     #talk-world{position:absolute;inset:0;transform-origin:50% 60%}
     #talk-scene,#talk-scene svg.bg{position:absolute;inset:0;width:1920px;height:1080px}
@@ -1569,7 +1574,7 @@ const talk = `<template>
     .btni{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;padding:14px 30px;border-radius:16px;font:800 36px/1.2 Nunito;color:var(--ink);white-space:nowrap}
     .btnn{flex:none;padding:0 12px;min-width:44px;height:48px;border-radius:24px;background:var(--acc);color:#fffaf0;font:900 28px/48px Nunito;text-align:center}
     .btnk{flex:none;width:52px;height:52px;border-radius:50%;color:#fffaf0;font:900 30px/52px Nunito;text-align:center} .btnk.ok{background:var(--okc)} .btnk.no{background:var(--bad)}
-${KIT_CSS}${KIT3_CSS}${KIT4_CSS}${KIT5_CSS}${KIT6_CSS}${KIT7_CSS}
+${KIT_CSS}${KIT3_CSS}${KIT4_CSS}${KIT5_CSS}${KIT6_CSS}${KIT7_CSS}${KIT8_CSS}
     /* touche + coupure (ep66) */
     .b66b{position:absolute;left:300px;top:206px;width:1320px;height:96px} .b66b i{position:absolute;left:0;right:0;top:20px;height:24px;border-radius:12px;border:4px solid var(--ink);background:linear-gradient(90deg,#cfd6d4,#f0c9a0 45%,#c8332c)} .b66b span{position:absolute;top:58px;font:700 italic 32px 'Playfair Display',serif;color:var(--mut);white-space:nowrap}
     .b66p{position:absolute;top:196px;width:0} .b66p b{position:absolute;left:-29px;top:2px} .b66p b,.b66y b{width:58px;height:58px;border-radius:50%;border:4px solid var(--ink);box-sizing:border-box;color:#fffaf0;font:900 32px/50px Nunito;text-align:center;text-shadow:0 1px 3px #0008}
@@ -1861,7 +1866,7 @@ ${KIT_CSS}${KIT3_CSS}${KIT4_CSS}${KIT5_CSS}${KIT6_CSS}${KIT7_CSS}
       carnet:[{opacity:1,y:1120,rotation:5,scale:1},{y:0,rotation:0,duration:.7,ease:'power3.out'}]};
     const BG_OUT={liege:{opacity:0,duration:.45,ease:'power2.in'},craie:{y:-1120,duration:.5,ease:'power2.in'},carnet:{y:1120,rotation:-4,duration:.5,ease:'power2.in'}};
     // reveal effects for the new board modes (each element starts hidden via .rv)
-    const FX={${KIT_FX}${KIT4_FX}${KIT5_FX}${KIT6_FX}${KIT7_FX}
+    const FX={${KIT_FX}${KIT4_FX}${KIT5_FX}${KIT6_FX}${KIT7_FX}${KIT8_FX}
       pop:(e,t)=>tl.fromTo(e,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.38,ease:'back.out(2.2)',immediateRender:false},t),
       drop:(e,t)=>tl.fromTo(e,{opacity:0,y:-50},{opacity:1,y:0,duration:.45,ease:'back.out(1.7)',immediateRender:false},t),
       slide:(e,t)=>tl.fromTo(e,{opacity:0,x:-46},{opacity:1,x:0,duration:.42,ease:'power2.out',immediateRender:false},t),
@@ -1947,7 +1952,7 @@ fs.writeFileSync(path.join(ROOT, 'compositions/talk.html'), talk);
    episode.json "sfx": false turns it off, "sfxVolume" (default 0.35) sets the level. */
 const SFX_ON = EP.sfx !== false, sfxEv = [];
 if (SFX_ON) {
-  const FX_SND = { pop: 'pop', focus: 'whoosh', drop: 'tap', slide: 'swish', slideL: 'swish', shiftL: 'scribble', stamp: 'stamp', draw: 'scribble', strike: 'scribble', rise: 'rise', pulse: 'tick', write: 'scribble', sortL: 'swish', sortR: 'swish', shake: 'tick', lid: 'click', flyout: 'swish', ...KIT_SND, ...KIT4_SND, ...KIT5_SND, ...KIT6_SND, ...KIT7_SND };
+  const FX_SND = { pop: 'pop', focus: 'whoosh', drop: 'tap', slide: 'swish', slideL: 'swish', shiftL: 'scribble', stamp: 'stamp', draw: 'scribble', strike: 'scribble', rise: 'rise', pulse: 'tick', write: 'scribble', sortL: 'swish', sortR: 'swish', shake: 'tick', lid: 'click', flyout: 'swish', ...KIT_SND, ...KIT4_SND, ...KIT5_SND, ...KIT6_SND, ...KIT7_SND, ...KIT8_SND };
   const GOOD = { quiz: ['tick'], fill: ['a'], mistake: ['rx'], falsefriend: ['mx'], match: [] }, BAD = { mistake: ['wx'], falsefriend: ['lx'] };
   const BG_SND = { liege: 'paper', craie: 'thud', carnet: 'whoosh' };
   sfxEv.push(...STORY.sfx);

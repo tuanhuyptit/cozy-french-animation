@@ -226,6 +226,59 @@ node tools/new-episode.mjs "<đường dẫn voice>"          # chạy ở gốc
     - `cercle`: `{ "kind": "vicieux", "items": ["Je dors mal.", "…", "…"] }` — vòng luẩn quẩn (`vicieux`) hoặc vòng tốt lên (`vertueux`); 3–4.
     - `volume`: `{ "high": "« Tu vas te tromper ! »", "low": "Et si j'essayais ?", "turnAt": 2 }` — vặn nhỏ giọng nói trong đầu.
     - `arbre`: `{ "items": [{ "r": "mere", "nom": "Anne" }] }` — cây gia phả quanh « moi »; `r`: `grandpere grandmere tante mere pere oncle soeur frere cousin`; 2–9.
+  - **Bộ bảng 8 (từ 2026-12-24, mã ở `tools/boards-kit8.mjs`, đầu file ghi đủ tuỳ chọn)** — thêm 50 kiểu có vật chuyển động, cùng quy ước, nên dài ≥ 8 s (kiểu có kết luận vàng, `flash`, `piege`, `labyrinthe`, `velo`: ≥ 10 s). Từ 4 cột trở lên thì mỗi mục ≤ 25 ký tự.
+    - *Ngữ pháp, âm, từ:*
+    - `telescope`: `{ "items": [{ "when": "demain", "text": "Je *vais voir*…" }] }` — futur proche → futur lointain, hành tinh xa dần; 2–4.
+    - `flash`: `{ "decor": ["Il pleuvait."], "action": "Quelqu'un a frappé !", "actionAt": 4 }` — imparfait = khung cảnh, máy ảnh chớp = passé composé; `decor` 1–3.
+    - `levier`: `{ "items": [{ "si": "Si tu as le temps,", "alors": "on *prendra* un café." }] }` — gạt cần: si… → kết quả; 2–3.
+    - `pince`: `{ "sujet": "Je", "verbe": "comprends", "neg": "pas", "suite": "tout.", "alts": ["plus", "jamais"], "en": "…" }` — hai hàm kẹp ne … pas quanh động từ; `alts` 0–3.
+    - `comparer`: `{ "items": [{ "a": "le train", "b": "la voiture", "rel": "plus", "text": "…" }] }` — hai cột cao thấp; `rel`: `plus moins aussi`; 1–3.
+    - `accord`: `{ "items": [{ "nom": "une robe", "adj": "vert", "fin": "e" }] }` — danh từ truyền đuôi cho tính từ; 2–3.
+    - `ascenseur`: `{ "items": [{ "text": "T'as pas un stylo ?", "tag": "entre amis" }] }` — thang máy từ thân mật (dưới) lên trang trọng (trên); 2–4.
+    - `fleur`: `{ "word": "le temps", "items": ["perdre son temps", …] }` — một từ, 3–6 cánh hoa.
+    - `piege`: `{ "wrong": "Je suis froid.", "right": "J'ai froid.", "en": "I am cold.", "rightAt": 3 }` — câu dịch từng chữ rơi xuống hố, câu đúng đi qua cầu.
+    - `fantomes`: `{ "word": "longtemps", "mutes": [3, 7, 8], "say": "On entend : « lon-tan »" }` — chữ câm hoá thành ma; `mutes` = vị trí chữ, tính từ 0; ≤ 12 chữ.
+    - `grenouille`: `{ "items": ["in", "cro", "ya", "ble"], "word": "incroyable", "en": "…" }` — ếch nhảy từng âm tiết; 2–6.
+    - `fusion`: `{ "items": [{ "a": "à", "b": "le", "c": "au marché" }] }` — hai từ va nhau thành một (au, du, j'ai…); 2–4.
+    - `memory`: `{ "items": [{ "a": "bavarder", "b": "to chat" }] }` — lật thẻ tìm cặp; 2–4.
+    - `bibliotheque`: `{ "heads": ["noms", "verbes"], "items": [{ "text": "rire", "to": 1 }] }` — xếp từ lên đúng kệ; 2–3 kệ, 3–9 từ, ≤ 4 mỗi kệ.
+    - `dictionnaire`: `{ "word": "flâner", "nature": "verbe", "sens": ["…"], "ex": "…" }` — mục từ điển; `sens` 1–3.
+    - `tapuscrit`: `{ "text": "…", "author": "— Léa" }` — máy chữ gõ một câu hay; ≤ 130 ký tự.
+    - `gazette`: `{ "journal": "…", "head": "…", "items": ["…"] }` — trang nhất báo xoay vào; 1–3 đoạn ngắn.
+    - `tuner`: `{ "items": [{ "st": "Météo", "text": "…" }] }` — radio dò đài; 2–4.
+    - `nuagemots`: `{ "items": [{ "text": "le repos", "w": 3 }] }` — đám mây từ, `w` 1–3 = cỡ chữ; 4–10.
+    - `jackpot`: `{ "reels": [["Je voudrais", …], ["un café", …], ["s'il vous plaît.", …]] }` — máy quay ghép câu; 3 cột dài bằng nhau 2–4. **Mọi cách ghép chéo cũng phải là câu đúng** (bảng ghi « n phrases possibles »).
+    - `piano`: `{ "items": ["Il", "n'y", "a", …], "en": "…" }` — câu nói từng phím đàn; 3–7 từ.
+    - `fuseaux`: `{ "items": [{ "ville": "Hanoï", "h": "19:30", "text": "…" }] }` — giờ ở các thành phố; 2–4. Phải đúng chênh lệch múi giờ.
+    - `menu`: `{ "resto": "Chez Gérard", "items": [{ "tag": "entrée", "text": "…", "prix": "7 €" }] }` — thực đơn mở ra; 2–4.
+    - `panier`: `{ "items": [{ "q": "un kilo de", "text": "tomates" }] }` — lượng + đồ rơi vào xe đẩy; 3–6.
+    - `penderie`: `{ "items": [{ "v": "pull", "text": "…" }] }` — quần áo trên giá; `v`: `pull robe pantalon manteau chemise jupe echarpe chapeau`; 2–5.
+    - `saisons`: `{ "items": [{ "s": "printemps", "text": "…" }] }` — cây đổi theo mùa; `s`: `printemps ete automne hiver`; 2–4.
+    - `photomaton`: `{ "items": [{ "e": "joie", "text": "Je suis aux anges !" }] }` — gương mặt cảm xúc; `e`: `joie tristesse colere peur surprise fatigue fierte gene`; 2–4.
+    - *Ý, cảm xúc, thói quen:*
+    - `plongee`: `{ "items": ["Je suis énervée.", …] }` — tàu ngầm lặn từ bề mặt xuống điều sâu nhất; 3–4.
+    - `marelle`: `{ "items": ["J'écoute.", …] }` — nhảy lò cò từng ô; 3–6.
+    - `phare`: `{ "items": ["…"] }` — hải đăng rọi ra từng điều trong đêm; 2–4.
+    - `bouteille`: `{ "text": "Chère moi dans un an…", "from": "— Léa", "openAt": 2 }` — thư trong chai.
+    - `bocal`: `{ "items": ["la santé", "le travail", "les messages"] }` — đá to, sỏi, cát = thứ tự ưu tiên; đúng 3.
+    - `goutte`: `{ "items": ["le bus en retard"], "drop": "plus de café !", "dropAt": 4 }` — giọt nước tràn ly; 2–4.
+    - `plante`: `{ "items": [{ "text": "du temps" }, { "text": "les comparaisons", "ok": false }] }` — điều làm cây lớn / héo; 3–5.
+    - `ancre`: `{ "items": ["le doute"], "ancre": "Ma marche du matin.", "ancreAt": 4 }` — bão ở trên, mỏ neo giữ lại; 2–3.
+    - `masque`: `{ "items": [{ "dehors": "« Tout va bien ! »", "dedans": "Je suis épuisée." }] }` — điều cho thấy / điều cảm thấy; 1–3.
+    - `cocotte`: `{ "items": ["Je ne dis rien."], "release": "J'en parle.", "releaseAt": 4 }` — nồi áp suất căng rồi xả; 2–4.
+    - `velo`: `{ "items": ["les sous-titres"], "result": "Je comprends tout seul !", "offAt": 3 }` — tháo bánh phụ rồi tự đi; 2–3.
+    - `lunettes`: `{ "flou": "…", "clair": "…", "clairAt": 3 }` — nhìn mờ → nhìn rõ.
+    - `labyrinthe`: `{ "items": ["attendre d'être prêt"], "sortie": "…", "sortieAt": 5 }` — ngõ cụt rồi lối ra; 1–3.
+    - `rebond`: `{ "chute": "J'ai raté.", "rebond": "J'ai compris.", "rebondAt": 3 }` — ngã xuống bạt rồi bật cao hơn.
+    - `constellation`: `{ "items": ["une rencontre", …], "nom": "mon métier", "nomAt": 5 }` — nối các ngôi sao thành hình; 3–6, chữ ngắn.
+    - `tricot`: `{ "items": ["lundi : dix minutes"], "result": "Une habitude !", "resultAt": 5 }` — đan khăn từng hàng; 2–4.
+    - `avion`: `{ "items": ["Je décolle.", …] }` — các chặng của một hành trình; 3–5.
+    - `orbite`: `{ "centre": "moi", "items": ["mes proches"] }` — những gì xoay quanh mình; 2–4.
+    - `jongleur`: `{ "items": ["le travail"], "lesson": "Je pose une balle.", "dropAt": 4 }` — tung quá nhiều bóng, bóng rơi; 3–5.
+    - `cadeau`: `{ "items": ["Il sent bon."], "gift": "le café", "en": "coffee", "giftAt": 4 }` — gợi ý rồi mở hộp quà; 1–3.
+    - `ecluse`: `{ "items": ["J'attends."], "result": "…", "resultAt": 4 }` — âu thuyền: kiên nhẫn, nước nâng lên; 2–4, chữ ngắn.
+    - `ombre`: `{ "peur": "…", "realite": "…", "realiteAt": 3 }` — nỗi sợ là cái bóng lớn của một điều nhỏ.
+    - `corde`: `{ "left": "Je reste", "right": "Je sors", "items": [{ "text": "Il pleut.", "side": "l" }], "win": "r", "winAt": 5 }` — kéo co hai lựa chọn; 2–6, ≤ 3 mỗi bên.
 - Mục (`items`, dòng `rows` thêm phần tử thứ 3) tự rải đều theo thời lượng bảng; muốn hiện đúng lúc được nói thì viết `{ "text": "…", "at": n }` (n = đoạn thứ n của bảng). Nội dung trên bảng bằng tiếng Pháp, lấy từ lời thoại.
 - Hai đoạn bảng cách nhau < 1,5 s dùng chung một lần chuyển cảnh (vd. `word` rồi `sketch` ngay sau; dùng nền của đoạn đầu).
 - Khoảng 6–10 lần mỗi tập 20 phút, mỗi lần 10–40 s; trộn nhiều kiểu (không chỉ `word`). Không đặt bong bóng minh hoạ trong lúc có bảng (build báo lỗi).
@@ -355,6 +408,50 @@ node tools/new-episode.mjs "<đường dẫn voice>"          # chạy ở gốc
 | vòng luẩn quẩn, thói quen kéo nhau | `cercle` |
 | làm nhỏ giọng nói tiêu cực | `volume` |
 | gia đình, họ hàng | `arbre` |
+| futur proche / futur simple | `telescope` |
+| imparfait và passé composé trong cùng câu chuyện | `flash` |
+| câu điều kiện với « si » | `levier` |
+| ne … pas / plus / jamais / rien | `pince` |
+| so sánh plus / moins / aussi | `comparer` |
+| tính từ hợp giống, hợp số | `accord` |
+| cùng một câu, thân mật → trang trọng | `ascenseur` |
+| một từ và các cụm đi với nó | `fleur` |
+| lỗi dịch từng chữ từ tiếng Anh | `piege` |
+| chữ câm | `fantomes` |
+| từ dài khó đọc, tách âm tiết | `grenouille` |
+| au, aux, du, des, élision | `fusion` |
+| ôn từ bằng trò chơi | `memory` |
+| phân loại từ vào 2–3 nhóm | `bibliotheque` |
+| một từ có nhiều nghĩa | `dictionnaire` |
+| câu trích, câu đáng nhớ | `tapuscrit` |
+| tin vui, chuyện lớn kể vui | `gazette` |
+| nhiều giọng, nhiều kiểu nói | `tuner` |
+| từ vựng quanh một chủ đề | `nuagemots` |
+| ghép câu từ các mảnh | `jackpot` · `piano` (từng từ một) |
+| giờ ở nơi khác, bạn bè ở xa | `fuseaux` |
+| nhà hàng, đi chợ | `menu` · `panier` |
+| quần áo, mùa | `penderie` · `saisons` |
+| gọi tên cảm xúc | `photomaton` |
+| điều thật sự nằm dưới cơn giận, nỗi buồn | `plongee` |
+| đi từng bước nhỏ | `marelle` · `tricot` (lặp lại mỗi ngày) |
+| lúc mù mờ, tìm ra điểm tựa | `phare` · `ancre` |
+| thư gửi chính mình, lời nhắn cho người nghe | `bouteille` |
+| ưu tiên việc quan trọng | `bocal` |
+| dồn nén, mất kiên nhẫn | `goutte` · `cocotte` (có cách xả) |
+| điều nuôi dưỡng / điều làm hại | `plante` |
+| giấu cảm xúc, « ça va » | `masque` |
+| tự làm được, bỏ dần chỗ dựa | `velo` |
+| nhìn lại sự việc bằng con mắt khác | `lunettes` |
+| thử nhiều cách sai rồi mới đúng | `labyrinthe` |
+| thất bại rồi học được điều gì | `rebond` |
+| nhìn lại, mọi thứ nối với nhau | `constellation` |
+| các giai đoạn của một dự án | `avion` |
+| những điều quan trọng quanh mình | `orbite` |
+| làm quá nhiều việc cùng lúc | `jongleur` |
+| đố vui, bất ngờ | `cadeau` |
+| kiên nhẫn chờ đợi | `ecluse` |
+| nỗi sợ bị phóng đại | `ombre` |
+| giằng co giữa hai lựa chọn | `corde` |
 | xếp người theo độ thân (ai được biết gì, « avec ma sœur mais pas avec mes collègues ») | `trust` |
 | đánh giá một câu trả lời: quá lạnh / quá mơ hồ / vừa đủ | `tone` |
 | chia ý thành hai nhóm (fait / supposition, je contrôle / je ne contrôle pas) | `sort` |
@@ -436,6 +533,7 @@ node tools/pick-setup.mjs cozy-epNN --write        # ở gốc repo; in ra lựa
 - Script mặc định chỉ chọn chế độ **ngồi** — chủ kênh muốn hạn chế đi dạo (2026-11-07): chỉ dùng đi dạo khi chủ kênh bảo (`--mode walk` hoặc `--scene <cảnh đi dạo>`), không tự chọn kể cả khi chủ đề hợp. Bối cảnh không trùng 3 tập trước, trang phục không trùng 2 tập trước và không bị trùng tông với nền hay giữa hai người (bảng luật nằm trong script). Kết quả cố định theo tên tập; muốn bốc lại: `--seed 2`.
 - Giữ nguyên lựa chọn ngẫu nhiên. Chỉ đổi khi chủ đề tập rõ ràng đòi một bối cảnh (vd. tập về mùa đông → `--scene chalet`, tập nấu ăn → `--scene cuisine`) hoặc chủ kênh yêu cầu: chạy lại với `--scene` / `--mode sit|walk` / `--lea` / `--mat`.
 - Chế độ **ngồi** (`sit`): hai người ngồi bên bàn — bối cảnh `cafe` · `salon` · `parc` · `cuisine` · `biblio` · `terrasse` · `chalet` · `boulangerie` · `train` · `quai` · `marche` · `plage` · `atelier` · `lavande` · `bureau` · `bistrot` (quầy kẽm, chai rượu, bảng món) · `verriere` (nhà kính, mưa trên kính, cây) · `peniche` (trong khoang thuyền, cửa sổ tròn nhìn bờ sông trôi) · `toits` (sân thượng mái nhà Paris ban đêm, tháp Eiffel lấp lánh, dây đèn) · `cinema` (ciné-club cổ, rèm nhung đỏ, màn chiếu, bỏng ngô) · `fleuriste` (tiệm hoa, xô hoa, bảng phấn "Bouquet du jour") · `musee` (galerie bảo tàng tường xanh, tranh khung vàng, dây nhung đỏ) · `disquaire` (tiệm đĩa than vintage, biển neon "Vinyles", máy quay đĩa) · `fromagerie` (tiệm phô mai: kệ bánh phô mai, xúc xích treo, bảng phấn giá, tủ kính) · `guinguette` (quán ven sông lúc hoàng hôn: dây đèn, cờ đuôi nheo, thuyền đèn lồng, đom đóm, bàn khăn caro đỏ) · `laverie` (tiệm giặt tự động: máy giặt quay đồ, neon "LAVERIE", đồng hồ, bọt xà phòng, bàn vàng) · `creperie` (crêperie Bretagne: tường đá, bảng "Galettes & Crêpes", cờ Bretagne, chảo crêpe bốc hơi, bàn caro xanh) · `cave` (hầm rượu vòm đá: thùng gỗ, giá chai, nến) · `camping` (cắm trại đêm: trăng sao, núi, lều sáng đèn, lửa trại, dây đèn, đom đóm) · `piscine` (bể bơi Art déco: cabin hai tầng, mái kính, làn bơi, phao cứu sinh) · `potager` (vườn rau ngày nắng: hướng dương, luống rau, nhà kính, hàng rào trắng, chim bay) · `balcon` (ban công Paris chạng vạng: mặt tiền đối diện cửa sổ sáng đèn, mái kẽm, dây đèn, lan can sắt, phong lữ) · `conservatoire` (phòng tập nhạc buổi tối: đàn piano + máy đếm nhịp đung đưa, cửa sổ vòm nhìn mái nhà đêm, rèm nhung đỏ, violon, guitar, poster « Récital », nốt nhạc bay) · `cloitre` (sân tu viện buổi chiều: hàng vòm đá, vườn giữa có đài phun nước, cây bách, oải hương, bồ câu bay, đèn lồng nến, biển gỗ « Silence ») · `primeur` (tiệm rau quả buổi sáng: cagettes táo/lê/cam, cửa kính mái hiên sọc xanh, bảng phấn « Fruits de saison », cân đồng hồ, chậu húng) · `classe` (lớp học Pháp xưa: tường xanh sage + ốp gỗ sồi, bảng đen chữ phấn « Leçon du jour » / « pas encore… mais bientôt ! », đồng hồ trường chạy, cửa sổ lá bay + chim, nắng + bụi, dải chữ cái A–J, bản đồ Pháp cuộn, quả địa cầu quay, cặp sách treo móc, đèn thả, sàn gỗ xương cá) · `observatoire` (đài thiên văn cổ ban đêm: mái vòm xanh đêm có gân đồng + chòm sao vẽ vàng, khe mái nhìn trời sao + sao băng, kính thiên văn đồng trên chân ba càng, bản đồ sao, bảng tuần trăng, mô hình hành tinh quay chậm, đèn banker xanh) · `phare` (phòng trực ngọn hải đăng đêm bão: cửa kính lớn nhìn biển — mây trôi, mưa, sóng bạc đầu, thuyền đánh cá lắc lư có đèn, tia đèn biển quét trời (class mới `.sweep`); bên trong: lăng kính Fresnel đồng phát sáng sau bàn, bánh lái tàu + phong vũ biểu + áo mưa vàng treo bên trái, bàn « Journal de bord » + đèn dầu + « Carte marine » bên phải, thảm đỏ, bàn xanh xám) · `poterie` (atelier de poterie: tường gạch quét vôi, cửa sổ khung thép lá bay + chim, nắng + bụi, bàn xoay có bình đất sét đang quay, kệ gỗ bình men + một « bol ? » méo, lò nung gạch đỏ rực, bảng « Voyons ce qu'on peut en faire ! », tạp dề treo móc, bao ARGILE, đèn thả, bàn gỗ) · `lac` (ponton trên hồ núi lúc bình minh: núi tuyết, rừng thông, nhà thuyền sáng đèn, mặt hồ lấp lánh, thuyền buồm + vịt lắc lư, chim bay, sậy đung đưa, thuyền chèo + cột đèn lồng, sàn ponton gỗ) · `secret` (jardin secret buổi chiều: tường đá vàng phủ thường xuân, cửa gỗ xanh vòm hé mở có nắng lọt qua + biển « Privé », hoa hồng leo, tử đằng rủ, chìa khoá treo, cánh hoa rơi, chậu tắm chim, đèn lồng nến, bãi cỏ + bàn vườn trắng) · `dessin` (atelier de dessin mùa đông: tường kem + ốp chân tường xanh xám, cửa sổ tuyết rơi, dây phơi tranh ghim (một bức « tasse ? »), hũ bút chì, tĩnh vật trên bục, giá vẽ có chiếc cốc, poster « Atelier dessin / Reprise en janvier », đồng hồ chạy, hai đèn, sàn gỗ xương cá) · `gite` (gîte breton « vue sur mer… presque »: tường quét vôi + đá granite, xà gỗ, cửa sổ chớp xanh nhìn ra tường nhà hàng xóm, chỉ một góc biển nhỏ có thuyền buồm + hải âu + mây trôi, chậu phong lữ, ảnh « Vue sur mer ! », kệ « Livre d'or », giường hộp chăn caro xanh, giấy note « Pour voir la mer : monter sur le lit, se pencher à gauche », phao « Ty Mor », áo marinière treo, thảm bện) · `bal` (salle des fêtes đêm bal: tường vàng + ốp gỗ, hai cửa sổ vòm đêm sao, băng rôn « Grand bal du samedi », cờ dây + đèn dây, quả cầu disco xoay, đốm sáng, cửa trái có mũi tên đỏ « ENTRÉE », ghế xếp chồng, móc áo, sân khấu rèm nhung đỏ + accordéon + guitar + micro, nốt nhạc bay, bàn nước táo, sàn parquet) · `asso` (salle de l’association un jeudi soir: tường kem + ốp xanh ngọc, đèn tuýp, cửa sổ đêm mưa, lò sưởi gang + note « Chauffage ?? », bảng ghim « Balade sonore », bảng « CLÉS » chùm chìa đung đưa, xe đẩy percolateur bốc hơi + tarte aux mirabelles, áp phích « Cinéma Le Rex », hộp « Lettres des spectateurs » + máy ghi âm, chồng ghế xếp) · `asso` (salle de l’association un jeudi soir: tường kem + ốp xanh ngọc, đèn tuýp, cửa sổ đêm mưa, lò sưởi gang + note « Chauffage ?? », bảng ghim « Balade sonore », bảng « CLÉS » chùm chìa đung đưa, xe đẩy percolateur bốc hơi + tarte aux mirabelles, áp phích « Cinéma Le Rex », hộp « Lettres des spectateurs » + máy ghi âm, chồng ghế xếp) · `cafelivres` (café-librairie près du marché: cửa kính nhìn sang tiệm hoa « FLEURS » bên kia phố lát đá, xô tulip, tiệm bánh cửa cuốn, xe giao hàng; tủ sách cũ có giá + biển « Livres à vendre — pas à emprunter ! », máy espresso bốc hơi, bảng « La carte », đồng hồ, sàn caro đen trắng) · `friperie` (friperie seconde main: cửa kính nhìn phố nắng, chữ sơn « Friperie · Seconde main », giá treo sơ mi đung đưa mác giá + một sơ mi xanh « essayez-moi ! », kệ mũ + áo len gấp, phòng thử rèm nhung đỏ « Cabine d'essayage » + gương, bảng « Tout à 5 € · Osez essayer ! », đồng hồ, đèn thả, sàn gỗ + thảm tròn) · `velos` (atelier vélos bên kênh: cửa sổ xưởng nhìn kênh có cầu sắt, sà lan, cây; bảng treo dụng cụ, hũ ba cây bút xanh–lục–đỏ, poster « Atelier vélo · GRATUIT ! », bảng phấn « Cours du soir / mardi, 19 h / avec Paul », xe đạp cam trên giá bánh quay chậm, đồng hồ, tủ dụng cụ đỏ, đèn thả, bàn gỗ) · `cartons` (căn hộ vừa dọn vào: cửa sổ lớn nhìn quảng trường có sân pétanque, ghế băng + quả bóng bên dưới; kệ treo nghiêng « à refaire » + thước thuỷ, máy khoan, thùng carton, tường sơn dở, thang, note « À améliorer : rien », bóng đèn trần) · `fenetre` (« la table près de la fenêtre », nhà hàng nhỏ lúc chạng vạng: cửa sổ lớn nhìn phố, xe đỏ loay hoay đỗ mãi (class `.creneau`), anh giao hàng đạp xe qua (class `.livreur`), thẻ « Réservé », bảng « Chez Gérard ★★ », máy pha cà phê 39 €, xe đạp đỏ cũ treo tường, khung « Dites-le simplement ») · `quaimetro` (quai métro Paris: tường gạch trắng, biển « PRENDS TON TEMPS », bảng « Prochain métro 4 min », ghế cam + khăn quàng, guitar + hộp đàn, áp phích « Fête du village » và « Le pain du samedi », đồng hồ; ~70 s một lần có tàu vào ga, dừng rồi đi — class `.rame`).
+- **30 cảnh ngồi thêm ngày 2026-12-24 (số 137–166)** — chọn bằng `--scene` khi hợp chủ đề: *vùng miền* `vieuxport` (Marseille) · `annecy` · `deauville` (dù màu, cabin gỗ) · `huitres` (chòi hàu Arcachon) · `salants` (ruộng muối Guérande) · `bonifacio` (Corse) · `vendanges` (hái nho Bourgogne) · `tournesols` (đồng hướng dương); *Paris* `gare` (nhà ga lớn, bảng giờ tàu) · `passage` (passage couvert) · `kiosque` (sạp báo, cột Morris) · `voiliers` (thuyền đồ chơi vườn Luxembourg) · `artifice` (pháo hoa 14/7); *lễ, dịp đặc biệt* `reveillon` (Noël ở nhà) · `anniversaire` · `mariage` · `medieval` (hội trung cổ); *sở thích, nghề* `garage` (2CV) · `studio` (phòng thu radio) · `tournage` (phim trường) · `ludotheque` (board game) · `torrefaction` (rang cà phê) · `greniers` (gác mái của bà) · `cactus` (nhà kính xương rồng) · `champignons` (hái nấm mùa thu); *đi xa* `van` (xe cắm trại) · `nationale7` (trạm xăng cổ) · `ski` · `quebec` (carnaval mùa đông) · `abidjan` (maquis bên phá).
 - **Đồ trên bàn** (chỉ cảnh ngồi): `drapeau` (cờ Pháp nhỏ bay) · `macarons` (đĩa macaron) · `boule` (boule à neige tháp Eiffel) · `bougie` (nến cắm chai, lửa lay) · `croissants` (đĩa croissant) · `fleurs` (bình tulip) · `livres` (chồng sách + kính) · `theiere` (ấm trà bốc hơi). Script tự bốc 2 món; đổi bằng `--decor drapeau,boule` (tối đa 3, thứ tự = trái, phải, giữa) hoặc `--decor none`. Tập về Pháp / ngày lễ → nên có `drapeau`; tập về đồ ăn → `macarons`; mùa đông / du lịch Paris → `boule`; buổi tối, lãng mạn → `bougie`; bữa sáng, bánh → `croissants`; đọc sách, học tập → `livres`; thư giãn, sức khoẻ → `theiere`; mùa xuân, quà tặng → `fleurs`.
 - Chế độ **đi dạo** (`walk`): hai người đi cạnh nhau giữa màn hình, nền trôi nhiều lớp — bối cảnh `promenade` (dọc sông Seine buổi tối) · `ruelle` (phố Montmartre ban ngày, quán cà phê) · `automne` (đường mòn rừng thu, lá rơi) · `corniche` (đường dạo ven biển, cọ, ghế xanh) · `village` (làng núi tuyết buổi tối, tuyết rơi) · `jardin` (vườn kiểu Pháp, cung điện, hồ thuyền đồ chơi) · `canal` (kênh Saint-Martin, cầu sắt, cây) · `noel` (chợ Giáng sinh ban đêm, đèn dây) · `vignoble` (đường qua ruộng nho lúc hoàng hôn, hoa anh túc) · `pluie` (phố mưa buổi tối, cửa hàng sáng đèn, mưa rơi) · `port` (cảng cá Bretagne, thuyền neo, hải đăng). Mathieu đi trước nhìn đường, chỉ quay đầu lại khi anh ấy nói; có từ mới / bong bóng minh hoạ thì camera lia sang một bên và thẻ rơi xuống phía còn lại; không uống cà phê, không lắc lư — thay bằng cử chỉ tay khi đi. Chế độ do bối cảnh quyết định, `episode.json` chỉ cần `scene`.
 - Léa: `pull` vàng · `mariniere` sọc navy · `trench` be + béret đỏ · `chemise` xanh sage · `cardigan` cam đất · `pois` váy chấm bi navy · `jean` áo khoác jean xanh đậm · `lilas` sweat tím lilas chữ Paris · `foulard` sơ mi trắng + khăn đỏ · `doudoune` áo phao đỏ rượu + khăn len (chỉ `chalet`, `village`, `noel`) · `rose` blouse hồng phấn cổ Claudine · `tartan` váy yếm kẻ ô xanh lá + blouse kem · `torsade` len vặn thừng xanh da trời · `vichy` váy caro vichy đỏ + nơ · `fleurs` blouse hoa nhí liberty · `camel` cổ lọ camel + dây chuyền.

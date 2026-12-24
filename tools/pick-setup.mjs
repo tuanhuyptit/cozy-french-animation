@@ -53,6 +53,13 @@ const AVOID_127 = {
   mat: { gilet: ['tertre', 'labo'], jacquard: ['tertre'], velours: ['montreal'], pull: ['reunion', 'bateaumouche'], hoodie: ['labo'] },
 };
 for (const who of ['lea', 'mat']) for (const [o, s] of Object.entries(AVOID_127[who])) { const r = AVOID[who][o] ??= []; if (Array.isArray(r)) r.push(...s); }
+// scenes 137–166 (2026-12-24): share of the background around the torso that is close to the outfit colour (≥ 30 % = clash)
+const AVOID_137 = {
+  lea: { vichy: ['annecy'], trench: ['annecy', 'salants', 'garage', 'greniers', 'torrefaction'], cardigan: ['annecy', 'greniers', 'abidjan', 'torrefaction'], fleurs: ['deauville', 'salants', 'bonifacio', 'garage', 'gare', 'passage', 'kiosque', 'reveillon', 'anniversaire', 'cactus', 'ski', 'quebec'], torsade: ['deauville', 'huitres'], foulard: ['salants', 'bonifacio', 'gare', 'kiosque', 'reveillon', 'anniversaire', 'cactus', 'ski', 'quebec'], camel: ['garage', 'greniers', 'champignons', 'torrefaction'], mariniere: ['gare'], chemise: ['gare'], jean: ['gare'], pull: ['champignons'], pois: ['studio', 'tournage', 'artifice'] },
+  mat: { denim: ['vieuxport', 'kiosque', 'ski'], jacquard: ['vieuxport', 'deauville', 'salants', 'garage', 'gare', 'passage', 'kiosque', 'reveillon', 'anniversaire', 'cactus'], bomber: ['salants', 'gare', 'abidjan'], velours: ['garage', 'greniers', 'torrefaction'], pull: ['van'], gilet: ['nationale7', 'gare', 'kiosque', 'ski'], hoodie: ['gare', 'kiosque', 'ski', 'abidjan'], raye: ['gare', 'cactus', 'ski', 'quebec'], carreaux: ['reveillon', 'ludotheque'], chale: ['reveillon'], polo: ['champignons'], blazer: ['studio', 'tournage', 'artifice'], canard: ['studio', 'ludotheque'], colroule: ['tournage'], rouille: ['torrefaction'] },
+};
+for (const who of ['lea', 'mat']) for (const [o, s] of Object.entries(AVOID_137[who])) { const r = AVOID[who][o] ??= []; if (Array.isArray(r)) r.push(...s); }
+AVOID.lea.doudoune.only.push('ski', 'quebec');   // winter coat: snow scenes only
 const PAIR_AVOID = [['jean', 'denim'], ['pull', 'polo'], ['chemise', 'pull'], ['cardigan', 'velours'], ['torsade', 'raye'], ['torsade', 'denim'], ['tartan', 'bomber'], ['tartan', 'pull'], ['rose', 'chale'], ['doudoune', 'chale'], ['chemise', 'bomber'], ['cardigan', 'rouille'], ['camel', 'velours'], ['camel', 'rouille'], ['fleurs', 'jacquard'], ['vichy', 'carreaux'], ['vichy', 'chale'], ['chemise', 'canard']];   // [lea, mat]
 const okFor = (who, o, scene) => { const r = AVOID[who][o]; return !r || (Array.isArray(r) ? !r.includes(scene) : r.only.includes(scene)); };
 
