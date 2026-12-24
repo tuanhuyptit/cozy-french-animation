@@ -205,6 +205,27 @@ node tools/new-episode.mjs "<đường dẫn voice>"          # chạy ở gốc
     - `echo`: `{ "items": ["Je voudrais un café."], "en": "…" }` — nghe rồi nhắc lại, tiếng vọng nhỏ dần; 1–2 câu ≤ 28 ký tự.
     - `passeport`: `{ "items": [{ "lieu": "Lyon", "text": "ma première quenelle" }] }` — đóng dấu từng nơi, từng trải nghiệm; 2–6.
     - `pingpong`: `{ "items": ["Tu as passé un bon week-end ?", "Oui ! Et toi ?", "…"] }` — hội thoại qua lại, bóng bàn; 3–5 câu, trái / phải luân phiên.
+  - **Bộ bảng 7 (từ 2026-12-25, mã ở `tools/boards-kit7.mjs`)** — thêm 20 kiểu có vật chuyển động, cùng quy ước, nên dài ≥ 8 s:
+    - `maison`: `{ "items": ["Écouter tous les jours.", "…", "…"] }` — xây nhà từ móng lên mái; 3–4, mục đầu = móng.
+    - `noeud`: `{ "problem": "Je suis débordée !", "items": ["…"], "result": "Je respire mieux." }` — gỡ nút dây từng bước; 2–4.
+    - `itineraire`: `{ "items": [{ "dir": "gauche", "text": "Tournez à gauche." }] }` — chỉ đường, xe chạy; `dir`: `droit gauche droite rondpoint demitour arrivee`; 2–5.
+    - `vitesse`: `{ "items": [{ "text": "Je ne sais pas.", "v": 15 }, { "text": "Chais pas !", "v": 95 }] }` — đồng hồ tốc độ, `v` 0–100; 2–4.
+    - `coffre`: `{ "items": ["la patience", "…"] }` — rương mở, mỗi viên ngọc một ý; 2–5.
+    - `sandwich`: `{ "items": [{ "tag": "merci", "text": "…" }, …] }` — góp ý kiểu sandwich, từ lát bánh dưới lên lát trên; 3–5.
+    - `epeler`: `{ "word": "Hélène", "en": "…" }` — đánh vần, tên chữ cái tiếng Pháp tự hiện; 2–10 chữ, không dấu cách.
+    - `facture`: `{ "items": [{ "text": "chercher mes clés", "n": "20 min" }], "total": "2 h 40", "totalAt": 4 }` — hoá đơn in ra; 2–5. Số phải do lời thoại nói ra và cộng đúng.
+    - `bingo`: `{ "items": [4, 6 hoặc 9 từ], "hits": [{ "i": 1, "at": 0 }] }` — khoanh từ khi nghe thấy; `i` tính từ 0.
+    - `palette`: `{ "items": [{ "c": "rouge", "text": "voir rouge", "mean": "être très en colère" }] }` — thành ngữ màu sắc; `c`: `rouge bleu vert jaune noir blanc rose gris orange violet marron`; 2–4.
+    - `animaux`: `{ "items": [{ "a": "loup", "text": "avoir une faim de loup", "mean": "avoir très faim" }] }` — thành ngữ con vật; `a`: `chat chien loup lapin poule cochon vache ours poisson oiseau`; 2–4.
+    - `gourmand`: `{ "items": [{ "f": "salade", "text": "raconter des salades", "mean": "dire des mensonges" }] }` — thành ngữ đồ ăn, mở nắp đĩa; `f`: `pomme carotte fromage pain gateau oeuf salade poire cerise beurre`; 2–4.
+    - `rumeur`: `{ "items": ["Léa est fatiguée.", "Léa est malade.", "…"] }` — tin truyền miệng biến dạng dần; 3–5.
+    - `tribunal`: `{ "cause": "… ?", "items": [{ "side": "pour", "text": "…" }], "verdict": "…", "verdictAt": 4 }` — phiên toà: pour / contre rồi phán quyết; 2–6 (≤ 3 mỗi bên).
+    - `chrono`: `{ "q": "Le contraire de « facile » ?", "answer": "difficile", "en": "…", "sec": 5, "goAt": 1 }` — đếm giây cho người xem trả lời; `sec` 2–9, tự rút ngắn nếu bảng không đủ dài (nên ≥ 10 s).
+    - `semaine`: `{ "items": [{ "j": 0, "m": "matin", "text": "cours de français" }] }` — lịch tuần; `j` 0 = lundi … 6 = dimanche, `m`: `matin midi soir`; 2–8, chữ ≤ 24 ký tự.
+    - `appartement`: `{ "items": [{ "p": "cuisine", "text": "Je prépare le café." }] }` — đi qua từng phòng; `p`: `entree salon cuisine chambre bain bureau`; 2–6.
+    - `cercle`: `{ "kind": "vicieux", "items": ["Je dors mal.", "…", "…"] }` — vòng luẩn quẩn (`vicieux`) hoặc vòng tốt lên (`vertueux`); 3–4.
+    - `volume`: `{ "high": "« Tu vas te tromper ! »", "low": "Et si j'essayais ?", "turnAt": 2 }` — vặn nhỏ giọng nói trong đầu.
+    - `arbre`: `{ "items": [{ "r": "mere", "nom": "Anne" }] }` — cây gia phả quanh « moi »; `r`: `grandpere grandmere tante mere pere oncle soeur frere cousin`; 2–9.
 - Mục (`items`, dòng `rows` thêm phần tử thứ 3) tự rải đều theo thời lượng bảng; muốn hiện đúng lúc được nói thì viết `{ "text": "…", "at": n }` (n = đoạn thứ n của bảng). Nội dung trên bảng bằng tiếng Pháp, lấy từ lời thoại.
 - Hai đoạn bảng cách nhau < 1,5 s dùng chung một lần chuyển cảnh (vd. `word` rồi `sketch` ngay sau; dùng nền của đoạn đầu).
 - Khoảng 6–10 lần mỗi tập 20 phút, mỗi lần 10–40 s; trộn nhiều kiểu (không chỉ `word`). Không đặt bong bóng minh hoạ trong lúc có bảng (build báo lỗi).
@@ -316,6 +337,24 @@ node tools/new-episode.mjs "<đường dẫn voice>"          # chạy ở gốc
 | luyện nói theo, « répétez après moi » | `echo` |
 | kể các chuyến đi, trải nghiệm | `passeport` |
 | giữ cuộc trò chuyện, hỏi lại « et toi ? » | `pingpong` |
+| xây nền tảng rồi mới lên cao | `maison` |
+| gỡ một vấn đề rối từng bước | `noeud` |
+| hỏi đường, chỉ đường | `itineraire` |
+| nói chậm / nói nhanh, nhịp sống | `vitesse` |
+| liệt kê phẩm chất, điều quý giá | `coffre` |
+| góp ý khéo, khen – chê – khích lệ | `sandwich` |
+| đánh vần tên, từ khó viết | `epeler` |
+| cái giá phải trả, thời gian đã mất | `facture` |
+| trò chơi nghe từ | `bingo` |
+| thành ngữ có màu / con vật / đồ ăn | `palette` · `animaux` · `gourmand` |
+| tin đồn, hiểu lầm lan dần | `rumeur` |
+| tranh luận pour / contre có kết luận | `tribunal` |
+| câu hỏi nhanh cho người xem | `chrono` |
+| lịch trong tuần | `semaine` |
+| nhà cửa, các phòng | `appartement` |
+| vòng luẩn quẩn, thói quen kéo nhau | `cercle` |
+| làm nhỏ giọng nói tiêu cực | `volume` |
+| gia đình, họ hàng | `arbre` |
 | xếp người theo độ thân (ai được biết gì, « avec ma sœur mais pas avec mes collègues ») | `trust` |
 | đánh giá một câu trả lời: quá lạnh / quá mơ hồ / vừa đủ | `tone` |
 | chia ý thành hai nhóm (fait / supposition, je contrôle / je ne contrôle pas) | `sort` |

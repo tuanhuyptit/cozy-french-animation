@@ -47,6 +47,12 @@ const AVOID_107 = {
   mat: { jacquard: ['verdon', 'sidibou', 'brigade', 'guignol'], velours: ['carcassonne'], denim: ['geneve'], gilet: ['sidibou', 'brigade', 'guignol'], tablier: ['sidibou', 'brigade', 'guignol'], blazer: ['planetarium'], raye: ['brigade', 'guignol'], chale: ['labophoto'] },
 };
 for (const who of ['lea', 'mat']) for (const [o, s] of Object.entries(AVOID_107[who])) { const r = AVOID[who][o] ??= []; if (Array.isArray(r)) r.push(...s); }
+// scenes 127–136 (2026-12-25), measured the same way
+const AVOID_127 = {
+  lea: { trench: ['tertre', 'dakar'], fleurs: ['tertre'], camel: ['tertre', 'montreal'], cardigan: ['montreal'], chemise: ['labo'] },
+  mat: { gilet: ['tertre', 'labo'], jacquard: ['tertre'], velours: ['montreal'], pull: ['reunion', 'bateaumouche'], hoodie: ['labo'] },
+};
+for (const who of ['lea', 'mat']) for (const [o, s] of Object.entries(AVOID_127[who])) { const r = AVOID[who][o] ??= []; if (Array.isArray(r)) r.push(...s); }
 const PAIR_AVOID = [['jean', 'denim'], ['pull', 'polo'], ['chemise', 'pull'], ['cardigan', 'velours'], ['torsade', 'raye'], ['torsade', 'denim'], ['tartan', 'bomber'], ['tartan', 'pull'], ['rose', 'chale'], ['doudoune', 'chale'], ['chemise', 'bomber'], ['cardigan', 'rouille'], ['camel', 'velours'], ['camel', 'rouille'], ['fleurs', 'jacquard'], ['vichy', 'carreaux'], ['vichy', 'chale'], ['chemise', 'canard']];   // [lea, mat]
 const okFor = (who, o, scene) => { const r = AVOID[who][o]; return !r || (Array.isArray(r) ? !r.includes(scene) : r.only.includes(scene)); };
 
