@@ -42,7 +42,7 @@ cd radio/epNN && node tools/transcribe.mjs work/voice-merged.mp3      # chạy n
 ```bash
 cp "<script>.txt" work/script.txt
 node ../tools/align-script.mjs            # in các chỗ whisper khác script
-node ../tools/align-script.mjs --write    # chữ 1:1 lấy theo script (chính tả, dấu câu, « »), giữ mốc thời gian
+node ../tools/align-script.mjs --write --spread  # --spread: "18h20" → « dix-huit heures vingt », số chữ khác nhau vẫn lấy theo script; chữ 1:1 lấy theo script (chính tả, dấu câu, « »), giữ mốc thời gian
 node ../tools/chunk.mjs > work/chunks.txt # → work/chunks.json, mỗi đoạn ≤ ~10 chữ, một dòng
 ```
 - `align-script` tự bỏ dòng tiêu đề/`Section n —`/`[Word count]` của script. Chỗ khác nhau mà **đọc khác nhau thật** (không phải đồng âm) → nghe lại (whisper đoạn ngắn) và giữ đúng lời trong voice (vd. ep01: voice "des mois", script "les mois"). Bản whisper gốc lưu ở `work/words.whisper.json`.
@@ -64,17 +64,20 @@ node ../tools/chunk.mjs > work/chunks.txt # → work/chunks.json, mỗi đoạn 
   node radio/tools/pick-setup.mjs radio/epNN --write     # ở gốc repo → work/setup.json { scene, lea }
   ```
   Bốc trong các cảnh dẫn, không trùng cảnh/trang phục của 2 tập Radio trước, tránh đồ trùng tông với nền. Bốc lại: `--seed 2`. Chủ kênh chỉ định: `--scene lettre --lea camel`. Cảnh chuyển (`lettre`, `journal`, `polaroid`…) dùng cả tập được khi chủ kênh yêu cầu: thêm `"ctx": { "letter": { "head": "Et toi ?", "sign": "— ton histoire ✎" } }` (hoặc `mot`, `note`) vào `work/setup.json`. ep01 dùng `lettre` cả tập theo yêu cầu.
-- **Bảng giải thích** (khi chủ kênh muốn "animation giải thích", cảnh chia đôi Léa | chữ như `ardoise`, `agenda`, `miroir`, `aube`): thêm `"explain"` vào `work/plan.json`, ~1 bảng mỗi 1,5 phút, dày hơn trong 2 phút đầu, không chồng nhau. 12 kiểu: `vs` / `list` / `phrase` / `path` / `icons` / `talk` / `bars` / `swap` / `web` / `balance` / `loop` / `door` — xem thử + chép JSON ở `radio/explain-demo.html` (`node radio/tools/explain-demo.mjs`), đổi kiểu liên tục, dùng lại kiểu có sẵn trước khi vẽ mới; xem chú thích đầu `radio/tools/explain.mjs` và ep09, ep10 làm mẫu. Mỗi mục có `at` = đoạn phụ đề mà nó hiện ra. Bảng ≤ 6 mục ngắn (≤ ~32 ký tự) để không tràn mép trang.
+- **Bảng giải thích** (khi chủ kênh muốn "animation giải thích", cảnh chia đôi Léa | chữ như `ardoise`, `agenda`, `miroir`, `aube`, `sommet`, `cuisine`, `entree`, `ticket`): thêm `"explain"` vào `work/plan.json`, ~1 bảng mỗi 1,5 phút, dày hơn trong 2 phút đầu, không chồng nhau. 42 kiểu: `vs` / `list` / `phrase` / `path` / `icons` / `talk` / `bars` / `swap` / `web` / `balance` / `loop` / `door` / `flip` / `split` / `curve` / `tracks` / `fork` / `domino` / `days` / `clock` / `moins` / `sms` / `tri` / `frise` / `iceberg` / `coeur` / `letter` / `chat` / `echo` / `rewind` / `ticket` / `loupe` / `volume` / `piano` / `polaroid` / `menu` / `echappee` / `vocal` / `table` / `visages` / `trou` — xem thử + chép JSON ở `radio/explain-demo.html` (`node radio/tools/explain-demo.mjs`), đổi kiểu liên tục, dùng lại kiểu có sẵn trước khi vẽ mới; xem chú thích đầu `radio/tools/explain.mjs` và ep09, ep10, ep11 làm mẫu. Mỗi mục có `at` = đoạn phụ đề mà nó hiện ra (`92.5` = giữa đoạn 92). Bảng ≤ 6 mục ngắn (≤ ~32 ký tự) để không tràn mép trang.
 - `node ../tools/assemble.mjs` (trong `radio/epNN/`) → `episode.json`.
 
 ## 4. Build + kiểm tra
 
 ```bash
 node radio/tools/build.mjs radio/epNN                 # ở gốc repo
-cd radio/epNN && npx --yes hyperframes@0.9.16 check
+cd radio/epNN   # check cả tập 25 phút mất > 10 phút: chia khoảng, chạy nền song song
+npx --yes hyperframes@0.9.16 check --range 0,500 --samples 4   # rồi 500,1000 · 1000,<hết>
 npx --yes hyperframes@0.9.16 snapshot --at <t1>,<t2>,…
 ```
 - Build tạo `index.html`, `compositions/radio.html`, `assets/music.mp3` (nhạc nền, xem dưới), `assets/sfx.mp3`, và `meta.json`/`package.json`/`hyperframes.json` nếu chưa có.
+- Nhanh hơn nhiều khi soi từng mốc: `node radio/tools/quick-shots.mjs radio/epNN --measure` (đo tràn/đè chữ cả tập, ~30 s) và `… <thư mục> t1,t2,…` (chụp).
+- File đọc rất chậm hoặc rỗng: Desktop đồng bộ iCloud, macOS đẩy file lên mây (`ls -lO` có `dataless`) → `brctl download <file>`, hoặc build trong bản sao ngoài Desktop rồi chép về.
 - Cảnh báo được bỏ qua (cố ý): chữ chưa đọc tương phản thấp (karaoke), `line_unread` (Léa nói nhanh), chữ trang trí trong cảnh.
 - **Mở ảnh ra xem**: miệng Léa mấp máy (chụp 4 khung cách 0,1 s rồi so vùng mặt), phụ đề không đè vật/đường kẻ, thẻ từ không che mặt, màn ôn tập cuối.
 - Thẻ từ: góc trên phải ở cảnh dẫn; góc dưới trái (`.cardWrap.low`) ở cảnh đồ hoạ (`sub: 'kin'`).
