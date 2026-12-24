@@ -132,6 +132,28 @@ const SAMPLES = {
   cible: { items: [{ text: 'C’est bien.', ring: 3 }, { text: 'C’est très réussi.', ring: 1 }, { text: 'Ton dessin me touche, surtout la lumière.', ring: 0 }] },
   tirelire: { items: [{ text: 'un café à la maison', n: '+ 2 €' }, { text: 'le déjeuner préparé', n: '+ 9 €' }, { text: 'un trajet à vélo', n: '+ 4 €' }], total: '15 € par jour !' },
   rideau: { q: 'Comment dit-on « to miss someone » ?', answer: 'Tu me manques.', en: 'literally: you are missing to me' },
+  // ---- kit 5 (boards-kit5.mjs) ----
+  course: { items: [{ r: 'lievre', text: 'Trois heures le dimanche, puis plus rien.', v: 45 }, { r: 'tortue', text: 'Dix minutes, tous les jours.', v: 100 }] },
+  poupees: { items: ['Je suis en retard.', 'Je me lève trop tard.', 'Je regarde mon téléphone la nuit.', 'J’ai peur de m’ennuyer.'] },
+  declic: { before: 'Je dois parler sans aucune faute.', after: 'On me comprend, même avec des fautes !' },
+  filtre: { items: ['les messages', 'les listes', 'les comparaisons', 'les « il faut »'], keep: 'Passer du temps ensemble.' },
+  rythme: { items: [{ text: 'Demain matin,', syl: 4 }, { text: 'je prends le train', syl: 4 }, { text: 'pour Lyon.', syl: 2 }], en: 'Tomorrow morning I am taking the train to Lyon.' },
+  vague: { items: ['Le stress arrive.', 'Il est très fort.', 'Je respire, il redescend.'] },
+  machine: { rule: 'adjectif → adverbe', items: [{ a: 'lente', b: 'lente*ment*' }, { a: 'douce', b: 'douce*ment*' }, { a: 'heureuse', b: 'heureuse*ment*' }] },
+  bouclier: { items: [{ a: '« Tu parles trop lentement ! »', b: '« Oui, je choisis mes mots. »' }, { a: '« Tu as un accent. »', b: '« Bien sûr, je viens d’ailleurs ! »' }] },
+  ephemeride: { items: [{ day: 'lundi', text: 'J’écris une seule phrase.' }, { day: 'mardi', text: 'J’en écris deux.' }, { day: 'jeudi', text: 'J’ai rempli une page !' }] },
+  enquete: { items: ['Il regarde sa montre.', 'Il répond « mmh, mmh ».', 'Il a déjà mis son manteau.'], answer: 'Il veut partir !' },
+  // ---- kit 6 (boards-kit6.mjs) ----
+  funambule: { left: 'Je veux tout contrôler.', right: 'Je laisse tout tomber.', center: 'Je fais de mon mieux.' },
+  des: { items: ['Racontez votre matin.', 'Décrivez votre rue.', 'Parlez d’un bon repas.', 'Présentez un ami.'], pick: 2 },
+  batterie: { start: 50, items: [{ text: 'une réunion de deux heures', n: -30 }, { text: 'un café avec une amie', n: 40 }, { text: 'une promenade au soleil', n: 30 }] },
+  mur: { items: ['la peur de se tromper', 'le manque de temps', 'l’avis des autres'], behind: 'Le plaisir de parler !' },
+  papillon: { items: ['J’écoute beaucoup.', 'Je répète, seul chez moi.', 'Je parle avec les autres !'] },
+  aiguillage: { title: 'Être ou avoir ?', haut: 'avec être', bas: 'avec avoir', items: [{ text: 'partir', to: 'haut' }, { text: 'manger', to: 'bas' }, { text: 'venir', to: 'haut' }, { text: 'finir', to: 'bas' }, { text: 'rester', to: 'haut' }] },
+  chateau: { items: ['le sport', 'le régime', 'les langues', 'se lever à 5 h', 'le journal'], lesson: 'Une seule chose à la fois.' },
+  echo: { items: ['Je voudrais un café.', 'Avec plaisir !'], en: 'I would like a coffee. — With pleasure!' },
+  passeport: { items: [{ lieu: 'Lyon', text: 'ma première quenelle' }, { lieu: 'Dakar', text: 'le thé chez Awa' }, { lieu: 'Québec', text: 'moins vingt degrés !' }, { lieu: 'Nice', text: 'un bain en avril' }] },
+  pingpong: { items: ['Tu as passé un bon week-end ?', 'Oui, je suis allée au marché. Et toi ?', 'Moi, j’ai cuisiné. Tu aimes ça ?', 'Beaucoup ! Tu as fait quoi ?'] },
 };
 const LINES = [
   ['lea', 'Alors, on regarde ça ensemble ?', 'So, shall we look at this together?'],

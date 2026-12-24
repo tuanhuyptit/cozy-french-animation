@@ -183,6 +183,28 @@ node tools/new-episode.mjs "<đường dẫn voice>"          # chạy ở gốc
     - `cible`: `{ "items": [{ "text": "C'est bien.", "ring": 3 }, { "text": "…", "ring": 0 }] }` — phi tiêu gần dần tới tâm (`ring` 0 = trúng tâm, 3 = xa); 2–4.
     - `tirelire`: `{ "items": [{ "text": "un café à la maison", "n": "+ 2 €" }], "total": "15 € par jour !", "totalAt": 4 }` — heo đất, góp ít thành nhiều; 2–4. Số phải do lời thoại nói ra.
     - `rideau`: `{ "q": "Comment dit-on… ?", "answer": "Tu me manques.", "en": "…", "reveal": 3 }` — câu hỏi, màn kéo ra lộ đáp án.
+  - **Bộ bảng 5 (từ 2026-12-24, mã ở `tools/boards-kit5.mjs`)** — thêm 10 kiểu có vật chuyển động, cùng quy ước, cũng nên dài ≥ 8 s:
+    - `course`: `{ "items": [{ "r": "lievre", "text": "Trois heures le dimanche.", "v": 45 }, { "r": "tortue", "text": "Dix minutes par jour.", "v": 100 }] }` — cuộc đua hai ba cách làm; `r`: `tortue lievre escargot`, `v` = đi được bao xa (100 = về đích); 2–3.
+    - `poupees`: `{ "items": ["Je suis en retard.", "Je me lève trop tard.", "…"] }` — búp bê Nga, lý do nằm trong lý do, từ ngoài vào trong; 2–4, chữ ≤ 34 ký tự.
+    - `declic`: `{ "before": "…", "after": "…", "onAt": 2 }` — bật đèn: cách nghĩ trước / sau.
+    - `filtre`: `{ "items": ["les messages", "les listes"], "keep": "Passer du temps ensemble.", "keepAt": 4 }` — đổ nhiều thứ vào phễu, còn lại điều cốt lõi; 2–6.
+    - `rythme`: `{ "items": [{ "text": "Demain matin,", "syl": 4 }, …], "en": "…" }` — nhóm nhịp của câu, bóng nảy theo âm tiết, âm cuối nhóm dài; `syl` = số âm tiết **đọc ra** (1–7); 2–4 nhóm.
+    - `vague`: `{ "items": ["Le stress arrive.", "Il est très fort.", "Il redescend."] }` — cảm xúc dâng lên rồi hạ xuống, người lướt sóng; 3–4.
+    - `machine`: `{ "rule": "adjectif → adverbe", "items": [{ "a": "lente", "b": "lente*ment*" }] }` — máy biến đổi từ theo một quy tắc; 2–4.
+    - `bouclier`: `{ "items": [{ "a": "« Tu as un accent. »", "b": "« Bien sûr, je viens d'ailleurs ! »" }] }` — lời chê bật vào khiên, câu đáp bình tĩnh; 2–3.
+    - `ephemeride`: `{ "items": [{ "day": "lundi", "text": "…" }] }` — lịch xé từng tờ; `day` ≤ 8 ký tự; 2–5.
+    - `enquete`: `{ "items": ["Il regarde sa montre.", "…"], "answer": "Il veut partir !", "answerAt": 4 }` — manh mối nối dây đỏ tới kết luận; 2–4.
+  - **Bộ bảng 6 (từ 2026-12-24, mã ở `tools/boards-kit6.mjs`)** — thêm 10 kiểu có vật chuyển động, cùng quy ước, nên dài ≥ 8 s (`des`, `mur`, `chateau` ≥ 10 s):
+    - `funambule`: `{ "left": "Je veux tout contrôler.", "right": "Je laisse tout tomber.", "center": "Je fais de mon mieux.", "rightAt": 1, "centerAt": 3 }` — người đi dây: hai thái cực rồi điểm cân bằng.
+    - `des`: `{ "items": ["Racontez votre matin.", "…"], "pick": 2, "pickAt": 4 }` — xúc xắc chọn đề nói cho người xem; 3–6 mục, `pick` = số thứ tự từ 0.
+    - `batterie`: `{ "start": 50, "items": [{ "text": "une réunion", "n": -30 }, { "text": "une promenade", "n": 40 }] }` — điều lấy đi / nạp thêm năng lượng; 2–5. `n` chỉ là minh hoạ, không phải số liệu.
+    - `mur`: `{ "items": ["la peur de se tromper", "…"], "behind": "Le plaisir de parler !", "breakAt": 3 }` — búa phá từng viên gạch, lộ ra điều phía sau; 2–4.
+    - `papillon`: `{ "items": ["J'écoute.", "Je répète.", "Je parle !"] }` — sâu → nhộng → bướm, đúng 3 giai đoạn.
+    - `aiguillage`: `{ "title": "Être ou avoir ?", "haut": "avec être", "bas": "avec avoir", "items": [{ "text": "partir", "to": "haut" }] }` — bẻ ghi, từ chạy về đúng đường ray; 3–8 (≤ 4 mỗi bên).
+    - `chateau`: `{ "items": ["le sport", "le régime", "les langues"], "lesson": "Une seule chose à la fois.", "fallAt": 4 }` — ôm quá nhiều thứ, lâu đài bài đổ; 3–6, chữ ≤ 22 ký tự.
+    - `echo`: `{ "items": ["Je voudrais un café."], "en": "…" }` — nghe rồi nhắc lại, tiếng vọng nhỏ dần; 1–2 câu ≤ 28 ký tự.
+    - `passeport`: `{ "items": [{ "lieu": "Lyon", "text": "ma première quenelle" }] }` — đóng dấu từng nơi, từng trải nghiệm; 2–6.
+    - `pingpong`: `{ "items": ["Tu as passé un bon week-end ?", "Oui ! Et toi ?", "…"] }` — hội thoại qua lại, bóng bàn; 3–5 câu, trái / phải luân phiên.
 - Mục (`items`, dòng `rows` thêm phần tử thứ 3) tự rải đều theo thời lượng bảng; muốn hiện đúng lúc được nói thì viết `{ "text": "…", "at": n }` (n = đoạn thứ n của bảng). Nội dung trên bảng bằng tiếng Pháp, lấy từ lời thoại.
 - Hai đoạn bảng cách nhau < 1,5 s dùng chung một lần chuyển cảnh (vd. `word` rồi `sketch` ngay sau; dùng nền của đoạn đầu).
 - Khoảng 6–10 lần mỗi tập 20 phút, mỗi lần 10–40 s; trộn nhiều kiểu (không chỉ `word`). Không đặt bong bóng minh hoạ trong lúc có bảng (build báo lỗi).
@@ -274,6 +296,26 @@ node tools/new-episode.mjs "<đường dẫn voice>"          # chạy ở gốc
 | mang theo gì, chuẩn bị đi xa | `valise` |
 | nói chung chung → nói trúng ý | `cible` |
 | câu hỏi có đáp án bất ngờ | `rideau` |
+| so hai cách làm, chậm mà đều / nhanh mà bỏ | `course` |
+| « pourquoi ? parce que… », lý do sâu hơn | `poupees` |
+| đổi cách nghĩ, « j'ai compris que… » | `declic` |
+| bỏ bớt, giữ điều quan trọng | `filtre` |
+| ngữ điệu, ngắt nhóm khi đọc | `rythme` |
+| cảm xúc đến rồi đi | `vague` |
+| một quy tắc tạo từ, chia giống / số | `machine` |
+| đáp lại lời chê, câu khó chịu | `bouclier` |
+| tiến bộ từng ngày, đếm ngược ngày | `ephemeride` |
+| đoán ý người khác qua dấu hiệu | `enquete` |
+| không quá nhiều, không quá ít, tìm cân bằng | `funambule` |
+| ra đề nói cho người xem, trò chơi | `des` |
+| điều làm mệt / điều cho năng lượng | `batterie` |
+| vượt trở ngại, điều đang chờ phía sau | `mur` |
+| thay đổi qua ba giai đoạn | `papillon` |
+| chia từ vào hai nhóm ngữ pháp (être / avoir, c'est / il est…) | `aiguillage` |
+| ôm đồm quá nhiều việc | `chateau` |
+| luyện nói theo, « répétez après moi » | `echo` |
+| kể các chuyến đi, trải nghiệm | `passeport` |
+| giữ cuộc trò chuyện, hỏi lại « et toi ? » | `pingpong` |
 | xếp người theo độ thân (ai được biết gì, « avec ma sœur mais pas avec mes collègues ») | `trust` |
 | đánh giá một câu trả lời: quá lạnh / quá mơ hồ / vừa đủ | `tone` |
 | chia ý thành hai nhóm (fait / supposition, je contrôle / je ne contrôle pas) | `sort` |

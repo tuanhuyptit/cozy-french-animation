@@ -26,12 +26,12 @@ import { esc, hl, txt, arr, at, list, rv, draw, title, note, I, o } from './boar
 
 const C = ['#c8553d', '#3f7fa8', '#4f8a4a', '#d9a441', '#8a5a7a', '#4fa3a0'];
 // biggest font size (≤ max) that keeps s inside w × h
-const fit = (s, w, h, max = 40, min = 22) => { const W = String(s).split(/\s+/); for (let z = max; z > min; z--) { let l = 1, x = 0, big = false; for (const q of W) { const c = q.length * z * 0.57; if (c > w) big = true; if (x + c > w) { l++; x = 0; } x += c + z * 0.28; } if (!big && l * z * 1.16 <= h) return z; } return min; };
-const card = (k, id, x, y, w, h, s, { cls = '', max = 40, st = '', pre = '', post = '', pad = 24 } = {}) => `${rv(k, id, `k4c pc ${cls}`, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;${st}`)}${pre}<span style="font-size:${fit(s, w - pad * 2, h - 16, max)}px">${hl(s)}</span>${post}</div>`;
-const svg = (w, h, g, st = '') => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="display:block;overflow:visible;${st}">${g}</svg>`;
-const full = g => `<svg class="kfull" viewBox="0 0 1920 800" width="1920" height="800">${g}</svg>`;
-const g = (k, id, s, extra = '') => `<g class="rv" id="bs${k}_${id}" ${extra}>${s}</g>`;
-const T = (x, y, z, s, c = I, f = 'Nunito', w = 900) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${f}" font-weight="${w}" font-size="${z}" fill="${c}">${esc(s)}</text>`;
+export const fit = (s, w, h, max = 40, min = 22) => { const W = String(s).split(/\s+/); for (let z = max; z > min; z--) { let l = 1, x = 0, big = false; for (const q of W) { const c = q.length * z * 0.57; if (c > w) big = true; if (x + c > w) { l++; x = 0; } x += c + z * 0.28; } if (!big && l * z * 1.16 <= h) return z; } return min; };
+export const card = (k, id, x, y, w, h, s, { cls = '', max = 40, st = '', pre = '', post = '', pad = 24 } = {}) => `${rv(k, id, `k4c pc ${cls}`, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;${st}`)}${pre}<span style="font-size:${fit(s, w - pad * 2, h - 16, max)}px">${hl(s)}</span>${post}</div>`;
+export const svg = (w, h, g, st = '') => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="display:block;overflow:visible;${st}">${g}</svg>`;
+export const full = g => `<svg class="kfull" viewBox="0 0 1920 800" width="1920" height="800">${g}</svg>`;
+export const g = (k, id, s, extra = '') => `<g class="rv" id="bs${k}_${id}" ${extra}>${s}</g>`;
+export const T = (x, y, z, s, c = I, f = 'Nunito', w = 900) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${f}" font-weight="${w}" font-size="${z}" fill="${c}">${esc(s)}</text>`;
 const mid = (sg, t0, end, n, p) => n !== undefined ? at(sg, n, t0 + 1) : t0 + (end - t0) * p;
 const gear = (r, n, c) => { let d = ''; for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n, s = Math.PI / n, P = (q, b) => `${(q * Math.cos(b)).toFixed(1)} ${(q * Math.sin(b)).toFixed(1)}`; d += `${i ? 'L' : 'M'}${P(r, a - s * .95)} L${P(r + 30, a - s * .5)} L${P(r + 30, a + s * .5)} L${P(r, a + s * .95)}`; } return `<path d="${d}Z" fill="${c}" ${o(6)}/><circle r="${r * .8}" fill="#fffaf0" ${o(5)}/>${Array.from({ length: 6 }, (_, i) => `<circle cx="${(r * .9 * Math.cos(i * Math.PI / 3)).toFixed(0)}" cy="${(r * .9 * Math.sin(i * Math.PI / 3)).toFixed(0)}" r="7" fill="${I}"/>`).join('')}`; };
 const DIR = { N: [960, 200, 0], E: [1230, 430, 90], S: [960, 650, 180], O: [690, 430, -90] };
