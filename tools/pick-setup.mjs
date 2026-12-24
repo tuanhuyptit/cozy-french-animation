@@ -25,7 +25,7 @@ if (!name) { console.error('usage: node tools/pick-setup.mjs cozy-epNN [--write]
 // scenes + outfits straight from the demo (single source of truth)
 const demo = fs.readFileSync(path.join(REPO, 'demo-animation-style.html'), 'utf8');
 const block = (start, end) => demo.slice(demo.indexOf(start), demo.indexOf(end, demo.indexOf(start)));
-const SCENES = [...block('const SCENES={', '\n};').matchAll(/^ (\w+):\{label:'[^']*'(, walk:true)?/gm)].map(m => ({ k: m[1], walk: !!m[2] }));
+const SCENES = [...block('const SCENES={', '\n};').matchAll(/^ (\w+):\{label:(?:'[^']*'|"[^"]*")(, walk:true)?/gm)].map(m => ({ k: m[1], walk: !!m[2] }));
 const keys = b => [...b.matchAll(/^  (\w+):\s*\{label:/gm)].map(m => m[1]);
 const LEA = keys(block('const OUT_LEA={', '\n};')), MAT = keys(block('const OUT_MAT={', '\n};')), DECOR = keys(block('const DECOR={', '\n};'));
 
