@@ -15,6 +15,7 @@
 // "d" = seconds it lasts (when it matters), "until": {c, w} = fade out then (otherwise it stays to the end of the story), "id" = name for "hide".
 // Beats — see BEATS below for the parameters of each.
 import { SCENES as BOOK_SCENES } from '../../books/scenes.mjs';
+import { pageWindows, pageFit } from './pagefit.mjs';
 import { PERSON, ICON as BICON } from '../../books/kit.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -775,10 +776,13 @@ export function buildStories(list, ctx) {
     return ch.toks[i].s;
   };
   let html = '', js = '', usesCaveat = false; const boils = [];
+  // paper pages open with their first element (tools/pagefit.mjs)
+  const beatT = (k, b) => wordT(k, b, `story ${k} beat ${b.do ?? 'until'}`), okC = st => Array.isArray(st.c) && chunks[st.c[0]] && chunks[st.c[1]];
+  const WIN = list.every(okC) ? pageWindows(list, list.map(st => ({ s: Math.max(0.01, chunks[st.c[0]].s - 0.15), e: chunks[st.c[1]].e + 0.2 })), beatT) : [];
   list.forEach((st, k) => {
     const where0 = `story ${k}`;
     if (!Array.isArray(st.c) || st.c.length !== 2 || !chunks[st.c[0]] || !chunks[st.c[1]] || st.c[1] < st.c[0]) throw new Error(`${where0}: "c" must be [first chunk, last chunk]`);
-    const IN = +Math.max(0.01, chunks[st.c[0]].s - 0.15).toFixed(3), OUT = +(chunks[st.c[1]].e + 0.2).toFixed(3);
+    const IN = +WIN[k].s.toFixed(3), OUT = +WIN[k].e.toFixed(3), FIT = pageFit(st, b => beatT(k, b), IN, OUT);
     wins.push({ s: IN, e: OUT, k });
     const cast = st.cast || [];
     cast.forEach((c, i) => { if (c.x === undefined) c.x = cast.length === 1 ? 760 : [620, 1240, 940][i] ?? 940; });
@@ -857,7 +861,7 @@ export function buildStories(list, ctx) {
           b.items.forEach((it, i) => { const ti = it.c !== undefined || it.w !== undefined ? +R2(wordT(k, { c: it.c ?? b.c, w: it.w }, where)) : t + i * .45;
             const ih = iconSVG(ILLUS, it.icon, 170);
             fx += `<div class="st-box" style="left:${x0 + xs[i]}px;top:${(b.y ?? 380) + (i % 2 ? -30 : 20)}px"><div class="st-bo"><div id="${id}i${i}" class="st-in st-badge">${rframe()}${ih}${it.label ? `<div>${esc(it.label)}</div>` : ''}</div></div></div>`;
-            popIn(`#${id}i${i}`, ti); code += drawCode(`#${id}i${i}`, ti + .15, ih); sfx.push({ t: ti, k: 'pop' }); if (end) code += `tl.to('#${id}i${i}',{opacity:0,duration:.3,immediateRender:false},${end});`; }); break; }
+            popIn(`#${id}i${i}`, ti); code += drawCode(`#${id}i${i}`, ti + .05, ih, .5); if (it.label) code += `tl.set('#${id}i${i} > div',{opacity:0},0);tl.fromTo('#${id}i${i} > div',{opacity:0,y:8},{opacity:1,y:0,duration:.25,immediateRender:false},${R2(ti + .5)});`; sfx.push({ t: ti, k: 'pop' }); if (end) code += `tl.to('#${id}i${i}',{opacity:0,duration:.3,immediateRender:false},${end});`; }); break; }
         case 'list': {
           const lis = b.items.map((it, i) => `<div class="st-li" id="${id}l${i}"><svg viewBox="0 0 40 40" width="44" height="44">${rpaths(RG.rectangle(4, 4, 32, 32, ro({ strokeWidth: 2.5, fill: '#fffaf0', fillStyle: 'solid' })))}<path id="${id}k${i}" d="M9 21 l8 8 l15 -18" stroke="#b8552a" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1"/></svg>${it.icon ? `<span class="st-lic">${iconSVG(ILLUS, it.icon, 70)}</span>` : ''}<span>${esc(it.text)}</span></div>`);
           fx += `<div class="st-box" style="left:${b.x ?? 960}px;top:${b.y ?? 380}px"><div class="st-bo"><div id="${id}" class="st-in st-list">${rframe()}${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${lis.join('')}</div></div></div>`;
@@ -952,9 +956,10 @@ export function buildStories(list, ctx) {
           chars.forEach((_, i) => code += `tl.fromTo('#${id}c${i}',{opacity:0,y:6,scale:.6},{opacity:1,y:0,scale:1,duration:.12,immediateRender:false},${R2(t + i * step)});`);
           out(); sfx.push({ t, k: 'scribble' }, ...(chars.length > 12 ? [{ t: t + chars.length * step / 2, k: 'scribble' }] : [])); break; }
         // a single drawing (Excalidraw "x:…", ILLUS name, "b:…") drawn on anywhere on the page
-        case 'draw': { const h = box(`${iconSVG(ILLUS, b.icon, b.size ?? 260)}${b.label ? `<div class="st-lab">${esc(b.label)}</div>` : ''}`, b.x ?? 960, b.y ?? 400);
-          code += `tl.set('#${id}',{opacity:1},${t});` + drawCode(`#${id}`, t, h, b.d ?? .9) + (b.label ? `tl.fromTo('#${id} .st-lab',{opacity:0,y:12},{opacity:1,y:0,duration:.35,immediateRender:false},${R2(t + .7)});` : '');
-          out(); sfx.push({ t, k: 'scribble' }); break; }
+        case 'draw': { const t0 = +R2(Math.max(IN, t - .25)), dd = b.d ?? .55;   // the pen starts just before the word, so the page is never empty
+          const h = box(`${iconSVG(ILLUS, b.icon, b.size ?? 260)}${b.label ? `<div class="st-lab">${esc(b.label)}</div>` : ''}`, b.x ?? 960, b.y ?? 400);
+          code += `tl.set('#${id}',{opacity:1},${t0});` + drawCode(`#${id}`, t0, h, dd) + (b.label ? `tl.set('#${id} .st-lab',{opacity:0},0);tl.fromTo('#${id} .st-lab',{opacity:0,y:12},{opacity:1,y:0,duration:.3,immediateRender:false},${R2(t0 + dd + .1)});` : '');   // the drawing first, then its name
+          out(); sfx.push({ t: t0, k: 'scribble' }); break; }
         // ---- departure board (split-flap): lines of text flip into place letter by letter ----
         case 'flap': { const lines = b.lines.map(l => String(l).toUpperCase()), W2 = Math.max(...lines.map(l => l.length)), AL = 'ABCDEFGHIJKLMNOPRSTUVZ0123456789';
           let cells = '', cc = 0, last = t;
@@ -5521,12 +5526,13 @@ export function buildStories(list, ctx) {
       }
     });
     html += `<div class="st-page" id="st${k}">
-      <div class="st-cam" id="st${k}cam">${placeHTML(st.place || 'papier', k)}${bgFx}
+      <div class="st-cam" id="st${k}cam">${placeHTML(st.place || 'papier', k)}${bgFx}${FIT ? `<div class="st-fit" id="st${k}fit">` : ''}
       <svg class="st-cast" viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0">${cast.map(c => castSVG(c, ctx, k)).join('')}${svgFx}</svg>
-      ${fx}</div>
+      ${fx}${FIT ? '</div>' : ''}</div>
       <div class="st-frame"></div>${st.tag ? `<div class="st-tag">${st.tag.includes('|') ? `<b>${esc(st.tag.split('|')[0])}</b> · ${esc(st.tag.split('|')[1])}` : esc(st.tag)}</div>` : ''}
     </div>`;
     boils.push([IN, OUT, k]);
+    if (FIT) code += `tl.set('${R}fit',{transformOrigin:'0px 0px',scale:${FIT[0].s},x:${FIT[0].x},y:${FIT[0].y}},0);` + FIT.slice(1).map((p, i) => `tl.fromTo('${R}fit',{scale:${FIT[i].s},x:${FIT[i].x},y:${FIT[i].y}},{scale:${p.s},x:${p.x},y:${p.y},duration:${p.d},ease:'power2.inOut',immediateRender:false},${p.t});`).join('');
     js += `tl.set('${R}cam',{transformOrigin:'0px 0px',scale:1,x:0,y:0},0);tl.set('${R}',{opacity:1},${R2(IN)});tl.set('${R}',{opacity:0},${R2(OUT)});`
       + `Array.from(document.querySelectorAll('${R} .st-lay')).forEach(l=>{const kk=+l.dataset.k;if(kk)tl.fromTo(l,{x:0},{x:-60*kk,duration:${R2(OUT - IN)},ease:'none',immediateRender:false},${IN});});`
       + (st.tag ? `tl.fromTo('${R} .st-tag',{y:-120},{y:0,duration:.5,ease:'back.out(1.6)',immediateRender:false},${R2(IN + .2)});` : '') + code;
@@ -5554,6 +5560,7 @@ export function buildStories(list, ctx) {
     .st-frame{position:absolute;inset:18px;border:6px solid #3a2e28;border-radius:22px;box-shadow:inset 0 0 0 10px #f6eddc, inset 0 0 120px rgba(120,80,40,.3)}
     .st-tag{position:absolute;left:60px;top:46px;padding:10px 26px;background:#fffaf0;border:3px solid #3a2e28;border-radius:14px;font:600 34px Nunito;color:#3a2e28;transform:rotate(-2deg)}
     .st-tag b{color:#b8552a;font-family:"Playfair Display";font-weight:700}
+    .st-fit{position:absolute;inset:0}
     .st-box{position:absolute;transform:translate(-50%,-50%)}
     .st-in{opacity:0;display:flex;flex-direction:column;align-items:center;gap:8px}
     .st-glyph{font-family:"Nunito";font-weight:800;line-height:1}
