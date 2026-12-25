@@ -8,7 +8,7 @@ Animated podcast template for learning French (B1–B2): word-synced karaoke sub
 
 | Đường dẫn | Là gì |
 |---|---|
-| `demo-animation-style.html` | Bản xem trước tương tác: 187 bối cảnh ngồi + 11 bối cảnh đi dạo, 8 đồ trang trí trên bàn (ô "Trên bàn"), 16 bộ trang phục mỗi nhân vật, 8 biểu cảm, 24 bong bóng minh hoạ, 10 cử chỉ (nút "Cử chỉ"). Mở bằng trình duyệt. |
+| `demo-animation-style.html` | Bản xem trước tương tác: 187 bối cảnh ngồi + 11 bối cảnh đi dạo, 8 đồ trang trí trên bàn (ô "Trên bàn"), 46 bộ trang phục mỗi nhân vật, 8 biểu cảm, 24 bong bóng minh hoạ, 10 cử chỉ (nút "Cử chỉ"). Mở bằng trình duyệt. |
 | `cozy-ep01/tools/vocab-help.mjs` | Gợi ý từ vựng theo cấp độ CEFR (FLELex) và tra IPA (WikiPron). |
 | `tools/new-episode.mjs` | Tạo thư mục tập mới `cozy-epNN/` từ mẫu `cozy-ep01`, bốc ngẫu nhiên chế độ/bối cảnh/trang phục và chép lời voice. |
 | `tools/pick-setup.mjs` | Bốc ngẫu nhiên chế độ (ngồi / đi dạo), bối cảnh, trang phục cho một tập — không trùng tập gần đây, không trùng tông. `--write` ghi `work/setup.json`. |

@@ -66,7 +66,30 @@ const AVOID_167 = {
 };
 for (const who of ['lea', 'mat']) for (const [o, s] of Object.entries(AVOID_167[who])) { const r = AVOID[who][o] ??= []; if (Array.isArray(r)) r.push(...s); }
 AVOID.lea.doudoune.only.push('ski', 'quebec', 'aurore');   // winter coat: snow scenes only
-const PAIR_AVOID = [['jean', 'denim'], ['pull', 'polo'], ['chemise', 'pull'], ['cardigan', 'velours'], ['torsade', 'raye'], ['torsade', 'denim'], ['tartan', 'bomber'], ['tartan', 'pull'], ['rose', 'chale'], ['doudoune', 'chale'], ['chemise', 'bomber'], ['cardigan', 'rouille'], ['camel', 'velours'], ['camel', 'rouille'], ['fleurs', 'jacquard'], ['vichy', 'carreaux'], ['vichy', 'chale'], ['chemise', 'canard']];   // [lea, mat]
+// 60 outfits added on 2026-12-24: colour clashes come from outfit-clash.json; the rest is common sense about when they are worn
+const CLASH = JSON.parse(fs.readFileSync(new URL('./outfit-clash.json', import.meta.url), 'utf8'));
+const SNOW = ['chalet', 'village', 'noel', 'patinoire', 'telepherique', 'sucre', 'ski', 'quebec', 'aurore', 'reveillon'];
+const HOT = ['plage', 'corniche', 'tahiti', 'antilles', 'reunion', 'dakar', 'abidjan', 'calanque', 'nice', 'dune', 'surf', 'lavande', 'tournesols', 'hanoi', 'piscine', 'riad', 'sidibou', 'cactus', 'bonifacio'];
+const RAIN = ['pluie', 'port', 'veranda', 'phare', 'etretat', 'poissonnerie', 'huitres', 'gite', 'baie', 'carnac', 'montsaintmichel', 'verriere', 'peniche', 'deauville', 'cafe'];
+const HOME = ['cabanedraps', 'chambrebonne', 'salon', 'reveillon', 'greniers', 'alcove'];
+const PAINT = ['atelier', 'dessin', 'tertre', 'giverny', 'maternelle', 'vitrail', 'poterie', 'musee'];
+const SPORT = ['stade', 'escalade', 'yoga', 'danse', 'tourdefrance', 'parc', 'bowling', 'patinoire', 'velos', 'refuge', 'petanque', 'canal'];
+const XMAS = SNOW.filter(s => !['aurore', 'telepherique', 'sucre'].includes(s)), COLD = [...SNOW, 'automne', 'champignons'];
+const THEMED = {   // worn only in these scenes
+  lea: { noel: XMAS, bonnet: COLD, pyjama: HOME, aodai: ['hanoi'], cire: RAIN, peintre: PAINT, survet: SPORT,
+         paille: ['plage', 'corniche', 'lavande', 'tournesols', 'vendanges', 'giverny', 'nice', 'deauville', 'calanque', 'bonifacio', 'oliveraie', 'salants', 'jardin', 'voiliers', 'marche', 'potager', 'dune', 'cerisiers', 'montgolfieres', 'petanque', 'zoo'],
+         jardin: ['jardin', 'potager', 'verriere', 'fleuriste', 'secret', 'rucher', 'verger', 'giverny', 'cactus', 'papillons', 'cerisiers', 'oliveraie', 'ferme'],
+         kimono: ['cerisiers', 'yoga', 'salonthe', 'chambrebonne', 'jardin', 'papillons', 'psy', 'secret'] },
+  mat: { noel: XMAS, bonnet: COLD, pyjama: HOME, aodai: ['hanoi'], cire: RAIN, peintre: PAINT, survet: SPORT,
+         hawai: ['plage', 'corniche', 'surf', 'tahiti', 'antilles', 'calanque', 'nice', 'camping', 'van', 'reunion', 'glacier', 'guinguette', 'abidjan', 'bonifacio', 'dune'],
+         smoking: ['opera', 'loge', 'glaces', 'mariage', 'cinema', 'bal', 'artifice', 'louisiane', 'karaoke'] },
+};
+const WARM = { lea: ['cape', 'perfecto', 'sapin'], mat: ['caban', 'duffle', 'sherpa', 'tweed'] };   // never in the heat
+for (const who of ['lea', 'mat']) for (const [o, s] of Object.entries(CLASH[who])) {
+  const th = THEMED[who][o], free = th && th.filter(x => !s.includes(x));
+  AVOID[who][o] = th ? { only: free.length ? free : th } : [...s, ...(WARM[who].includes(o) ? HOT : [])];
+}
+const PAIR_AVOID = [['jean', 'denim'], ['pull', 'polo'], ['chemise', 'pull'], ['cardigan', 'velours'], ['torsade', 'raye'], ['torsade', 'denim'], ['tartan', 'bomber'], ['tartan', 'pull'], ['rose', 'chale'], ['doudoune', 'chale'], ['chemise', 'bomber'], ['cardigan', 'rouille'], ['camel', 'velours'], ['camel', 'rouille'], ['fleurs', 'jacquard'], ['vichy', 'carreaux'], ['vichy', 'chale'], ['chemise', 'canard'], ...CLASH.pairs];   // [lea, mat]
 const okFor = (who, o, scene) => { const r = AVOID[who][o]; return !r || (Array.isArray(r) ? !r.includes(scene) : r.only.includes(scene)); };
 
 // previous episodes (by number, before this one)
