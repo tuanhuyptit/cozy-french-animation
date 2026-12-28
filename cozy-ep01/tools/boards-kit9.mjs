@@ -264,3 +264,4 @@ export const KIT9_CSS = `
     .k9p{width:74px;height:74px;margin-bottom:14px;border-radius:20px;color:#fff;font:900 50px/72px Nunito} .k9w{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;color:#26324f;white-space:nowrap} .k9e{color:var(--acc);font-weight:inherit}
     .k9c{stroke:var(--kl);stroke-width:8} .k9k .kd{stroke:#c8553d;stroke-width:15} .k9n{position:absolute;left:0;right:0;top:112px;font:700 92px/1 'Playfair Display',serif}
     .k9d{font:700 110px/1 'Playfair Display',serif} .k9b{position:absolute;right:22px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#f7dc7a;border:4px solid #3a2e28;box-sizing:border-box}`;
+export { C, later, cols, rows, A, F, P, Z, cards, side, ok };   // drawing helpers reused by boards-kit10.mjs
